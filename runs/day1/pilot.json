@@ -1,0 +1,90 @@
+{
+  "data_status": "real",
+  "release_status": "provisional",
+  "benchmark_status": "incomplete",
+  "source_dem": {
+    "file": "Copernicus_DSM_COG_10_N12_00_E077_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "shape": [
+      3600,
+      3600
+    ],
+    "pixel_size_in_source_units": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "sha256": "a58736cc901e3baca38721d0dd4b1048bf2a67328592e93420c7413d5012ae02"
+  },
+  "grid": {
+    "crs": "EPSG:32643",
+    "shape": [
+      32,
+      32
+    ],
+    "cell_size_m": 30,
+    "crs_transform": [
+      30.0,
+      0.0,
+      790320.0,
+      0.0,
+      -30.0,
+      1431120.0
+    ],
+    "bounds": [
+      790320,
+      1430160,
+      791280,
+      1431120
+    ],
+    "band_order": [
+      "surface_elevation_m",
+      "surface_slope_deg"
+    ],
+    "nodata": -9999
+  },
+  "raster_sha256": "d8a27dfcbb0de7e38cc517da132c44956876f998c0a2361a98262e2f5d724a6a",
+  "ward_source_sha256": "53733db2674e9e1283dcc57172945b3b1963d2c25d84e57f571e49d3880af11e",
+  "ward_features_read": 369,
+  "samples": [
+    {
+      "evidence_id": "eco-2022-09-05",
+      "site_id": "ecospace-orr",
+      "longitude": 77.6801693,
+      "latitude": 12.9275579,
+      "easting_m": 790821.3771410349,
+      "northing_m": 1430647.1962270034,
+      "row": 15,
+      "column": 16,
+      "cell_center_easting_m": 790815.0,
+      "cell_center_northing_m": 1430655.0,
+      "surface_elevation_m": 874.8204956054688,
+      "surface_slope_deg": 1.1101086139678955,
+      "ward": {
+        "corporation_id": "3",
+        "Corporation": "East",
+        "ward_id": "49",
+        "ward_name": "Shivanasamudra Ward"
+      }
+    },
+    {
+      "evidence_id": "eco-2024-10-22",
+      "site_id": "ecospace-orr",
+      "longitude": 77.681132,
+      "latitude": 12.9280142,
+      "easting_m": 790925.3782744326,
+      "northing_m": 1430698.8014642238,
+      "row": 14,
+      "column": 20,
+      "cell_center_easting_m": 790935.0,
+      "cell_center_northing_m": 1430685.0,
+      "surface_elevation_m": 876.2778930664062,
+      "surface_slope_deg": 1.0333000421524048,
+      "ward": {
+        "corporation_id": "3",
+        "Corporation": "East",
+        "ward_id": "49",
+        "ward_name": "Shivanasamudra Ward"
+      }
+    }
+  ]
+}
