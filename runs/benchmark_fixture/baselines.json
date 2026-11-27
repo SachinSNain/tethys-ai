@@ -1,0 +1,750 @@
+{
+  "data_status": "fixture",
+  "release_status": "provisional",
+  "benchmark_status": "unavailable",
+  "seed": 42,
+  "embargo_m": 200,
+  "full_window_cells": 64,
+  "grid_cell_m": 30,
+  "versions": {
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "folds": [
+    {
+      "evaluation_block": "block-0",
+      "training_sites": [
+        "fixture-1-0",
+        "fixture-1-1",
+        "fixture-1-2",
+        "fixture-1-3",
+        "fixture-1-4",
+        "fixture-1-5",
+        "fixture-1-6",
+        "fixture-1-7",
+        "fixture-1-8",
+        "fixture-1-9",
+        "fixture-1-10",
+        "fixture-1-11",
+        "fixture-1-12",
+        "fixture-1-13",
+        "fixture-1-14",
+        "fixture-1-15",
+        "fixture-1-16",
+        "fixture-1-17",
+        "fixture-2-0",
+        "fixture-2-1",
+        "fixture-2-2",
+        "fixture-2-3",
+        "fixture-2-4",
+        "fixture-2-5",
+        "fixture-2-6",
+        "fixture-2-7",
+        "fixture-2-8",
+        "fixture-2-9",
+        "fixture-2-10",
+        "fixture-2-11",
+        "fixture-2-12",
+        "fixture-2-13",
+        "fixture-2-14",
+        "fixture-2-15",
+        "fixture-2-16",
+        "fixture-2-17"
+      ],
+      "evaluation_sites": [
+        {
+          "site_id": "fixture-0-0",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.3586978869703152,
+            "random_forest": 0.33618382485569986,
+            "xgboost": 0.2790800631046295
+          }
+        },
+        {
+          "site_id": "fixture-0-1",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.2859232464183818,
+            "random_forest": 0.17964973394660894,
+            "xgboost": 0.19356638193130493
+          }
+        },
+        {
+          "site_id": "fixture-0-2",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.3699579124498142,
+            "random_forest": 0.2977701118326119,
+            "xgboost": 0.3208351731300354
+          }
+        },
+        {
+          "site_id": "fixture-0-3",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.28688368137460285,
+            "random_forest": 0.1836985930735931,
+            "xgboost": 0.19334593415260315
+          }
+        },
+        {
+          "site_id": "fixture-0-4",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.39192353301599747,
+            "random_forest": 0.30428503787878797,
+            "xgboost": 0.3908465504646301
+          }
+        },
+        {
+          "site_id": "fixture-0-5",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.28554864905699384,
+            "random_forest": 0.24768668831168833,
+            "xgboost": 0.3505917191505432
+          }
+        },
+        {
+          "site_id": "fixture-0-6",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.27590969523292286,
+            "random_forest": 0.25035173160173163,
+            "xgboost": 0.3326762914657593
+          }
+        },
+        {
+          "site_id": "fixture-0-7",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.3254476770552454,
+            "random_forest": 0.264747362012987,
+            "xgboost": 0.32920020818710327
+          }
+        },
+        {
+          "site_id": "fixture-0-8",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.4253389134233585,
+            "random_forest": 0.42796829906204903,
+            "xgboost": 0.37296825647354126
+          }
+        },
+        {
+          "site_id": "fixture-0-9",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.36514546806985676,
+            "random_forest": 0.3566823367604618,
+            "xgboost": 0.35138019919395447
+          }
+        },
+        {
+          "site_id": "fixture-0-10",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.3546035234154816,
+            "random_forest": 0.39096996753246754,
+            "xgboost": 0.38018137216567993
+          }
+        },
+        {
+          "site_id": "fixture-0-11",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.42671581899838323,
+            "random_forest": 0.42663746843434347,
+            "xgboost": 0.32004350423812866
+          }
+        },
+        {
+          "site_id": "fixture-0-12",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.37188023249694563,
+            "random_forest": 0.556094990079365,
+            "xgboost": 0.4397602379322052
+          }
+        },
+        {
+          "site_id": "fixture-0-13",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.3427947006597821,
+            "random_forest": 0.3790792974386724,
+            "xgboost": 0.29594728350639343
+          }
+        },
+        {
+          "site_id": "fixture-0-14",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.3409014445357798,
+            "random_forest": 0.2725170229076479,
+            "xgboost": 0.34768787026405334
+          }
+        },
+        {
+          "site_id": "fixture-0-15",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.29052696531481176,
+            "random_forest": 0.3481009875541125,
+            "xgboost": 0.34319576621055603
+          }
+        },
+        {
+          "site_id": "fixture-0-16",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.3035527338156471,
+            "random_forest": 0.4229048295454546,
+            "xgboost": 0.2763920724391937
+          }
+        },
+        {
+          "site_id": "fixture-0-17",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.2645061099008517,
+            "random_forest": 0.36557539682539686,
+            "xgboost": 0.35892683267593384
+          }
+        }
+      ],
+      "positive_rate": 0.3333333333333333,
+      "fixture_metrics": {
+        "logistic": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up"
+          ],
+          "average_precision": 0.6076388888888888,
+          "roc_auc": 0.5694444444444444,
+          "reload_verified": true
+        },
+        "random_forest": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up",
+            "water_distance",
+            "ndvi"
+          ],
+          "average_precision": 0.44803113553113555,
+          "roc_auc": 0.5555555555555556,
+          "reload_verified": true
+        },
+        "xgboost": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up",
+            "water_distance",
+            "ndvi"
+          ],
+          "average_precision": 0.40946275946275945,
+          "roc_auc": 0.611111111111111,
+          "reload_verified": true
+        }
+      }
+    },
+    {
+      "evaluation_block": "block-1",
+      "training_sites": [
+        "fixture-0-0",
+        "fixture-0-1",
+        "fixture-0-2",
+        "fixture-0-3",
+        "fixture-0-4",
+        "fixture-0-5",
+        "fixture-0-6",
+        "fixture-0-7",
+        "fixture-0-8",
+        "fixture-0-9",
+        "fixture-0-10",
+        "fixture-0-11",
+        "fixture-0-12",
+        "fixture-0-13",
+        "fixture-0-14",
+        "fixture-0-15",
+        "fixture-0-16",
+        "fixture-0-17",
+        "fixture-2-0",
+        "fixture-2-1",
+        "fixture-2-2",
+        "fixture-2-3",
+        "fixture-2-4",
+        "fixture-2-5",
+        "fixture-2-6",
+        "fixture-2-7",
+        "fixture-2-8",
+        "fixture-2-9",
+        "fixture-2-10",
+        "fixture-2-11",
+        "fixture-2-12",
+        "fixture-2-13",
+        "fixture-2-14",
+        "fixture-2-15",
+        "fixture-2-16",
+        "fixture-2-17"
+      ],
+      "evaluation_sites": [
+        {
+          "site_id": "fixture-1-0",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.5382769336811933,
+            "random_forest": 0.5333414900050929,
+            "xgboost": 0.45957037806510925
+          }
+        },
+        {
+          "site_id": "fixture-1-1",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.33885039639319214,
+            "random_forest": 0.2627068601333308,
+            "xgboost": 0.23788610100746155
+          }
+        },
+        {
+          "site_id": "fixture-1-2",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.4224122109893574,
+            "random_forest": 0.2540332420847127,
+            "xgboost": 0.2385377436876297
+          }
+        },
+        {
+          "site_id": "fixture-1-3",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.4110954773794111,
+            "random_forest": 0.2636026427616501,
+            "xgboost": 0.24683381617069244
+          }
+        },
+        {
+          "site_id": "fixture-1-4",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.17372925999718017,
+            "random_forest": 0.30736190127274676,
+            "xgboost": 0.35188236832618713
+          }
+        },
+        {
+          "site_id": "fixture-1-5",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.27287843266353284,
+            "random_forest": 0.3383425168581419,
+            "xgboost": 0.3267548978328705
+          }
+        },
+        {
+          "site_id": "fixture-1-6",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.20225148142900262,
+            "random_forest": 0.18309082920755715,
+            "xgboost": 0.290674090385437
+          }
+        },
+        {
+          "site_id": "fixture-1-7",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.19181930708200645,
+            "random_forest": 0.312321091388187,
+            "xgboost": 0.3193318247795105
+          }
+        },
+        {
+          "site_id": "fixture-1-8",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.20302374235076195,
+            "random_forest": 0.2178835181362755,
+            "xgboost": 0.23039448261260986
+          }
+        },
+        {
+          "site_id": "fixture-1-9",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.5050638989902302,
+            "random_forest": 0.2904964750323207,
+            "xgboost": 0.305987685918808
+          }
+        },
+        {
+          "site_id": "fixture-1-10",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.3081107037325146,
+            "random_forest": 0.3840309608691961,
+            "xgboost": 0.27617964148521423
+          }
+        },
+        {
+          "site_id": "fixture-1-11",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.4124341795509234,
+            "random_forest": 0.5089848060436295,
+            "xgboost": 0.4210171401500702
+          }
+        },
+        {
+          "site_id": "fixture-1-12",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.4187855008229225,
+            "random_forest": 0.34088576354201355,
+            "xgboost": 0.3756614029407501
+          }
+        },
+        {
+          "site_id": "fixture-1-13",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.4089150261431946,
+            "random_forest": 0.2471909218232748,
+            "xgboost": 0.2677009403705597
+          }
+        },
+        {
+          "site_id": "fixture-1-14",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.13978184534478696,
+            "random_forest": 0.18074539584190316,
+            "xgboost": 0.2787306010723114
+          }
+        },
+        {
+          "site_id": "fixture-1-15",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.4311812572558689,
+            "random_forest": 0.500775480646804,
+            "xgboost": 0.3908030688762665
+          }
+        },
+        {
+          "site_id": "fixture-1-16",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.08320134767940132,
+            "random_forest": 0.2620568284860564,
+            "xgboost": 0.329842746257782
+          }
+        },
+        {
+          "site_id": "fixture-1-17",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.5376688042785358,
+            "random_forest": 0.47908605385627445,
+            "xgboost": 0.42249611020088196
+          }
+        }
+      ],
+      "positive_rate": 0.3333333333333333,
+      "fixture_metrics": {
+        "logistic": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up"
+          ],
+          "average_precision": 0.39991022049845576,
+          "roc_auc": 0.513888888888889,
+          "reload_verified": true
+        },
+        "random_forest": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up",
+            "water_distance",
+            "ndvi"
+          ],
+          "average_precision": 0.3933531746031746,
+          "roc_auc": 0.4444444444444445,
+          "reload_verified": true
+        },
+        "xgboost": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up",
+            "water_distance",
+            "ndvi"
+          ],
+          "average_precision": 0.42013888888888884,
+          "roc_auc": 0.4722222222222222,
+          "reload_verified": true
+        }
+      }
+    },
+    {
+      "evaluation_block": "block-2",
+      "training_sites": [
+        "fixture-0-0",
+        "fixture-0-1",
+        "fixture-0-2",
+        "fixture-0-3",
+        "fixture-0-4",
+        "fixture-0-5",
+        "fixture-0-6",
+        "fixture-0-7",
+        "fixture-0-8",
+        "fixture-0-9",
+        "fixture-0-10",
+        "fixture-0-11",
+        "fixture-0-12",
+        "fixture-0-13",
+        "fixture-0-14",
+        "fixture-0-15",
+        "fixture-0-16",
+        "fixture-0-17",
+        "fixture-1-0",
+        "fixture-1-1",
+        "fixture-1-2",
+        "fixture-1-3",
+        "fixture-1-4",
+        "fixture-1-5",
+        "fixture-1-6",
+        "fixture-1-7",
+        "fixture-1-8",
+        "fixture-1-9",
+        "fixture-1-10",
+        "fixture-1-11",
+        "fixture-1-12",
+        "fixture-1-13",
+        "fixture-1-14",
+        "fixture-1-15",
+        "fixture-1-16",
+        "fixture-1-17"
+      ],
+      "evaluation_sites": [
+        {
+          "site_id": "fixture-2-0",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.43416337325679755,
+            "random_forest": 0.3167973519536019,
+            "xgboost": 0.21916614472866058
+          }
+        },
+        {
+          "site_id": "fixture-2-1",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.2720254004415101,
+            "random_forest": 0.2410471472971473,
+            "xgboost": 0.24744275212287903
+          }
+        },
+        {
+          "site_id": "fixture-2-2",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.1257262887899059,
+            "random_forest": 0.279752886002886,
+            "xgboost": 0.38832879066467285
+          }
+        },
+        {
+          "site_id": "fixture-2-3",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.09846848555608126,
+            "random_forest": 0.38859413156288153,
+            "xgboost": 0.5211940407752991
+          }
+        },
+        {
+          "site_id": "fixture-2-4",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.0803082477288031,
+            "random_forest": 0.16186803647741146,
+            "xgboost": 0.1888839453458786
+          }
+        },
+        {
+          "site_id": "fixture-2-5",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.7139922652828741,
+            "random_forest": 0.46608001373626373,
+            "xgboost": 0.4652673304080963
+          }
+        },
+        {
+          "site_id": "fixture-2-6",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.40801964339890734,
+            "random_forest": 0.30305393391330887,
+            "xgboost": 0.4049620032310486
+          }
+        },
+        {
+          "site_id": "fixture-2-7",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.16721332232512728,
+            "random_forest": 0.29525097298534797,
+            "xgboost": 0.4300778806209564
+          }
+        },
+        {
+          "site_id": "fixture-2-8",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.5609776480780321,
+            "random_forest": 0.38404715943778434,
+            "xgboost": 0.3523929715156555
+          }
+        },
+        {
+          "site_id": "fixture-2-9",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.6074440860836599,
+            "random_forest": 0.27458791208791206,
+            "xgboost": 0.25738152861595154
+          }
+        },
+        {
+          "site_id": "fixture-2-10",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.34811184028180076,
+            "random_forest": 0.3578311011904761,
+            "xgboost": 0.36485755443573
+          }
+        },
+        {
+          "site_id": "fixture-2-11",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.2708172591407937,
+            "random_forest": 0.3201441353785103,
+            "xgboost": 0.3589960038661957
+          }
+        },
+        {
+          "site_id": "fixture-2-12",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.31595241084039666,
+            "random_forest": 0.28097765949328446,
+            "xgboost": 0.2216464728116989
+          }
+        },
+        {
+          "site_id": "fixture-2-13",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.32381297155859295,
+            "random_forest": 0.5164634844322344,
+            "xgboost": 0.4819934368133545
+          }
+        },
+        {
+          "site_id": "fixture-2-14",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.30229231135498597,
+            "random_forest": 0.38188074945887435,
+            "xgboost": 0.4293285608291626
+          }
+        },
+        {
+          "site_id": "fixture-2-15",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.7608651164899547,
+            "random_forest": 0.3673162774725274,
+            "xgboost": 0.29916104674339294
+          }
+        },
+        {
+          "site_id": "fixture-2-16",
+          "label_type": "fixture_background",
+          "scores": {
+            "logistic": 0.5448610870848039,
+            "random_forest": 0.5189498435592185,
+            "xgboost": 0.49332913756370544
+          }
+        },
+        {
+          "site_id": "fixture-2-17",
+          "label_type": "fixture_positive",
+          "scores": {
+            "logistic": 0.31844254700140096,
+            "random_forest": 0.29279852092352093,
+            "xgboost": 0.3066903054714203
+          }
+        }
+      ],
+      "positive_rate": 0.3333333333333333,
+      "fixture_metrics": {
+        "logistic": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up"
+          ],
+          "average_precision": 0.39424603174603173,
+          "roc_auc": 0.4861111111111111,
+          "reload_verified": true
+        },
+        "random_forest": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up",
+            "water_distance",
+            "ndvi"
+          ],
+          "average_precision": 0.4103988603988604,
+          "roc_auc": 0.5833333333333333,
+          "reload_verified": true
+        },
+        "xgboost": {
+          "feature_names": [
+            "slope",
+            "hand",
+            "twi",
+            "built_up",
+            "water_distance",
+            "ndvi"
+          ],
+          "average_precision": 0.3854797979797979,
+          "roc_auc": 0.5833333333333334,
+          "reload_verified": true
+        }
+      }
+    }
+  ]
+}

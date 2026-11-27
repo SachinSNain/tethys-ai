@@ -1,4 +1,4 @@
-"""Reproject the public GLO-30 tile and sample the Day 1 pilot references."""
+"""Reproject the public GLO-30 tile and sample the pilot references."""
 
 import argparse
 import hashlib
@@ -62,10 +62,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dem", type=Path, required=True)
     parser.add_argument("--wards", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/day1")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/pilot")
     args = parser.parse_args()
 
-    evidence = json.loads((ROOT / "data/interim/day1_evidence.json").read_text(encoding="utf-8"))
+    evidence = json.loads((ROOT / "data/interim/flood_inventory.json").read_text(encoding="utf-8"))
     observations = [record for record in evidence["observations"] if record["pilot_sample"]]
     project = Transformer.from_crs("EPSG:4326", CRS, always_xy=True)
     coordinates = [

@@ -14,7 +14,7 @@ Map.centerObject(region, 14);
 Map.addLayer(elevation.clip(region), {min: 850, max: 920}, 'GLO-30 pilot elevation');
 Export.image.toDrive({
   image: elevation.toFloat().unmask(-9999),
-  description: 'tethys_day1_ecospace_gee',
+  description: 'tethys_ecospace_pilot_gee',
   region: region,
   crs: 'EPSG:32643',
   crsTransform: [30, 0, 790320, 0, -30, 1431120],

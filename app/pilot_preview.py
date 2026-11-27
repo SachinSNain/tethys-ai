@@ -1,4 +1,4 @@
-"""Local development view of the Day 1 point-to-raster check."""
+"""Local development view of the pilot point-to-raster check."""
 
 import json
 from pathlib import Path
@@ -12,9 +12,9 @@ st.set_page_config(page_title="TETHYS-AI data check", layout="wide")
 st.title("TETHYS-AI data check")
 st.info("Provisional GIS sample. The points are map references for reported road flooding.")
 
-pilot_path = ROOT / "runs/day1/pilot.json"
+pilot_path = ROOT / "runs/pilot/pilot.json"
 if not pilot_path.exists():
-    st.warning("Run scripts/day1_raster.py to create the pilot data.")
+    st.warning("Run scripts/build_pilot_raster.py to create the pilot data.")
     st.stop()
 
 pilot = json.loads(pilot_path.read_text(encoding="utf-8"))
