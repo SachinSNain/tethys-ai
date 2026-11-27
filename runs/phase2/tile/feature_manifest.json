@@ -1,0 +1,747 @@
+{
+  "version": "phase2-tile-v0.1",
+  "data_status": "real",
+  "release_status": "provisional",
+  "predictor_cutoff": "2021-12-31",
+  "benchmark_status": "incomplete",
+  "dtype": "float32",
+  "nodata": -9999.0,
+  "grid": {
+    "crs": "EPSG:32643",
+    "shape": [
+      167,
+      167
+    ],
+    "cell_size_m": 30,
+    "crs_transform": [
+      30,
+      0,
+      788280,
+      0,
+      -30,
+      1433430
+    ],
+    "bounds": [
+      788280,
+      1428420,
+      793290,
+      1433430
+    ],
+    "pixel_convention": "area; zero-based row from north, column from west; centre = corner + 15 m",
+    "lattice_origin_m": [
+      0,
+      0
+    ]
+  },
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "twi",
+    "log_flow",
+    "hand",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "feature_order_sha256": "dfeb57d197dbdfc552f7eecea70f3b9ff4469aed20ca9381af998d330bc029a3",
+  "features": [
+    {
+      "band": 1,
+      "name": "elevation",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m (EGM2008 surface height)",
+      "resampling": "bilinear",
+      "definition": "GLO-30 surface model, includes buildings and canopy",
+      "valid_range": [
+        500,
+        1500
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 858.5009765625,
+      "observed_median": 881.31005859375,
+      "observed_max": 910.3135986328125
+    },
+    {
+      "band": 2,
+      "name": "slope",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "degrees",
+      "resampling": "derived on 30 m grid",
+      "definition": "Central differences of elevation",
+      "valid_range": [
+        0,
+        90
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 1.8436678647994995,
+      "observed_max": 18.843154907226562
+    },
+    {
+      "band": 3,
+      "name": "tpi_90m",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m",
+      "resampling": "derived on 30 m grid",
+      "definition": "Elevation minus circular 90 m radius mean (centre included)",
+      "valid_range": [
+        -100,
+        100
+      ],
+      "nodata_pixels": 0,
+      "observed_min": -10.73895263671875,
+      "observed_median": -0.04789365455508232,
+      "observed_max": 11.781511306762695
+    },
+    {
+      "band": 4,
+      "name": "tpi_300m",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m",
+      "resampling": "derived on 30 m grid",
+      "definition": "Elevation minus circular 300 m radius mean (centre included)",
+      "valid_range": [
+        -150,
+        150
+      ],
+      "nodata_pixels": 0,
+      "observed_min": -12.819371223449707,
+      "observed_median": -0.25159481167793274,
+      "observed_max": 16.92519187927246
+    },
+    {
+      "band": 5,
+      "name": "twi",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "ln(m)",
+      "resampling": "derived on 30 m grid",
+      "definition": "ln(a / max(tan(slope), 0.001)), a = cells x 30 m. Priority-flood fill of every depression, D8 steepest descent, 15 km halo",
+      "valid_range": [
+        -5,
+        35
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 4.476283073425293,
+      "observed_median": 7.738168239593506,
+      "observed_max": 22.095638275146484
+    },
+    {
+      "band": 6,
+      "name": "log_flow",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "ln(1 + upstream cells)",
+      "resampling": "derived on 30 m grid",
+      "definition": "log1p of D8 cell count including the cell. Priority-flood fill of every depression, D8 steepest descent, 15 km halo",
+      "valid_range": [
+        0,
+        16
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.6931471824645996,
+      "observed_median": 1.0986123085021973,
+      "observed_max": 12.402695655822754
+    },
+    {
+      "band": 7,
+      "name": "hand",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m",
+      "resampling": "derived on 30 m grid",
+      "definition": "Local GLO-30 HAND (not MERIT). Channel at >= 250000 m2 contributing area; unfilled heights, negatives set to 0. Priority-flood fill of every depression, D8 steepest descent, 15 km halo",
+      "valid_range": [
+        0,
+        200
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 4.44232177734375,
+      "observed_max": 28.9747314453125
+    },
+    {
+      "band": 8,
+      "name": "ndvi",
+      "source_id": "s2_l2a_earth_search",
+      "observation_start": "2019-01-04",
+      "observation_end": "2021-03-29",
+      "date_basis": "First and last selected January-March scene, 2019-2021",
+      "unit": "1",
+      "native_resolution_m": 10,
+      "resampling": "3x3 mean",
+      "definition": "(B8-B4)/(B8+B4) from per-band 10 m median reflectance, averaged to 30 m before the ratio",
+      "valid_range": [
+        -1,
+        1
+      ],
+      "nodata_pixels": 9,
+      "observed_min": -0.3546713888645172,
+      "observed_median": 0.2613734006881714,
+      "observed_max": 0.9117814898490906
+    },
+    {
+      "band": 9,
+      "name": "ndbi",
+      "source_id": "s2_l2a_earth_search",
+      "observation_start": "2019-01-04",
+      "observation_end": "2021-03-29",
+      "date_basis": "First and last selected January-March scene, 2019-2021",
+      "unit": "1",
+      "native_resolution_m": 20,
+      "resampling": "B11 nearest to 10 m, then 3x3 mean",
+      "definition": "(B11-B8)/(B11+B8) from per-band 10 m median reflectance, averaged to 30 m before the ratio",
+      "valid_range": [
+        -1,
+        1
+      ],
+      "nodata_pixels": 9,
+      "observed_min": -0.5448608994483948,
+      "observed_median": 0.046146735548973083,
+      "observed_max": 0.2880602180957794
+    },
+    {
+      "band": 10,
+      "name": "mndwi",
+      "source_id": "s2_l2a_earth_search",
+      "observation_start": "2019-01-04",
+      "observation_end": "2021-03-29",
+      "date_basis": "First and last selected January-March scene, 2019-2021",
+      "unit": "1",
+      "native_resolution_m": 20,
+      "resampling": "B11 nearest to 10 m, then 3x3 mean",
+      "definition": "(B3-B11)/(B3+B11) from per-band 10 m median reflectance, averaged to 30 m before the ratio",
+      "valid_range": [
+        -1,
+        1
+      ],
+      "nodata_pixels": 9,
+      "observed_min": -0.7152330875396729,
+      "observed_median": -0.38535159826278687,
+      "observed_max": 0.612579345703125
+    },
+    {
+      "band": 11,
+      "name": "built_up",
+      "source_id": "esa_worldcover_2021_v200",
+      "unit": "fraction",
+      "native_resolution_m": 10,
+      "resampling": "3x3 mean of class-50 indicator",
+      "definition": "Built-up fraction (WorldCover 2021 class 50). Substitutes for a Dynamic World proxy",
+      "observation_start": "2021-01-01",
+      "observation_end": "2021-12-31",
+      "date_basis": "Product reference year",
+      "valid_range": [
+        0,
+        1
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 0.5555555820465088,
+      "observed_max": 1.0
+    },
+    {
+      "band": 12,
+      "name": "water_distance",
+      "source_id": "jrc_gsw_1_4_occurrence",
+      "unit": "m",
+      "native_resolution_m": 30,
+      "resampling": "occurrence nearest, then Euclidean distance between cell centres",
+      "definition": "Distance to cells with water occurrence >= 50% (0 inside water). Includes no drain network",
+      "observation_start": "1984-03-16",
+      "observation_end": "2021-12-31",
+      "date_basis": "Multi-year occurrence record",
+      "valid_range": [
+        0,
+        15000
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 960.0,
+      "observed_max": 2415.69873046875
+    }
+  ],
+  "mask": {
+    "file": "valid_mask_30m.tif",
+    "dtype": "uint8",
+    "valid": 1,
+    "invalid": 0,
+    "valid_pixels": 27880,
+    "total_pixels": 27889,
+    "meaning": "Predictor validity only. Not flood observation coverage, model applicability or a study-area mask"
+  },
+  "files": {
+    "predictors_30m.tif": "03adcee517f6b358d6bbc8dcdd25ae8fc7efaebf436085e369e1c490027d5eec",
+    "valid_mask_30m.tif": "eca85491e3f10eeada8c53b76f357443048d66713933bd3f30892502be4a9164",
+    "qa_30m.tif": "a7c0e338d2a56715ef42521e981c75359647666ba12b801551a6644b1d842519"
+  },
+  "inputs": {
+    "glo30_n12_e077": {
+      "file": "Copernicus_DSM_COG_10_N12_00_E077_00_DEM.tif",
+      "sha256": "a58736cc901e3baca38721d0dd4b1048bf2a67328592e93420c7413d5012ae02"
+    },
+    "glo30_n13_e077": {
+      "file": "Copernicus_DSM_COG_10_N13_00_E077_00_DEM.tif",
+      "sha256": "3bacdbc63c1a0b95f570893578ed4a6b93c9e5ed2d6783f9caf6fc5bdd43c1f1"
+    },
+    "jrc_occurrence": {
+      "file": "occurrence_70E_20Nv1_4_2021.tif",
+      "sha256": "0510b9110b7596e7bdbd02fa2f6c1a259545e372c2432c86beb758665b5fdd14"
+    },
+    "worldcover_2021_clip": {
+      "file": "worldcover_2021_tile_10m.npy",
+      "sha256": "113def431eac5bc2e4ce2ba12d10d717a7b4f70c03255459d072f93244bdcb9e"
+    },
+    "s2_scene_list": {
+      "file": "s2_scenes.json",
+      "sha256": "19d1ab6fece12547466a982f7f5fb3c298549a5b83613c49fe4c74da28928c6d"
+    }
+  },
+  "sentinel2": {
+    "collection": "earth-search sentinel-2-l2a",
+    "clear_scl_classes": [
+      4,
+      5,
+      6
+    ],
+    "minimum_clear_observations": 5,
+    "reducer": "per-pixel median at 10 m",
+    "cloud_edge_dilation": "none",
+    "scene_count": 54,
+    "scenes": [
+      {
+        "id": "S2A_43PGQ_20190104_0_L2A",
+        "date": "2019-01-04",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9583
+      },
+      {
+        "id": "S2B_43PGQ_20190109_0_L2A",
+        "date": "2019-01-09",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9449
+      },
+      {
+        "id": "S2A_43PGQ_20190114_0_L2A",
+        "date": "2019-01-14",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9501
+      },
+      {
+        "id": "S2B_43PGQ_20190119_0_L2A",
+        "date": "2019-01-19",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9596
+      },
+      {
+        "id": "S2A_43PGQ_20190124_0_L2A",
+        "date": "2019-01-24",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.8737
+      },
+      {
+        "id": "S2B_43PGQ_20190129_0_L2A",
+        "date": "2019-01-29",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.002
+      },
+      {
+        "id": "S2A_43PGQ_20190203_0_L2A",
+        "date": "2019-02-03",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9155
+      },
+      {
+        "id": "S2B_43PGQ_20190208_0_L2A",
+        "date": "2019-02-08",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.8902
+      },
+      {
+        "id": "S2A_43PGQ_20190213_0_L2A",
+        "date": "2019-02-13",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.968
+      },
+      {
+        "id": "S2B_43PGQ_20190218_0_L2A",
+        "date": "2019-02-18",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9668
+      },
+      {
+        "id": "S2A_43PGQ_20190223_0_L2A",
+        "date": "2019-02-23",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.978
+      },
+      {
+        "id": "S2B_43PGQ_20190228_0_L2A",
+        "date": "2019-02-28",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9723
+      },
+      {
+        "id": "S2A_43PGQ_20190305_0_L2A",
+        "date": "2019-03-05",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9391
+      },
+      {
+        "id": "S2B_43PGQ_20190310_0_L2A",
+        "date": "2019-03-10",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.977
+      },
+      {
+        "id": "S2A_43PGQ_20190315_0_L2A",
+        "date": "2019-03-15",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9794
+      },
+      {
+        "id": "S2B_43PGQ_20190320_0_L2A",
+        "date": "2019-03-20",
+        "processing_baseline": "02.11",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.9782
+      },
+      {
+        "id": "S2A_43PGQ_20190325_1_L2A",
+        "date": "2019-03-25",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9982
+      },
+      {
+        "id": "S2B_43PGQ_20190330_1_L2A",
+        "date": "2019-03-30",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9985
+      },
+      {
+        "id": "S2B_43PGQ_20200104_1_L2A",
+        "date": "2020-01-04",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.4439
+      },
+      {
+        "id": "S2A_43PGQ_20200109_1_L2A",
+        "date": "2020-01-09",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9971
+      },
+      {
+        "id": "S2B_43PGQ_20200114_1_L2A",
+        "date": "2020-01-14",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9867
+      },
+      {
+        "id": "S2A_43PGQ_20200119_0_L2A",
+        "date": "2020-01-19",
+        "processing_baseline": "02.13",
+        "boa_offset_applied": false,
+        "clear_fraction_on_tile": 0.3641
+      },
+      {
+        "id": "S2B_43PGQ_20200124_1_L2A",
+        "date": "2020-01-24",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9953
+      },
+      {
+        "id": "S2A_43PGQ_20200129_3_L2A",
+        "date": "2020-01-29",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9975
+      },
+      {
+        "id": "S2B_43PGQ_20200203_1_L2A",
+        "date": "2020-02-03",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9974
+      },
+      {
+        "id": "S2A_43PGQ_20200208_1_L2A",
+        "date": "2020-02-08",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.5842
+      },
+      {
+        "id": "S2B_43PGQ_20200213_1_L2A",
+        "date": "2020-02-13",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9974
+      },
+      {
+        "id": "S2A_43PGQ_20200218_1_L2A",
+        "date": "2020-02-18",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9975
+      },
+      {
+        "id": "S2B_43PGQ_20200223_1_L2A",
+        "date": "2020-02-23",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0
+      },
+      {
+        "id": "S2A_43PGQ_20200228_1_L2A",
+        "date": "2020-02-28",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0005
+      },
+      {
+        "id": "S2B_43PGQ_20200304_1_L2A",
+        "date": "2020-03-04",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0242
+      },
+      {
+        "id": "S2A_43PGQ_20200309_1_L2A",
+        "date": "2020-03-09",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.1691
+      },
+      {
+        "id": "S2B_43PGQ_20200314_1_L2A",
+        "date": "2020-03-14",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9984
+      },
+      {
+        "id": "S2A_43PGQ_20200319_1_L2A",
+        "date": "2020-03-19",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9982
+      },
+      {
+        "id": "S2B_43PGQ_20200324_1_L2A",
+        "date": "2020-03-24",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9992
+      },
+      {
+        "id": "S2A_43PGQ_20200329_1_L2A",
+        "date": "2020-03-29",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.999
+      },
+      {
+        "id": "S2A_43PGQ_20210103_1_L2A",
+        "date": "2021-01-03",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.1345
+      },
+      {
+        "id": "S2B_43PGQ_20210108_1_L2A",
+        "date": "2021-01-08",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0
+      },
+      {
+        "id": "S2A_43PGQ_20210113_1_L2A",
+        "date": "2021-01-13",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0
+      },
+      {
+        "id": "S2B_43PGQ_20210118_1_L2A",
+        "date": "2021-01-18",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9948
+      },
+      {
+        "id": "S2A_43PGQ_20210123_1_L2A",
+        "date": "2021-01-23",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9976
+      },
+      {
+        "id": "S2B_43PGQ_20210128_1_L2A",
+        "date": "2021-01-28",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9965
+      },
+      {
+        "id": "S2A_43PGQ_20210202_1_L2A",
+        "date": "2021-02-02",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9937
+      },
+      {
+        "id": "S2B_43PGQ_20210207_1_L2A",
+        "date": "2021-02-07",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9956
+      },
+      {
+        "id": "S2A_43PGQ_20210212_1_L2A",
+        "date": "2021-02-12",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9925
+      },
+      {
+        "id": "S2B_43PGQ_20210217_1_L2A",
+        "date": "2021-02-17",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0
+      },
+      {
+        "id": "S2A_43PGQ_20210222_2_L2A",
+        "date": "2021-02-22",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0474
+      },
+      {
+        "id": "S2B_43PGQ_20210227_1_L2A",
+        "date": "2021-02-27",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9775
+      },
+      {
+        "id": "S2A_43PGQ_20210304_1_L2A",
+        "date": "2021-03-04",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9976
+      },
+      {
+        "id": "S2B_43PGQ_20210309_1_L2A",
+        "date": "2021-03-09",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9977
+      },
+      {
+        "id": "S2A_43PGQ_20210314_2_L2A",
+        "date": "2021-03-14",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.998
+      },
+      {
+        "id": "S2B_43PGQ_20210319_2_L2A",
+        "date": "2021-03-19",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9977
+      },
+      {
+        "id": "S2A_43PGQ_20210324_2_L2A",
+        "date": "2021-03-24",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.9978
+      },
+      {
+        "id": "S2B_43PGQ_20210329_1_L2A",
+        "date": "2021-03-29",
+        "processing_baseline": "05.00",
+        "boa_offset_applied": true,
+        "clear_fraction_on_tile": 0.0
+      }
+    ]
+  },
+  "qa": {
+    "min_mean_clear_observations": 2.0,
+    "catchment_edge_truncated_pixels": 0,
+    "water_threshold_sensitivity": {
+      "25": {
+        "water_cells_on_tile": 1737,
+        "median_distance_m": 713.0918594402827
+      },
+      "50": {
+        "water_cells_on_tile": 772,
+        "median_distance_m": 960.0
+      }
+    }
+  },
+  "terrain_tool": {
+    "implementation": "scripts/terrain.py",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "gdal": "3.12.2"
+  },
+  "decisions_and_gaps": [
+    "Former-water (1988-1992 vs 2019-2021) predictor: omitted from this tile; the Phase 2 feature-freeze decision is still open.",
+    "Drain distance/density and rainfall climatology: omitted.",
+    "Earth Engine was not used. built_up, water_distance and hand use the substitutes described in each feature definition.",
+    "Local hydrology has not been compared with QGIS/GRASS routing, contours or mapped drains; no culverts are conditioned."
+  ]
+}

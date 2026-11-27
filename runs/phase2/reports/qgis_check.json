@@ -1,0 +1,511 @@
+{
+  "qgis_version": "3.44.15-Solothurn",
+  "gdal_version": "3.13.3",
+  "mode": "headless",
+  "manifest_sha256": "733dc509cd9c9a1d40d75c8281d64e66c416c38c94f18a6e944b29f0ee36d730",
+  "checks": 100,
+  "failed": 0,
+  "results": [
+    {
+      "check": "predictors_30m.tif: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "predictors_30m.tif: loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "predictors_30m.tif: CRS",
+      "passed": true,
+      "detail": "EPSG:32643"
+    },
+    {
+      "check": "predictors_30m.tif: dimensions",
+      "passed": true,
+      "detail": "[167, 167]"
+    },
+    {
+      "check": "predictors_30m.tif: extent",
+      "passed": true,
+      "detail": "[788280.0, 1428420.0, 793290.0, 1433430.0]"
+    },
+    {
+      "check": "predictors_30m.tif: 30 m pixels",
+      "passed": true,
+      "detail": "[30.0, 30.0]"
+    },
+    {
+      "check": "predictors_30m.tif: transform",
+      "passed": true,
+      "detail": "[788280.0, 30.0, 0.0, 1433430.0, 0.0, -30.0]"
+    },
+    {
+      "check": "valid_mask_30m.tif: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid_mask_30m.tif: loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid_mask_30m.tif: CRS",
+      "passed": true,
+      "detail": "EPSG:32643"
+    },
+    {
+      "check": "valid_mask_30m.tif: dimensions",
+      "passed": true,
+      "detail": "[167, 167]"
+    },
+    {
+      "check": "valid_mask_30m.tif: extent",
+      "passed": true,
+      "detail": "[788280.0, 1428420.0, 793290.0, 1433430.0]"
+    },
+    {
+      "check": "valid_mask_30m.tif: 30 m pixels",
+      "passed": true,
+      "detail": "[30.0, 30.0]"
+    },
+    {
+      "check": "valid_mask_30m.tif: transform",
+      "passed": true,
+      "detail": "[788280.0, 30.0, 0.0, 1433430.0, 0.0, -30.0]"
+    },
+    {
+      "check": "qa_30m.tif: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "qa_30m.tif: loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "qa_30m.tif: CRS",
+      "passed": true,
+      "detail": "EPSG:32643"
+    },
+    {
+      "check": "qa_30m.tif: dimensions",
+      "passed": true,
+      "detail": "[167, 167]"
+    },
+    {
+      "check": "qa_30m.tif: extent",
+      "passed": true,
+      "detail": "[788280.0, 1428420.0, 793290.0, 1433430.0]"
+    },
+    {
+      "check": "qa_30m.tif: 30 m pixels",
+      "passed": true,
+      "detail": "[30.0, 30.0]"
+    },
+    {
+      "check": "qa_30m.tif: transform",
+      "passed": true,
+      "detail": "[788280.0, 30.0, 0.0, 1433430.0, 0.0, -30.0]"
+    },
+    {
+      "check": "band count",
+      "passed": true,
+      "detail": "12"
+    },
+    {
+      "check": "band 1 elevation: order",
+      "passed": true,
+      "detail": "Band 01: elevation"
+    },
+    {
+      "check": "band 1 elevation: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 1 elevation: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 1 elevation: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 1 elevation: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 1 elevation: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(858.501, 910.3136)"
+    },
+    {
+      "check": "band 2 slope: order",
+      "passed": true,
+      "detail": "Band 02: slope"
+    },
+    {
+      "check": "band 2 slope: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 2 slope: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 2 slope: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 2 slope: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 2 slope: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(0.0, 18.8432)"
+    },
+    {
+      "check": "band 3 tpi_90m: order",
+      "passed": true,
+      "detail": "Band 03: tpi_90m"
+    },
+    {
+      "check": "band 3 tpi_90m: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 3 tpi_90m: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 3 tpi_90m: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 3 tpi_90m: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 3 tpi_90m: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(-10.739, 11.7815)"
+    },
+    {
+      "check": "band 4 tpi_300m: order",
+      "passed": true,
+      "detail": "Band 04: tpi_300m"
+    },
+    {
+      "check": "band 4 tpi_300m: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 4 tpi_300m: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 4 tpi_300m: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 4 tpi_300m: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 4 tpi_300m: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(-12.8194, 16.9252)"
+    },
+    {
+      "check": "band 5 twi: order",
+      "passed": true,
+      "detail": "Band 05: twi"
+    },
+    {
+      "check": "band 5 twi: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 5 twi: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 5 twi: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 5 twi: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 5 twi: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(4.4763, 22.0956)"
+    },
+    {
+      "check": "band 6 log_flow: order",
+      "passed": true,
+      "detail": "Band 06: log_flow"
+    },
+    {
+      "check": "band 6 log_flow: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 6 log_flow: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 6 log_flow: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 6 log_flow: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 6 log_flow: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(0.6931, 12.4027)"
+    },
+    {
+      "check": "band 7 hand: order",
+      "passed": true,
+      "detail": "Band 07: hand"
+    },
+    {
+      "check": "band 7 hand: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 7 hand: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 7 hand: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 7 hand: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 7 hand: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(0.0, 28.9747)"
+    },
+    {
+      "check": "band 8 ndvi: order",
+      "passed": true,
+      "detail": "Band 08: ndvi"
+    },
+    {
+      "check": "band 8 ndvi: dates",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29')"
+    },
+    {
+      "check": "band 8 ndvi: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 8 ndvi: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 8 ndvi: NoData count",
+      "passed": true,
+      "detail": "9"
+    },
+    {
+      "check": "band 8 ndvi: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(-0.3547, 0.9118)"
+    },
+    {
+      "check": "band 9 ndbi: order",
+      "passed": true,
+      "detail": "Band 09: ndbi"
+    },
+    {
+      "check": "band 9 ndbi: dates",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29')"
+    },
+    {
+      "check": "band 9 ndbi: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 9 ndbi: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 9 ndbi: NoData count",
+      "passed": true,
+      "detail": "9"
+    },
+    {
+      "check": "band 9 ndbi: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(-0.5449, 0.2881)"
+    },
+    {
+      "check": "band 10 mndwi: order",
+      "passed": true,
+      "detail": "Band 10: mndwi"
+    },
+    {
+      "check": "band 10 mndwi: dates",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29')"
+    },
+    {
+      "check": "band 10 mndwi: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 10 mndwi: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 10 mndwi: NoData count",
+      "passed": true,
+      "detail": "9"
+    },
+    {
+      "check": "band 10 mndwi: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(-0.7152, 0.6126)"
+    },
+    {
+      "check": "band 11 built_up: order",
+      "passed": true,
+      "detail": "Band 11: built_up"
+    },
+    {
+      "check": "band 11 built_up: dates",
+      "passed": true,
+      "detail": "('2021-01-01', '2021-12-31')"
+    },
+    {
+      "check": "band 11 built_up: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 11 built_up: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 11 built_up: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 11 built_up: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(0.0, 1.0)"
+    },
+    {
+      "check": "band 12 water_distance: order",
+      "passed": true,
+      "detail": "Band 12: water_distance"
+    },
+    {
+      "check": "band 12 water_distance: dates",
+      "passed": true,
+      "detail": "('1984-03-16', '2021-12-31')"
+    },
+    {
+      "check": "band 12 water_distance: Float32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 12 water_distance: declared NoData",
+      "passed": true,
+      "detail": "-9999.0"
+    },
+    {
+      "check": "band 12 water_distance: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 12 water_distance: QGIS min/max excludes NoData",
+      "passed": true,
+      "detail": "(0.0, 2415.6987)"
+    },
+    {
+      "check": "mask matches NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mask valid count",
+      "passed": true,
+      "detail": "27880"
+    },
+    {
+      "check": "point eco-2022-09-05: identify",
+      "passed": true,
+      "detail": "(92, 84)"
+    },
+    {
+      "check": "point eco-2024-10-22: identify",
+      "passed": true,
+      "detail": "(91, 88)"
+    },
+    {
+      "check": "pilot points layer loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "QGIS project saved",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "visual_check": "not covered by this script"
+}

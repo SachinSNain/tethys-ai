@@ -1,0 +1,168 @@
+{
+  "data_status": "real predictors, fixture weights and fixture scaler",
+  "release_status": "provisional",
+  "benchmark_status": "unavailable",
+  "manifest_sha256": "733dc509cd9c9a1d40d75c8281d64e66c416c38c94f18a6e944b29f0ee36d730",
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "twi",
+    "log_flow",
+    "hand",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "feature_order_verified": true,
+  "reordered_features_rejected": true,
+  "hydrology_prior_channels": {
+    "hand": 6,
+    "twi": 4,
+    "water_distance": 11
+  },
+  "ft_input_shape": [
+    27880,
+    12
+  ],
+  "patches": {
+    "32": {
+      "core": 16,
+      "halo": 8,
+      "windows": 132,
+      "windows_using_replicate_padding": 60,
+      "each_cell_owned_once": true,
+      "lattice_invariance_windows_compared": 36,
+      "lattice_invariance_max_score_difference": 0.0,
+      "tile_corner_offset_from_lattice_cells": {
+        "columns": 4,
+        "rows": 11
+      }
+    },
+    "64": {
+      "core": 32,
+      "halo": 16,
+      "windows": 42,
+      "windows_using_replicate_padding": 33,
+      "each_cell_owned_once": true,
+      "lattice_invariance_windows_compared": 6,
+      "lattice_invariance_max_score_difference": 0.0,
+      "tile_corner_offset_from_lattice_cells": {
+        "columns": 4,
+        "rows": 27
+      }
+    }
+  },
+  "injected_nodata_pixels_left_unscored": 45,
+  "pilot_points": [
+    {
+      "evidence_id": "eco-2022-09-05",
+      "row": 92,
+      "column": 84,
+      "feature_vector": {
+        "elevation": 874.8205,
+        "slope": 1.1104,
+        "tpi_90m": -0.7117,
+        "tpi_300m": -0.1168,
+        "twi": 13.3158,
+        "log_flow": 5.9738,
+        "hand": 0.0,
+        "ndvi": 0.0484,
+        "ndbi": 0.1174,
+        "mndwi": -0.2201,
+        "built_up": 1.0,
+        "water_distance": 829.759
+      },
+      "elevation_minus_pilot_m": 0.0,
+      "slope_minus_pilot_deg": 0.0002912282943725586,
+      "windows": {
+        "32": {
+          "owning_window_bounds": [
+            790320,
+            1430160,
+            791280,
+            1431120
+          ],
+          "audit_centred_window_bounds": [
+            790320,
+            1430190,
+            791280,
+            1431150
+          ],
+          "audit_window_matches": false
+        },
+        "64": {
+          "owning_window_bounds": [
+            789600,
+            1429920,
+            791520,
+            1431840
+          ],
+          "audit_centred_window_bounds": [
+            789840,
+            1429710,
+            791760,
+            1431630
+          ],
+          "audit_window_matches": false
+        }
+      }
+    },
+    {
+      "evidence_id": "eco-2024-10-22",
+      "row": 91,
+      "column": 88,
+      "feature_vector": {
+        "elevation": 876.2789,
+        "slope": 1.0336,
+        "tpi_90m": 2.5911,
+        "tpi_300m": 1.7118,
+        "twi": 7.4163,
+        "log_flow": 0.6931,
+        "hand": 9.5821,
+        "ndvi": 0.2766,
+        "ndbi": -0.0192,
+        "mndwi": -0.3006,
+        "built_up": 0.8889,
+        "water_distance": 774.2093
+      },
+      "elevation_minus_pilot_m": 0.0009765625,
+      "slope_minus_pilot_deg": 0.0002853870391845703,
+      "windows": {
+        "32": {
+          "owning_window_bounds": [
+            790320,
+            1430160,
+            791280,
+            1431120
+          ],
+          "audit_centred_window_bounds": [
+            790440,
+            1430220,
+            791400,
+            1431180
+          ],
+          "audit_window_matches": false
+        },
+        "64": {
+          "owning_window_bounds": [
+            789600,
+            1429920,
+            791520,
+            1431840
+          ],
+          "audit_centred_window_bounds": [
+            789960,
+            1429740,
+            791880,
+            1431660
+          ],
+          "audit_window_matches": false
+        }
+      }
+    }
+  ]
+}

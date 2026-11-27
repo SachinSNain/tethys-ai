@@ -1,0 +1,27 @@
+{
+  "crs": "EPSG:32643",
+  "shape": [
+    167,
+    167
+  ],
+  "cell_size_m": 30,
+  "crs_transform": [
+    30,
+    0,
+    788280,
+    0,
+    -30,
+    1433430
+  ],
+  "bounds": [
+    788280,
+    1428420,
+    793290,
+    1433430
+  ],
+  "pixel_convention": "area; zero-based row from north, column from west; centre = corner + 15 m",
+  "lattice_origin_m": [
+    0,
+    0
+  ]
+}

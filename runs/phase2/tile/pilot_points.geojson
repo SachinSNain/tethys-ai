@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.6801693,
+          12.9275579
+        ]
+      },
+      "properties": {
+        "evidence_id": "eco-2022-09-05",
+        "site_id": "ecospace-orr",
+        "row": 15,
+        "column": 16,
+        "surface_elevation_m": 874.8204956054688,
+        "surface_slope_deg": 1.1101086139678955
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.681132,
+          12.9280142
+        ]
+      },
+      "properties": {
+        "evidence_id": "eco-2024-10-22",
+        "site_id": "ecospace-orr",
+        "row": 14,
+        "column": 20,
+        "surface_elevation_m": 876.2778930664062,
+        "surface_slope_deg": 1.0333000421524048
+      }
+    }
+  ]
+}
