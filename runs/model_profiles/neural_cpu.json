@@ -1,0 +1,62 @@
+{
+  "data_status": "fixture",
+  "release_status": "provisional",
+  "benchmark_status": "unavailable",
+  "seed": 42,
+  "python": "3.12.13",
+  "pytorch": "2.15.0+cpu",
+  "cuda_runtime": null,
+  "device": "CPU",
+  "training_precision": "fp32",
+  "inference_precision": "fp32",
+  "patch_size": 64,
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "twi",
+    "log_flow",
+    "hand",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "ignored_pixels_verified": true,
+  "models": {
+    "ft_transformer": {
+      "parameters": 17985,
+      "batch_size": 64,
+      "training_samples": 64,
+      "validation_samples": 16,
+      "train_bce": 0.7107903957366943,
+      "validation_bce": 0.6621514558792114,
+      "train_seconds": 0.03453440000885166,
+      "train_loader_seconds": 0.0019203000119887292,
+      "validation_seconds": 0.0032208000047830865,
+      "tile_cells": 16384,
+      "tile_inference_seconds": 0.5476478000055067,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "checkpoint_reload_verified": true
+    },
+    "hydro_unet": {
+      "parameters": 478017,
+      "batch_size": 8,
+      "training_samples": 64,
+      "validation_samples": 16,
+      "train_bce": 0.7243621349334717,
+      "validation_bce": 0.6900128126144409,
+      "train_seconds": 3.104143100004876,
+      "train_loader_seconds": 0.004193900007521734,
+      "validation_seconds": 0.2521973999973852,
+      "tile_cells": 16384,
+      "tile_inference_seconds": 0.283706300004269,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "checkpoint_reload_verified": true
+    }
+  }
+}

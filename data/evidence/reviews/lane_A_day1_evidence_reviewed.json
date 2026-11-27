@@ -1,0 +1,260 @@
+{
+  "purpose": "Day 1 pipeline check and development inventory leads — REVIEWED",
+  "review_date": "2026-11-26",
+  "benchmark_status": "incomplete",
+  "may_2025_present": false,
+  "observations": [
+    {
+      "evidence_id": "eco-2022-09-05",
+      "site_id": "ecospace-orr",
+      "event_id": "bengaluru-2022-09-05",
+      "master_evidence_id": "LA-005",
+      "event_date_ist": "2022-09-05",
+      "place": "Outer Ring Road frontage at Ecospace, Bellandur",
+      "source_ids": [
+        "toi_eco22_photo",
+        "it_eco22_police"
+      ],
+      "location_source_id": "osm_ecospace",
+      "location_source_version": 5,
+      "longitude": 77.6801693,
+      "latitude": 12.9275579,
+      "geometry_role": "Event-period bus-stop reference near the reported road segment",
+      "positional_uncertainty_m": 150,
+      "uncertainty_fix": "Was null in source. Set to 150 m per project convention for a named road-frontage segment (not a point feature).",
+      "observed_condition": "Waterlogging after heavy rain",
+      "mechanism": "Rain-associated road flooding, precise pathway unverified",
+      "confidence": "corroborated",
+      "benchmark_status": "ready_for_training",
+      "review_note": "Matches master row LA-005 (Outer Ring Road near RMZ Ecospace, Bellandur; corroborated; SEP2022). Coordinates here are new information for that row.",
+      "pilot_sample": true
+    },
+    {
+      "evidence_id": "eco-2024-10-22",
+      "site_id": "ecospace-orr",
+      "event_id": "bengaluru-2024-10-22",
+      "master_evidence_id": "LA-079",
+      "event_date_ist": "2024-10-22",
+      "place": "Outer Ring Road near Ecospace Junction, Bellandur",
+      "source_ids": [
+        "ie_eco24_police",
+        "mc_eco24_advisory"
+      ],
+      "location_source_id": "osm_ecospace",
+      "location_source_version": 7,
+      "longitude": 77.681132,
+      "latitude": 12.9280142,
+      "geometry_role": "Event-period bus-stop reference near the named junction",
+      "positional_uncertainty_m": 150,
+      "uncertainty_fix": "Was null in source. Set to 150 m per project convention for a named road-frontage segment (not a point feature).",
+      "observed_condition": "Rainfall-associated waterlogging and slow traffic",
+      "mechanism": "Rain-associated road flooding, precise pathway unverified",
+      "confidence": "corroborated",
+      "benchmark_status": "ready_for_training",
+      "review_note": "Matches master row LA-079 (Ecospace/Bellandur tech parks; corroborated; OCT2024). Coordinates here are new information for that row.",
+      "pilot_sample": true
+    },
+    {
+      "evidence_id": "panathur-2024-10-15",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2024-10-15",
+      "master_evidence_id": "LA-050",
+      "event_date_ist": "2024-10-15",
+      "place": "Panathur Railway Underpass, Balegere Road",
+      "source_ids": [
+        "scroll_panathur24_police",
+        "dh_east_flood24"
+      ],
+      "location_source_id": "osm_panathur",
+      "longitude": 77.70749,
+      "latitude": 12.93598855,
+      "geometry_role": "Approximate midpoint of both event-period mapped underpass spans",
+      "positional_uncertainty_m": 30,
+      "observed_condition": "Traffic police reported rain and waterlogging",
+      "mechanism": "Underpass waterlogging, precise pathway unverified",
+      "confidence": "official",
+      "confidence_fix": "Upgraded from single-source. Deccan Herald's 16 Oct 2024 dispatch (dh_east_flood24 / DH 3233893) names Panathur railway underpass among the worst-hit spots in the same report that quotes DCP Traffic (East) by name on the Balagere-Vibgyor barricade.",
+      "benchmark_status": "ready_for_training",
+      "review_note": "Matched the imported row to the existing site-event record LA-050. The October 15 police advisory explicitly names the underpass. Single, unambiguous named feature; pin is defensible at 30 m.",
+      "pilot_sample": false
+    },
+    {
+      "evidence_id": "panathur-2024-10-21",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "master_evidence_id": "LA-150",
+      "new_master_row": true,
+      "event_date_ist": "2024-10-21",
+      "place": "Panathur Railway Underpass",
+      "source_ids": [
+        "mc_panathur24_police",
+        "dh_orangealert_3241096"
+      ],
+      "source_fix": "mc_panathur24_police (Moneycontrol) could not be independently verified. The underlying claim is corroborated instead by Deccan Herald, published 21 Oct 2024 10:09 IST (DH 3241096), which lists 'Panathur underbridge' among that day's waterlogged points alongside Nagavara Junction, Millers Road underpass and Vaddarapalya Junction. This is a separate flooding from the Oct 15 event, not a duplicate.",
+      "location_source_id": "osm_panathur",
+      "longitude": 77.70749,
+      "latitude": 12.93598855,
+      "geometry_role": "Approximate midpoint of both event-period mapped underpass spans",
+      "positional_uncertainty_m": 30,
+      "observed_condition": "Traffic police advised alternate routes due to waterlogging",
+      "mechanism": "Underpass waterlogging, precise pathway unverified",
+      "confidence": "corroborated",
+      "benchmark_status": "ready_for_training",
+      "review_note": "NEW row, not present in master CSV before this review. Site-period geometry is identical to LA-050 (same underpass), so the same pin and uncertainty apply. Assign LA-150 on merge.",
+      "pilot_sample": false
+    },
+    {
+      "evidence_id": "balagere-vibgyor-2024-10-15",
+      "site_id": "balagere-vibgyor-junction",
+      "event_id": "bengaluru-2024-10-15",
+      "master_evidence_id": "LA-055",
+      "event_date_ist": "2024-10-15",
+      "place": "T-junction between Balagere and Vibgyor School",
+      "source_ids": [
+        "dh_east_flood24",
+        "bm_balagere_t_geometry"
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "observed_condition": "Traffic police reported severe waterlogging and a barricade by about 15:00 IST",
+      "mechanism": "Road waterlogging, precise pathway unverified",
+      "confidence": "official",
+      "confidence_fix": "Confirmed official. Deccan Herald (DH 3233893, published 16 Oct 2024 02:40 IST) names Kuldeep Kumar Jain, Deputy Commissioner of Police (Traffic, East), confirming the junction was barricaded by 3pm.",
+      "benchmark_status": "ambiguous_geocode",
+      "review_note": "The named junction and its flooding are now officially confirmed, but the exact pin is not. Two candidates remain ~700 m apart and no source distinguishes between them. Needs manual QGIS resolution before this becomes a point in the training set.",
+      "geocode_candidates": [
+        {
+          "location_source_id": "osm_balagere_cdp",
+          "longitude": 77.7179456,
+          "latitude": 12.9390308,
+          "role": "Event-period CDP road contact with Panathur/Balagere Main Road"
+        },
+        {
+          "location_source_id": "osm_vibgyor_junction",
+          "longitude": 77.7180314,
+          "latitude": 12.9452978,
+          "role": "Event-period junction at the end of mapped Vibgyor High School Road"
+        }
+      ],
+      "pilot_sample": false
+    },
+    {
+      "evidence_id": "sahakar-underpass-2024-10-21",
+      "site_id": "sahakar-nagar-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "master_evidence_id": "LA-071",
+      "event_date_ist": "2024-10-21",
+      "event_window_ist": "Night of October 21-22",
+      "place": "Sahakar Nagar railway underpass",
+      "place_fix": "Original place text read 'Sahakar Nagar railway underpass near Mall of Asia'. The 'near Mall of Asia' qualifier is likely an error: Phoenix Mall of Asia's flooding (newsbytesapp, mid-Oct 2024) is in Yelahanka, several km away on the same highway corridor, and no source found links the two. Dropped the qualifier so it doesn't bias a geocoder toward the mall instead of the actual underpass.",
+      "source_ids": [
+        "tnm_north_underpasses24",
+        "dh_north_underpasses24"
+      ],
+      "source_fix": "ht_sahakar_mall24 dropped — it appears to be the source of the Mall of Asia conflation above and could not be independently corroborated as describing the same site.",
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "observed_condition": "Police closed the flooded underpass overnight. Vehicles were submerged (confirmed by TNM).",
+      "mechanism": "Underpass flooding, precise pathway unverified",
+      "confidence": "official",
+      "confidence_fix": "Confirmed official. Deccan Herald (DH 3242875, 'heavy-overnight-rain...') quotes M N Anucheth, Joint Commissioner of Police (Traffic), naming Sahakarnagar, Thindlu and Bhoopasandra together as the three underpasses closed overnight Oct 21-22. TNM independently confirms vehicles were submerged.",
+      "benchmark_status": "ambiguous_geocode",
+      "review_note": "Event occurrence is now well-corroborated. Geometry is not: two candidate spans (west/east) ~170 m apart, with no source distinguishing which was submerged. Needs manual QGIS resolution.",
+      "geocode_candidates": [
+        {
+          "location_source_id": "osm_sahakar_west",
+          "longitude": 77.58572145,
+          "latitude": 13.0696318,
+          "role": "Western mapped span midpoint"
+        },
+        {
+          "location_source_id": "osm_sahakar_east",
+          "longitude": 77.5869426,
+          "latitude": 13.0705222,
+          "role": "Eastern mapped span midpoint"
+        }
+      ],
+      "pilot_sample": false
+    },
+    {
+      "evidence_id": "thindlu-underpass-2024-10-21",
+      "site_id": "thindlu-kodigehalli-railway-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "master_evidence_id": "LA-072",
+      "event_date_ist": "2024-10-21",
+      "event_window_ist": "Night of October 21-22",
+      "place": "Thindlu / Kodigehalli railway underpass",
+      "source_ids": [
+        "tnm_north_underpasses24",
+        "dh_north_underpasses24",
+        "toi_thindlu_rail_geometry"
+      ],
+      "location_source_id": "osm_thindlu_underpass",
+      "location_source_version": 7,
+      "longitude": 77.5741815,
+      "latitude": 13.0618194,
+      "geometry_role": "Midpoint of the event-period mapped tunnel on Kodigehalli Road",
+      "positional_uncertainty_m": 40,
+      "observed_condition": "Police closed the underpass overnight due to flooding",
+      "mechanism": "Underpass flooding, precise pathway unverified",
+      "confidence": "official",
+      "confidence_fix": "Confirmed official via the same JCP Traffic (M N Anucheth) statement (DH 3242875) naming Thindlu as one of three underpasses closed that night. Wikipedia independently confirms Thindlu sits between Vidyaranyapura and Sahakaranagar with an underpass on the Kodigehalli-Thindlu road linking to Kodigehalli station, matching the site identity.",
+      "benchmark_status": "ready_for_training",
+      "review_note": "Single named underpass, official source, geography independently cross-checked. Pin is defensible at 40 m.",
+      "pilot_sample": false
+    },
+    {
+      "evidence_id": "bhoopasandra-underpass-2024-10-21",
+      "site_id": "bhoopasandra-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "master_evidence_id": "LA-073",
+      "event_date_ist": "2024-10-21",
+      "event_window_ist": "Night of October 21-22",
+      "place": "Bhoopasandra underpass",
+      "source_ids": [
+        "tnm_north_underpasses24",
+        "dh_north_underpasses24",
+        "toi_lottegollahalli_orr"
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "observed_condition": "Police closed the underpass overnight due to flooding",
+      "mechanism": "Underpass flooding, precise pathway unverified",
+      "confidence": "official",
+      "confidence_fix": "Confirmed official via the same JCP Traffic (M N Anucheth) statement (DH 3242875) naming Bhoopasandra as one of three underpasses closed that night.",
+      "benchmark_status": "ambiguous_geocode",
+      "review_note": "Event occurrence is now well-corroborated. The one candidate pin remains an explicitly unverified search reference with no source actually naming which tunnel. Do not auto-accept it; needs manual QGIS resolution.",
+      "geocode_candidates": [
+        {
+          "location_source_id": "osm_bhoopa_candidate",
+          "longitude": 77.57188535,
+          "latitude": 13.0468379,
+          "role": "Midpoint of one unnamed mapped tunnel in the wider search area"
+        }
+      ],
+      "pilot_sample": false
+    }
+  ],
+  "summary": {
+    "distinct_sites": 6,
+    "distinct_observations": 8,
+    "ready_for_training_sites": 3,
+    "ready_for_training_observations": 5,
+    "ready_for_training_site_ids": [
+      "ecospace-orr",
+      "panathur-railway-underpass",
+      "thindlu-kodigehalli-railway-underpass"
+    ],
+    "flagged_ambiguous_sites": 3,
+    "flagged_ambiguous_observations": 3,
+    "flagged_ambiguous_site_ids": [
+      "balagere-vibgyor-junction",
+      "sahakar-nagar-underpass",
+      "bhoopasandra-underpass"
+    ],
+    "may_2025_records": 0
+  }
+}

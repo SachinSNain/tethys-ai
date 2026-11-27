@@ -1,0 +1,319 @@
+{
+  "status": "COMPLETE",
+  "review_date_ist": "2026-11-27",
+  "source_files": {
+    "observations": "day1_evidence_latest.json (user-provided, data/interim/day1_evidence.json)",
+    "geometry_cross_check": "sachin_sep2022_review.json (user-provided)",
+    "master_csv": "lane_A_evidence_draft_merged.csv"
+  },
+  "point_uncertainty_cutoff_m": 50,
+  "tooling_note": "No QGIS or live GIS session is available in this sandbox. Every coordinate and uncertainty below is the one already supplied in day1_evidence_latest.json / sachin_sep2022_review.json (OSM way/node references, midpoint methods). Verification here means: checking those values for internal consistency (cross-date and cross-source), confirming named places and incidents against independently published dated reports via web search, and applying the 50 m cutoff -- not an independent re-measurement in a map tool. Anything that would need an actual GIS re-pin is flagged as 'accept_borderline' or 'hold' rather than a clean accept.",
+  "decisions": [
+    {
+      "evidence_id": "panathur-2022-09-07",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2022-09-05",
+      "event_date_ist": "2022-09-07",
+      "place": "Panathur Railway Underpass, Panathur Main Road",
+      "decision": "accept",
+      "source_ids": [
+        "ie_panathur22_police"
+      ],
+      "confidence": "official",
+      "map_feature": "Panathur Railway Underpass tunnel, midpoint of event-period portal nodes (way 137321743 v5)",
+      "longitude": 77.7074819,
+      "latitude": 12.9359102,
+      "positional_uncertainty_m": 30,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "30 m uncertainty, well inside the 50 m cutoff. Official source (Whitefield Traffic Police via IE). Coordinates (77.7074819, 12.9359102) sit within ~8 m of the independently reviewed Oct 2024 records for the same site_id (panathur-2024-10-15: 77.70749, 12.93598855; panathur-2024-10-21: same) \u2014 cross-date corroboration of the same physical structure. Accepted as a training-eligible point.",
+      "geometry_method": "Midpoint between event-period portal nodes",
+      "geometry_inputs_ref": {
+        "way": "137321743 v5",
+        "nodes": [
+          "1506383170 v3",
+          "1506383171 v3"
+        ]
+      }
+    },
+    {
+      "evidence_id": "geddalahalli-2022-09-05",
+      "site_id": "geddalahalli-railway-underbridge",
+      "event_id": "bengaluru-2022-09-05",
+      "event_date_ist": "2022-09-05",
+      "place": "Geddalahalli Railway Underbridge, Hennur Bagalur Road",
+      "decision": "accept_borderline",
+      "source_ids": [
+        "ht_banaswadi22_police",
+        "ie_bengaluru22_waterlogging",
+        "bm_geddalahalli_geometry22"
+      ],
+      "confidence": "official",
+      "map_feature": "Intersection of road centreline (way 537741942 v14) with two railway lines (ways 30288224 v4, 520581576 v2); point is the midpoint of the two rail-road intersections",
+      "longitude": 77.6435357,
+      "latitude": 13.0447891,
+      "positional_uncertainty_m": 50,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "Uncertainty sits exactly at the 50 m cutoff. Three independent sources (HT, IE, and a dedicated geometry source) corroborate the location and mechanism. The two underlying intersection coordinates (77.6435158,13.0447619) and (77.6435557,13.0448163) are only ~6 m apart, and their average matches the stated point almost exactly, which is a tighter check than the nominal 50 m radius suggests. Accepted, but flagged as borderline since it sits on the cutoff rather than clearly inside it.",
+      "geometry_method": "Intersect the road centreline with each railway line and take their midpoint",
+      "geometry_inputs_ref": {
+        "road_way": "537741942 v14",
+        "road_nodes": [
+          "6182716677 v1",
+          "2125916052 v2",
+          "2125916039 v1"
+        ],
+        "rail_ways": [
+          "30288224 v4",
+          "520581576 v2"
+        ],
+        "rail_nodes": [
+          "333823338 v4",
+          "333823323 v4",
+          "5073663785 v1",
+          "5073663786 v2"
+        ],
+        "intersections_lon_lat": [
+          [
+            77.6435158,
+            13.0447619
+          ],
+          [
+            77.6435557,
+            13.0448163
+          ]
+        ]
+      }
+    },
+    {
+      "evidence_id": "kalyan-underbridge-2022-09-05",
+      "site_id": "kalyan-nagar-underbridge",
+      "event_id": "bengaluru-2022-09-05",
+      "event_date_ist": "2022-09-05",
+      "place": "Kalyan Nagar underbridge at 7th Main Road and Outer Ring Road",
+      "decision": "accept",
+      "source_ids": [
+        "ht_banaswadi22_police",
+        "ie_bengaluru22_waterlogging",
+        "nb_kalyan_underpass_context"
+      ],
+      "confidence": "official",
+      "map_feature": "Average of two flyover-centreline/7th Main Road crossings (ways 376656220 v13, 380724488 v10 x crossing way 553986516 v11); crossings ~22 m apart",
+      "longitude": 77.64337497,
+      "latitude": 13.02429633,
+      "positional_uncertainty_m": 40,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "40 m uncertainty, inside the 50 m cutoff. Three sources corroborate waterlogging at the underbridge. The two candidate crossing points are close together (~22 m), so the 40 m radius comfortably covers the real ambiguity between which carriageway was flooded. Accepted.",
+      "geometry_method": "Intersect each flyover centreline with the event-period 7th Main Road and average the two crossings",
+      "geometry_inputs_ref": {
+        "flyover_ways": [
+          "376656220 v13",
+          "380724488 v10"
+        ],
+        "flyover_node_pairs": [
+          [
+            "1600963061 v4",
+            "1600962880 v5"
+          ],
+          [
+            "1600962994 v6",
+            "1600962980 v3"
+          ]
+        ],
+        "crossing_road_way": "553986516 v11",
+        "crossing_road_nodes": [
+          "7384187427 v1",
+          "7384187423 v2",
+          "7384187422 v2",
+          "7384187424 v2"
+        ],
+        "intersections_lon_lat": [
+          [
+            77.64337726,
+            13.02419765
+          ],
+          [
+            77.64337268,
+            13.02439502
+          ]
+        ]
+      }
+    },
+    {
+      "evidence_id": "jayanthi-circle-2022-09-05",
+      "site_id": "jayanthi-nagar-circle-horamavu",
+      "event_id": "bengaluru-2022-09-05",
+      "event_date_ist": "2022-09-05",
+      "place": "Jayanthi Nagar Circle (Jayanthigram Circle), Horamavu",
+      "decision": "accept_borderline",
+      "source_ids": [
+        "ht_banaswadi22_police",
+        "bbmp_jayanthi_circle",
+        "klc_vaddarapalya_jayanthi"
+      ],
+      "confidence": "official",
+      "map_feature": "Average of two event-period mapped signal nodes (1837693718 v9, 7404474556 v1) at the Horamavu Agara Road / Horamavu Main Road junction",
+      "longitude": 77.6637657,
+      "latitude": 13.0287091,
+      "positional_uncertainty_m": 50,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "Uncertainty sits exactly at the 50 m cutoff, and the draft review explicitly asked for a second opinion on the alias (Jayanthi Nagar Circle vs Jayanthigram Circle) and which approach was wet. Three independent sources (HT, BBMP, and a locality-context source) consistently tie the same police report to this one signalised junction near the Horamavu BBMP office, and no second circle of that name turns up in Horamavu. Treating the alias as resolved (same physical junction). Accepted, but flagged as borderline on the uncertainty radius and the unresolved wet-approach detail.",
+      "geometry_method": "Average the 2022 mapped signal nodes at the junction by the municipal office",
+      "geometry_inputs_ref": {
+        "signal_nodes": [
+          "1837693718 v9",
+          "7404474556 v1"
+        ],
+        "agara_road_way": "37785759 v23",
+        "horamavu_main_ways": [
+          "760886632 v2",
+          "792805171 v3"
+        ]
+      }
+    },
+    {
+      "evidence_id": "vaddarapalya-junction-2022-09-05",
+      "site_id": "vaddarapalya-hennur-bagalur-junction",
+      "event_id": "bengaluru-2022-09-05",
+      "event_date_ist": "2022-09-05",
+      "place": "Vaddara Palya junction, Hennur Bagalur Road and Horamavu Agara Road",
+      "decision": "accept_borderline",
+      "source_ids": [
+        "ht_banaswadi22_police",
+        "ie_bengaluru22_waterlogging",
+        "klc_vaddarapalya_jayanthi"
+      ],
+      "confidence": "official",
+      "map_feature": "Average of four event-period mapped signal/connector nodes at the Hennur Bagalur Road / Horamavu Agara Road junction",
+      "longitude": 77.64148282,
+      "latitude": 13.03951138,
+      "positional_uncertainty_m": 50,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "Uncertainty sits exactly at the 50 m cutoff. Coordinates (77.64148282, 13.03951138) are clearly distinct from the Geddalahalli point (77.6435357, 13.0447891) -- roughly consistent with the review note's own ~625 m separation estimate -- so this is confirmed as a separate site, not a duplicate. A later, differently-dated Deccan Herald report (21 Oct 2024) independently uses 'Vaddarapalya (Mahadevapura Zone)' as a named, standalone flood-prone location, which supports this being a real, distinctly named site rather than an artifact of one advisory's wording. Accepted, but flagged borderline on the 50 m radius and the unresolved wet-approach detail.",
+      "geometry_method": "Average the four event-period mapped signal and connector nodes at the Horamavu Agara Road junction",
+      "geometry_inputs_ref": {
+        "agara_approach_way": "30414170 v22",
+        "hennur_approach_way": "764411243 v2",
+        "junction_connector_way": "768277609 v2",
+        "junction_nodes": [
+          "2125916087 v2",
+          "7172895623 v1",
+          "343602027 v11",
+          "7172895622 v1"
+        ]
+      }
+    },
+    {
+      "evidence_id": "kr-circle-2023-05-21",
+      "site_id": "kr-circle-underpass",
+      "event_id": "bengaluru-2023-05-21",
+      "event_date_ist": "2023-05-21",
+      "place": "KR Circle Underpass",
+      "decision": "accept",
+      "source_ids": [
+        "ie_kr_circle23_bbmp"
+      ],
+      "confidence": "official",
+      "map_feature": "Midpoint of the named underpass tunnel, 2023 portal nodes (way 52032737 v6, nodes 663311720 v4 / 663311697 v3)",
+      "longitude": 77.5876034,
+      "latitude": 12.97570265,
+      "positional_uncertainty_m": 30,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "30 m uncertainty, well inside the cutoff. KR Circle underpass is an extensively documented, single, well-known chronic flood point (official BBMP-linked source; corroborated independently by later press coverage of the fatal 21 May 2023 waterlogging incident at this same underpass, e.g. Deccan Herald's coverage of the Infosys employee's death). Single named source for this specific record, but the site identity itself is externally well corroborated. Accepted."
+    },
+    {
+      "evidence_id": "lingarajapuram-2023-11-06",
+      "site_id": "lingarajapuram-dr-rajkumar-underpass",
+      "event_id": "bengaluru-2023-11-06",
+      "event_date_ist": "2023-11-06",
+      "place": "Lingarajapuram underpass (Dr Rajkumar Underpass)",
+      "decision": "accept",
+      "source_ids": [
+        "tnie_nov23_underpasses",
+        "it_nov23_underpasses",
+        "bm_lingarajapuram_alias"
+      ],
+      "confidence": "corroborated",
+      "map_feature": "Midpoint of the mapped road segment passing under the railway (location_source_version 2)",
+      "longitude": 77.6227327,
+      "latitude": 13.0082422,
+      "positional_uncertainty_m": 30,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "30 m uncertainty, inside the cutoff. Two contemporary reports (TNIE, IT) plus a later alias-linking source (Lingarajapuram = Dr Rajkumar Underpass, Hutchins Road) corroborate the same single structure. Independent web search confirms Lingarajapuram underpass is a separately documented, well-known waterlogging site (Deccan Herald photo caption 'Waterlogged underpass at Lingrajpura'; The News Minute profile piece), distinct from Okalipuram, Cauvery Junction and other named underpasses. Accepted."
+    },
+    {
+      "evidence_id": "kr-circle-2024-10-21",
+      "site_id": "kr-circle-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "event_date_ist": "2024-10-21",
+      "place": "KR Circle Underpass",
+      "decision": "hold",
+      "source_ids": [
+        "ie_kr_circle24"
+      ],
+      "confidence": "single",
+      "map_feature": "Same underpass tunnel as kr-circle-2023-05-21 (way 52032737 v6, nodes 663311720 v6 / 663311697 v4, 2024 portal versions)",
+      "longitude": 77.5875805,
+      "latitude": 12.9756932,
+      "positional_uncertainty_m": 30,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "Point geometry is sound (30 m, same well-identified single structure as the 2023 record), but the record's own review note explicitly requires independent corroboration before this event is used as eligible evidence, and it currently has only one source (ie_kr_circle24). A targeted search for an October 2024 KR Circle flooding report did not turn up a second, independent account of this specific date -- the KR Circle hits found are either the 2023 fatality, general 'underpasses closed' roundups that do not name a date matching 21 Oct 2024, or older/undated chronic-flooding coverage. Holding the event as not yet corroborated; the location itself is accepted for future reference if corroboration appears. Do not treat as a second independent positive observation of the same site without that check.",
+      "source_note": "Corroboration search run 2026-11-27: no second account of a 21 Oct 2024 KR Circle closure found."
+    },
+    {
+      "evidence_id": "lowry-2024-10-15",
+      "site_id": "lowry-railway-underpass",
+      "event_id": "bengaluru-2024-10-15",
+      "event_date_ist": "2024-10-15",
+      "place": "Lowry Railway Underpass, Krishnarajapuram",
+      "decision": "accept",
+      "source_ids": [
+        "tnm_oct15_flood_advisories",
+        "news9_lowry_geometry"
+      ],
+      "confidence": "official",
+      "map_feature": "Midpoint of the ~20 m mapped tunnel on the approach from ITI BMTC Depot 24 (location_source_version 3)",
+      "longitude": 77.68130335,
+      "latitude": 13.0006745,
+      "positional_uncertainty_m": 30,
+      "point_cutoff_m": 50,
+      "within_cutoff": true,
+      "reason": "30 m uncertainty against an actual structure of roughly 20 m, so the radius comfortably covers the underpass. Two sources (tnm_oct15_flood_advisories, news9_lowry_geometry) with an explicit named official attribution (DCP Traffic East). This reverses the 'unverified_needs_research' status given to LA-058 in the earlier October 2024 named-junction review, which was written before this file's two dated sources and OSM geometry were available. Accepted."
+    }
+  ],
+  "summary": {
+    "total_observations_reviewed": 9,
+    "accept": 5,
+    "accept_borderline": 3,
+    "hold": 1,
+    "correct": 0,
+    "distinct_sites_ready_or_borderline": 8,
+    "distinct_site_ids": [
+      "geddalahalli-railway-underbridge",
+      "jayanthi-nagar-circle-horamavu",
+      "kalyan-nagar-underbridge",
+      "kr-circle-underpass",
+      "lingarajapuram-dr-rajkumar-underpass",
+      "lowry-railway-underpass",
+      "panathur-railway-underpass",
+      "vaddarapalya-hennur-bagalur-junction"
+    ],
+    "held_evidence_ids": [
+      "kr-circle-2024-10-21"
+    ],
+    "notes": [
+      "All nine pending_geocode_review observations named in the brief are covered: September Panathur, Geddalahalli, Kalyan Nagar, Jayanthigram Circle, Vaddara Palya, Lowry, Lingarajapuram, and both KR Circle dates (2023-05-21 and 2024-10-21).",
+      "Three of the nine (Geddalahalli, Jayanthigram Circle, Vaddara Palya) sit exactly at the 50 m cutoff rather than clearly inside it; accepted but marked accept_borderline pending a human/GIS second look.",
+      "kr-circle-2024-10-21 is held, not accepted: the location is sound but the event itself still needs independent corroboration per its own review note, which a targeted search did not find.",
+      "lowry-2024-10-15 is reversed from 'unverified_needs_research' (in the earlier aryan_oct2024_review.json, written before this file was available) to accepted, now that its two dated sources and OSM geometry are in hand.",
+      "No May 2025 content appears in day1_evidence_latest.json or this review; the holdout remains untouched."
+    ]
+  }
+}

@@ -1,0 +1,1577 @@
+{
+  "file": "aryan_oct2024_followup.json",
+  "review_date_ist": "2026-11-27",
+  "scope": "OCT2024 deferred rows from aryan_oct2024_review.json, plus new named-feature leads from dated October 2024 reports.",
+  "point_uncertainty_cutoff_m": 50,
+  "tooling_note": "No QGIS or live geocoder available. Coordinates are null for every row and lead in this pass; estimated_uncertainty_m is a feature-type estimate, not a measurement.",
+  "holdout": "May 2025 outcomes excluded. Sources dated in the holdout period were discarded after a date check.",
+  "summary": {
+    "deferred_rows_triaged": 31,
+    "deferred_rows_excluded_not_flood": [
+      "LA-087",
+      "LA-088"
+    ],
+    "deferred_rows_flood_evidence": 29,
+    "deferred_distinct_sites_not_already_counted": 28,
+    "deferred_rows_promoted_to_point_eligible": 0,
+    "deferred_rows_confidence_upgraded": [
+      "LA-048",
+      "LA-052",
+      "LA-065",
+      "LA-075",
+      "LA-084"
+    ],
+    "deferred_by_decision": {
+      "ambiguous_geocode": 5,
+      "context_only": 22,
+      "context_only_patch_candidate": 1,
+      "context_only_repeat_site": 1,
+      "exclude_congestion_only": 1,
+      "exclude_not_flood_evidence": 1
+    },
+    "new_leads_total": 28,
+    "new_distinct_sites_counted": 28,
+    "new_distinct_sites_note": "Floor. NL-11 counts as 1 and becomes 2 if Khoday Circle and Khoday's underpass are different features; NL-04/NL-05 count as 2 and could merge to 1.",
+    "new_leads_pending_dedup": [
+      "NL-11"
+    ],
+    "new_leads_by_status": {
+      "ambiguous_geocode": 4,
+      "context_only": 13,
+      "named_feature_needs_gis_pin": 7,
+      "needs_dedup_review": 1,
+      "unverified_needs_research": 3
+    },
+    "new_leads_by_confidence": {
+      "corroborated": 3,
+      "official": 7,
+      "single": 17,
+      "social": 1
+    },
+    "new_leads_likely_point_eligible_once_pinned": [
+      "NL-01 ramamurthy-nagar-underpass",
+      "NL-02 cantonment-railway-bridge",
+      "NL-08 windsor-manor-underbridge",
+      "NL-09 nagavara-junction",
+      "NL-11 khoday-circle-underpass"
+    ],
+    "repeat_floods_at_existing_sites": 9,
+    "dry_sites_explicitly_documented": 0,
+    "coordinates_added": 0,
+    "event_dates_not_yet_in_inventory": [
+      "2024-10-02",
+      "2024-10-05",
+      "2024-10-19",
+      "2024-10-20"
+    ],
+    "notes": [
+      "None of the 31 deferred rows names a junction or underpass in its own source. Re-reading the dated sources upgraded confidence on 5 rows (LA-048, LA-052, LA-065, LA-075, LA-084) but none became a point label.",
+      "The real gains are new named features from the 15 Oct and 21 Oct traffic-police advisories and dated DH roundups. Pin these first: NL-01 Ramamurthy Nagar underpass, NL-08 Windsor Manor underbridge, NL-09 Nagavara Junction, NL-02 Cantonment railway bridge.",
+      "No coordinates were added. Geocoding was refused (Nominatim blocked from the shell; robots-disallowed through the fetch tool) and no GIS session exists here, so every pin needs a reviewer working on event-period OSM. Uncertainties are estimates by feature type.",
+      "Four storm dates in this pass (2, 5, 19, 20 Oct) are not inventory events yet. Decide whether to add them as events or keep them as site evidence only before fold assignment.",
+      "May 2025 holdout: three candidate sources turned out to be dated in or after the holdout period and were discarded after the date check. None of their content appears here."
+    ]
+  },
+  "requested_checks": {
+    "kr_circle_2024_10_21_second_report": {
+      "found": false,
+      "searched": [
+        "every 15-23 Oct 2024 article opened in this pass (none mention KR Circle)",
+        "targeted KR Circle Oct 2024 searches (standard and extended)"
+      ],
+      "result": "No second report. KR Circle hits were the May 2023 fatality, undated chronic-flooding pieces, or articles dated after 2024 (out of window, not used). kr-circle-2024-10-21 stays on HOLD."
+    },
+    "geddalahalli_jayanthigram_vaddarapalya_stronger_location": {
+      "found": false,
+      "evidence_checked": [
+        {
+          "source": "https://curlytales.com/avoid-these-5-roads-as-heavy-rains-batter-bengaluru",
+          "finding": "Restates the 5 Sep 2022 Banaswadi Traffic Police post ('water logging near Jayanthigram circle, Kalyananagara, Gedallahalli, Vaddarapalya'). Confirms the date and the police spellings, but it is the same advisory, not independent corroboration, and it says 'near' with no approach."
+        },
+        {
+          "source": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856",
+          "finding": "Vaddarapalya repeat flood on 20 Oct 2024 — recurrence, not a tighter location."
+        }
+      ],
+      "result": "All three stay accept_borderline at 50 m. Directional advisories naming the Geddalahalli bridge or Vaddarapalya approaches were found only in sources dated in the holdout period or later; they were discarded and nothing from them is recorded."
+    }
+  },
+  "dry_comparisons": {
+    "explicitly_documented_dry_sites_found": 0,
+    "checked_and_rejected_as_dry_evidence": [
+      {
+        "source": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856",
+        "date": "2024-10-19/20",
+        "text_type": "Rainfall was reported in Padmanabhanagar, Girinagar, Horamavu, Vijaya Bank Layout, CV Raman Nagar, Basaveshwara Nagar, Kaggadasapura, HRBR Layout, Kalyan Nagar, Varthur, Rajajinagar and Yeshwantpur.",
+        "why_rejected": "The article says only that rain fell there. It states neither flooding nor its absence, so these are not dry observations. Horamavu and Kalyan Nagar have flood reports on other dates."
+      },
+      {
+        "source": "https://thenewsminute.com/amp/story/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "date": "2024-10-15",
+        "text_type": "IT corridor (Whitefield, Bellandur, Silk Board) described as delayed, not as flooded.",
+        "why_rejected": "Absence of a flood statement, not a dry statement. The DCP Traffic East post the same day reports waterlogging near the Bellandur up-ramp."
+      },
+      {
+        "source": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsleepless-nights-basements-underwater-bengaluru-residents-fight-unyielding-floods-3235548",
+        "date": "2024-10-15/16",
+        "text_type": "Doddanekundi residents credited drainage improvements with reduced flooding.",
+        "why_rejected": "'Reduced' is a relative claim, not dry. Carried forward as the weak comparison already listed in aryan_inventory_tally_and_leads.json."
+      }
+    ],
+    "recommendation": "No genuinely observed dry comparison exists in the October 2024 press record checked. Dry comparisons will likely need a different source type (BBMP 'no complaints' control-room logs, or a ward-level comparison of the official hotspot list against reported sites), not news coverage."
+  },
+  "new_named_feature_leads": [
+    {
+      "lead_id": "NL-01",
+      "site_id": "ramamurthy-nagar-underpass",
+      "place": "Ramamurthy Nagar underpass (ORR)",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "official",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 1,
+      "reason": "Named in the 15 Oct 11 am traffic-police advisory as flooded. Single named structure, so it should pin inside 50 m on event-period OSM. The 19 Oct mention of 'Ramamurthy Nagar' is locality-level and is not counted as a second date for the underpass.",
+      "date_list": [
+        "2024-10-15"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "Ramamurthy Nagar underpass (ORR)",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-02",
+      "site_id": "cantonment-railway-bridge",
+      "place": "Cantonment railway bridge",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "official",
+      "status": "ambiguous_geocode",
+      "priority": 1,
+      "reason": "High Ground Traffic police post (21 Oct): slow-moving traffic due to waterlogging at the Cantonment railway bridge. More than one rail crossing sits near Cantonment station, so the structure must be resolved before pinning.",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ],
+      "map_feature": "Cantonment railway bridge",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-08",
+      "site_id": "windsor-manor-underbridge",
+      "place": "Windsor Manor underbridge (reported as 'Wilson Manor underpass' on 15 Oct)",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "corroborated",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 1,
+      "reason": "Named on two storm dates (15 Oct; 19 Oct as 'Windsor Manor underbridge-Mehkri Circle'). Counted once. 'Wilson Manor' is treated as a misspelling of Windsor Manor — flag for reviewer confirmation.",
+      "date_list": [
+        "2024-10-15",
+        "2024-10-19"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-showers-bring-bengaluru-to-its-knees-3240229"
+      ],
+      "map_feature": "Windsor Manor underbridge (reported as 'Wilson Manor underpass' on 15 Oct)",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": true
+    },
+    {
+      "lead_id": "NL-09",
+      "site_id": "nagavara-junction",
+      "place": "Nagavara Junction",
+      "feature_type": "junction",
+      "confidence": "corroborated",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 1,
+      "reason": "Named as waterlogged after the 2 Oct and 20 Oct storms. Counted once. A junction pin will sit at or near the 50 m cutoff. Distinct from OFFICIAL_UNDATED LA-129 (Manpho Convention Centre, Nagavara).",
+      "date_list": [
+        "2024-10-02",
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Nagavara Junction",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 50,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": true
+    },
+    {
+      "lead_id": "NL-03",
+      "site_id": "mission-road-shanti-nagar-junction",
+      "place": "Mission Road towards Shanti Nagar Junction",
+      "feature_type": "junction_approach",
+      "confidence": "official",
+      "status": "ambiguous_geocode",
+      "priority": 2,
+      "reason": "@blrcitytraffic post (21 Oct). Directional approach to a named junction; the wet length is unknown, so a junction pin would overstate precision.",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ],
+      "map_feature": "Mission Road towards Shanti Nagar Junction",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 100,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-10",
+      "site_id": "vasanth-nagar-underpass",
+      "place": "Vasanth Nagar underpass",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "single",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 2,
+      "reason": "Single named structure; single source.",
+      "date_list": [
+        "2024-10-15"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "Vasanth Nagar underpass",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-11",
+      "site_id": "khoday-circle-underpass",
+      "place": "Khoday Circle / Khoday's underpass towards Anand Rao Circle",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "corroborated",
+      "status": "needs_dedup_review",
+      "priority": 2,
+      "reason": "'Khoday's underpass towards Anand Rao Circle' (2 Oct) and 'Khoday Circle' (15 Oct) are probably the same feature. Merged tentatively; if they are different, each drops to single-source.",
+      "date_list": [
+        "2024-10-02",
+        "2024-10-15"
+      ],
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372",
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "Khoday Circle / Khoday's underpass towards Anand Rao Circle",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": true
+    },
+    {
+      "lead_id": "NL-12",
+      "site_id": "salem-railway-bridge-orr",
+      "place": "Salem railway bridge on the Outer Ring Road",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "single",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 2,
+      "reason": "Single named rail crossing of the ORR; single source.",
+      "date_list": [
+        "2024-10-02"
+      ],
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372"
+      ],
+      "map_feature": "Salem railway bridge on the Outer Ring Road",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-13",
+      "site_id": "madiwala-underpass",
+      "place": "Madiwala underpass",
+      "feature_type": "underpass_or_rail_bridge",
+      "confidence": "single",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 2,
+      "reason": "Photo caption only (DH photo, 5 Oct night).",
+      "date_list": [
+        "2024-10-05"
+      ],
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fauthorities-swing-into-action-to-clear-waterlogging-downed-trees-after-heavy-rains-in-bengaluru-3221481"
+      ],
+      "map_feature": "Madiwala underpass",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 35,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-14",
+      "site_id": "sagar-junction-dairy-circle",
+      "place": "Sagar Junction near Dairy Circle",
+      "feature_type": "junction",
+      "confidence": "single",
+      "status": "named_feature_needs_gis_pin",
+      "priority": 2,
+      "reason": "Waterlogging photo credited to Bengaluru Traffic Police. One source; junction pin near cutoff.",
+      "date_list": [
+        "2024-10-19"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-showers-bring-bengaluru-to-its-knees-3240229"
+      ],
+      "map_feature": "Sagar Junction near Dairy Circle",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 50,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-04",
+      "site_id": "challaghatta-road-kempapura",
+      "place": "Challaghatta Road towards Kempapura",
+      "feature_type": "road_stretch",
+      "confidence": "official",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "@blrcitytraffic post (21 Oct). Directional road stretch; possible shared waterlogged area with NL-05 (both 'towards Kempapura').",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ],
+      "map_feature": "Challaghatta Road towards Kempapura",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-05",
+      "site_id": "wind-tunnel-road-kempapura",
+      "place": "Wind Tunnel Road towards Kempapura (closed)",
+      "feature_type": "road_stretch",
+      "confidence": "official",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "@blrcitytraffic post (21 Oct): road closed due to waterlogging. Closure is strong evidence; location is a stretch. Check overlap with NL-04.",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ],
+      "map_feature": "Wind Tunnel Road towards Kempapura (closed)",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-06",
+      "site_id": "sv-road",
+      "place": "SV Road",
+      "feature_type": "road_stretch",
+      "confidence": "official",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "15 Oct traffic-police advisory; multi-km road with no junction named.",
+      "date_list": [
+        "2024-10-15"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "SV Road",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-07",
+      "site_id": "ganganagar-road",
+      "place": "Ganganagar Road",
+      "feature_type": "road_stretch",
+      "confidence": "official",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "15 Oct traffic-police advisory; no junction named.",
+      "date_list": [
+        "2024-10-15"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "Ganganagar Road",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-15",
+      "site_id": "orr-goraguntepalya",
+      "place": "Outer Ring Road at Goraguntepalya",
+      "feature_type": "junction",
+      "confidence": "single",
+      "status": "ambiguous_geocode",
+      "priority": 3,
+      "reason": "ORR at a locality junction; carriageway and approach unknown.",
+      "date_list": [
+        "2024-10-15"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "Outer Ring Road at Goraguntepalya",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 50,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-16",
+      "site_id": "hosur-road-roopena-agrahara",
+      "place": "Hosur Main Road near Roopena Agrahara",
+      "feature_type": "road_stretch",
+      "confidence": "single",
+      "status": "ambiguous_geocode",
+      "priority": 3,
+      "reason": "Road segment anchored to a locality; early-morning 20 Oct.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Hosur Main Road near Roopena Agrahara",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-17",
+      "site_id": "varthur-gunjur-road-kfc",
+      "place": "Varthur-Gunjur Road near KFC",
+      "feature_type": "junction",
+      "confidence": "social",
+      "status": "unverified_needs_research",
+      "priority": 3,
+      "reason": "Article text, not police-attributed; landmark-based.",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-flood-alert-heavy-rains-lead-to-uprooted-trees-waterlogged-streets-and-traffic-advisorie-011-3965655.html"
+      ],
+      "map_feature": "Varthur-Gunjur Road near KFC",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 50,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-18",
+      "site_id": "trinity-circle-asc",
+      "place": "Trinity Circle towards ASC Centre",
+      "feature_type": "junction_approach",
+      "confidence": "single",
+      "status": "unverified_needs_research",
+      "priority": 3,
+      "reason": "Appears in the article's summary of the advisory, but no embedded police post carries it. Verify before use.",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ],
+      "map_feature": "Trinity Circle towards ASC Centre",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 100,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-19",
+      "site_id": "deepanjali-nagar-metro",
+      "place": "Deepanjali Nagar metro station",
+      "feature_type": "junction",
+      "confidence": "single",
+      "status": "unverified_needs_research",
+      "priority": 3,
+      "reason": "Same caveat as NL-18.",
+      "date_list": [
+        "2024-10-21"
+      ],
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ],
+      "map_feature": "Deepanjali Nagar metro station",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 50,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": true,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-20",
+      "site_id": "vittal-mallya-road",
+      "place": "Vittal Mallya Road",
+      "feature_type": "road_stretch",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "~1 km road; no junction named.",
+      "date_list": [
+        "2024-10-02"
+      ],
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372"
+      ],
+      "map_feature": "Vittal Mallya Road",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-21",
+      "site_id": "sunshine-layout-main-road",
+      "place": "Sunshine Layout Main Road",
+      "feature_type": "road_stretch",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "Road-level.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Sunshine Layout Main Road",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-22",
+      "site_id": "domlur-main-road",
+      "place": "Domlur Main Road",
+      "feature_type": "road_stretch",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "Road-level.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Domlur Main Road",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-27",
+      "site_id": "mysuru-road-washout",
+      "place": "Mysuru Road (asphalt washed out by flash flood)",
+      "feature_type": "road_stretch",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 3,
+      "reason": "Flood evidence for Mysuru Road on 20 Oct (the 21-22 Oct LA-088 mention is congestion only). Stretch unknown.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Mysuru Road (asphalt washed out by flash flood)",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-23",
+      "site_id": "ms-palya",
+      "place": "MS Palya",
+      "feature_type": "locality",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 4,
+      "reason": "Locality-level.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "MS Palya",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 800,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-24",
+      "site_id": "vidya-nagar-dasarahalli",
+      "place": "Vidya Nagar (Dasarahalli Zone)",
+      "feature_type": "locality",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 4,
+      "reason": "Locality-level.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Vidya Nagar (Dasarahalli Zone)",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 800,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-25",
+      "site_id": "bommanahalli",
+      "place": "Bommanahalli",
+      "feature_type": "locality",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 4,
+      "reason": "Locality-level.",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Bommanahalli",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 800,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-26",
+      "site_id": "siddapura-whitefield",
+      "place": "Siddapura, Whitefield",
+      "feature_type": "locality",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 4,
+      "reason": "Locality-level.",
+      "date_list": [
+        "2024-10-02"
+      ],
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372"
+      ],
+      "map_feature": "Siddapura, Whitefield",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 800,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    },
+    {
+      "lead_id": "NL-K",
+      "site_id": "kengeri-station-tracks",
+      "place": "Railway tracks at Kengeri station",
+      "feature_type": "complex_or_layout",
+      "confidence": "single",
+      "status": "context_only",
+      "priority": 4,
+      "reason": "Track inundation, not a road. Separate from LA-080 Kengeri lake (21 Oct).",
+      "date_list": [
+        "2024-10-20"
+      ],
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Railway tracks at Kengeri station",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 250,
+      "estimate_basis": "Expected radius once pinned on event-period OSM, by feature type. Not measured.",
+      "within_50m_cutoff_if_pinned": false,
+      "repeat_dates_counted_once": false
+    }
+  ],
+  "repeat_floods_at_existing_sites": [
+    {
+      "existing_row_or_site": "LA-030 Okalipuram railway underbridge (SEP2022)",
+      "new_date": "2024-10-20",
+      "effect": "Second event at a site still marked ambiguous_geocode (flooded span unresolved). No new location detail.",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ]
+    },
+    {
+      "existing_row_or_site": "LA-016 / LA-117 / LA-149 Silk Board junction",
+      "new_date": "2024-10-20",
+      "effect": "Another event at an already-listed site; approach still unresolved.",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ]
+    },
+    {
+      "existing_row_or_site": "vaddarapalya-hennur-bagalur-junction (Sep 2022)",
+      "new_date": "2024-10-20",
+      "effect": "Repeat flood named as 'Vaddarapalya (Mahadevapura Zone)'. Confirms the place as a recurring site but names no approach, so it does not tighten the borderline 50 m pin.",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ]
+    },
+    {
+      "existing_row_or_site": "LA-031 Kasturinagar railway underbridge (SEP2022) / LA-059 Kasturi Nagar jn towards Tin Factory",
+      "new_date": "2024-10-15",
+      "effect": "The 15 Oct traffic-police advisory names 'Kasturi Nagar Bridge - MM Temple Road'. Possibly the same structure as LA-031 and a different sub-feature from LA-059 on the same day. Needs dedup review; not counted as a new site.",
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ]
+    },
+    {
+      "existing_row_or_site": "hebbal-flyover-complex (LA-056/LA-057)",
+      "new_date": "2024-10-15 (Hebbal flyover), 2024-10-19 (Hebbal junction)",
+      "effect": "Complex-level mentions; add as dates, no new sub-feature.",
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-showers-bring-bengaluru-to-its-knees-3240229"
+      ]
+    },
+    {
+      "existing_row_or_site": "LA-037 BEML Layout (SEP2022)",
+      "new_date": "2024-10-19/20",
+      "effect": "Rain entered at least 100 homes in BEML Layout, RR Nagar. Confirm LA-037 is the RR Nagar BEML Layout before merging.",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ]
+    },
+    {
+      "existing_row_or_site": "kalyan-nagar-underbridge (Sep 2022)",
+      "new_date": "2024-10-05",
+      "effect": "A quoted social post shows the Kalyan Nagar ORR service road; possible repeat near the accepted Sep 2022 point. Social-only.",
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-deluge-of-rains-trigger-traffic-jams-water-logging-in-bengaluru-3221194"
+      ]
+    },
+    {
+      "existing_row_or_site": "kogilu-cross-service-road (LA-070)",
+      "new_date": "2024-10-15",
+      "effect": "'Airport road service road' listed on 15 Oct; too unspecific to attach to Kogilu Cross without a named stretch.",
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ]
+    },
+    {
+      "existing_row_or_site": "panathur-railway-underpass",
+      "new_date": "2024-10-21",
+      "effect": "@blrcitytraffic 21 Oct post names the Panathur railway bridge underpass — an extra official source for the accepted 21 Oct observation.",
+      "source_links": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html"
+      ]
+    }
+  ],
+  "deferred_row_triage": [
+    {
+      "draft_evidence_id": "LA-046",
+      "date": "2024-10-15/16; 2024-10-21/22 (also pre-event wall breach 2024-10-05/06)",
+      "place": "Kendriya Vihar apartment complex, Yelahanka",
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-deploys-two-tractors-to-evacuate-kendriya-vihar-residents-3234395",
+        "https://www.thenewsminute.com/karnataka/bengalurus-kendriya-vihar-apartments-in-yelahanka-flood-for-the-third-time-in-a-month",
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157"
+      ],
+      "map_feature": "Kendriya Vihar apartment complex footprint, Yelahanka (polygon, not a point)",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 150,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only_patch_candidate",
+      "reason": "Very well documented (BBMP chief commissioner: 6-8 ft on 22 Oct; NDRF evacuation). Two flood dates in one row count as one site. A complex centroid will not meet 50 m; better used as a polygon/patch label if the benchmark allows one. Lake-source conflict (Yelahanka vs Kogilu lake) still unresolved."
+    },
+    {
+      "draft_evidence_id": "LA-047",
+      "date": "2024-10-15/16",
+      "place": "Ramanashree California layout (Yelahanka)",
+      "source_links": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-deploys-two-tractors-to-evacuate-kendriya-vihar-residents-3234395"
+      ],
+      "map_feature": "Ramanashree California layout, Yelahanka",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Single report of BBMP pumping; no flood depth or road named."
+    },
+    {
+      "draft_evidence_id": "LA-048",
+      "date": "2024-10-15",
+      "place": "Hennur Road (airport route)",
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fafter-rr-nagar-north-bengaluru-bears-the-brunt-of-heavy-rainfall-3242433"
+      ],
+      "map_feature": "Hennur Road / Hennur-Bagalur Main Road (stretch unresolved)",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": true,
+      "mechanism": "unclear",
+      "decision": "ambiguous_geocode",
+      "reason": "Upgraded: the 15 Oct 11 am traffic-police advisory lists Hennur-Bagaluru Main Road as flooded; DH also reports knee-deep water on Hennur on 21 Oct. Still no stretch or junction. Do NOT assign to the Vaddarapalya or Geddalahalli points on the same road without a named location."
+    },
+    {
+      "draft_evidence_id": "LA-049",
+      "date": "2024-10-15; 2024-10-22",
+      "place": "Sarjapur Road (corridor)",
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157"
+      ],
+      "map_feature": "Sarjapur Road corridor",
+      "specificity": "corridor",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 2000,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Corridor-level on both dates; no junction named."
+    },
+    {
+      "draft_evidence_id": "LA-051",
+      "date": "2024-10-15; 2024-10-22",
+      "place": "Manyata Tech Park (roads in/around)",
+      "source_links": [
+        "https://thenewsminute.com/amp/story/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157"
+      ],
+      "map_feature": "Manyata Tech Park internal and approach roads",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "ponding",
+      "decision": "ambiguous_geocode",
+      "reason": "Corroborated on 15 and 22 Oct (count once). Internal roads span >1 km; needs a named gate or road."
+    },
+    {
+      "draft_evidence_id": "LA-052",
+      "date": "2024-10-15",
+      "place": "Sankey Road",
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "Sankey Road (stretch unresolved)",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": true,
+      "mechanism": "unclear",
+      "decision": "ambiguous_geocode",
+      "reason": "Upgraded from photo-caption-only: the 15 Oct 11 am traffic-police advisory lists Sankey Road as flooded. No junction named; the chronic Cauvery Junction underpass on Sankey Road is NOT named in the dated report, so it is not assumed."
+    },
+    {
+      "draft_evidence_id": "LA-053",
+      "date": "2024-10-15; 2024-10-22",
+      "place": "Murphy Town, Ulsoor",
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256",
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-rains-waterlogging-slow-moving-traffic-tree-falls-disrupt-normal-life-as-imd-issues-orange-alert-3241096",
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Finfra-woes-knock-on-doors-at-dawn-as-rain-pounds-bengaluru-3242438"
+      ],
+      "map_feature": "Murphy Town, Halasuru",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 400,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Homes flooded on 15 Oct and again on the morning of 21 Oct (resident: water entered at 05:00). Three dates, one site. Street-level detail (shop near drain) not enough to pin."
+    },
+    {
+      "draft_evidence_id": "LA-054",
+      "date": "2024-10-15",
+      "place": "Blessing Garden Layout, Byrathi",
+      "source_links": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893"
+      ],
+      "map_feature": "Blessing Garden Layout, Byrathi",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 200,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Single resident account (~12 homes)."
+    },
+    {
+      "draft_evidence_id": "LA-061",
+      "date": "2024-10-15",
+      "place": "Hunasemaranahalli",
+      "source_links": [
+        "https://thenewsminute.com/amp/story/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372"
+      ],
+      "map_feature": "Hunasemaranahalli",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Also listed for the 2 Oct storm. Locality-level both times; counted once."
+    },
+    {
+      "draft_evidence_id": "LA-062",
+      "date": "2024-10-15",
+      "place": "Seshadripuram",
+      "source_links": [
+        "https://thenewsminute.com/amp/story/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow"
+      ],
+      "map_feature": "Seshadripuram",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Neighbourhood list only."
+    },
+    {
+      "draft_evidence_id": "LA-063",
+      "date": "2024-10-15",
+      "place": "Sanjay Nagar",
+      "source_links": [
+        "https://thenewsminute.com/amp/story/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow"
+      ],
+      "map_feature": "Sanjay Nagar",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Neighbourhood list only."
+    },
+    {
+      "draft_evidence_id": "LA-064",
+      "date": "2024-10-21/22 (from ~03:00)",
+      "place": "Tata Nagar (incl. retired IISc staff housing)",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengalurus-kendriya-vihar-apartments-in-yelahanka-flood-for-the-third-time-in-a-month",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256",
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt"
+      ],
+      "map_feature": "Tata Nagar (Doddabommasandra lake overflow zone)",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Official (minister inspected) but lake-overflow mechanism and layout-level footprint."
+    },
+    {
+      "draft_evidence_id": "LA-065",
+      "date": "2024-10-21/22",
+      "place": "Bhadrappa Layout",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengalurus-kendriya-vihar-apartments-in-yelahanka-flood-for-the-third-time-in-a-month",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157"
+      ],
+      "map_feature": "Bhadrappa Layout road(s)",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": true,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "22 Oct traffic-police advisory: vehicle movement stopped due to waterlogging at Bhadrappa Layout. Road not named; overflow mechanism."
+    },
+    {
+      "draft_evidence_id": "LA-066",
+      "date": "2024-10-21/22",
+      "place": "Balaji Layout (Vidyaranyapura side)",
+      "source_links": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt"
+      ],
+      "map_feature": "Balaji Layout (Vidyaranyapura side)",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Doddabommasandra overflow; layout-level."
+    },
+    {
+      "draft_evidence_id": "LA-067",
+      "date": "2024-10-21/22",
+      "place": "Vidyaranyapura incl. Kuvempu Nagar and Basava Samithi Layout",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengalurus-kendriya-vihar-apartments-in-yelahanka-flood-for-the-third-time-in-a-month",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856"
+      ],
+      "map_feature": "Vidyaranyapura incl. Kuvempu Nagar, Basava Samithi Layout",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 800,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Also listed for 20 Oct waterlogging; counted once."
+    },
+    {
+      "draft_evidence_id": "LA-068",
+      "date": "2024-10-21/22",
+      "place": "Kodigehalli (apartment complex near Judicial Layout; Kaiser Residency basement)",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengalurus-kendriya-vihar-apartments-in-yelahanka-flood-for-the-third-time-in-a-month",
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ],
+      "map_feature": "Apartment complex near Judicial Layout, Kodigehalli",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Water entry after GKVK compound-wall collapse: structural trigger, not a clean pluvial label."
+    },
+    {
+      "draft_evidence_id": "LA-069",
+      "date": "2024-10-21/22",
+      "place": "Hebbal Sarovara Layout",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengalurus-kendriya-vihar-apartments-in-yelahanka-flood-for-the-third-time-in-a-month",
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt"
+      ],
+      "map_feature": "Hebbal Sarovara Layout",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Overflow; layout-level."
+    },
+    {
+      "draft_evidence_id": "LA-074",
+      "date": "2024-10-22",
+      "place": "Jakkur",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city"
+      ],
+      "map_feature": "Jakkur",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Locality-level, single source."
+    },
+    {
+      "draft_evidence_id": "LA-075",
+      "date": "2024-10-22",
+      "place": "Horamavu",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fafter-rr-nagar-north-bengaluru-bears-the-brunt-of-heavy-rainfall-3242433"
+      ],
+      "map_feature": "Horamavu",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": true,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Second report (knee-deep water, 21 Oct). Still locality-level."
+    },
+    {
+      "draft_evidence_id": "LA-076",
+      "date": "2024-10-22",
+      "place": "Austin Town and Shantinagar",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city"
+      ],
+      "map_feature": "Austin Town and Shantinagar",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "100+ homes; no street named."
+    },
+    {
+      "draft_evidence_id": "LA-077",
+      "date": "2024-10-21/22",
+      "place": "Rainbow Drive Layout, Sarjapur Road",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256"
+      ],
+      "map_feature": "Rainbow Drive Layout, Sarjapur Road",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 250,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only_repeat_site",
+      "reason": "Repeat of SEP2022 site LA-002; counted once across events."
+    },
+    {
+      "draft_evidence_id": "LA-078",
+      "date": "2024-10-21/22",
+      "place": "HSR Layout homes along ORR",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ],
+      "map_feature": "HSR Layout homes along ORR",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 800,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "No street named."
+    },
+    {
+      "draft_evidence_id": "LA-080",
+      "date": "2024-10-21 evening",
+      "place": "Kengeri lake",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ],
+      "map_feature": "Kengeri lake",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Lake overflow on 21 Oct. Distinct from the 20 Oct Kengeri station track inundation (new lead NL-K)."
+    },
+    {
+      "draft_evidence_id": "LA-081",
+      "date": "2024-10-21/22 (and earlier that week)",
+      "place": "Sai Layout (north Bengaluru)",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256"
+      ],
+      "map_feature": "Sai Layout (which one unresolved)",
+      "specificity": "locality",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 400,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "ambiguous_geocode",
+      "reason": "Several Sai Layouts exist. The only sources that disambiguated it were undated or dated outside 2022-2024, so they were not used. Still unresolved."
+    },
+    {
+      "draft_evidence_id": "LA-082",
+      "date": "2024-10-22",
+      "place": "Hosa Road",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157"
+      ],
+      "map_feature": "Hosa Road",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 1000,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "'Major area flooded' on 22 Oct; a 20 Oct report about Hosa Road concerns potholes, not flooding."
+    },
+    {
+      "draft_evidence_id": "LA-083",
+      "date": "2024-10-22",
+      "place": "ORR Iblur - Marathahalli stretch",
+      "source_links": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+        "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675"
+      ],
+      "map_feature": "ORR between Iblur and Marathahalli",
+      "specificity": "corridor",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 2000,
+      "within_50m_cutoff": false,
+      "confidence": "official",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "context_only",
+      "reason": "Official avoid-advisory on 22 Oct; DH also lists ORR at Marathahalli and Iblur on 15 Oct. ~2 km corridor."
+    },
+    {
+      "draft_evidence_id": "LA-084",
+      "date": "2024-10-21/22 (DH) — conflicts with the inferred 20-21 Oct from the inkl/Hindu piece",
+      "place": "Allalasandra lake overflow onto Yelahanka-Doddaballapur Road",
+      "source_links": [
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt",
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ],
+      "map_feature": "Yelahanka-Doddaballapur Road beside Allalasandra lake",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": true,
+      "mechanism": "overflow",
+      "decision": "ambiguous_geocode",
+      "reason": "DH independently reports Allalasandra lake 'breached levels' in the 21-22 Oct overnight rain. Date conflict flagged; overflow mechanism; road segment length unknown."
+    },
+    {
+      "draft_evidence_id": "LA-085",
+      "date": "~2024-10-20/21 (inferred)",
+      "place": "Roads near Singapura lake",
+      "source_links": [
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt"
+      ],
+      "map_feature": "Roads near Singapura lake",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 400,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Single, undated source."
+    },
+    {
+      "draft_evidence_id": "LA-086",
+      "date": "~2024-10-20/21 (inferred)",
+      "place": "Roads near Amanikere lake",
+      "source_links": [
+        "https://www.inkl.com/news/bengaluru-rain-fury-lakes-overflow-yelahanka-faces-the-brunt"
+      ],
+      "map_feature": "Roads near Amanikere lake",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 400,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "overflow",
+      "decision": "context_only",
+      "reason": "Single, undated source."
+    },
+    {
+      "draft_evidence_id": "LA-087",
+      "date": "2024-10-22",
+      "place": "Babusapalya (Hennur area) under-construction building collapse site",
+      "source_links": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city"
+      ],
+      "map_feature": "Babusapalya building-collapse site",
+      "specificity": "complex_or_layout",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 300,
+      "within_50m_cutoff": false,
+      "confidence": "corroborated",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "exclude_not_flood_evidence",
+      "reason": "Structural collapse; not a flood observation."
+    },
+    {
+      "draft_evidence_id": "LA-088",
+      "date": "2024-10-21/22",
+      "place": "Mysuru Road; Hebbal junction; Satellite Bus Stand",
+      "source_links": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ],
+      "map_feature": "Mysuru Road; Hebbal junction; Satellite Bus Stand",
+      "specificity": "road_stretch",
+      "longitude": null,
+      "latitude": null,
+      "estimated_uncertainty_m": 500,
+      "within_50m_cutoff": false,
+      "confidence": "single",
+      "confidence_changed": false,
+      "mechanism": "unclear",
+      "decision": "exclude_congestion_only",
+      "reason": "21-22 Oct source reports congestion only. Separate 19-20 Oct flood evidence for Mysuru Road and Hebbal junction is recorded as new leads/repeats below, not here."
+    }
+  ],
+  "source_register_this_pass": {
+    "dh_3232675": {
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru/rains-lash-bengaluru-paralysing-peak-hour-traffic-3232675",
+      "published_ist": "2024-10-15 11:50",
+      "rain": "overnight 14-15 Oct into Tue 15 Oct morning",
+      "note": "Contains the traffic-police 11 am advisory list (official) and a separate DH-reported list."
+    },
+    "dh_3233893": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+      "published_ist": "2024-10-16 02:40",
+      "rain": "Tue 15 Oct"
+    },
+    "tnm_oct15": {
+      "url": "https://thenewsminute.com/amp/story/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+      "published_ist": "2024-10-15 11:51",
+      "rain": "Tue 15 Oct",
+      "note": "Embeds DCP Traffic East post (Lowry RUB, Kasturi Nagar jn towards Tin Factory, ORR near Bellandur up ramp)."
+    },
+    "dh_3235548": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsleepless-nights-basements-underwater-bengaluru-residents-fight-unyielding-floods-3235548",
+      "published_ist": "2024-10-17 04:21",
+      "rain": "15-16 Oct"
+    },
+    "dh_3240229": {
+      "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-showers-bring-bengaluru-to-its-knees-3240229",
+      "published_ist": "2024-10-20 04:36",
+      "rain": "Sat 19 Oct"
+    },
+    "dh_3240856": {
+      "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fhomes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856",
+      "published_ist": "2024-10-21 03:20",
+      "rain": "Sat night 19 Oct to Sun evening 20 Oct"
+    },
+    "dh_3241096": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-rains-waterlogging-slow-moving-traffic-tree-falls-disrupt-normal-life-as-imd-issues-orange-alert-3241096",
+      "published_ist": "2024-10-21 10:09",
+      "rain": "Mon 21 Oct morning"
+    },
+    "oi_3965701": {
+      "url": "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html",
+      "published_ist": "2024-10-21 11:42",
+      "rain": "Mon 21 Oct",
+      "note": "Embeds @blrcitytraffic and @highgroundtrfps posts dated 21 Oct 2024 (official)."
+    },
+    "oi_3965655": {
+      "url": "https://www.oneindia.com/bengaluru/bengaluru-flood-alert-heavy-rains-lead-to-uprooted-trees-waterlogged-streets-and-traffic-advisorie-011-3965655.html",
+      "published_ist": "2024-10-21",
+      "rain": "20-21 Oct",
+      "note": "Article text plus social posts; not police-attributed."
+    },
+    "dh_3242438": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Finfra-woes-knock-on-doors-at-dawn-as-rain-pounds-bengaluru-3242438",
+      "published_ist": "2024-10-22 03:17",
+      "rain": "Mon 21 Oct from ~04:00"
+    },
+    "dh_3242433": {
+      "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fafter-rr-nagar-north-bengaluru-bears-the-brunt-of-heavy-rainfall-3242433",
+      "published_ist": "2024-10-22 03:02",
+      "rain": "Mon 21 Oct"
+    },
+    "dh_3242875": {
+      "url": "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+      "published_ist": "not stated (text dates events to Mon night 21 Oct / Tue 22 Oct)",
+      "rain": "overnight 21-22 Oct"
+    },
+    "dh_3244157": {
+      "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fintense-rainfall-cripples-bengaluru-hundreds-evacuated-3244157",
+      "published_ist": "2024-10-23 03:10",
+      "rain": "Tue 22 Oct",
+      "note": "Traffic police avoid-advisory: ORR between Iblur and Marathahalli, and Bhadrappa Layout."
+    },
+    "dh_3217372": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fwaterlogging-after-late-night-showers-3217372",
+      "published_ist": "2024-10-03 05:06",
+      "rain": "late night Wed 2 Oct (inferred from 'Wednesday')"
+    },
+    "dh_3221481": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fauthorities-swing-into-action-to-clear-waterlogging-downed-trees-after-heavy-rains-in-bengaluru-3221481",
+      "published_ist": "2024-10-06 14:46",
+      "rain": "night of Sat 5 Oct"
+    },
+    "dh_3221194": {
+      "url": "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-deluge-of-rains-trigger-traffic-jams-water-logging-in-bengaluru-3221194",
+      "published_ist": "2024-10-06 00:36",
+      "rain": "Sat 5 Oct"
+    },
+    "ct_2022_banaswadi": {
+      "url": "https://curlytales.com/avoid-these-5-roads-as-heavy-rains-batter-bengaluru",
+      "published_ist": "2022-09-06",
+      "rain": "night of 4-5 Sep 2022",
+      "note": "Restates the 5 Sep 2022 Banaswadi Traffic Police post."
+    }
+  }
+}

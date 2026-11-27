@@ -1,0 +1,62 @@
+{
+  "data_status": "fixture",
+  "release_status": "provisional",
+  "benchmark_status": "unavailable",
+  "seed": 42,
+  "python": "3.12.13",
+  "pytorch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "device": "NVIDIA RTX A500 Laptop GPU",
+  "training_precision": "fp16_amp",
+  "inference_precision": "fp32",
+  "patch_size": 32,
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "twi",
+    "log_flow",
+    "hand",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "ignored_pixels_verified": true,
+  "models": {
+    "ft_transformer": {
+      "parameters": 17985,
+      "batch_size": 64,
+      "training_samples": 64,
+      "validation_samples": 16,
+      "train_bce": 0.7443149089813232,
+      "validation_bce": 0.71208655834198,
+      "train_seconds": 1.3224253999942448,
+      "train_loader_seconds": 0.005826599997817539,
+      "validation_seconds": 0.14546770000015385,
+      "tile_cells": 4096,
+      "tile_inference_seconds": 0.26650660000450443,
+      "peak_vram_allocated_bytes": 24170496,
+      "peak_vram_reserved_bytes": 48234496,
+      "checkpoint_reload_verified": true
+    },
+    "hydro_unet": {
+      "parameters": 478017,
+      "batch_size": 8,
+      "training_samples": 64,
+      "validation_samples": 16,
+      "train_bce": 0.7049931883811951,
+      "validation_bce": 0.678074836730957,
+      "train_seconds": 1.2392861999978777,
+      "train_loader_seconds": 0.008995000011054799,
+      "validation_seconds": 0.22417349999886937,
+      "tile_cells": 4096,
+      "tile_inference_seconds": 0.28354140000010375,
+      "peak_vram_allocated_bytes": 48580096,
+      "peak_vram_reserved_bytes": 71303168,
+      "checkpoint_reload_verified": true
+    }
+  }
+}

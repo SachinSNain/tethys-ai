@@ -1,0 +1,112 @@
+{
+  "reviewed_ist": "2026-11-28",
+  "scope": "Development observations only. Staged for review while the predictor build uses a fixed inventory snapshot.",
+  "inventory_input_sha256": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420",
+  "existing_records_checked": [
+    {
+      "evidence_id": "kr-circle-2024-10-21",
+      "decision": "pending_event_corroboration",
+      "note": "Indian Express names the underpass on 21 October. The 2023 IMD event record is for a separate event and is relevant to the existing reviewed May 2023 observation only.",
+      "source_urls": [
+        "https://indianexpress.com/article/cities/bangalore/bengaluru-schools-holiday-rainfall-waterlogging-9630742/",
+        "https://www.imdpune.gov.in/library/public/DWE_2023.pdf"
+      ]
+    },
+    {
+      "evidence_id": "salem-orr-2024-10-02",
+      "decision": "pending_event_corroboration",
+      "note": "Deccan Herald names the bridge. Same-date citywide coverage documents the storm but does not identify this crossing. August coverage supports a distinct observation below.",
+      "source_urls": [
+        "https://www.deccanherald.com/india/karnataka/bengaluru/waterlogging-after-late-night-showers-3217372",
+        "https://kannada.oneindia.com/news/bengaluru/heavy-rains-in-bengaluru-roads-flooded-traffic-jam-378511.html"
+      ]
+    }
+  ],
+  "candidate_observations": [
+    {
+      "evidence_id": "devinagar-underpass-2024-10-16",
+      "site_id": "devinagar-railway-underpass",
+      "event_date_ist": "2024-10-16",
+      "date_basis": "Police advisory covered on 16 October during the multi-day October storm. Exact onset is unspecified.",
+      "place": "Devinagar railway bridge towards Outer Ring Road",
+      "confidence": "official",
+      "decision": "pending_geocode_review",
+      "longitude": 77.57188535,
+      "latitude": 13.0468379,
+      "positional_uncertainty_m": 30,
+      "geometry_role": "Mean of the two mapped portals of the 13 m road tunnel",
+      "geometry_note": "Use road way 559092688 v1 and nodes 5392857469 v1 and 5392857470 v1. Railway way 638957161 v3 crosses the tunnel between nodes 293715403 v6 and 529015422 v4. The mapped Devinagar Main Road bridge to the northwest is a separate road structure. Police describe the ORR-bound approach, leaving the exact wet extent unspecified. Check the match and provisional radius independently.",
+      "event_sources": [
+        "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-rain-five-dangerous-underpasses-to-avoid-during-showers-in-city-full-details-101729060700364.html",
+        "https://thesouthfirst.com/karnataka/bengaluru-deluged-heavy-rain-floods-homes-cripples-city/"
+      ],
+      "geometry_sources": [
+        "https://api.openstreetmap.org/api/0.6/way/559092688/history.json",
+        "https://api.openstreetmap.org/api/0.6/way/638957161/history.json"
+      ]
+    },
+    {
+      "evidence_id": "kadubeesanahalli-underpass-2023-06-12",
+      "site_id": "kadubeesanahalli-orr-underpass",
+      "event_date_ist": "2023-06-12",
+      "place": "Kadubeesanahalli underpass on Outer Ring Road",
+      "confidence": "official",
+      "decision": "context_only",
+      "longitude": 77.69521175,
+      "latitude": 12.939432,
+      "positional_uncertainty_m": 55,
+      "geometry_role": "Mean of four portals on two road tunnels. Retain the road segments for review.",
+      "geometry_note": "Road ways 377096333 v16 and 380929049 v13 both carried the underpass name on the event date. Portal nodes 1614318710 v6, 3771995984 v4, 3803503770 v3 and 1614318475 v6 lie up to 50.4 m from the centre. The advisory describes the underpass broadly, supporting segment context. The 55 m point radius is provisional.",
+      "event_sources": [
+        "https://www.thenewsminute.com/karnataka/bengaluru-experiences-waterlogging-again-after-several-hours-rain-178434",
+        "https://timesofindia.indiatimes.com/city/bengaluru/cops-clean-drain-to-ease-whitefields-rain-woes/articleshow/100978345.cms"
+      ],
+      "geometry_sources": [
+        "https://api.openstreetmap.org/api/0.6/way/377096333/history.json",
+        "https://api.openstreetmap.org/api/0.6/way/380929049/history.json"
+      ]
+    },
+    {
+      "evidence_id": "kadubeesanahalli-underpass-2024-08-12",
+      "site_id": "kadubeesanahalli-orr-underpass",
+      "event_date_ist": "2024-08-12",
+      "place": "Kadubeesanahalli underpass on Outer Ring Road",
+      "confidence": "single",
+      "decision": "context_only",
+      "longitude": 77.6952112,
+      "latitude": 12.9394348,
+      "positional_uncertainty_m": 55,
+      "geometry_role": "Mean of four portals on two road tunnels. Retain the road segments for review.",
+      "geometry_note": "Uses the same site as June 2023. Road ways 377096333 v17 and 380929049 v14 and portal nodes 1614318710 v7, 3771995984 v5, 3803503764 v3 and 1614318475 v7 give a centre within 0.4 m of the 2023 point. The report describes the underpass generally. The 55 m radius allows for uncertainty around the reported wet extent.",
+      "event_sources": [
+        "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-roads-waterlogged-after-thunderstorms-hit-city-commuters-irked-on-monday-morning-101723434269818.html"
+      ],
+      "geometry_sources": [
+        "https://api.openstreetmap.org/api/0.6/way/377096333/history.json",
+        "https://api.openstreetmap.org/api/0.6/way/380929049/history.json"
+      ]
+    },
+    {
+      "evidence_id": "salem-orr-2024-08-29",
+      "site_id": "salem-railway-bridge-orr",
+      "event_date_ist": "2024-08-29",
+      "place": "Salem railway bridge on Outer Ring Road, Doddanekkundi",
+      "confidence": "single",
+      "decision": "pending_event_corroboration",
+      "longitude": 77.6986687125,
+      "latitude": 12.9730002981,
+      "positional_uncertainty_m": 45,
+      "geometry_role": "Mean of two road and rail intersections at the existing Salem site",
+      "geometry_note": "The August and October events use the same mapped crossing and one static site ID. The two August reports name Salem Bridge in closely overlapping lists, and their source independence is unverified. The quoted police lists in Oneindia identify other locations. Keep the 45 m geometry provisional pending second review.",
+      "event_sources": [
+        "https://www.oneindia.com/bengaluru/bengaluru-traffic-jam-heavy-rain-causes-congestion-on-orr-water-logging-in-these-areas-3920237.html",
+        "https://salarnews.in/public/uploads/images/epaper/pdf_30082024_001842_SALAR-ENGLISH-30-08-2024.pdf"
+      ],
+      "geometry_sources": [
+        "https://api.openstreetmap.org/api/0.6/way/23515902/history.json",
+        "https://api.openstreetmap.org/api/0.6/way/1188322173/history.json",
+        "https://api.openstreetmap.org/api/0.6/way/1188322179/history.json"
+      ]
+    }
+  ]
+}
