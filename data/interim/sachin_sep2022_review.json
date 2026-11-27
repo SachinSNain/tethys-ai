@@ -1,0 +1,145 @@
+{
+  "review_date_ist": "2026-11-26",
+  "geocode_follow_up_date_ist": "2026-11-27",
+  "storm_window_ist": {"start": "2022-09-04", "end": "2022-09-07"},
+  "draft_file": "lane_A_evidence_draft_merged.csv",
+  "point_uncertainty_cutoff_m": 50,
+  "source_register": "configs/sources.csv",
+  "draft_row_reviews": [
+    {
+      "draft_evidence_id": "LA-006",
+      "place": "Marathahalli flyover approaches",
+      "observation_date_ist": "2022-09-05",
+      "source_ids": ["tnm_orr_flood22"],
+      "decision": "context_only",
+      "reason": "The report confirms flooding on roads leading to the flyover. It gives no individual ramp or crossing point."
+    },
+    {
+      "draft_evidence_id": "LA-013",
+      "place": "Balagere Main Road opposite Disha apartment",
+      "observation_window_ist": ["2022-09-04", "2022-09-05"],
+      "source_ids": ["tnm_orr_flood22"],
+      "decision": "context_only",
+      "reason": "The report identifies a road frontage. Keep this distinct from the 7 September Panathur railway underpass observation."
+    },
+    {
+      "draft_evidence_id": "LA-016",
+      "place": "Silk Board junction and HSR Layout",
+      "observation_date_ist": "2022-09-05",
+      "source_ids": ["tnm_orr_flood22", "ie_bengaluru22_waterlogging"],
+      "decision": "context_only",
+      "reason": "Reports name Silk Board among affected locations and leave the flooded approach or carriageway unresolved."
+    },
+    {
+      "draft_evidence_id": "LA-030",
+      "place": "Okalipuram railway underbridge",
+      "observation_window_ist": ["2022-09-04", "2022-09-05"],
+      "source_ids": ["dh_peak_rain22", "tnie_okalipuram_geometry"],
+      "decision": "ambiguous_geocode",
+      "reason": "The dated report names the underbridge. The corridor spans two railway alignments with several structures, and the flooded span remains unresolved."
+    },
+    {
+      "draft_evidence_id": "LA-031",
+      "place": "Kasturinagar railway underbridge",
+      "observation_window_ist": ["2022-09-04", "2022-09-05"],
+      "source_ids": ["dh_peak_rain22"],
+      "decision": "ambiguous_geocode",
+      "reason": "The dated report names the locality and crossing type. A street name, landmark or matching map feature is still needed."
+    },
+    {
+      "draft_evidence_id": "LA-032",
+      "place": "Railway underbridge at Majestic",
+      "observation_window_ist": ["2022-09-04", "2022-09-05"],
+      "source_ids": ["dh_peak_rain22", "tnie_okalipuram_geometry"],
+      "decision": "ambiguous_geocode",
+      "reason": "Majestic is a transport hub with multiple nearby crossings. Resolve the exact structure and its possible overlap with LA-030 before counting another site."
+    },
+    {
+      "draft_evidence_id": "LA-033",
+      "place": "Mahalakshmi Layout metro station",
+      "observation_window_ist": ["2022-09-04", "2022-09-05"],
+      "source_ids": ["dh_peak_rain22"],
+      "decision": "context_only",
+      "reason": "The report describes overflowing manholes outside the station. The exact affected point and whether this was surface flooding or sewer surcharge are unclear."
+    }
+  ],
+  "new_leads": [
+    {
+      "evidence_id": "panathur-2022-09-07",
+      "place": "Panathur Railway Underpass",
+      "observation_date_ist": "2022-09-07",
+      "source_ids": ["ie_panathur22_police", "osm_panathur22"],
+      "decision": "pending_geocode_review",
+      "inventory_file": "data/interim/day1_evidence.json",
+      "geometry_inputs": {
+        "way": "137321743 v5",
+        "nodes": ["1506383170 v3", "1506383171 v3"],
+        "method": "Midpoint between event-period portal nodes"
+      }
+    },
+    {
+      "evidence_id": "geddalahalli-2022-09-05",
+      "place": "Geddalahalli Railway Underbridge",
+      "observation_date_ist": "2022-09-05",
+      "source_ids": ["ht_banaswadi22_police", "ie_bengaluru22_waterlogging", "bm_geddalahalli_geometry22", "osm_geddalahalli22"],
+      "decision": "pending_geocode_review",
+      "inventory_file": "data/interim/day1_evidence.json",
+      "geometry_inputs": {
+        "road_way": "537741942 v14",
+        "road_nodes": ["6182716677 v1", "2125916052 v2", "2125916039 v1"],
+        "rail_ways": ["30288224 v4", "520581576 v2"],
+        "rail_nodes": ["333823338 v4", "333823323 v4", "5073663785 v1", "5073663786 v2"],
+        "method": "Intersect the road centreline with each railway line and take their midpoint",
+        "intersections_lon_lat": [[77.6435158, 13.0447619], [77.6435557, 13.0448163]]
+      }
+    },
+    {
+      "evidence_id": "kalyan-underbridge-2022-09-05",
+      "place": "Kalyan Nagar underbridge at 7th Main Road",
+      "observation_date_ist": "2022-09-05",
+      "source_ids": ["ht_banaswadi22_police", "ie_bengaluru22_waterlogging", "nb_kalyan_underpass_context", "osm_kalyan_underbridge22"],
+      "decision": "pending_geocode_review",
+      "inventory_file": "data/interim/day1_evidence.json",
+      "geometry_inputs": {
+        "flyover_ways": ["376656220 v13", "380724488 v10"],
+        "flyover_node_pairs": [["1600963061 v4", "1600962880 v5"], ["1600962994 v6", "1600962980 v3"]],
+        "crossing_road_way": "553986516 v11",
+        "crossing_road_nodes": ["7384187427 v1", "7384187423 v2", "7384187422 v2", "7384187424 v2"],
+        "method": "Intersect each flyover centreline with the event-period 7th Main Road and average the two crossings",
+        "intersections_lon_lat": [[77.64337726, 13.02419765], [77.64337268, 13.02439502]]
+      },
+      "reason": "Event-period OSM names both spans Kalyan Nagar Flyover. The reporting links the underpass to 80 Feet Road. The crossings are about 22 m apart. The 40 m radius is an estimate for the crossing and nearby approaches."
+    },
+    {
+      "evidence_id": "vaddarapalya-junction-2022-09-05",
+      "place": "Vaddara Palya junction on Hennur Bagalur Road",
+      "observation_date_ist": "2022-09-05",
+      "source_ids": ["ht_banaswadi22_police", "ie_bengaluru22_waterlogging", "klc_vaddarapalya_jayanthi", "osm_vaddarapalya_junction22"],
+      "decision": "pending_geocode_review",
+      "inventory_file": "data/interim/day1_evidence.json",
+      "geometry_inputs": {
+        "agara_approach_way": "30414170 v22",
+        "hennur_approach_way": "764411243 v2",
+        "junction_connector_way": "768277609 v2",
+        "junction_nodes": ["2125916087 v2", "7172895623 v1", "343602027 v11", "7172895622 v1"],
+        "method": "Average the four event-period mapped signal and connector nodes at the Horamavu Agara Road junction"
+      },
+      "reason": "A government road-work description identifies the Vaddarapalya signal on Hennur Bagalur Road and places Geddalahalli separately. The 50 m radius is provisional because the advisory leaves the wet approach unspecified."
+    },
+    {
+      "evidence_id": "jayanthi-circle-2022-09-05",
+      "place": "Jayanthi Nagar Circle (Jayanthigram Circle), Horamavu",
+      "observation_date_ist": "2022-09-05",
+      "source_ids": ["ht_banaswadi22_police", "bbmp_jayanthi_circle", "klc_vaddarapalya_jayanthi", "osm_jayanthi_circle22"],
+      "decision": "pending_geocode_review",
+      "inventory_file": "data/interim/day1_evidence.json",
+      "geometry_inputs": {
+        "signal_nodes": ["1837693718 v9", "7404474556 v1"],
+        "agara_road_way": "37785759 v23",
+        "horamavu_main_ways": ["760886632 v2", "792805171 v3"],
+        "method": "Average the 2022 mapped signal nodes at the junction by the municipal office"
+      },
+      "reason": "The police spelling is linked to the municipal name and landmark. The estimated 50 m radius allows for uncertainty about which approach was wet. The alias and location radius await peer review."
+    }
+  ]
+}

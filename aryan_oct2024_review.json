@@ -1,0 +1,305 @@
+{
+  "purpose": "Review of October 2024 flood rows, prioritizing named junctions and underpasses over area/corridor references, per instruction.",
+  "review_date": "2026-11-26",
+  "scope_note": "44 total OCT2024 rows exist in the master CSV. This pass fully reviews the 12 rows that are named point-like junctions/underpasses. The remaining 32 area/corridor/neighbourhood references are listed as deferred, lower priority per the task's stated order.",
+  "may_2025_present": false,
+  "junction_and_underpass_sites": [
+    {
+      "row_ids": [
+        "LA-050",
+        "LA-150"
+      ],
+      "site_id": "panathur-railway-underpass",
+      "place": "Panathur Railway Underpass, Balegere Road",
+      "events": [
+        "2024-10-15",
+        "2024-10-21"
+      ],
+      "verification": "Confirmed on both dates. DH 3233893 (16 Oct 2024) names the underpass among worst-hit in the same dispatch quoting DCP Traffic (East) by name; DH 3241096 (21 Oct 2024, 10:09 IST) independently lists 'Panathur underbridge' among that day's waterlogged points. Single, unambiguous named feature.",
+      "coordinates": {
+        "lat": 12.93598855,
+        "lon": 77.70749,
+        "uncertainty_m": 30,
+        "source": "OSM underpass midpoint (osm_panathur), carried from prior review"
+      },
+      "confidence": "official / corroborated",
+      "status": "ready_for_training",
+      "source_urls": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893",
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-rains-waterlogging-slow-moving-traffic-tree-falls-disrupt-normal-life-as-imd-issues-orange-alert-3241096"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-072"
+      ],
+      "site_id": "thindlu-kodigehalli-railway-underpass",
+      "place": "Thindlu / Kodigehalli railway underpass",
+      "events": [
+        "2024-10-21"
+      ],
+      "verification": "Confirmed official. DH 3242875 quotes M N Anucheth, Joint Commissioner of Police (Traffic), naming Thindlu as one of three underpasses closed overnight Oct 21-22. Geography independently cross-checked via Wikipedia (Thindlu sits between Vidyaranyapura and Sahakaranagar, underpass links to Kodigehalli station).",
+      "coordinates": {
+        "lat": 13.0618194,
+        "lon": 77.5741815,
+        "uncertainty_m": 40,
+        "source": "OSM mapped tunnel midpoint (osm_thindlu_underpass), carried from prior review"
+      },
+      "confidence": "official",
+      "status": "ready_for_training",
+      "source_urls": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-079"
+      ],
+      "site_id": "ecospace-orr",
+      "place": "Outer Ring Road / Ecospace Junction, Bellandur",
+      "events": [
+        "2024-10-21/22"
+      ],
+      "verification": "Confirmed corroborated. DH 3242875: \"Bellandur's tech parks, Ecospace saw heavy waterlogging\" on the same night as the Thindlu/Sahakar/Bhoopasandra closures. Well-documented recurring flood point.",
+      "coordinates": {
+        "lat": 12.9280142,
+        "lon": 77.681132,
+        "uncertainty_m": 150,
+        "source": "OSM named junction reference (osm_ecospace v7), carried from prior review; 150 m because this is a road-frontage segment, not a point"
+      },
+      "confidence": "corroborated",
+      "status": "ready_for_training",
+      "source_urls": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-055"
+      ],
+      "site_id": "balagere-vibgyor-junction",
+      "place": "T-junction between Balagere and Vibgyor School",
+      "events": [
+        "2024-10-15"
+      ],
+      "verification": "Confirmed official. DH 3233893 names Kuldeep Kumar Jain, Deputy Commissioner of Police (Traffic, East), confirming the junction was barricaded by 3pm.",
+      "coordinates": null,
+      "status": "ambiguous_geocode",
+      "flag": "Two candidate pins ~700 m apart (CDP road contact at 77.7179456,12.9390308 vs Vibgyor Rd junction at 77.7180314,12.9452978). No source distinguishes which. Needs manual QGIS resolution -- do not auto-accept either candidate.",
+      "confidence": "official",
+      "source_urls": [
+        "https://deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Frains-trigger-flooding-in-low-lying-areas-of-bengaluru-east-north-3233893"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-071"
+      ],
+      "site_id": "sahakar-nagar-underpass",
+      "place": "Sahakar Nagar underpass",
+      "events": [
+        "2024-10-21/22"
+      ],
+      "verification": "Confirmed official. DH 3242875 (JCP Traffic M N Anucheth) + TNM (vehicles submerged) independently corroborate. Place text corrected: dropped unverified 'near Mall of Asia' qualifier from the pasted day1_evidence.json -- Phoenix Mall of Asia is in Yelahanka, several km away, and no source links the two.",
+      "coordinates": null,
+      "status": "ambiguous_geocode",
+      "flag": "Two candidate spans (west/east) ~170 m apart, no source distinguishes which was submerged. Needs manual QGIS resolution.",
+      "confidence": "official",
+      "source_urls": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-073"
+      ],
+      "site_id": "bhoopasandra-underpass",
+      "place": "Bhoopasandra underpass",
+      "events": [
+        "2024-10-21/22"
+      ],
+      "verification": "Confirmed official via the same JCP Traffic (M N Anucheth) statement (DH 3242875) naming Bhoopasandra as one of the three underpasses closed overnight.",
+      "coordinates": null,
+      "status": "ambiguous_geocode",
+      "flag": "Only candidate pin is an explicitly unverified search reference -- no source names which tunnel. Do not auto-accept. Needs manual QGIS resolution.",
+      "confidence": "official",
+      "source_urls": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-056"
+      ],
+      "site_id": "hebbal-flyover-below",
+      "place": "Below Hebbal flyover (Hebbal Circle)",
+      "events": [
+        "2024-10-20"
+      ],
+      "verification": "Confirmed. DH 3240229 (20 Oct 2024): \"Hebbal junction, Nagawara, Horamavu, Hennur, Kasturi Nagar, Ramamurthy Nagar... among the most affected areas.\" Hebbal is a large, well-known, recurring flood junction at the Bellary Road / ORR interchange.",
+      "coordinates": null,
+      "status": "not_geocoded_needs_qgis",
+      "flag": "I did not assign coordinates from memory. This needs an actual OSM/QGIS pin on the Hebbal junction/flyover structure, not an estimate. POSSIBLE MERGE with LA-057 (Hebbal down-ramp towards airport) -- both may describe the same flyover complex; team should decide whether these are one site or two distinct directional sub-features before sampling.",
+      "confidence": "corroborated",
+      "source_urls": [
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fsudden-showers-bring-bengaluru-to-its-knees-3240229"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-057"
+      ],
+      "site_id": "hebbal-flyover-down-ramp-airport",
+      "place": "Hebbal flyover, down-ramp towards airport",
+      "events": [
+        "2024-10 (specific date not isolated in this pass)"
+      ],
+      "verification": "The specific down-ramp-towards-airport phrasing is well-attested as a recurring Hebbal flood point in Bengaluru traffic-police advisories generally (confirmed in principle), but I could not isolate a dated October 2024 article naming this exact sub-feature (as opposed to the general Hebbal junction) in this search pass.",
+      "coordinates": null,
+      "status": "not_geocoded_needs_qgis",
+      "flag": "Lower confidence than LA-056: the specific 'down-ramp' claim for Oct 2024 is not independently dated/sourced in what I found. POSSIBLE MERGE/DUPLICATE with LA-056 -- recommend the inventory steward check whether this and LA-056 should be one row.",
+      "confidence": "single (unresolved whether distinct from LA-056)",
+      "source_urls": []
+    },
+    {
+      "row_ids": [
+        "LA-058"
+      ],
+      "site_id": "lowry-railway-underpass",
+      "place": "Lowry railway underpass",
+      "events": [
+        "2024-10 (date not isolated)"
+      ],
+      "verification": "NOT VERIFIED in this pass. I could not find a dated October 2024 source naming a 'Lowry' underpass in Bengaluru flood coverage. This may be a transcription variant of a differently-named underpass (e.g. Lowry Memorial / a road named after Lowry), or it may require a source I did not surface.",
+      "coordinates": null,
+      "status": "unverified_needs_research",
+      "flag": "Do not carry this row into training without further source-checking. Recommend the inventory steward re-check the original source for this row and confirm spelling/identity.",
+      "confidence": "unverified",
+      "source_urls": []
+    },
+    {
+      "row_ids": [
+        "LA-059"
+      ],
+      "site_id": "kasturi-nagar-tin-factory-junction",
+      "place": "Kasturi Nagar junction towards Tin Factory",
+      "events": [
+        "2024-10-20 (approx, per corridor reporting)"
+      ],
+      "verification": "Confirmed as a real, named, recurring flood junction. DH coverage of this corridor names 'Kasturi Nagar Bridge - MM Temple Road' (advisory), 'MMT Junction towards KR Puram Railway station' and 'K. RM Nagar signal from tin factory side of Kasturi Nagar ring road' across multiple October 2024 advisories, consistent with the ORR/Tin Factory/Kasturi Nagar cluster.",
+      "coordinates": null,
+      "status": "not_geocoded_needs_qgis",
+      "flag": "Multiple named sub-features in this cluster (Kasturi Nagar Bridge, MMT Junction, K.RM Nagar signal) -- team needs to confirm which specific point this row refers to before assigning one pin; treating the cluster as a single point risks conflating distinct flood cells.",
+      "confidence": "corroborated",
+      "source_urls": [
+        "https://news24online.com/cities/bengaluru-rain-drizzle-brings-along-traffic-snarls-in-several-areas/188469/",
+        "https://www.deccanherald.com/india/karnataka/bengaluru/a-mere-10-mm-of-rain-can-unleash-maximum-chaos-for-commuters-3462672"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-060"
+      ],
+      "site_id": "bellandur-orr-up-ramp",
+      "place": "ORR near Bellandur up-ramp",
+      "events": [
+        "2024-10-21/22 (approx)"
+      ],
+      "verification": "DH 3242875 confirms Bellandur/Ecospace flooding on this date, but does not separately name an 'up-ramp' feature distinct from the general Ecospace/ORR waterlogging already captured in LA-079.",
+      "coordinates": null,
+      "status": "needs_dedup_review",
+      "flag": "LIKELY DUPLICATE of LA-079 (Ecospace/Bellandur tech parks) rather than a distinct site. Recommend the inventory steward confirm whether this should be merged into LA-079 or kept separate as a distinct ramp structure.",
+      "confidence": "corroborated (event), unresolved (site identity)",
+      "source_urls": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875"
+      ]
+    },
+    {
+      "row_ids": [
+        "LA-070"
+      ],
+      "site_id": "kogilu-cross-junction",
+      "place": "Kogilu Cross / airport-road service road, Amruthahalli",
+      "events": [
+        "2024-10-21/22"
+      ],
+      "verification": "Confirmed, well-documented. DH 3244157: \"international airport road service outlet near Kogilu Cross getting completely inundated\"; DH 3244256 carries a photo captioned \"an aerial view of a waterlogged Kogilu Cross.\" Single, named, recurring junction (also the site of the Kendriya Vihar apartment flooding reported nearby, LA-046).",
+      "coordinates": null,
+      "status": "not_geocoded_needs_qgis",
+      "flag": "Event and place identity are solid; I did not assign coordinates from memory. Needs an actual OSM/QGIS pin on the Kogilu Cross junction.",
+      "confidence": "corroborated",
+      "source_urls": [
+        "https://deccanherald.com/india/karnataka/bengaluru/heavy-overnight-rain-floods-bengalurus-homes-and-major-roads-3242875",
+        "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-endures-another-day-of-rain-nightmare-3244256"
+      ]
+    }
+  ],
+  "deferred_area_corridor_rows": [
+    "LA-046",
+    "LA-047",
+    "LA-048",
+    "LA-049",
+    "LA-051",
+    "LA-052",
+    "LA-053",
+    "LA-054",
+    "LA-061",
+    "LA-062",
+    "LA-063",
+    "LA-064",
+    "LA-065",
+    "LA-066",
+    "LA-067",
+    "LA-068",
+    "LA-069",
+    "LA-074",
+    "LA-075",
+    "LA-076",
+    "LA-077",
+    "LA-078",
+    "LA-080",
+    "LA-081",
+    "LA-082",
+    "LA-083",
+    "LA-084",
+    "LA-085",
+    "LA-086",
+    "LA-087",
+    "LA-088"
+  ],
+  "deferred_note": "These rows describe roads, neighbourhoods, lakes, or layouts rather than single named junctions/underpasses (e.g. 'Hennur Road', 'Sarjapur Road (corridor)', 'Manyata Tech Park', 'Murphy Town'). Per the instruction to start with named junctions and underpasses, these were not geocoded in this pass.",
+  "summary": {
+    "oct2024_rows_total_in_master_csv": 44,
+    "junction_underpass_rows_reviewed_this_pass": 13,
+    "distinct_junction_underpass_sites_reviewed": 12,
+    "ready_for_training_sites": 3,
+    "ready_for_training_site_ids": [
+      "panathur-railway-underpass",
+      "thindlu-kodigehalli-railway-underpass",
+      "ecospace-orr"
+    ],
+    "ambiguous_geocode_sites": 3,
+    "ambiguous_geocode_site_ids": [
+      "balagere-vibgyor-junction",
+      "sahakar-nagar-underpass",
+      "bhoopasandra-underpass"
+    ],
+    "not_geocoded_needs_qgis_sites": 4,
+    "not_geocoded_needs_qgis_site_ids": [
+      "hebbal-flyover-below",
+      "hebbal-flyover-down-ramp-airport",
+      "kasturi-nagar-tin-factory-junction",
+      "kogilu-cross-junction"
+    ],
+    "unverified_sites": 1,
+    "unverified_site_ids": [
+      "lowry-railway-underpass"
+    ],
+    "needs_dedup_review_sites": 1,
+    "needs_dedup_review_site_ids": [
+      "bellandur-orr-up-ramp"
+    ],
+    "deferred_area_corridor_rows_count": 31,
+    "may_2025_rows": 0
+  }
+}
