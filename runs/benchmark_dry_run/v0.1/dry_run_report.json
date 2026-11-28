@@ -1,0 +1,226 @@
+{
+ "version": "benchmark-dry-run-v0.1",
+ "data_status": "real",
+ "release_status": "exploratory",
+ "benchmark_status": "unavailable: 6 reviewed positive sites; metrics show the path runs, not model skill",
+ "built": "2026-11-28T21:15:49+00:00",
+ "stack": {
+  "dir": "runs/phase2/v0.3",
+  "version": "phase2-stack-v0.3.0",
+  "manifest_sha256": "06d2ce5ac2fd318b2120f8386f646aa845ac9dc60b5234a77a2135b56c3c1991",
+  "features": [
+   "elevation",
+   "slope",
+   "tpi_90m",
+   "tpi_300m",
+   "ndvi",
+   "ndbi",
+   "mndwi",
+   "built_up",
+   "water_distance"
+  ]
+ },
+ "candidate_domain": {
+  "id": "roads30m-validv03-wards-nowater-v0",
+  "rule": "valid v0.3 predictors, inside the GBA ward union, water_distance > 0, cell centre within 30 m of a 2021-01-01 OSM road (major or minor class)",
+  "cells": 529765,
+  "background_candidates_drawn": 3000,
+  "observation_opportunity": "road proximity is a proxy; reporting density is not modelled",
+  "catchment_field": "single placeholder value: no validated catchments exist (flow bands failed)"
+ },
+ "folds": {
+  "outer": {
+   "fold_1": 125,
+   "fold_2": 23,
+   "fold_3": 54
+  },
+  "positives_per_outer_fold": {
+   "fold_1": [
+    "kr-circle-underpass",
+    "thindlu-kodigehalli-railway-underpass"
+   ],
+   "fold_2": [
+    "kalyan-nagar-underbridge",
+    "lingarajapuram-dr-rajkumar-underpass"
+   ],
+   "fold_3": [
+    "lowry-railway-underpass",
+    "panathur-railway-underpass"
+   ]
+  }
+ },
+ "sampler": {
+  "rows": 24048,
+  "manifest_sha256": "ba09cc14f77ba60673f9e499ace566a0bc05d7b001f5e656c16cb4a5fa5e9398",
+  "partitions_with_embargo_pairs": 0,
+  "partitions_with_64_cell_window_overlaps": 1,
+  "shortfalls": 0,
+  "refit_shortfalls": []
+ },
+ "folds_detail": [
+  {
+   "outer_fold": "fold_1",
+   "train_positive": 4,
+   "train_background": 12,
+   "evaluation_positive": 2,
+   "evaluation_background": 6,
+   "exploratory_metrics": {
+    "logistic": {
+     "average_precision": 0.225,
+     "roc_auc": 0.16666666666666669,
+     "features": [
+      "elevation",
+      "slope",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    },
+    "random_forest": {
+     "average_precision": 0.19642857142857142,
+     "roc_auc": 0.0,
+     "features": [
+      "elevation",
+      "slope",
+      "tpi_90m",
+      "tpi_300m",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    },
+    "xgboost": {
+     "average_precision": 0.20833333333333331,
+     "roc_auc": 0.08333333333333331,
+     "features": [
+      "elevation",
+      "slope",
+      "tpi_90m",
+      "tpi_300m",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    }
+   }
+  },
+  {
+   "outer_fold": "fold_2",
+   "train_positive": 4,
+   "train_background": 12,
+   "evaluation_positive": 2,
+   "evaluation_background": 6,
+   "exploratory_metrics": {
+    "logistic": {
+     "average_precision": 0.225,
+     "roc_auc": 0.16666666666666669,
+     "features": [
+      "elevation",
+      "slope",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    },
+    "random_forest": {
+     "average_precision": 0.24285714285714285,
+     "roc_auc": 0.25,
+     "features": [
+      "elevation",
+      "slope",
+      "tpi_90m",
+      "tpi_300m",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    },
+    "xgboost": {
+     "average_precision": 0.20833333333333331,
+     "roc_auc": 0.08333333333333331,
+     "features": [
+      "elevation",
+      "slope",
+      "tpi_90m",
+      "tpi_300m",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    }
+   }
+  },
+  {
+   "outer_fold": "fold_3",
+   "train_positive": 4,
+   "train_background": 12,
+   "evaluation_positive": 2,
+   "evaluation_background": 6,
+   "exploratory_metrics": {
+    "logistic": {
+     "average_precision": 0.3666666666666667,
+     "roc_auc": 0.5833333333333334,
+     "features": [
+      "elevation",
+      "slope",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    },
+    "random_forest": {
+     "average_precision": 0.22619047619047616,
+     "roc_auc": 0.16666666666666663,
+     "features": [
+      "elevation",
+      "slope",
+      "tpi_90m",
+      "tpi_300m",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    },
+    "xgboost": {
+     "average_precision": 0.22619047619047616,
+     "roc_auc": 0.20833333333333331,
+     "features": [
+      "elevation",
+      "slope",
+      "tpi_90m",
+      "tpi_300m",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "built_up",
+      "water_distance"
+     ],
+     "reload_verified": true
+    }
+   }
+  }
+ ],
+ "code": {
+  "scripts/benchmark_dry_run.py": "b192ecdaf8ae5a6c231dde9adc68a71c2c14a1c789fd278b064459a6ad997b9a"
+ },
+ "inputs": {
+  "inventory": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420",
+  "osm_snapshot": "8b56c2ff74344cb6f9227d017952e62af32af13f2dd6b31f35571ba3dc22369f",
+  "wards": "812049dfdc5d10549463d4ffa2b30e4f0f1512dc25d9c7b09c7bd9eae116704a"
+ }
+}
