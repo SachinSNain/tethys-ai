@@ -2,9 +2,9 @@
 
 - **Project** · Explainable machine learning and Transformers for urban flood hotspot mapping and intervention planning in Bengaluru
 - **Project brief** · TETHYS-AI GIS project proposal for Bengaluru
-- **Pilot results** · [Day 1 data readiness](day1_readiness.md)
+- **Pilot results** · [Pilot readiness](docs/pilot_readiness.md)
 
-**Delivery window:** Six days to submission readiness, with Day 7 available for fixes and rehearsal. Dataset access, sample counts, model performance and intervention findings are pending.
+**Delivery window** · The existing six-to-seven-day submission target sets the time limit. Phase exit checks govern handoffs. See the [current phase](#current-phase) for verified progress and blockers.
 
 ## 1. Scope and research design
 
@@ -19,7 +19,7 @@ Produce a city-scale map of **urban pluvial flood susceptibility**, meaning the 
 
 Research questions drive the final analysis. RQ1 asks which feature groups contribute to held-out predictions and how consistently. RQ2 asks whether either deep model improves on the strongest tree baseline under the same split and observation-level metrics. RQ3 asks how much of the documented hotspot inventory overlaps mapped lost lake or wetland extent, with drain overlap reported separately. RQ4 asks where each intervention merits investigation and how many wards have evidence of both high susceptibility and groundwater stress.
 
-The retrospective susceptibility map uses predictors observed through 31 December 2021, with dated 2022–2024 records for development and May 2025 for final event evaluation. Show the predictor vintage on all map and report views. The historical change and ward reporting layers have their own vintages. Start at 30 m on a versioned study boundary in WGS 84 / UTM Zone 43N (`EPSG:32643`). Freeze pilot settings before model comparison and record changes in the project configuration. [Delivery schedule](#13-six-day-build-and-delivery-schedule) [Configuration to freeze](#15-configuration-to-freeze)
+The retrospective susceptibility map uses predictors observed through 31 December 2021, with dated 2022–2024 records for development and May 2025 for final event evaluation. Show the predictor vintage on all map and report views. The historical change and ward reporting layers have their own vintages. Start at 30 m on a versioned study boundary in WGS 84 / UTM Zone 43N (`EPSG:32643`). Freeze pilot settings before model comparison and record changes in the project configuration. [Phase plan](#13-phase-based-build-and-delivery-plan) [Configuration to freeze](#15-configuration-to-freeze)
 
 | Priority | Six-day scope |
 | --- | --- |
@@ -66,11 +66,11 @@ Create `configs/sources.csv` before combining datasets. Record `source_id`, publ
 
 Use an authoritative municipal footprint consistent with the proposal's source coverage. Process upstream terrain and drainage context beyond the boundary, then clip publication layers to the study footprint. Where reporting wards extend beyond that footprint, record `ward_area_coverage_pct`, show partial coverage and exclude weakly covered wards from citywide ranks. If ward boundaries change between sources, join observations by geometry and publish the boundary date with the composite key `boundary_version + corporation_id + ward_id`. Never merge wards by name alone. Test validity, duplicates, overlaps, gaps and exclusions before accepting the boundary and drain network.
 
-### Day 1 data readiness gate
+### Phase 1 source and pilot readiness gate
 
 - Verify access and licensing with one real 30 m export and one traceable geocode. Count usable, independently geocoded sites by event, label type and geography from the sources accessed so far. Record likely gaps and access requests for official coordinates, dated observations, historical drains, ward vectors and monitoring wells. Treat the proposal's approximate hotspot count as a source lead.
 - Start with GLO-30, Sentinel-2, MERIT Hydro, Dynamic World or WorldCover, Landsat and suitable water history. Use dated, attributable reports when official coordinates are missing. Use the documented archival ward option when necessary and regional groundwater evidence or an unknown status where direct measurements are unavailable. Treat IMERG, gauges and Cartosat as conditional additions.
-- End Day 1 with the source register, a working environment, site-count estimates and recorded blockers. Accept the feature stack and freeze the supported cohort on Day 2. If coverage or independent site counts fall short, narrow the pilot using development evidence. If a defensible spatial split remains unavailable, publish descriptive maps and documented model experiments with benchmark status marked unavailable.
+- Close the source and pilot phase with the source register, a working environment, site-count estimates and recorded blockers. Accept the feature stack and freeze the supported cohort during the analysis-ready inputs phase. If coverage or independent site counts fall short, narrow the pilot using development evidence. If a defensible spatial split remains unavailable, publish descriptive maps and documented model experiments with benchmark status marked unavailable.
 
 ## 3. Flood inventory and sampling
 
@@ -122,7 +122,7 @@ The inventory and benchmark owner stewards the May 2025 event file. Freeze its e
 | Spectral and land cover features | Use `COPERNICUS/S2_SR_HARMONIZED` with cloud/shadow QA, a pinned same-season pre-2022 window and a minimum clear-observation count. Compute NDVI `(B8-B4)/(B8+B4)`, NDBI `(B11-B8)/(B11+B8)` and MNDWI `(B3-B11)/(B3+B11)`. Align bands at their appropriate support, mask zero denominators and document 20 m SWIR support. Use Dynamic World bands to derive clearly named proxies such as `built_probability_mean`, `built_class_frequency` and `neighborhood_built_fraction`. Keep observation counts as QA. [Sentinel-2 surface reflectance](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) [Dynamic World catalog](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) |
 | Rainfall climatology | If the pilot shows useful spatial variation, add one or two IMERG summaries from complete years in 2001–2021, such as monsoon mean and upper-tail daily depth. Convert mm/hour to half-hour depths using 0.5 hours. Pin stream, units, complete-day policy and aggregation timezone. Use IST for event comparisons. Keep May rainfall with event context and use a separate experiment for event-conditioned inputs. [IMERG V07 catalog](https://developers.google.com/earth-engine/datasets/catalog/NASA_GPM_L3_IMERG_V07) |
 
-Start with roughly 12–18 variables from elevation, slope, TPI at 90 m and 300 m, TWI, log flow accumulation, HAND, NDVI, NDBI, MNDWI, built-up proxies and distance to pre-cutoff water. Add dated drain distance or density and climatology where supported. Include the 1988–1992 versus 2019–2021 former-water predictor only if it passes QA by the Day 2 feature freeze. Otherwise, record its omission in the common feature manifest and continue training. The 2023–2025 endpoint is for historical analysis. Adding a dated predictor later requires a separately versioned development comparison. If omitted, report RQ1 without a former-water attribution and retain the RQ3 overlap analysis.
+Start with roughly 12–18 variables from elevation, slope, TPI at 90 m and 300 m, TWI, log flow accumulation, HAND, NDVI, NDBI, MNDWI, built-up proxies and distance to pre-cutoff water. Add dated drain distance or density and climatology where supported. Include the 1988–1992 versus 2019–2021 former-water predictor only if it passes QA by the Phase 2 feature freeze. Otherwise, record its omission in the common feature manifest and continue training. The 2023–2025 endpoint is for historical analysis. Adding a dated predictor later requires a separately versioned development comparison. If omitted, report RQ1 without a former-water attribution and retain the RQ3 overlap analysis.
 
 Freeze the terrain tool and version, D8 or multiple-flow routing, fill/breach policy, contributing-area units, conversion to specific contributing area, slope floor, accumulation transform (start with `log1p` for nonnegative values), TPI radii, upstream domain, halos and edge flags. For example, convert cell-count accumulation to area using cell area before dividing by the documented effective contour width. Check units and finite values on the pilot tile.
 
@@ -157,7 +157,7 @@ Use Python with NumPy, Pandas or PyArrow, Rasterio, GeoPandas, scikit-learn, XGB
 - Store a numeric tensor or table with a fixed `feature_names` order, labels and optional confidence or site-normalization weights. Keep IDs, location, acquisition window and fold metadata outside model features. Preserve a true NoData mask. Within usable pixels, impute eligible missing continuous values with training-fold medians and append missingness flags where reliable. Apply robust scaling for the neural models using training-fold statistics. Required fields or areas with poor support trigger a NoData score according to the QA policy.
 - Combine class and site-normalization weights once. Record class ratios, unique sites, polygons, pixels, effective weights, seeds, source versions and GPU timings. Start with a fixed seed of 42 and one prespecified run per model. Record reproducibility tolerance and environment because GPU runs can vary. Keep fitted transforms in each model bundle.
 - Include a prevalence-only metric reference and a required compact logistic regression baseline. Compare the four main architectures using the same feature set and tuning budget.
-- On Day 1, verify CUDA and run forward, backward and checkpoint-reload checks for each neural model. On Day 2, time one representative training and validation epoch per model and a tiled inference run. Record peak allocated and reserved VRAM, data-loading time and wall-clock time. Allocate time for folds, final refitting and map inference. Cache patches on a local SSD where possible.
+- During pilot readiness, verify CUDA and run forward, backward and checkpoint-reload checks for each neural model. Before committing to the paired comparison, time one representative training and validation epoch per model and a tiled inference run. Record peak allocated and reserved VRAM, data-loading time and wall-clock time. Allocate time for folds, final refitting and map inference. Cache patches on a local SSD where possible.
 - Use PyTorch automatic mixed precision when the smoke run shows stable loss and gradients. For FP16 use gradient scaling. Choose batch sizes by measured throughput and memory headroom. Keep model width and patch size tied to validation quality and spatial separation. [PyTorch automatic mixed precision guide](https://docs.pytorch.org/docs/stable/notes/amp_examples.html)
 
 ### 6.2 Logistic regression, Random Forest and XGBoost
@@ -168,7 +168,7 @@ Use Python with NumPy, Pandas or PyArrow, Rasterio, GeoPandas, scikit-learn, XGB
 | Random Forest | 400 trees, square-root feature subsampling, minimum leaf size 5, unrestricted depth and recorded sample weights. Produce the first end-to-end map. | Compare leaf sizes or a depth limit only after the initial comparison. |
 | XGBoost | `binary:logistic`, `hist` tree method, depth 4, learning rate 0.05, at most 500 trees, `subsample=0.8`, `colsample_bytree=0.8`, and 20 rounds of patience on inner data. | Save the selected tree count or best iteration and use it consistently for predictions. Keep outer folds and May outside early stopping. [XGBoost estimator guide](https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html) |
 
-Keep per-fold fitted preprocessors and model files. Save the exact input feature order and check prediction consistency after reloading. Hand off an RF bundle for a clearly labeled Day 3 provisional map while the other models train. Use the designated development comparison to select the release model.
+Keep per-fold fitted preprocessors and model files. Save the exact input feature order and check prediction consistency after reloading. Hand off an RF bundle for a clearly labeled provisional map during model comparison while the other models train. Use the designated development comparison to select the release model.
 
 ### 6.3 FT-Transformer
 
@@ -233,7 +233,7 @@ Adapt the cited hydrological-prior approach to Bengaluru pluvial flooding. Use u
 
 ## 8. Citywide inference and final GIS products
 
-1. Use the tiled runner to deliver a Day 3 RF preview labelled provisional. Run final inference from the frozen model, predictor version and valid-area mask. Batch tabular inputs. For U-Net, use the same anchored lattice, stride, context, padding, crop or normalized blend, edge handling and NoData policy used for held-out scoring. Check both scoring paths on a common fixture and confirm coverage and clean seams.
+1. Use the tiled runner to deliver an RF preview labelled provisional during model comparison. Run final inference from the frozen model, predictor version and valid-area mask. Batch tabular inputs. For U-Net, use the same anchored lattice, stride, context, padding, crop or normalized blend, edge handling and NoData policy used for held-out scoring. Check both scoring paths on a common fixture and confirm coverage and clean seams.
 2. Score supported land and mark permanent water, invalid predictions and out-of-study areas distinctly in the coverage layer. Publish a Float32 score COG and a categorical COG with explicit NoData. Record seed, predictor vintage through 2021, inputs, units and cutoffs. The map depicts susceptibility on that reference stack. Publish any fold or seed disagreement as a stability measure alongside coverage.
 3. Freeze the valid mapped land domain and quantile implementation before May, initially using linear interpolation over cell scores. For map classes, use low below P70, medium from P70 through P90 and high above P90. Ties at P70 and P90 enter medium. For top-area capture use P95, P90 and P80 for the 5%, 10% and 20% budgets, including every cell at or above each cutoff. Report realized shares, which can exceed the nominal budgets. Site capture uses the same inclusive cutoff on the site median. The binary operating threshold has its own selection procedure.
 4. Generate QGIS layouts for the study area, observation coverage, susceptibility and stability, lake/built-up change, ward statistics and intervention shortlists. Include scale, north arrow, legend, reference date, source attribution and native support. Provide one full-city extent and a detailed pilot view showing layers and uncertainty. Use a color palette with distinguishable classes and a separate unknown/NoData style.
@@ -283,7 +283,7 @@ Build a local Streamlit app from immutable precomputed GIS products. Use Leaflet
 
 ### Retrieval-augmented assistant
 
-- Test an approved LLM endpoint with a small mock query on Day 1. Record access status and configure request time and cost limits. Use the LLM to phrase answers grounded in verified table results and retrieved sources.
+- Test an approved LLM endpoint with a small mock query during setup. Record access status and configure request time and cost limits. Use the LLM to phrase answers grounded in verified table results and retrieved sources.
 - Index vetted, versioned ward summaries, methodology and public source excerpts by `source_id`, `ward_key`, title, date and release. Resolve ward names through a deterministic lookup and ask the user to disambiguate duplicate names. Use allowlisted read-only table queries for all statistics and rankings. Use keyword and metadata retrieval initially, with optional embeddings only if evaluation shows a benefit.
 - Return structured output with an answer, metric IDs, evidence source IDs and coverage notes. Require each numeric claim to match the data result and require citations for claims from retrieved material. Treat retrieved text as evidence. Keep assistant instructions, credentials and authority outside the indexed corpus. Reject unsupported citations and preserve the numerical output from the structured query.
 - Produce the same ward facts with deterministic templates when the LLM is unavailable or fails grounding. Label template mode in the interface and record incomplete LLM integration in submission status if applicable. Handle timeouts, missing evidence, ambiguous ward names and requests outside the model's date or scope. Manage credentials through the local environment and use read-only queries.
@@ -332,84 +332,80 @@ Track runs in `runs/experiments.csv` or Parquet. Record run/model IDs, inner and
 
 Record machine-readable `data_status` (`fixture` or `real`), `release_status` (`provisional` or `final`), `benchmark_status` (`supported`, `incomplete` or `unavailable`), predictor cutoff where applicable, version, checksums and objective status/limitations. Require real, final artifacts for final app and PDF publication. Reject fixture and provisional artifacts unless explicit development mode is enabled. A final data-limited release publishes available evidence with unsupported metrics omitted and limitations shown.
 
-Agree on a shared storage location and permissions on Day 1. Use Git for code, configuration and documentation. Pin Python, PyTorch, CUDA and QGIS/GDAL versions after smoke tests. Cache Earth Engine exports and processed tiles by input/configuration hash. Verify and publish completed stage outputs atomically. Use immutable releases, checksums, relative QGIS paths and a changelog. Keep restricted records, large rasters, checkpoints and credentials in their appropriate storage. Include placeholder environment variables in `.env.example`.
+Agree on a shared storage location and permissions during setup. Use Git for code, configuration and documentation. Pin Python, PyTorch, CUDA and QGIS/GDAL versions after smoke tests. Cache Earth Engine exports and processed tiles by input/configuration hash. Verify and publish completed stage outputs atomically. Use immutable releases, checksums, relative QGIS paths and a changelog. Keep restricted records, large rasters, checkpoints and credentials in their appropriate storage. Include placeholder environment variables in `.env.example`.
 
 Budget storage from `bounding-box cell count × float32 bands × 4 bytes` before compression, plus masks, derived exports, patches, caches and checkpoints. A 100 km² extent contains roughly 111,111 cells at 30 m or 1,000,000 at 10 m. Use chunked inference, compressed rasters, bounded parallel jobs and saved checkpoints for reliable retries.
 
-## 13. Six-day build and delivery schedule
+## 13. Phase-based build and delivery plan
 
-**Package the submission by the end of Day 6.** Day 7 is optional buffer for defects and rehearsal. The assignments below use the team listed in the proposal and can be swapped at kickoff. Plan roughly one quarter of the team's effort for each person. Each owner delivers a runnable implementation, evidence for the corresponding research results, one peer review and their own demo segment. Check actual effort at the end of Day 2 and rebalance a bounded task such as map styling, source verification or report checks if one workstream is overloaded.
+The submission deadline remains the outer time limit. Work advances when a phase has the inputs it needs and its exit checks pass. Each person owns a runnable deliverable, contributes one peer review and presents their own results. Rebalance bounded tasks at the benchmark-readiness check based on actual effort.
+
+### Current phase
+
+**Status as of 29 November 2026. Phase 1 reached its pilot gate. Phase 2 is active, and provisional Phase 5 products exist.** The provisional v0.2 stack covers the six reviewed flood sites. The benchmark still needs a feature freeze, more reviewed sites, a comparison cohort and verified folds.
+
+An [end-to-end audit](docs/end_to_end_audit.md) reran every documented command and recomputed key results independently: 97 checks, with 63 passed, 15 fixture-only, 8 blocked and 9 planned. The real data path works across handoffs, from sources to the predictor stack, inventory audit, ward tables, app, PDF and template assistant, and every recorded hash link matches. **Modelling is still fixture-only.** No comparison cohort, folds, trained model, explanation or susceptibility map exists, which blocks O2, RQ1, RQ2 and Phases 3–4. The two failures, a missing Git repository, are resolved by publishing the workspace to [GitHub](https://github.com/SachinSNain/tethys-ai).
+
+| Done and verified | Pending |
+| --- | --- |
+| Pilot raster and v0.2 inventory audit reproduce exactly. The six reviewed sites' 32- and 64-cell windows were recomputed independently. | Comparison cohort, candidate domain, real sampling manifest and spatial folds, or a declared data-limited submission (s13). |
+| v0.2 stack: grid, band order, NoData, mask and the 2021 cutoff verified. Nine bands; flow bands and former water omitted with reasons. | Human visual review of v0.2; decide the meaning of `water_distance`; freeze the feature set. |
+| Model tools read the nine-band manifest (`water_distance` at channel 8). Baselines, sampler and neural paths pass fixture checks. | Real training, metrics, SHAP and Grad-CAM, RF map, RTX 4000 Ada timing, reference raster and locked May evaluation. |
+| Landsat change: 39 scenes, change classes and area tables recomputed exactly; 165-point blind review package ready. | Blind labels and accuracy; area-weighted change summaries by ward; RQ3 hotspot overlay. |
+| Ward table rebuilds byte for byte; coverage, population and site joins verified; explorer, PDF (with corrected Panathur dates) and template assistant tested. | Groundwater evidence, exposure, intervention screening, LLM or disclosed fallback, final-release mode. |
+| Requirements pinned (15 packages); QGIS projects open from moved copies. | `event_window_ist` for the storm-grouped Panathur report; release manifest; second-machine rehearsal. |
+
+| Phase | Evidence in the workspace | Remaining work |
+| --- | --- | --- |
+| **1. Source readiness and pilot** | Source register, reproducible 30 m Ecospace point-to-raster check, initial ward join and working Python environment. The May 2025 event is reserved for final evaluation. [Pilot readiness](docs/pilot_readiness.md) | The pilot gate is met. Source and coverage gaps carry into Phase 2. |
+| **2. Analysis-ready inputs and benchmark design** | The provisional v0.2 stack has nine ordered 30 m bands, a validity mask and a manifest. The audit found valid centres and full 32-cell windows at all six reviewed sites. Five have full 64-cell context. Panathur has eight missing halo cells. The flow bands failed validation and were omitted. Former water was also omitted. The background sampler passed fixture checks. [v0.2 handoff](docs/phase2_v02_handoff.md) [Development eligibility audit](docs/pilot_readiness.md#development-eligibility-audit) | Complete human visual review, decide whether to retain mapped lake-footprint distance and freeze the valid-context rule. Expand the reviewed cohort and document a real candidate domain and comparison cohort. The inventory has zero verified dry sites and zero real sampled backgrounds. Verify spatial folds and freeze the sampling manifest where supported. |
+| **3. Model comparison and provisional map** | Logistic regression, Random Forest and XGBoost passed three synthetic spatial folds. The Transformer and U-Net passed fixture profiling on CPU and the RTX A500 Laptop GPU. The shared adapters read the v0.2 feature order and its window grid. [CPU fixture](docs/pilot_readiness.md#baseline-and-split-fixture) [GPU report](docs/phase2_gpu_report.md) | Profile the RTX 4000 Ada with the accepted feature contract. The real model comparison, explanations and provisional susceptibility map depend on Phase 2 inputs. The v0.2 U-Net has one lake-distance prior, so results on this stack would describe a reduced configuration. |
+| **4. Reference map and held-out evaluation** | May 2025 remains reserved. | Freeze the selected model and reference raster before opening the holdout. May scoring is pending. |
+| **5. GIS, wards and reporting integration** | Provisional 30 m Landsat maps compare dry-season open water and built-up cover across 1988–1992 and 2023–2025. The handoff includes 165 blind review points. The Streamlit explorer, cited PDF and local template assistant use the same ward coverage, population and flood evidence for all 369 wards. [Landsat handoff](docs/historical_change_v0.1.md) [Ward coverage and population](docs/pilot_readiness.md#provisional-ward-coverage-and-population) | Complete independent reference review and use area-weighted historical joins for provisional ward summaries. Complete the boundary name crosswalk, ward susceptibility and exposure summaries, groundwater inputs and intervention screening. LLM integration and final app/PDF release remain pending. |
+| **6. Release verification and rehearsal** | The provisional GIS handoff includes a portable QGIS project and reproduction instructions. [Tile handoff](docs/phase2_tile_handoff.md) The audit opened all three QGIS projects from moved copies and reproduced the documented outputs on this workstation. Code, docs and demo-sized outputs are on GitHub. [Audit](docs/end_to_end_audit.md) | Assemble the final release and verify the demo, manifest and outputs on a second team environment where possible. |
 
 ### Ownership and independent starting points
 
-| Proposed owner | Owns the implementation and result | Starts independently with |
+| Owner | Owns | Can run independently now |
 | --- | --- | --- |
-| **Kabir Ahuja** | GIS feature stack and historical change. Owns Earth Engine exports, QGIS methods and layouts, raster alignment and QA, 1990–2025 water/built-up change, and the common tiled map runner. Supplies change and drain layers to Aryan for hotspot overlap. | Pinned boundary and public imagery/DEM. Builds and tests the map runner with a fixture scorer while real models train. |
-| **Aryan Malik** | Flood inventory and benchmark. Owns geocoding and splits, logistic regression, RF, XGBoost, TreeSHAP, paired metrics, locked May evaluation and historical hotspot overlap. Supplies inference wrappers for trained baseline candidates. | Public event evidence and a synthetic grid/feature table. Can geocode, write split and metric code, and prepare overlap and CPU baseline scripts while the real stack exports. |
-| **Sachin Nain** | Neural modelling and explanations. Owns FT-Transformer, hydrology-aware U-Net, their inference wrappers, RTX training, Transformer SHAP and U-Net Grad-CAM. Assists with development geocode review on Day 1. | Synthetic features, masks, splits and raster windows. Verifies CUDA and trains tiny examples before the benchmark is ready. Uses only development geocodes for review. |
-| **Naman Jindal** | Ward analysis and user-facing release. Owns groundwater/exposure joins, ward and candidate scoring, Streamlit, source-backed ward answers and PDF export. Produces the ward and intervention tables, demo and release manifest. | Pinned public ward boundaries, independent groundwater/exposure sources, and fixture susceptibility/change rasters and ward rows. Can test the full map-to-PDF path while models train. |
+| **Kabir Ahuja** | Earth Engine exports, common 30 m grid and feature stack, Landsat change, tiled map runner, QGIS methods and layouts | Export and validate the core features and masks. Start the historical endpoints and test the map runner with a fixture scorer. |
+| **Aryan Malik** | Flood inventory and splits, logistic regression, RF, XGBoost, TreeSHAP, paired metrics, May holdout and hotspot overlap | Resolve priority geocode and coverage gaps, prepare split and sampling code and run baseline fixture tests. Keep May outcomes in the restricted holdout. |
+| **Sachin Nain** | FT-Transformer, hydrology-aware U-Net, inference adapters, RTX training, Transformer SHAP and U-Net Grad-CAM | Verify the team CUDA environment, profile fixture runs and prepare input adapters and full-window leakage checks. |
+| **Naman Jindal** | Ward and exposure joins, intervention rules, Streamlit, source-backed answers, PDF and release manifest | Reconcile the ward crosswalk, verify groundwater and exposure coverage, test the assistant endpoint and exercise the dashboard with a fixture raster. |
 
-Kabir reviews Naman's ward geometry and map display. Naman checks Aryan's source IDs and whether benchmark results are understandable in the app. Aryan reviews Sachin's split compliance and prediction rows. Sachin checks Kabir's raster-to-feature ordering and map runner on a known tile. Each person writes their own results and limitations. Naman assembles the package from those contributions.
+Kabir reviews ward geometry and zonal calculations. Naman checks source IDs and whether benchmark results are understandable in the app. Aryan checks neural split compliance and prediction rows. Sachin verifies raster band ordering and the map runner on a known tile. Each owner verifies their own results, source citations and reproduction steps. Naman assembles the package from those contributions.
 
-Share the release workload while Naman retains the app and ward deliverables. Kabir helps verify ward geometry and zonal statistics. Aryan checks intervention formulas and eligibility. Sachin helps with dashboard or LLM integration after the essential neural work. At the Day 2 workload check, assign groundwater source QA to the teammate with capacity. Each owner checks their own numbers and sources in the PDF and contributes their own reproducibility instructions and limitations.
+### Phase outputs and exit checks
 
-### Shared contracts and handoffs
-
-Agree the interfaces on the morning of Day 1. Put a small fixture for each interface in `tests/fixtures/`, including aligned tiles with NoData, a few separated spatial blocks with both classes, two ward IDs, a fixture score raster and source records. Each owner can create and check the fixtures for their own outputs using the agreed schemas. Scripts should accept paths so owners can swap fixtures for actual inputs without changing code. Keep fixture outputs visibly marked and out of published results.
-
-| Due | Handoff | Contract to keep stable |
+| Phase | Work and handoff | Exit check |
 | --- | --- | --- |
-| **Day 1 morning** | Kabir proposes the grid and boundary keys. Aryan defines observation and fold IDs, Sachin defines model outputs, and Naman defines reporting keys. Agree shared storage, access and fixture interfaces. | `grid.json`, feature schema and order, `site_id` and `fold_id`, `ward_key`, `source_id`, NoData and missing-value rules. |
-| **Day 2** | Kabir delivers feature tiles and valid masks and records the former-water predictor decision. Aryan delivers development geometries and cohort. Aryan and Sachin validate inner and outer patch footprints and freeze folds, paired supports and sampling manifests. | Versioned grid/feature manifest, `labels.parquet`, `splits.parquet`, sampling checksum and fold footprints. Match study extent, feature version and grid IDs. |
-| **Day 3** | Aryan provides a baseline RF bundle and Kabir generates a provisional map for Naman to integrate. | Explicit provisional status, real coverage and a distinct development output path. |
-| **Day 4** | Sachin sends supported neural predictions to Aryan. Aryan records selection and the selected model's owner refits it for Kabir to map. Kabir sends change and drain layers to Aryan. | Follow the timed deadlines below. Freeze and hash the refit, preprocessing, raster, threshold status and map/capture cutoffs. May stays locked until verification passes. |
-| **Day 5** | Aryan scores May once and supplies evidence, metrics and overlap tables. Kabir supplies validated map layers. Naman reconciles ward statistics, app and reports against those products. | Versioned GIS and QA masks, public evidence and metrics, field units, `ward_key`, source links and checksums. Use one release version for QGIS, dashboard and PDF. |
-| **Day 6** | All owners transfer their run instructions, results and limitations and review a peer's deliverable. | Portable QGIS project, local app, PDF, smoke pipeline and release manifest. |
+| **1. Source readiness and pilot** | Record access and licences, get a real tile and traceable geocode, estimate usable sites, reserve May and run the GIS, model and ward fixtures. | Real pilot tile, working environment, source register, site counts and documented blockers. |
+| **2. Analysis-ready inputs and benchmark design** | Kabir exports the aligned stack and valid masks, records feature order and the former-water decision. Aryan reviews and deduplicates development evidence. Aryan and Sachin verify site groups, inner and outer splits, background sampling and full patch footprints. | Versioned grid and feature manifest, labels, splits, sampling checksum and verified fold footprints for supported comparisons. Publish an explicit data-limited decision if the available evidence cannot support a defensible split. |
+| **3. Model comparison and provisional map** | Aryan runs the logistic, RF and XGBoost baselines. Sachin times and runs the paired neural models and prepares explanations. Kabir generates the provisional RF map when supported. Naman can integrate that map in development mode. | Paired predictions, metrics, measured runtimes, documented exclusions and a supported model selection record or an unavailable benchmark status. |
+| **4. Reference map and held-out evaluation** | The selected model owner delivers the refit and preprocessing bundle. Kabir generates the reference raster. Aryan verifies the freeze and scores May once. | Verify model and raster hashes, coverage, cutoffs and threshold status before opening May. Record May capture and supported metrics with repeat and new sites reported separately. |
+| **5. GIS, wards and reporting integration** | Kabir delivers validated change and drain layers. Aryan reconciles hotspot overlaps. Naman combines validated ward inputs, intervention evidence, assistant outputs and cited PDF reports. | One release version across GIS layers, ward tables and app/PDF outputs, with coverage and evidence gaps visible. |
+| **6. Release verification and rehearsal** | All owners transfer run instructions, results and limitations. Naman assembles the local demo and submission. | Portable QGIS project, local app, report, smoke pipeline and release manifest verified on a second team environment where possible. |
 
-Work on separate branches or scoped files. Keep a single owner for each shared artifact and communicate changes to its schema before replacing a version. Until a real handoff arrives, continue on fixtures or independent source work. When real inputs arrive, check the schema and rerun only the stages that depend on them.
+Keep shared contracts in Section 12. Use a small fixture for each interface, including aligned tiles with NoData, separated blocks with both classes, ward IDs, a fixture score raster and source records. Give each shared artifact one owner and communicate schema changes before replacing a version. Continue with fixtures or independent work while upstream items are pending. Rerun dependent stages when accepted inputs arrive.
 
-### Daily plan
+### Model-to-map handoff
 
-| Day | Kabir · GIS and change | Aryan · Inventory and benchmark | Sachin · Neural models | Naman · Wards and dashboard | End-of-day check |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Verify Earth Engine access and export a real 30 m tile. | Open the source register, collect dated reports, count usable sites, lock May and test baseline code. | Verify CUDA, train/save/reload and masked loss with fixtures. Help review development geocodes. | Verify ward, population and groundwater access. Prototype the ward view and test the approved LLM endpoint. | One real tile, one traceable geocode, usable-site counts, documented blockers and runnable fixtures. |
-| 2 | Export the core 30 m stack and start the two Landsat endpoints. | Review and deduplicate development sites, freeze support and folds, and fit RF. | Time real training and inference, check patch footprints and start the compact FT-Transformer. | Build ward aggregation and intervention scores with public data and fixture rasters. Create a PDF template. | Accepted stack and cohort, initial RF results and measured runtimes. Rebalance effort. |
-| 3 | Generate the provisional RF raster, classify the historical endpoints and review transitions. | Run logistic regression, XGBoost and TreeSHAP. Hand off the RF bundle and check exclusions. | Finish FT-Transformer folds and start U-Net on the frozen cohort. Export paired predictions as runs complete. | Integrate the provisional raster and test source lookup, ward scoring and reports. | A working provisional map, benchmark underway and historical endpoints ready for review. |
-| 4 | Generate and verify the frozen reference raster. Hand off change and drain maps. | Combine paired results and record the selection and cutoffs. Prepare the overlap analysis with available evidence. | Finish feasible U-Net folds and explanations. Package the bundles and refit if a neural model is selected. | Integrate the final candidate map and verify ward coverage and calculations. | Paired benchmark and frozen model, map and thresholds. May remains locked. |
-| 5 | Finalize QGIS layouts and historical QA. | Score May once and separate repeat and new sites. Finish the hotspot overlaps and reconcile metrics. | Reproduce explanation outputs and verify bundle reload. Run a P1 ablation only if time permits. | Finalize ranked tables, grounded LLM or disclosed fallback, and PDF from verified data. | May evaluation and a working, reconciled real-data dashboard and report. |
-| 6 | Verify map alignment, NoData and portability. Present change and GIS findings. | Verify evidence provenance, metrics and holdout claims. Present baseline and May findings. | Verify model reproducibility and present the Transformer and U-Net findings. | Verify ward ranks and report values, assemble the package and present the ward demo. | Submission ready with a local demo, results, maps, reproducibility instructions and limitations. |
-| 7, if available | Fix GIS review findings. | Fix benchmark and evidence reporting issues. | Repair training and inference issues. | Fix app and report issues and coordinate the final rehearsal. | Reviewed final handoff. |
-
-### Day 4 critical path
-
-Confirm these proposed local deadlines using Day 2 measurements, before comparison. Naman uses the Day 3 provisional RF raster in development mode while final products are prepared.
-
-| Deadline (IST) | Output | Owner |
-| --- | --- | --- |
-| 12:00 | Close the supported paired benchmark and document unfinished experiments | Aryan and Sachin |
-| 13:00 | Select and record the release candidate | Aryan with the team |
-| 16:00 | Deliver final refit and preprocessing bundle | Selected model owner |
-| 19:00 | Generate the reference raster and verify coverage and map cutoffs | Kabir |
-| End of day | Verify hashes, threshold status, raster and freeze record | Aryan, Kabir and selected model owner |
-
-At the comparison deadline, rank the supported models using Section 7. If the selected refit misses the handoff and there is time to refit and verify the next ranked supported model, record that fallback while May is locked. Otherwise use the data-limited fallback. Aryan opens May for model scoring on Day 5 only after a verified freeze. Record unavailable model evaluation where applicable.
+Close the supported comparison, record the model choice, deliver the refit bundle, generate the reference raster and verify the freeze record in that order. Use measured runtime and the remaining delivery window to set internal handoff targets. If the selected refit cannot finish and another supported model can be refit and verified, record the fallback while May is locked. If no model can be frozen, record the unavailable model evaluation and use the data-limited release.
 
 ### Work limits and fallback decisions
 
-- **Data and scale.** Start at 30 m and follow the Day 1 readiness gate. Publish the actual extent, feature set and coverage. Reserve 10 m for P2. Narrow the pilot or report a descriptive study if independent labels or comparable coverage remain insufficient.
-- **Model comparison.** Run fixed settings first on supported folds. Use measured training time to prioritize paired FT-Transformer and U-Net results on the shared RTX workstation. If a defensible U-Net comparison cannot finish by Day 4, document the pilot and select from all supported candidates. Preserve the spatial safeguards and May holdout.
-- **Historical and ward outputs.** Finish the two Landsat endpoints first. Use traceable evidence for ward and candidate scores, with an investigation or data-coverage view wherever rankings lack support.
-- **Demo and stretch work.** Use the priority table in Section 1 and check LLM availability on Day 1. Ship a local app and cited PDF. Day 6 is for release verification and rehearsal. Day 7 is for fixes and rehearsal.
+- **Data and scale.** Start at 30 m and publish the actual extent, feature set and coverage. Reserve 10 m for P2. Narrow the pilot or deliver descriptive GIS products if the reviewed labels or coverage cannot support comparison.
+- **Model comparison.** Run fixed settings first on supported folds. Use measured training time to prioritize paired FT-Transformer and U-Net results on the shared RTX workstation. Document a U-Net run as exploratory if there is insufficient spatial or compute support. Preserve spatial safeguards and the May holdout.
+- **Historical and ward outputs.** Finish the two Landsat endpoints first. Use traceable evidence for ward and candidate scores. Use a coverage or investigation view where rankings lack support.
+- **Demo and stretch work.** Prioritize the Section 1 core deliverables, use the documented assistant fallback if required, and reserve capacity for release verification and rehearsal.
 
 | Delivery level | Evidence to submit |
 | --- | --- |
 | Full submission | Five model experiments, applicable explanations, supported May evaluation, historical change, ward screening, local dashboard, grounded LLM and PDF |
-| Supported partial submission | Supported benchmarks and available neural results, documented pilot limitations, supported map and May results, historical endpoints, ward evidence and local app/PDF. Use and disclose deterministic assistant fallback if needed. |
-| Data-limited submission | Verified inventory, descriptive GIS products and supported historical analysis, plus any exploratory model work. Report unavailable validation, coverage limitations and missing intervention evidence. |
+| Supported partial submission | Supported benchmarks and available neural results, documented pilot limitations, supported map and May results, historical endpoints, ward evidence and local app/PDF. Disclose any deterministic assistant fallback. |
+| Data-limited submission | Verified inventory, descriptive GIS products and supported historical analysis, plus any exploratory model work. Record unavailable validation, coverage limitations and missing intervention evidence. |
 
 Record the delivery level and status of each proposal objective in the release.
-
-The essential sequence is real predictors plus frozen folds → model comparison and reference raster → May evaluation and release integration. The GIS change pipeline, inventory curation, neural training code, and ward/dashboard implementation can all make progress before those handoffs. Keep deployment local to limit setup work.
 
 ## 14. Verification and fallback rules
 
@@ -439,7 +435,7 @@ The essential sequence is real predictors plus frozen folds → model comparison
 
 ## 15. Configuration to freeze
 
-Record pilot-confirmed values in `configs/project.yml`, `configs/features.yml`, `configs/models.yml` and `configs/scoring.yml`, together with the run, date, owner and rationale for deviations. Freeze data, features, geometry, evaluation supports, splits and initial model settings by the Day 2 benchmark gate. Freeze the selected refit and its final thresholds by Day 4. All settings below are starting values.
+Record pilot-confirmed values in `configs/project.yml`, `configs/features.yml`, `configs/models.yml` and `configs/scoring.yml`, together with the run, date, owner and rationale for deviations. Freeze data, features, geometry, evaluation supports, splits and initial model settings before the paired model comparison. Freeze the selected refit and its final thresholds before opening May. All settings below are starting values.
 
 | Decision | Starting value |
 | --- | --- |
@@ -453,20 +449,20 @@ Record pilot-confirmed values in `configs/project.yml`, `configs/features.yml`, 
 | Model starts | RF 400 trees, FT-Transformer width 32 with two blocks, U-Net 32 or 64 cells at 30 m. See Section 6 for optimizer settings and logistic/XGBoost references. |
 | U-Net scoring | Freeze patch dimensions, stride and lattice origin, valid context, padding, crop or blend, edges and NoData. Start with central crop. |
 | Terrain and optical | Tool/version, routing, DEM conditioning, units, contour width, slope floor, TPI and halos. Sentinel-2 2019–2021 pilot dates, season, QA, clear-observation minimum, reducer and resampling. |
-| Historical and predictor epochs | 1988–1992 and 2023–2025 reporting endpoints with frozen built-up classifier and independent reference set. Former-water predictor requires 2019–2021 evidence ready at Day 2. |
+| Historical and predictor epochs | 1988–1992 and 2023–2025 reporting endpoints with frozen built-up classifier and independent reference set. Former-water predictor requires 2019–2021 evidence ready by the feature freeze. |
 | Map classes and May capture | Fixed valid land and quantile method. P70/P90 class ties in medium. Include ties at P95/P90/P80 for top-area capture. Freeze new-site distance rule, starting at 200 m. |
 | Applicability | P0 extrapolation caveat. P1 training-range diagnostic and documented ranking eligibility if used. |
 | Ward coverage | Provisional 70% boundary and 70% valid in-scope land coverage gates |
 | Recharge ranking | Median eligible candidate score, separate groundwater evidence and dual-stress reporting |
-| Compute and release | CPU baselines, verified RTX 4000 Ada, local Streamlit, Day 4 deadlines after Day 2 timing, release status checks and Day 6 submission |
+| Compute and release | CPU baselines, verified RTX 4000 Ada, local Streamlit, measured model-to-map handoff targets, release status checks and verified submission |
 
 ## 16. Delivery risks
 
-Ratings are planning estimates. Update them after Day 1 access checks and Day 2 runtime measurements. Assign open mitigations to the corresponding workstream owner.
+Ratings are planning estimates. Update them after source access checks and representative runtime measurements. Assign open mitigations to the corresponding workstream owner.
 
 | Risk | Estimated likelihood | Impact | Response |
 | --- | --- | --- | --- |
-| Too few dated flood labels | High | Critical | Count independent sites on Day 1. Narrow the supported benchmark or report descriptive findings. |
+| Too few dated flood labels | High | Critical | Count independent sites during pilot readiness and cohort preparation. Narrow the supported benchmark or report descriptive findings. |
 | Sparse covered comparisons | High | Critical | Use a documented positive-versus-background benchmark and publish coverage. |
 | Unavailable historical drains | High | High | Use verified dated hydrography or water proxies for modelling and current drains for overlay. |
 | Groundwater or candidate evidence gaps | High | High | Use mapped regional evidence at its scale, report unknowns and publish investigation needs where appropriate. |
@@ -474,7 +470,7 @@ Ratings are planning estimates. Update them after Day 1 access checks and Day 2 
 | Earth Engine export delays | Medium | High | Start 30 m tiled exports early and reuse verified cached results. |
 | Historical classification error | Medium | High | Use valid-support masks and independent time-matched reviews. |
 | ROC-AUC below proposal target | Medium | Medium | Report observed metrics and limitations on the frozen benchmark. |
-| Integration delays | Medium | High | Freeze interfaces, develop against fixtures and integrate a real provisional RF map on Day 3. |
-| LLM access or grounding failure | Medium | Medium | Test Day 1 and disclose template fallback if it is used in the final release. |
+| Integration delays | Medium | High | Freeze interfaces, develop against fixtures and integrate a real provisional RF map when a supported RF run is available. |
+| LLM access or grounding failure | Medium | Medium | Test during setup and disclose any template fallback used in the release. |
 | GPU runtime or memory limits | Low–medium | Medium | Measure real speed and memory, use compact patches, AMP and saved checkpoints. |
 | QGIS portability issues | Medium | Medium | Keep relative paths and test the packaged project in a second team environment. |

@@ -1,12 +1,25 @@
-# Raw inputs and generated outputs
+# Raw inputs and local reference material
 /data/raw/
-/Tethys/
-/GIS_Project_Proposal_TETHYS_AI_Bengaluru.pdf
-/runs/*
-!/runs/day1/
-/runs/day1/*
-!/runs/day1/pilot.json
-!/runs/day1/pilot_points.geojson
+/research/source_review/
+/docs/reference/GIS_Project_Proposal_TETHYS_AI_Bengaluru.pdf
+
+# Generated outputs: keep manifests, reports, tables, vectors and the ward demo files;
+# leave out rasters and other large binaries (rebuild them with the documented commands).
+/runs/**/*.tif
+/runs/**/*.tif.aux.xml
+/runs/**/*.npy
+/runs/**/*.npz
+/runs/**/*.zip
+/runs/**/*.qgz
+/runs/**/*.png
+!/runs/historical_change/*/reference_review/chips/*.png
+/runs/**/work/
+/runs/**/logs/
+/runs/**/*_console.txt
+/runs/**/*_staging/
+
+# Keep the Landsat reviewer answer key out of the shared repository (blind review)
+/runs/historical_change/*/reference_review/reference_key_do_not_share_with_reviewers.csv
 
 # Local Python environments, caches, and credentials
 .venv*/

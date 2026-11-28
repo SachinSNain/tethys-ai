@@ -1,0 +1,6 @@
+# Store text files with LF line endings; binaries are detected automatically.
+* text=auto
+*.parquet binary
+*.gpkg binary
+*.pdf binary
+*.png binary
