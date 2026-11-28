@@ -1,0 +1,403 @@
+{
+ "stack_version": "phase2-stack-v0.3.0",
+ "inventory_sha256": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420",
+ "note": "All 30 inventory observations, including those not yet reviewed. Only pending_benchmark_freeze rows are reviewed positives; the rest are leads.",
+ "summary": {
+  "observations": 30,
+  "points_inside": 17,
+  "points_valid": 17,
+  "windows_fully_valid": 8
+ },
+ "observations": [
+  {
+   "evidence_id": "eco-2022-09-05",
+   "site_id": "ecospace-orr",
+   "benchmark_status": "context_only",
+   "positional_uncertainty_m": 150,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 100,
+   "uncertainty_cells_valid": 100,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4094
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "eco-2024-10-22",
+   "site_id": "ecospace-orr",
+   "benchmark_status": "context_only",
+   "positional_uncertainty_m": 150,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 98,
+   "uncertainty_cells_valid": 98,
+   "windows_64": 2,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4094,
+    4094
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "panathur-2022-09-07",
+   "site_id": "panathur-railway-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 8,
+   "uncertainty_cells_valid": 8,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4088
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "geddalahalli-2022-09-05",
+   "site_id": "geddalahalli-railway-underbridge",
+   "benchmark_status": "pending_geocode_review",
+   "positional_uncertainty_m": 50,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 18,
+   "uncertainty_cells_valid": 18,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4084
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "kalyan-underbridge-2022-09-05",
+   "site_id": "kalyan-nagar-underbridge",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 40,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 13,
+   "uncertainty_cells_valid": 13,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "jayanthi-circle-2022-09-05",
+   "site_id": "jayanthi-nagar-circle-horamavu",
+   "benchmark_status": "pending_geocode_review",
+   "positional_uncertainty_m": 50,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 16,
+   "uncertainty_cells_valid": 16,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "vaddarapalya-junction-2022-09-05",
+   "site_id": "vaddarapalya-hennur-bagalur-junction",
+   "benchmark_status": "pending_geocode_review",
+   "positional_uncertainty_m": 50,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 17,
+   "uncertainty_cells_valid": 17,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4084
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "kr-circle-2023-05-21",
+   "site_id": "kr-circle-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 8,
+   "uncertainty_cells_valid": 8,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "lingarajapuram-2023-11-06",
+   "site_id": "lingarajapuram-dr-rajkumar-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 8,
+   "uncertainty_cells_valid": 8,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "kr-circle-2024-10-21",
+   "site_id": "kr-circle-underpass",
+   "benchmark_status": "pending_event_corroboration",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 8,
+   "uncertainty_cells_valid": 8,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "panathur-2024-10-15",
+   "site_id": "panathur-railway-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 9,
+   "uncertainty_cells_valid": 9,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4088
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "panathur-2024-10-21",
+   "site_id": "panathur-railway-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 9,
+   "uncertainty_cells_valid": 9,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4088
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "ramamurthy-underpass-2024-10-15",
+   "site_id": "ramamurthy-nagar-underpass",
+   "benchmark_status": "pending_geocode_review",
+   "positional_uncertainty_m": 45,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 14,
+   "uncertainty_cells_valid": 14,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "cantonment-bridge-2024-10-21",
+   "site_id": "cantonment-railway-bridge",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "windsor-manor-2024-10-15",
+   "site_id": "windsor-manor-underbridge",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "nagavara-junction-2024-10-02",
+   "site_id": "nagavara-junction",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "nagavara-junction-2024-10-20",
+   "site_id": "nagavara-junction",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "khoday-underpass-2024-10-02",
+   "site_id": "khoday-underpass-corridor",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "khoday-underpass-2024-10-20",
+   "site_id": "khoday-underpass-corridor",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "balagere-vibgyor-2024-10-15",
+   "site_id": "balagere-vibgyor-junction",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "sahakar-underpass-2024-10-21",
+   "site_id": "sahakar-nagar-underpass",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "thindlu-underpass-2024-10-21",
+   "site_id": "thindlu-kodigehalli-railway-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 40,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 13,
+   "uncertainty_cells_valid": 13,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "bhoopasandra-underpass-2024-10-21",
+   "site_id": "bhoopasandra-underpass",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "hebbal-2024-10-15",
+   "site_id": "hebbal-flyover-complex",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "lowry-2024-10-15",
+   "site_id": "lowry-railway-underpass",
+   "benchmark_status": "pending_benchmark_freeze",
+   "positional_uncertainty_m": 30,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 8,
+   "uncertainty_cells_valid": 8,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4096
+   ],
+   "windows_fully_valid": true
+  },
+  {
+   "evidence_id": "kasturi-tin-factory-2024-10-15",
+   "site_id": "kasturi-nagar-tin-factory-junction",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "bellandur-up-ramp-2024-10-15",
+   "site_id": "bellandur-orr-up-ramp",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "kogilu-cross-2024-10-22",
+   "site_id": "kogilu-cross-service-road",
+   "benchmark_status": "ambiguous_geocode",
+   "geocode": "withheld or unresolved",
+   "point_inside_stack": false,
+   "point_valid": false,
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "salem-orr-2024-10-02",
+   "site_id": "salem-railway-bridge-orr",
+   "benchmark_status": "pending_event_corroboration",
+   "positional_uncertainty_m": 45,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 14,
+   "uncertainty_cells_valid": 14,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4095
+   ],
+   "windows_fully_valid": false
+  },
+  {
+   "evidence_id": "geddalahalli-2024-10-15",
+   "site_id": "geddalahalli-railway-underbridge",
+   "benchmark_status": "pending_geocode_review",
+   "positional_uncertainty_m": 50,
+   "point_inside_stack": true,
+   "point_valid": true,
+   "uncertainty_cells": 15,
+   "uncertainty_cells_valid": 15,
+   "windows_64": 1,
+   "windows_fully_inside": true,
+   "window_valid_input_cells": [
+    4084
+   ],
+   "windows_fully_valid": false
+  }
+ ]
+}

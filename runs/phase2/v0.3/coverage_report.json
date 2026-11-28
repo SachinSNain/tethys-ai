@@ -1,0 +1,303 @@
+{
+  "stack_version": "phase2-stack-v0.3.0",
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "inventory_sha256": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420",
+  "window_lattice_sha256": "a0dfefeef5f928025f67079cedc0d557e02a8d2caaef00db806ab061ca7f7be6",
+  "selection": "benchmark_status == pending_benchmark_freeze",
+  "valid_means": "Every retained predictor is present; not an accuracy statement",
+  "summary": {
+    "reviewed_observations": 8,
+    "reviewed_sites": 6,
+    "distinct_required_windows": 6,
+    "sites_with_full_footprints": 6,
+    "sites_fully_valid": 5
+  },
+  "reviewed_observations": [
+    {
+      "evidence_id": "panathur-2022-09-07",
+      "site_id": "panathur-railway-underpass",
+      "positional_uncertainty_m": 30,
+      "point_row": 823,
+      "point_column": 955,
+      "point_valid": true,
+      "uncertainty_cells": 8,
+      "uncertainty_cells_valid": 8,
+      "windows": [
+        {
+          "stack_row": 784,
+          "stack_column": 912,
+          "size": 64,
+          "bounds_epsg32643": [
+            792480,
+            1430880,
+            794400,
+            1432800
+          ],
+          "uncertainty_cells_owned": 8,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4088,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {
+            "ndvi": 8,
+            "ndbi": 8,
+            "mndwi": 8
+          },
+          "mapped_water_cells": 83,
+          "full_footprint_inside_stack": true,
+          "fully_valid": false
+        }
+      ]
+    },
+    {
+      "evidence_id": "kalyan-underbridge-2022-09-05",
+      "site_id": "kalyan-nagar-underbridge",
+      "positional_uncertainty_m": 40,
+      "point_row": 500,
+      "point_column": 719,
+      "point_valid": true,
+      "uncertainty_cells": 13,
+      "uncertainty_cells_valid": 13,
+      "windows": [
+        {
+          "stack_row": 464,
+          "stack_column": 688,
+          "size": 64,
+          "bounds_epsg32643": [
+            785760,
+            1440480,
+            787680,
+            1442400
+          ],
+          "uncertainty_cells_owned": 13,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4096,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {},
+          "mapped_water_cells": 33,
+          "full_footprint_inside_stack": true,
+          "fully_valid": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "kr-circle-2023-05-21",
+      "site_id": "kr-circle-underpass",
+      "positional_uncertainty_m": 30,
+      "point_row": 681,
+      "point_column": 519,
+      "point_valid": true,
+      "uncertainty_cells": 8,
+      "uncertainty_cells_valid": 8,
+      "windows": [
+        {
+          "stack_row": 656,
+          "stack_column": 496,
+          "size": 64,
+          "bounds_epsg32643": [
+            780000,
+            1434720,
+            781920,
+            1436640
+          ],
+          "uncertainty_cells_owned": 8,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4096,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {},
+          "mapped_water_cells": 0,
+          "full_footprint_inside_stack": true,
+          "fully_valid": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "lingarajapuram-2023-11-06",
+      "site_id": "lingarajapuram-dr-rajkumar-underpass",
+      "positional_uncertainty_m": 30,
+      "point_row": 560,
+      "point_column": 645,
+      "point_valid": true,
+      "uncertainty_cells": 8,
+      "uncertainty_cells_valid": 8,
+      "windows": [
+        {
+          "stack_row": 528,
+          "stack_column": 624,
+          "size": 64,
+          "bounds_epsg32643": [
+            783840,
+            1438560,
+            785760,
+            1440480
+          ],
+          "uncertainty_cells_owned": 8,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4096,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {},
+          "mapped_water_cells": 23,
+          "full_footprint_inside_stack": true,
+          "fully_valid": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "panathur-2024-10-15",
+      "site_id": "panathur-railway-underpass",
+      "positional_uncertainty_m": 30,
+      "point_row": 823,
+      "point_column": 955,
+      "point_valid": true,
+      "uncertainty_cells": 9,
+      "uncertainty_cells_valid": 9,
+      "windows": [
+        {
+          "stack_row": 784,
+          "stack_column": 912,
+          "size": 64,
+          "bounds_epsg32643": [
+            792480,
+            1430880,
+            794400,
+            1432800
+          ],
+          "uncertainty_cells_owned": 9,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4088,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {
+            "ndvi": 8,
+            "ndbi": 8,
+            "mndwi": 8
+          },
+          "mapped_water_cells": 83,
+          "full_footprint_inside_stack": true,
+          "fully_valid": false
+        }
+      ]
+    },
+    {
+      "evidence_id": "panathur-2024-10-21",
+      "site_id": "panathur-railway-underpass",
+      "positional_uncertainty_m": 30,
+      "point_row": 823,
+      "point_column": 955,
+      "point_valid": true,
+      "uncertainty_cells": 9,
+      "uncertainty_cells_valid": 9,
+      "windows": [
+        {
+          "stack_row": 784,
+          "stack_column": 912,
+          "size": 64,
+          "bounds_epsg32643": [
+            792480,
+            1430880,
+            794400,
+            1432800
+          ],
+          "uncertainty_cells_owned": 9,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4088,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {
+            "ndvi": 8,
+            "ndbi": 8,
+            "mndwi": 8
+          },
+          "mapped_water_cells": 83,
+          "full_footprint_inside_stack": true,
+          "fully_valid": false
+        }
+      ]
+    },
+    {
+      "evidence_id": "thindlu-underpass-2024-10-21",
+      "site_id": "thindlu-kodigehalli-railway-underpass",
+      "positional_uncertainty_m": 40,
+      "point_row": 364,
+      "point_column": 468,
+      "point_valid": true,
+      "uncertainty_cells": 13,
+      "uncertainty_cells_valid": 13,
+      "windows": [
+        {
+          "stack_row": 336,
+          "stack_column": 432,
+          "size": 64,
+          "bounds_epsg32643": [
+            778080,
+            1444320,
+            780000,
+            1446240
+          ],
+          "uncertainty_cells_owned": 13,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4096,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {},
+          "mapped_water_cells": 147,
+          "full_footprint_inside_stack": true,
+          "fully_valid": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "lowry-2024-10-15",
+      "site_id": "lowry-railway-underpass",
+      "positional_uncertainty_m": 30,
+      "point_row": 585,
+      "point_column": 857,
+      "point_valid": true,
+      "uncertainty_cells": 8,
+      "uncertainty_cells_valid": 8,
+      "windows": [
+        {
+          "stack_row": 560,
+          "stack_column": 816,
+          "size": 64,
+          "bounds_epsg32643": [
+            789600,
+            1437600,
+            791520,
+            1439520
+          ],
+          "uncertainty_cells_owned": 8,
+          "input_cells": 4096,
+          "input_cells_inside_stack": 4096,
+          "input_cells_valid": 4096,
+          "core_cells_valid": 1024,
+          "core_cells": 1024,
+          "nodata_by_band": {},
+          "mapped_water_cells": 23,
+          "full_footprint_inside_stack": true,
+          "fully_valid": true
+        }
+      ]
+    }
+  ]
+}

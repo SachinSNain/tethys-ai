@@ -1,0 +1,832 @@
+{
+  "version": "phase2-stack-v0.3.0",
+  "data_status": "real",
+  "release_status": "provisional",
+  "predictor_cutoff": "2021-12-31",
+  "stack_version": "phase2-stack-v0.3.0",
+  "benchmark_status": "incomplete",
+  "dtype": "float32",
+  "nodata": -9999.0,
+  "grid": {
+    "crs": "EPSG:32643",
+    "shape": [
+      1280,
+      1312
+    ],
+    "cell_size_m": 30,
+    "crs_transform": [
+      30,
+      0,
+      765120,
+      0,
+      -30,
+      1456320
+    ],
+    "bounds": [
+      765120,
+      1417920,
+      804480,
+      1456320
+    ],
+    "lattice_origin_m": [
+      0,
+      0
+    ],
+    "pixel_convention": "area; zero-based row from north, column from west"
+  },
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "feature_order_sha256": "1777d6d4fb41a16614101915b75a4a97a4285fa32273c7687c8d66bd4ee68d46",
+  "features": [
+    {
+      "band": 1,
+      "name": "elevation",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m (EGM2008 surface height)",
+      "resampling": "bilinear",
+      "definition": "GLO-30 surface model, includes buildings and canopy",
+      "valid_range": [
+        500,
+        1500
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 708.1234130859375,
+      "observed_median": 888.1342163085938,
+      "observed_max": 982.2031860351562
+    },
+    {
+      "band": 2,
+      "name": "slope",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "degrees",
+      "resampling": "derived on 30 m grid",
+      "definition": "Central differences of elevation",
+      "valid_range": [
+        0,
+        90
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 2.1476263999938965,
+      "observed_max": 32.25626754760742
+    },
+    {
+      "band": 3,
+      "name": "tpi_90m",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m",
+      "resampling": "derived on 30 m grid",
+      "definition": "Elevation minus circular 90 m radius mean (centre included)",
+      "valid_range": [
+        -100,
+        100
+      ],
+      "nodata_pixels": 0,
+      "observed_min": -16.77461051940918,
+      "observed_median": -0.07346528023481369,
+      "observed_max": 15.873847007751465
+    },
+    {
+      "band": 4,
+      "name": "tpi_300m",
+      "source_id": "copdem_glo30_public",
+      "native_resolution_m": 30,
+      "observation_start": "2010-12-01",
+      "observation_end": "2015-01-31",
+      "date_basis": "TanDEM-X mission acquisition window; 2021 public release",
+      "unit": "m",
+      "resampling": "derived on 30 m grid",
+      "definition": "Elevation minus circular 300 m radius mean (centre included)",
+      "valid_range": [
+        -150,
+        150
+      ],
+      "nodata_pixels": 0,
+      "observed_min": -25.862388610839844,
+      "observed_median": -0.10181626677513123,
+      "observed_max": 41.946807861328125
+    },
+    {
+      "band": 5,
+      "name": "ndvi",
+      "source_id": "s2_l2a_planetary_computer",
+      "observation_start": "2019-01-04",
+      "observation_end": "2021-03-29",
+      "date_basis": "First and last selected January-March scene, 2019-2021",
+      "unit": "1",
+      "native_resolution_m": 10,
+      "resampling": "3x3 mean",
+      "definition": "(B8-B4)/(B8+B4) from per-band 10 m median reflectance, averaged to 30 m before the ratio",
+      "valid_range": [
+        -1,
+        1
+      ],
+      "nodata_pixels": 3389,
+      "observed_min": -0.7312775254249573,
+      "observed_median": 0.275951623916626,
+      "observed_max": 0.9210794568061829
+    },
+    {
+      "band": 6,
+      "name": "ndbi",
+      "source_id": "s2_l2a_planetary_computer",
+      "observation_start": "2019-01-04",
+      "observation_end": "2021-03-29",
+      "date_basis": "First and last selected January-March scene, 2019-2021",
+      "unit": "1",
+      "native_resolution_m": 20,
+      "resampling": "B11 nearest to 10 m, then 3x3 mean",
+      "definition": "(B11-B8)/(B11+B8) from per-band 10 m median reflectance, averaged to 30 m before the ratio",
+      "valid_range": [
+        -1,
+        1
+      ],
+      "nodata_pixels": 3389,
+      "observed_min": -0.7622496485710144,
+      "observed_median": 0.07935240119695663,
+      "observed_max": 0.6048102378845215
+    },
+    {
+      "band": 7,
+      "name": "mndwi",
+      "source_id": "s2_l2a_planetary_computer",
+      "observation_start": "2019-01-04",
+      "observation_end": "2021-03-29",
+      "date_basis": "First and last selected January-March scene, 2019-2021",
+      "unit": "1",
+      "native_resolution_m": 20,
+      "resampling": "B11 nearest to 10 m, then 3x3 mean",
+      "definition": "(B3-B11)/(B3+B11) from per-band 10 m median reflectance, averaged to 30 m before the ratio",
+      "valid_range": [
+        -1,
+        1
+      ],
+      "nodata_pixels": 3389,
+      "observed_min": -0.9253731369972229,
+      "observed_median": -0.47668421268463135,
+      "observed_max": 0.8209823369979858
+    },
+    {
+      "band": 8,
+      "name": "built_up",
+      "source_id": "esa_worldcover_2021_v200",
+      "unit": "fraction",
+      "native_resolution_m": 10,
+      "resampling": "3x3 mean of class-50 indicator",
+      "definition": "Built-up fraction (WorldCover 2021 class 50). Substitutes for a Dynamic World proxy",
+      "observation_start": "2021-01-01",
+      "observation_end": "2021-12-31",
+      "date_basis": "Product reference year",
+      "valid_range": [
+        0,
+        1
+      ],
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 0.0,
+      "observed_max": 1.0
+    },
+    {
+      "band": 9,
+      "name": "water_distance",
+      "source_id": "osm_geofabrik_india_210101",
+      "unit": "m",
+      "native_resolution_m": "vector",
+      "valid_range": [
+        0,
+        15000
+      ],
+      "resampling": "water areas burned at cell centres on the 30 m lattice, then Euclidean distance between cell centres",
+      "definition": "Distance to OSM natural=water or landuse=reservoir areas of at least 10000 m2 (0 inside). Areas tagged as wastewater, flowing water, intermittent or seasonal are excluded; no drain lines",
+      "limitations": "A mapped lake footprint, not verified permanent water. It includes vegetated or dry lake beds, and some channel-shaped areas that carry no water-type tag",
+      "observation_start": "2008-10-25",
+      "observation_end": "2021-01-01",
+      "date_basis": "OpenStreetMap database state at the snapshot timestamp. Start is the oldest last-edit date among selected areas. Edit dates are not survey dates",
+      "snapshot_timestamp": "2021-01-01T21:42:03+00:00",
+      "nodata_pixels": 0,
+      "observed_min": 0.0,
+      "observed_median": 931.9334716796875,
+      "observed_max": 4718.0185546875
+    }
+  ],
+  "omitted_features": {
+    "twi": "Shared D8 routing failed these gates: bellandur:d8_channels_near_grass, bellandur:major_channel_precision, bellandur:mapped_drain_recall, stack:major_channel_precision, stack:mapped_drain_recall",
+    "log_flow": "Shared D8 routing failed these gates: bellandur:d8_channels_near_grass, bellandur:major_channel_precision, bellandur:mapped_drain_recall, stack:major_channel_precision, stack:mapped_drain_recall",
+    "hand": "Shared D8 routing failed these gates: bellandur:d8_channels_near_grass, bellandur:major_channel_precision, bellandur:mapped_drain_recall, stack:major_channel_precision, stack:mapped_drain_recall"
+  },
+  "former_water": {
+    "included": false,
+    "decision": "Omitted from this candidate stack",
+    "reason": "No 1988-1992 water layer has been produced or quality checked, and the source review found no independent reference for that epoch. Under implementation.md section 4.2, RQ1 is then reported without a former-water attribution; the RQ3 overlap analysis is unaffected."
+  },
+  "other_omissions": {
+    "drain_distance_or_density": "OSM drain completeness is unverified; used only as a routing reference",
+    "rainfall_climatology": "Not built"
+  },
+  "model_contract_impact": {
+    "profile_feature_count": 12,
+    "stack_feature_count": 9,
+    "hydro_unet_priors_available": [
+      "water_distance"
+    ]
+  },
+  "mask": {
+    "file": "valid_mask_30m.tif",
+    "dtype": "uint8",
+    "valid": 1,
+    "invalid": 0,
+    "valid_pixels": 1675971,
+    "total_pixels": 1679360,
+    "meaning": "Predictor validity only. Not flood observation coverage, model applicability or a study-area mask"
+  },
+  "files": {
+    "predictors_30m.tif": "b14b52b50125c3238b1a81ae867600224b329dfff60836247cc984160d234cb2",
+    "valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
+    "qa_30m.tif": "b58c8536ef6613b9d532198be8d58c9362d10d9286792c69153c99557b67f923",
+    "water_osm_snapshot.geojson": "be92a9e2a65a364ae26148345dba5f8fb8c15f4dabcde6ad1ff93cc29be9dae9",
+    "drains_osm_snapshot.geojson": "3553cb62863c9346ebba5b585b8d9688aff2890de000cc6724266a18af24df3b",
+    "reviewed_points.geojson": "aa2924df81b6ce87ecab11f4cbe8c14c5ed286fbdbe0bb4c7f68ff7196b4b5b8",
+    "required_windows.geojson": "08b4c680697f57a5b0360a3bc88de8d4fbc197f17683f93da61867ded7938b3b"
+  },
+  "reports": {
+    "validation_report.json": "ecf05c621b605485a04fc3e081de9bc393b13cc66426f37f2aae90bc5fb78a41",
+    "coverage_report.json": "5b371887dff99ce8213d57f8e6bcf5e2967380ec43b133a64e143d95eaeb6a52"
+  },
+  "inputs": {
+    "glo30_n12_e077": {
+      "file": "Copernicus_DSM_COG_10_N12_00_E077_00_DEM.tif",
+      "sha256": "a58736cc901e3baca38721d0dd4b1048bf2a67328592e93420c7413d5012ae02"
+    },
+    "glo30_n13_e077": {
+      "file": "Copernicus_DSM_COG_10_N13_00_E077_00_DEM.tif",
+      "sha256": "3bacdbc63c1a0b95f570893578ed4a6b93c9e5ed2d6783f9caf6fc5bdd43c1f1"
+    },
+    "osm_snapshot": {
+      "file": "india-210101.osm.pbf",
+      "sha256": "8b56c2ff74344cb6f9227d017952e62af32af13f2dd6b31f35571ba3dc22369f"
+    },
+    "worldcover_2021_clip": {
+      "file": "worldcover_2021_10m.npy",
+      "sha256": "86ca73914e513e0644c91c695e72e9015cd1c1800905f109cd825857918c55a7"
+    },
+    "s2_scene_list": {
+      "file": "s2_scenes.json",
+      "sha256": "b19d7e4bc0b0002c33342d70ffb7e515dac00dad1da1ab32a1e91c4cd07a703a"
+    },
+    "jrc_occurrence_comparison_only": {
+      "file": "occurrence_70E_20Nv1_4_2021.tif",
+      "sha256": "0510b9110b7596e7bdbd02fa2f6c1a259545e372c2432c86beb758665b5fdd14"
+    }
+  },
+  "code": {
+    "build_stack_v02.py": "73b5cb02d49e317415ade934330dd0afbac2665dd50a39c00f69e94cfeaab38b",
+    "phase2_v02_grid.py": "a867c56439350de01cc180f5b792bead5e1c068ce8183811086e8f004614324d",
+    "fetch_phase2_v02.py": "21ecf655d82c86d4a98d34621f9fe8fb5320bde6447721652fc971e2792901b1",
+    "fetch_s2_planetary.py": "b28e1c575d0adca3fa034447dc4a3b787c45b55a62553aac7ee1c5e776f05784",
+    "osm_snapshot.py": "012ab80298c904fc8cd8cf1b5700e5323bfbee9db4aa2bf759881796ca7d91d8",
+    "grass_watershed.py": "7b4242f81e30680f7f9fe507d2cb0d06caade561cb8420f15eeac7a56e3b063d",
+    "terrain.py": "1aaadec867851f6544aff7ead56263d3764b28729d04653cbfa748c800d71758",
+    "build_predictor_tile.py": "cc74aae4dcc87da0450ebbfe5b33f077b8e3361b3e0a9cde1f646e8470c1e18b",
+    "window_lattice.py": "a0dfefeef5f928025f67079cedc0d557e02a8d2caaef00db806ab061ca7f7be6"
+  },
+  "sentinel2": {
+    "collection": "planetary-computer sentinel-2-l2a",
+    "clear_scl_classes": [
+      4,
+      5,
+      6
+    ],
+    "minimum_clear_observations": 5,
+    "reducer": "per-pixel median at 10 m",
+    "cloud_edge_dilation": "none",
+    "scene_count": 54,
+    "scenes": [
+      {
+        "id": "S2A_MSIL2A_20190104T051211_R019_T43PGQ_20201007T223838",
+        "date": "2019-01-04",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190104_0_L2A",
+        "clear_fraction_on_stack": 0.9794,
+        "cached_clip_sha256": "f9399a7169b37d46d5bfcda1160e1620243bbf0a47cf1a25bdf6c8f6f2858463"
+      },
+      {
+        "id": "S2B_MSIL2A_20190109T051209_R019_T43PGQ_20201008T000902",
+        "date": "2019-01-09",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190109_0_L2A",
+        "clear_fraction_on_stack": 0.9745,
+        "cached_clip_sha256": "fbb770989eca07c7561917e17676216f9077af720d2f4248b737d87735d38574"
+      },
+      {
+        "id": "S2A_MSIL2A_20190114T051151_R019_T43PGQ_20201008T012358",
+        "date": "2019-01-14",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190114_0_L2A",
+        "clear_fraction_on_stack": 0.7777,
+        "cached_clip_sha256": "1fd2377dee56e5eb746685ace7dcea97b756cd0a93d94f5f24023331f4eddb7d"
+      },
+      {
+        "id": "S2B_MSIL2A_20190119T051129_R019_T43PGQ_20201008T025359",
+        "date": "2019-01-19",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190119_0_L2A",
+        "clear_fraction_on_stack": 0.9779,
+        "cached_clip_sha256": "aa01e1287eb382e7c991576ffa7c74af85de507d0887426ef0922929f1e0329d"
+      },
+      {
+        "id": "S2A_MSIL2A_20190124T051111_R019_T43PGQ_20201008T040921",
+        "date": "2019-01-24",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190124_0_L2A",
+        "clear_fraction_on_stack": 0.9012,
+        "cached_clip_sha256": "d73abd7f265958bf15fbbe28b77fc4fa6199e409428fda9f7aa328989c7c5421"
+      },
+      {
+        "id": "S2B_MSIL2A_20190129T051049_R019_T43PGQ_20201008T054210",
+        "date": "2019-01-29",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190129_0_L2A",
+        "clear_fraction_on_stack": 0.1727,
+        "cached_clip_sha256": "d8fe887a4bff0364b01dfe62b26013d42d6c6310eec3d96fe9898f2901eb28fb"
+      },
+      {
+        "id": "S2A_MSIL2A_20190203T051021_R019_T43PGQ_20201007T133419",
+        "date": "2019-02-03",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190203_0_L2A",
+        "clear_fraction_on_stack": 0.958,
+        "cached_clip_sha256": "db224d0915f4cb862e518ad194e0e90c856556f94959838c62eb56c4a3c476b0"
+      },
+      {
+        "id": "S2B_MSIL2A_20190208T050959_R019_T43PGQ_20201007T150627",
+        "date": "2019-02-08",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190208_0_L2A",
+        "clear_fraction_on_stack": 0.9009,
+        "cached_clip_sha256": "73d01faa265acb7e6a065b41db7cd4cc18de1ad3b435e21885a92fdcbe56624e"
+      },
+      {
+        "id": "S2A_MSIL2A_20190213T050921_R019_T43PGQ_20201007T162011",
+        "date": "2019-02-13",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190213_0_L2A",
+        "clear_fraction_on_stack": 0.9851,
+        "cached_clip_sha256": "8ce1304aff42f8a144c2e9bad997027aab247cb45206f90de2ede7dd8aeca255"
+      },
+      {
+        "id": "S2B_MSIL2A_20190218T050849_R019_T43PGQ_20201007T180919",
+        "date": "2019-02-18",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190218_0_L2A",
+        "clear_fraction_on_stack": 0.9854,
+        "cached_clip_sha256": "eb9df830ff140d48995d76d4a460871c53c6a740ac8bbdcff73a574dd6d6a321"
+      },
+      {
+        "id": "S2A_MSIL2A_20190223T050811_R019_T43PGQ_20201007T194342",
+        "date": "2019-02-23",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190223_0_L2A",
+        "clear_fraction_on_stack": 0.9897,
+        "cached_clip_sha256": "69d4cee354d64e6e78d7426b03a25e0c025883c3d460bb6b502b3bbb4bb84f9f"
+      },
+      {
+        "id": "S2B_MSIL2A_20190228T050739_R019_T43PGQ_20201007T213740",
+        "date": "2019-02-28",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190228_0_L2A",
+        "clear_fraction_on_stack": 0.9604,
+        "cached_clip_sha256": "b65dd177047e697a18ecad1c503cb9ad9eba9e8bc5a50946b6224624b7b6083b"
+      },
+      {
+        "id": "S2A_MSIL2A_20190305T050701_R019_T43PGQ_20201030T153323",
+        "date": "2019-03-05",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190305_0_L2A",
+        "clear_fraction_on_stack": 0.6491,
+        "cached_clip_sha256": "9e10825b065bcb6cb532b02cd1388e74be58b59ab843c5f64079fa7abce19401"
+      },
+      {
+        "id": "S2B_MSIL2A_20190310T050649_R019_T43PGQ_20201007T051513",
+        "date": "2019-03-10",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190310_0_L2A",
+        "clear_fraction_on_stack": 0.9877,
+        "cached_clip_sha256": "24cb8e109671c34d112f92a7f252627fcfc7092ab52ddbc76659e9973ded37fc"
+      },
+      {
+        "id": "S2A_MSIL2A_20190315T050651_R019_T43PGQ_20201007T065107",
+        "date": "2019-03-15",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190315_0_L2A",
+        "clear_fraction_on_stack": 0.9905,
+        "cached_clip_sha256": "87b3d1de5c21db9069e04a41c04f752c41896d6fcb6acc4c85b532522af4700e"
+      },
+      {
+        "id": "S2B_MSIL2A_20190320T050649_R019_T43PGQ_20201007T084110",
+        "date": "2019-03-20",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190320_0_L2A",
+        "clear_fraction_on_stack": 0.9876,
+        "cached_clip_sha256": "d0ea270decf57c89291799322b34196c9bc0e5406c4aa43a081896c68ca116dc"
+      },
+      {
+        "id": "S2A_MSIL2A_20190325T050651_R019_T43PGQ_20201007T102322",
+        "date": "2019-03-25",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20190325_1_L2A",
+        "clear_fraction_on_stack": 0.9909,
+        "cached_clip_sha256": "2996205c0dacf3b4216e4220fa738a007b12d56f08e896a06ab795be1f9d27a8"
+      },
+      {
+        "id": "S2B_MSIL2A_20190330T050659_R019_T43PGQ_20201007T122704",
+        "date": "2019-03-30",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20190330_2_L2A",
+        "clear_fraction_on_stack": 0.9901,
+        "cached_clip_sha256": "43c9af317f90cc5957f60a7825c0483b72bea02ad3801ed861a9c71386aac7e5"
+      },
+      {
+        "id": "S2B_MSIL2A_20200104T051209_R019_T43PGQ_20201002T225204",
+        "date": "2020-01-04",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200104_1_L2A",
+        "clear_fraction_on_stack": 0.5493,
+        "cached_clip_sha256": "ab10bb3edfaf6510c4d945dd1e6e5b4888a38cf84203f49370500b48b09d0728"
+      },
+      {
+        "id": "S2A_MSIL2A_20200109T051201_R019_T43PGQ_20201029T161233",
+        "date": "2020-01-09",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200109_1_L2A",
+        "clear_fraction_on_stack": 0.9564,
+        "cached_clip_sha256": "e6e85c41d8843fe45bcb16d304e6d1799cb9e5f30f03efbe8e2235e25f905db5"
+      },
+      {
+        "id": "S2B_MSIL2A_20200114T051149_R019_T43PGQ_20201002T183520",
+        "date": "2020-01-14",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200114_1_L2A",
+        "clear_fraction_on_stack": 0.9264,
+        "cached_clip_sha256": "23307f6503464d42d36617360768482a6708618cd7526358e029c31c4b6b2821"
+      },
+      {
+        "id": "S2A_MSIL2A_20200119T051121_R019_T43PGQ_20201002T203539",
+        "date": "2020-01-19",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200119_1_L2A",
+        "clear_fraction_on_stack": 0.7756,
+        "cached_clip_sha256": "93fe6c1bd2015c432c8a0794f97a93b03156052e158a91055f4fd3af4252d1d4"
+      },
+      {
+        "id": "S2B_MSIL2A_20200124T051109_R019_T43PGQ_20201002T090101",
+        "date": "2020-01-24",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200124_1_L2A",
+        "clear_fraction_on_stack": 0.9789,
+        "cached_clip_sha256": "3cc520f28706ffc4b350c419ec32093d193fda8ac81bedca46a1ed4f18c9ffec"
+      },
+      {
+        "id": "S2A_MSIL2A_20200129T051041_R019_T43PGQ_20201002T141527",
+        "date": "2020-01-29",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200129_3_L2A",
+        "clear_fraction_on_stack": 0.9686,
+        "cached_clip_sha256": "51adacaeb7dd49d4e3b2697c7a8f30c043d788108bc1a306bf42475e0347d779"
+      },
+      {
+        "id": "S2B_MSIL2A_20200203T051019_R019_T43PGQ_20200930T162051",
+        "date": "2020-02-03",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200203_1_L2A",
+        "clear_fraction_on_stack": 0.9242,
+        "cached_clip_sha256": "b8dc87c128de73caa8d7f464388ff5e8d925cdd88880980aa428a890e1647623"
+      },
+      {
+        "id": "S2A_MSIL2A_20200208T050951_R019_T43PGQ_20201001T081452",
+        "date": "2020-02-08",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200208_1_L2A",
+        "clear_fraction_on_stack": 0.7909,
+        "cached_clip_sha256": "cb638a33386db0be8bda810caa16b85557bb2e2db1643d27096522ceae0c3caf"
+      },
+      {
+        "id": "S2B_MSIL2A_20200213T050919_R019_T43PGQ_20201001T215628",
+        "date": "2020-02-13",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200213_1_L2A",
+        "clear_fraction_on_stack": 0.9829,
+        "cached_clip_sha256": "b87314ff610f85d07a96bfc21bd26151223f12abdb08ff2e4aec52fed06d1753"
+      },
+      {
+        "id": "S2A_MSIL2A_20200218T050851_R019_T43PGQ_20200929T182934",
+        "date": "2020-02-18",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200218_1_L2A",
+        "clear_fraction_on_stack": 0.9834,
+        "cached_clip_sha256": "c8ea9293b88e4c8846e23e995bc5805439ed78833466c31b5c220701c35addb9"
+      },
+      {
+        "id": "S2B_MSIL2A_20200223T050819_R019_T43PGQ_20200927T235431",
+        "date": "2020-02-23",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200223_1_L2A",
+        "clear_fraction_on_stack": 0.2949,
+        "cached_clip_sha256": "70f4846924da657b242f53962d6eca6cf321fd84a24b63ad199e9545afaa1d6f"
+      },
+      {
+        "id": "S2A_MSIL2A_20200228T050741_R019_T43PGQ_20200928T215334",
+        "date": "2020-02-28",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200228_1_L2A",
+        "clear_fraction_on_stack": 0.0307,
+        "cached_clip_sha256": "3db8f331fa1dabbe0190d9001a65434ab849fc7329c2f7d2d930aa4be2b3365c"
+      },
+      {
+        "id": "S2B_MSIL2A_20200304T050709_R019_T43PGQ_20200928T132427",
+        "date": "2020-03-04",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200304_1_L2A",
+        "clear_fraction_on_stack": 0.5677,
+        "cached_clip_sha256": "b4b6b51523b74974c7053188bad0daeace1ae51f524bd18d40c1e8554c20fec8"
+      },
+      {
+        "id": "S2A_MSIL2A_20200309T050651_R019_T43PGQ_20201003T014707",
+        "date": "2020-03-09",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200309_1_L2A",
+        "clear_fraction_on_stack": 0.3693,
+        "cached_clip_sha256": "405ba7050aa2fd695b90a8b724f475b21190f22507925d5ae3cf411b05966b66"
+      },
+      {
+        "id": "S2B_MSIL2A_20200314T050649_R019_T43PGQ_20201010T022011",
+        "date": "2020-03-14",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200314_1_L2A",
+        "clear_fraction_on_stack": 0.9889,
+        "cached_clip_sha256": "4c8e726c9e22298f71a0b7c47a6213743d21db3922d2c805cb90015012435254"
+      },
+      {
+        "id": "S2A_MSIL2A_20200319T050651_R019_T43PGQ_20201012T182554",
+        "date": "2020-03-19",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200319_1_L2A",
+        "clear_fraction_on_stack": 0.9908,
+        "cached_clip_sha256": "e7478c5b39d5014f6a3fa513e9840673e22e4ffe9383318743317cc6dbc5b865"
+      },
+      {
+        "id": "S2B_MSIL2A_20200324T050649_R019_T43PGQ_20201018T223647",
+        "date": "2020-03-24",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20200324_1_L2A",
+        "clear_fraction_on_stack": 0.9865,
+        "cached_clip_sha256": "4d4a32bb991313295f95fbaaba244ab7512bfa764515769fbd4462d88b7027ba"
+      },
+      {
+        "id": "S2A_MSIL2A_20200329T050651_R019_T43PGQ_20201020T215644",
+        "date": "2020-03-29",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20200329_1_L2A",
+        "clear_fraction_on_stack": 0.9905,
+        "cached_clip_sha256": "2cbc0e8ceb472e14355b3f3a2934fc1b8d98d039eace2d03df788b688cc73229"
+      },
+      {
+        "id": "S2A_MSIL2A_20210103T051221_R019_T43PGQ_20210103T171248",
+        "date": "2021-01-03",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210103_1_L2A",
+        "clear_fraction_on_stack": 0.5464,
+        "cached_clip_sha256": "d6a134305823d40835885be6f6f1ad4095211cf9124d3c4fd457f98630e57189"
+      },
+      {
+        "id": "S2B_MSIL2A_20210108T051209_R019_T43PGQ_20210108T120714",
+        "date": "2021-01-08",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210108_1_L2A",
+        "clear_fraction_on_stack": 0.0273,
+        "cached_clip_sha256": "08df30590c34df25869d70fdfec3d7d0924b181bab603d13f723293392738db3"
+      },
+      {
+        "id": "S2A_MSIL2A_20210113T051151_R019_T43PGQ_20210114T204608",
+        "date": "2021-01-13",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210113_1_L2A",
+        "clear_fraction_on_stack": 0.2186,
+        "cached_clip_sha256": "340f2724f67b98b28d7259e481cc053dae6c301355b95d59740e9e5e5108eaae"
+      },
+      {
+        "id": "S2B_MSIL2A_20210118T051149_R019_T43PGQ_20210125T103159",
+        "date": "2021-01-18",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210118_1_L2A",
+        "clear_fraction_on_stack": 0.9745,
+        "cached_clip_sha256": "7db249c7bb6c2cc29346c58e491a9c01ebf7e507661c156aa97cba10a468afa3"
+      },
+      {
+        "id": "S2A_MSIL2A_20210123T051121_R019_T43PGQ_20210131T195702",
+        "date": "2021-01-23",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210123_1_L2A",
+        "clear_fraction_on_stack": 0.9497,
+        "cached_clip_sha256": "0ebcab465eab91f241b312e547a0c91248584f992dfdb62da3b173494af67f17"
+      },
+      {
+        "id": "S2B_MSIL2A_20210128T051049_R019_T43PGQ_20210201T111521",
+        "date": "2021-01-28",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210128_1_L2A",
+        "clear_fraction_on_stack": 0.974,
+        "cached_clip_sha256": "b8e9e4b416ce48fbf1414fd912f1d891ac9153f96b5399bc4d2e77a8ace13418"
+      },
+      {
+        "id": "S2A_MSIL2A_20210202T051031_R019_T43PGQ_20210202T213753",
+        "date": "2021-02-02",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210202_1_L2A",
+        "clear_fraction_on_stack": 0.9281,
+        "cached_clip_sha256": "f97140a153be90e658e04ed5a6c7e72047f78d9215ec0dd9843e7b9bc3a5480d"
+      },
+      {
+        "id": "S2B_MSIL2A_20210207T050959_R019_T43PGQ_20210207T144926",
+        "date": "2021-02-07",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210207_1_L2A",
+        "clear_fraction_on_stack": 0.9679,
+        "cached_clip_sha256": "52f6243d37abacb47ffed79839c2709615ed642f8693d99482a4d735fc67572f"
+      },
+      {
+        "id": "S2A_MSIL2A_20210212T050931_R019_T43PGQ_20210213T002458",
+        "date": "2021-02-12",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210212_1_L2A",
+        "clear_fraction_on_stack": 0.9502,
+        "cached_clip_sha256": "031585103a769785a572e0b2b3318abd9650697dcd106ee67d870649fd660c71"
+      },
+      {
+        "id": "S2B_MSIL2A_20210217T050849_R019_T43PGQ_20210219T031337",
+        "date": "2021-02-17",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210217_1_L2A",
+        "clear_fraction_on_stack": 0.59,
+        "cached_clip_sha256": "a32c94221c6504cf0d821f290a1604d8e429b90c0102911c6b490adf5d19cf31"
+      },
+      {
+        "id": "S2A_MSIL2A_20210222T050821_R019_T43PGQ_20210224T034354",
+        "date": "2021-02-22",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210222_2_L2A",
+        "clear_fraction_on_stack": 0.4278,
+        "cached_clip_sha256": "2d626c4f0f10b18b11403f98d52869350cdb81e3d3c014fb761ef70397f7d07c"
+      },
+      {
+        "id": "S2B_MSIL2A_20210227T050749_R019_T43PGQ_20210227T163924",
+        "date": "2021-02-27",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210227_1_L2A",
+        "clear_fraction_on_stack": 0.9028,
+        "cached_clip_sha256": "57684238bb67135c015f81f4b795abe72eae59b654a5f1ad67b9d0865f8b2277"
+      },
+      {
+        "id": "S2A_MSIL2A_20210304T050711_R019_T43PGQ_20210304T200918",
+        "date": "2021-03-04",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210304_1_L2A",
+        "clear_fraction_on_stack": 0.9836,
+        "cached_clip_sha256": "a9ac2881791e7d1533910cdadb7df726bb8c3695f7a00bbcbb39e1f94cbb0077"
+      },
+      {
+        "id": "S2B_MSIL2A_20210309T050649_R019_T43PGQ_20210309T172245",
+        "date": "2021-03-09",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210309_1_L2A",
+        "clear_fraction_on_stack": 0.9879,
+        "cached_clip_sha256": "d7f10ab502dd54534b26bce18a0d916768173592757e5148bdc4a19f949a2b6f"
+      },
+      {
+        "id": "S2A_MSIL2A_20210314T050651_R019_T43PGQ_20210314T180206",
+        "date": "2021-03-14",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210314_2_L2A",
+        "clear_fraction_on_stack": 0.9881,
+        "cached_clip_sha256": "b2d92efdb10d9aef3f2ae451ad975caaf45291d03f1960943b77fda0c0c3246d"
+      },
+      {
+        "id": "S2B_MSIL2A_20210319T050649_R019_T43PGQ_20210319T185553",
+        "date": "2021-03-19",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210319_2_L2A",
+        "clear_fraction_on_stack": 0.9852,
+        "cached_clip_sha256": "e473b4da4c4942f7d4df8418b96271f481eca5f64cdb3e7f49b380aed1432672"
+      },
+      {
+        "id": "S2A_MSIL2A_20210324T050651_R019_T43PGQ_20210324T160126",
+        "date": "2021-03-24",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2A_43PHQ_20210324_2_L2A",
+        "clear_fraction_on_stack": 0.8854,
+        "cached_clip_sha256": "0e2ec1e2903c54120bf0169c024e0abf24e227e3d282e62b24f4d70430722199"
+      },
+      {
+        "id": "S2B_MSIL2A_20210329T050649_R019_T43PGQ_20210329T214148",
+        "date": "2021-03-29",
+        "processing_baseline": "02.12",
+        "dn_offset_removed_at_fetch": 0,
+        "matched_pinned_acquisition": "S2B_43PHQ_20210329_1_L2A",
+        "clear_fraction_on_stack": 0.0,
+        "cached_clip_sha256": "84cdfdaa805c07a3e92f77128c234ca9c612f3cd755c1ea5939f1a7f32e6941f"
+      }
+    ]
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "gdal": "3.12.2",
+    "grass": "GRASS 8.5.0"
+  },
+  "attribution": "OpenStreetMap contributors (ODbL; the vector files and water_distance derive from OSM). Copernicus DEM GLO-30. Modified Copernicus Sentinel data 2019-2021. ESA WorldCover 2021 (CC BY 4.0).",
+  "citywide_extension": {
+    "method": "v0.2 code and validation rules unchanged; grid, output folder and version replaced",
+    "grid_rule": "GBA 2025 ward bounding box + 1.5 km, snapped outward to 64-cell window cores",
+    "wrapper_code": {
+      "scripts/build_stack_v03.py": "fad4f2ede46dd4af20c3defbb36bde43842a3d19bc8697bc5e215cead0c5b748",
+      "scripts/phase2_v03_grid.py": "f9ef997305e8bc4b250c5147078221bf05862dd11c8f39478f13789aa343f7b6"
+    },
+    "extra_reports": {
+      "coverage_all_observations.json": "ccdca746a678fb16a31bca862640f8e19f0405b35b24fe48f7bd611a297ecd4b",
+      "comparison_with_v02.json": "b8a313705d3741ba7786d6299c6fd9f8dbe0f25c43bcf8d0dbe55b529583c487"
+    }
+  }
+}
