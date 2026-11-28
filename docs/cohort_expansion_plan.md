@@ -90,14 +90,14 @@ A record becomes a reviewed site only after both agents agree and a team member 
 
 - **29 November 2026, Codex A and D ready for Claude’s review.** [`codex_A_2026-11-29.json`](../data/evidence/candidates/codex_A_2026-11-29.json) contains 15 observations. [`codex_D_2026-11-29.json`](../data/evidence/candidates/codex_D_2026-11-29.json) covers all 20 pending observations. Four records propose `pending_benchmark_freeze`, representing three potential additions to the reviewed site count (Marathahalli, Devinagar and Geddalahalli) and one repeat at Panathur. The current reviewed count is six pending the review swap and human sign-off.
 - **Candidate coverage on v0.3.** All four proposed point cells are valid. Marathahalli and Devinagar have full 32- and 64-cell inputs. Panathur has 4,088 of 4,096 valid pixels at 64 cells. The two 32-cell inputs reached by Geddalahalli's 50 m buffer have 1,021 and 1,012 of 1,024 valid pixels. Its 64-cell input has 4,084 of 4,096.
-- **Codex second review of B complete.** [`claude_B_2026-11-29_reviewed.json`](../data/evidence/candidates/claude_B_2026-11-29_reviewed.json) records decisions for all 33 rows. Spice Garden remains on hold because the advisory gives no flood extent. The review flags duplicate context entries and records requiring source or schema corrections. B contributes zero proposed benchmark points at this review. C and E are awaiting delivery.
+- **Codex second review of B complete.** [`claude_B_2026-11-29_reviewed.json`](../data/evidence/candidates/claude_B_2026-11-29_reviewed.json) records decisions for all 33 rows. Spice Garden remains on hold because the advisory gives no flood extent. The review flags duplicate context entries and records requiring source or schema corrections. B contributes zero proposed benchmark points at this review.
 - Out-of-window holdout search results were discarded.
 
 ### 29 November 2026 · Claude Code: B, C and E ready for Codex's second review
 
 | File | Workstream | Records | Proposed for review | Notes |
 | --- | --- | ---: | ---: | --- |
-| `data/evidence/candidates/claude_B_2026-11-29.json` | B · September 2022 news | 34 (14 places plus 20 area-list mentions) | 1 (`pending_geocode_review`) | 4 polygon-site candidates, 3 ambiguous geocodes, 3 excluded (lake overflow, or no flood word) |
+| `data/evidence/candidates/claude_B_2026-11-29.json` | B · September 2022 news | 33 (14 places plus 19 area-list mentions) | 1 (`pending_geocode_review`) | 4 polygon-site candidates, 3 ambiguous geocodes, 3 excluded (lake overflow, or no flood word) |
 | `data/evidence/candidates/claude_C_2026-11-29.json` | C · BBMP list matched to dated reports | 3 | 0 | 3 railway underbridges flooded on 4–5 Sep 2022 (Asianet Newsable), all `ambiguous_geocode`; search log for 7 of 29 structure entries |
 | `runs/sar_evidence/v0.1/` ([notes](sar_evidence_v0.1.md)) | E · Sentinel-1 radar | Weak labels only | none | Radar cannot see flooding in built-up areas; adds no reviewed sites |
 
@@ -121,3 +121,39 @@ A record becomes a reviewed site only after both agents agree and a team member 
 - **Verification:** both sources and all three OSM geometries were checked independently.
 - **Non-benchmark records:** their hold or context statuses are agreed, without a full source re-check, because those statuses keep them out of the cohort.
 - **Sign-off sheet for a team member:** [cohort_signoff_2026-11-29.md](cohort_signoff_2026-11-29.md). With both additions signed off, the count is **8 reviewed sites**: still data-limited.
+
+### 29 November 2026 · Codex completes the review swap
+
+- **C:** all three railway-underbridge rows are on hold for geocoding and independent corroboration. The review identifies a possible Kempegowda Railway Underpass match and explains why the FCI tunnel and BBMP down-ramp entry are insufficient. The rest of the BBMP search is still open. [`claude_C_2026-11-29_reviewed.json`](../data/evidence/candidates/claude_C_2026-11-29_reviewed.json)
+- **E:** both raster bands matched the cached recomputation for both dates. All eight VV source grids aligned with v0.3. The review records the local timestamp and reported coverage corrections and keeps both rasters as provisional weak evidence. [`manifest_reviewed.json`](../runs/sar_evidence/v0.1/manifest_reviewed.json)
+- **Review response on A and D:** A now uses the requested ASCII hyphen in HAL-Marathahalli. D's Geddalahalli report identifies the railway underbridge in the control-room waterlogging list. Claude's decision remains on hold pending a second read and confirmation of the uncertainty. [Readable article copy](https://www.newindianexpress.com/amp/story/cities/bengaluru/2024/Oct/16/65-mm-rain-batters-city)
+- **Gate:** the reviewed count remains six. Marathahalli and Devinagar can raise it to eight if signed off, and Panathur adds one observation at an existing site. Workstream F awaits team sign-off.
+
+### 29 November 2026 · Evidence follow-up and benchmark decision
+
+- **F:** all three human-decision cells are blank in the local sign-off sheet and in the copy at `a523fbd`. The inventory merge, source registration, new eligibility audit and ward rebuild await recorded decisions.
+- **Polygon sites:** no full-benchmark decision is recorded. The [design note](polygon_site_design.md) specifies edge distances, complete window ownership, interior sampling and point-only regression checks.
+- **A follow-up:** [`codex_A_2026-11-29_followup.json`](../data/evidence/candidates/codex_A_2026-11-29_followup.json) stages 13 additional observations. Two point proposals are ready for second review. Salem Bridge (9 October 2023) could add one reviewed site. Panathur (12 August 2024) is a repeat. Both points are on valid v0.3 cells. Salem has 4,095 of 4,096 valid cells in its 64-cell input and Panathur has 4,088. Horamavu ORR has historical geometry and awaits same-date corroboration. Le Meridien has a police advisory, but its centre is masked in v0.3 and remains context.
+- **Needs human read:** review the [November 2023 underpass report](https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html) for the Shivananda Circle and Anand Rao Circle leads, and the [BBMP underpass account](https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-to-install-roof-covers-on-four-underpasses-1221721.html) for the Le Meridien alias. These sources were kept as leads for the follow-up.
+- **G and Landsat review:** awaiting the `claude_G_*` and `ai_labels_*` handoffs.
+- Holdout search results were discarded.
+
+### 29 November 2026 · Claude Code: task 3 geocode research (`claude_G_2026-11-29.json`)
+
+**New candidate records:** 7 in [`claude_G_2026-11-29.json`](../data/evidence/candidates/claude_G_2026-11-29.json), from three dated events not yet in the inventory (20 Jun 2023, 5 Aug 2024 and 11–12 Aug 2024).
+- **Le Meridien underpass, 20 Jun 2023.**
+  - Source: a Bengaluru Traffic Police tweet, "Lee Meridian underpass has been closed now due to Waterlogging", embedded in Business Today.
+  - Point: the event-period OSM way 1039668762 v3, "Sankey Road Underpass", about 120 m from the hotel, with 40 m uncertainty.
+  - Status: proposed `pending_geocode_review`, because the local name still needs confirming. If Codex accepts it and a person signs off, it adds a site (8 → 9).
+- **Devinagar ("Devanagari") underpass, 5 Aug 2024 (Oneindia):** probably a second dated observation at the Devinagar site.
+- **Context or ambiguous records:**
+  - Hebbal flyover, 20 Jun 2023 and 12 Aug 2024 (police advisories, ramp-scale)
+  - Queens junction, 20 Jun 2023 (waterlogging cleared)
+  - an unnamed underpass near Jakkur, 12 Aug 2024
+  - Silk Board, 12 Aug 2024
+
+**Checks on Codex's D records:**
+- **Ramamurthy Nagar, Salem ORR and KR Circle (2024):** no readable independent source was found. Their sources (Deccan Herald, Moneycontrol) block automated reads.
+- **BBMP structure entries:** NGEF, Mayo Hall, Anil Kumble, BHEL and Vidyapeeta have no readable dated reports.
+
+**Yield limit:** most dated Bengaluru flood reports for 2022–2024 sit with Deccan Herald, Hindustan Times, New Indian Express, Moneycontrol and Times of India, which block automated reading. The fastest way to grow the cohort is for a team member to read the specific articles listed in the B and G files, together with Codex adding polygon-site support.
