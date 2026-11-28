@@ -1,0 +1,884 @@
+[
+  {
+    "evidence_id": "geddalahalli-2022-09-05",
+    "site_id": "geddalahalli-railway-underbridge",
+    "event_id": "bengaluru-2022-09-05",
+    "event_date_ist": "2022-09-05",
+    "event_window_ist": [
+      "2022-09-05",
+      "2022-09-05"
+    ],
+    "place": "Geddalahalli Railway Underbridge, Hennur Bagalur Road",
+    "sources": [
+      {
+        "source_id": "ht_banaswadi22_police",
+        "url": "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-rains-huge-traffic-congestion-in-bengaluru-list-of-roads-to-avoid-101662355879194.html",
+        "publisher": "Hindustan Times",
+        "published": "2022-09-05",
+        "quote": "Water logging near … Geddalahalli Railway bridge"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police notice says near the railway bridge and does not locate the affected approach. The existing 50 m rail-crossing midpoint is withheld for this date. The 2024 report at the same structure cannot locate the 2022 water.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "jayanthi-circle-2022-09-05",
+    "site_id": "jayanthi-nagar-circle-horamavu",
+    "event_id": "bengaluru-2022-09-05",
+    "event_date_ist": "2022-09-05",
+    "event_window_ist": [
+      "2022-09-05",
+      "2022-09-05"
+    ],
+    "place": "Jayanthi Nagar Circle (Jayanthigram Circle), Horamavu",
+    "sources": [
+      {
+        "source_id": "ht_banaswadi22_police",
+        "url": "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-rains-huge-traffic-congestion-in-bengaluru-list-of-roads-to-avoid-101662355879194.html",
+        "publisher": "Hindustan Times",
+        "published": "2022-09-05",
+        "quote": "Water logging near Jayanthigram circle"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police notice and the municipal place-name match identify the circle. The notice does not identify a flooded arm or provide enough evidence to defend a 50 m radius.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vaddarapalya-junction-2022-09-05",
+    "site_id": "vaddarapalya-hennur-bagalur-junction",
+    "event_id": "bengaluru-2022-09-05",
+    "event_date_ist": "2022-09-05",
+    "event_window_ist": [
+      "2022-09-05",
+      "2022-09-05"
+    ],
+    "place": "Vaddara Palya junction, Hennur Bagalur Road and Horamavu Agara Road",
+    "sources": [
+      {
+        "source_id": "ht_banaswadi22_police",
+        "url": "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-rains-huge-traffic-congestion-in-bengaluru-list-of-roads-to-avoid-101662355879194.html",
+        "publisher": "Hindustan Times",
+        "published": "2022-09-05",
+        "quote": "Water logging near … Vaddara palya junction"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police notice names the junction but not a flooded approach or extent. Keep the mapped junction as search context.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kr-circle-2024-10-21",
+    "site_id": "kr-circle-underpass",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-21"
+    ],
+    "place": "KR Circle Underpass",
+    "sources": [
+      {
+        "source_id": "ie_kr_circle24",
+        "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-schools-holiday-rainfall-waterlogging-9630742/",
+        "publisher": "The Indian Express",
+        "published": "2024-10-21",
+        "quote": "Waterlogging was reported at … the K R Circle underpass"
+      }
+    ],
+    "longitude": 77.5875805,
+    "latitude": 12.9756932,
+    "positional_uncertainty_m": 30,
+    "geometry_role": "Event-period underpass midpoint held pending dated corroboration.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 52032737,
+      "version": 6,
+      "timestamp": "2023-04-29T13:30:17Z"
+    },
+    "observed_condition": "A dated article names the underpass. No independent account specific to 21 October was found. Other dated floods at the same underpass do not corroborate this observation.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "ramamurthy-underpass-2024-10-15",
+    "site_id": "ramamurthy-nagar-underpass",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Ramamurthy Nagar underpass, Outer Ring Road",
+    "sources": [
+      {
+        "source_id": "mc_oct15_city_waterlogging24",
+        "url": "https://www.moneycontrol.com/news/india/heavy-rain-lashes-chennai-and-bengaluru-brings-traffic-chaos-waterlogging-12842184.html",
+        "publisher": "Moneycontrol",
+        "published": "2024-10-15",
+        "quote": "Water logging was reported on … Ramamurthy Nagar"
+      }
+    ],
+    "longitude": 77.662252,
+    "latitude": 13.01325305,
+    "positional_uncertainty_m": 45,
+    "geometry_role": "Mean of four event-period road tunnel portals on ways 380704969 v12 and 380724486 v14. The point identifies the structure.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 380704969,
+      "version": 12,
+      "timestamp": "2024-07-18T09:56:18Z"
+    },
+    "observed_condition": "The preserved inventory attributes an underpass-specific advisory to Deccan Herald, but the accessible article text did not reproduce it. The available October report names the neighbourhood. Seek the archived police advisory or a dated underpass-specific report before promoting.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "cantonment-bridge-2024-10-21",
+    "site_id": "cantonment-railway-bridge",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-21"
+    ],
+    "place": "Cantonment railway bridge",
+    "sources": [
+      {
+        "source_id": "oi_oct21_police24",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html",
+        "publisher": "Oneindia",
+        "published": "2024-10-21",
+        "quote": "Slow-moving traffic due to Water logging at Contonment railway bridge"
+      },
+      {
+        "source_id": "ht_oct21_cbd_police24",
+        "url": "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-cbd-areas-severely-waterlogged-after-heavy-rain-see-traffic-advisory-for-mg-road-trinity-circle-101729483307640.html",
+        "publisher": "Hindustan Times",
+        "published": "2024-10-21",
+        "quote": "waterlogging is causing delays at several critical points, including … the Cantonment railway bridge"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The High Ground Traffic Police advisory confirms a bridge report. The mapped carriageways are close together, but neither account shows whether flooding reached an approach beyond the proposed radius. Both articles refer to police reporting.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "windsor-manor-2024-10-15",
+    "site_id": "windsor-manor-underbridge",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Windsor Manor underpass towards Palace Guttahalli",
+    "sources": [
+      {
+        "source_id": "tnm_windsor_oct15",
+        "url": "https://www.thenewsminute.com/karnataka/bengaluru-holiday-declared-for-city-schools-on-oct-16-amid-heavy-rainfall",
+        "publisher": "The News Minute",
+        "published": "2024-10-15",
+        "quote": "Slow-moving traffic due to waterlogging … Windsor Manor Underpass towards Palace Guttahalli"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The advisory resolves the direction but leaves the flood position open. The mapped spans are about 64 m apart and the affected approach could be outside either point buffer.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "nagavara-junction-2024-10-02",
+    "site_id": "nagavara-junction",
+    "event_id": "bengaluru-2024-10-02",
+    "event_date_ist": "2024-10-02",
+    "event_window_ist": [
+      "2024-10-02",
+      "2024-10-02"
+    ],
+    "place": "Nagavara Junction",
+    "sources": [
+      {
+        "source_id": "dh_oct02_waterlogging24",
+        "url": "https://www.deccanherald.com/india/karnataka/bengaluru/waterlogging-after-late-night-showers-3217372",
+        "publisher": "Deccan Herald",
+        "published": "2024-10-02",
+        "quote": "Nagavara Junction … heavy waterlogging"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 2 October report names the junction, but does not select a carriageway or approach at the interchange. Also seek same-date corroboration.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "nagavara-junction-2024-10-20",
+    "site_id": "nagavara-junction",
+    "event_id": "bengaluru-2024-10-20",
+    "event_date_ist": "2024-10-20",
+    "event_window_ist": [
+      "2024-10-20",
+      "2024-10-20"
+    ],
+    "place": "Nagavara Junction",
+    "sources": [
+      {
+        "source_id": "dh_oct20_waterlogging24",
+        "url": "https://www.deccanherald.com/india/karnataka/bengaluru/homes-flooded-roads-choked-yet-again-after-another-rain-spell-3240856",
+        "publisher": "Deccan Herald",
+        "published": "2024-10-20",
+        "quote": "Rainwater entered at least 100 homes in BEML Layout, RR Nagar"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The accessible 20 October report documents the storm at another locality without naming Nagavara. A separate 19 October report cannot establish the 20 October site-date. Verify the archived source or exact event date before assigning geometry.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "khoday-underpass-2024-10-02",
+    "site_id": "khoday-underpass-corridor",
+    "event_id": "bengaluru-2024-10-02",
+    "event_date_ist": "2024-10-02",
+    "event_window_ist": [
+      "2024-10-02",
+      "2024-10-02"
+    ],
+    "place": "Khoday Underpass towards Anand Rao Circle",
+    "sources": [
+      {
+        "source_id": "dh_oct02_waterlogging24",
+        "url": "https://www.deccanherald.com/india/karnataka/bengaluru/waterlogging-after-late-night-showers-3217372",
+        "publisher": "Deccan Herald",
+        "published": "2024-10-02",
+        "quote": "Khoday's underpass towards Anand Rao Circle … heavy waterlogging"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The report names the direction towards Anand Rao Circle but does not resolve which tunnel or entrance held water in the rail-crossing complex.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "khoday-underpass-2024-10-20",
+    "site_id": "khoday-underpass-corridor",
+    "event_id": "bengaluru-2024-10-20",
+    "event_date_ist": "2024-10-20",
+    "event_window_ist": [
+      "2024-10-20",
+      "2024-10-20"
+    ],
+    "place": "Khoday Underpass near KSR railway station towards Lulu Mall",
+    "sources": [
+      {
+        "source_id": "tnie_khoday_oct20",
+        "url": "https://www.newindianexpress.com/states/karnataka/2024/Oct/21/rain-woes-continue-to-haunt-bengaluru",
+        "publisher": "The New Indian Express",
+        "published": "2024-10-21",
+        "quote": "Khoday underpass near KSR City Railway Station was flooded"
+      },
+      {
+        "source_id": "toi_khoday_oct20",
+        "url": "https://timesofindia.indiatimes.com/city/bengaluru/bengaluru-deluged-heavy-rain-causes-traffic-chaos-and-waterlogging-across-city/articleshow/114404508.cms",
+        "publisher": "Times of India",
+        "published": "2024-10-21",
+        "quote": "Waterlogging occurred on both sides of Khoday Underpass towards Lulu Mall"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Sunday coverage independently confirms the corridor. Both sides towards Lulu Mall does not resolve a single flooded segment among the rail-crossing structures. Compare any Okalipuram candidates as possible aliases.",
+    "mechanism": "pluvial",
+    "confidence": "corroborated",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "balagere-vibgyor-2024-10-15",
+    "site_id": "balagere-vibgyor-junction",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "T-junction between Balagere and Vibgyor School",
+    "sources": [
+      {
+        "source_id": "mc_oct15_balagere_police24",
+        "url": "https://www.moneycontrol.com/news/india/bengaluru-rains-school-buses-stranded-on-flooded-road-students-rescued-in-tractors-near-tech-hub-orr-12842724.html",
+        "publisher": "Moneycontrol",
+        "published": "2024-10-15",
+        "quote": "Balagere-Panathur Road is now closed for traffic due to heavy waterlogging"
+      },
+      {
+        "source_id": "ie_oct15_traffic_police24",
+        "url": "https://indianexpress.com/article/cities/bangalore/heavy-rain-in-bengaluru-hits-city-traffic-waterlogging-in-many-roads-9620950/",
+        "publisher": "The Indian Express",
+        "published": "2024-10-15",
+        "quote": "water logging was reported … Vibgyor School Road"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Police reporting verifies a flooded corridor and the existing review identifies a junction barricade. The school-bus incident near Disha does not distinguish the two candidate junctions about 700 m apart.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "sahakar-underpass-2024-10-21",
+    "site_id": "sahakar-nagar-underpass",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-22"
+    ],
+    "place": "Sahakar Nagar railway underpass",
+    "sources": [
+      {
+        "source_id": "tnm_north_underpasses24",
+        "url": "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "publisher": "The News Minute",
+        "published": "2024-10-22",
+        "quote": "three underpasses in Sahakarnagar, Thindlu, and Bhoopasandra were closed by the traffic police on Monday night due to flooding"
+      },
+      {
+        "source_id": "mt_oct22_north_underpasses24",
+        "url": "https://www.mangaloretoday.com/headlines/Heavy-overnight-rain-floods-Bengaluru-rsquo-s-homes-and-major-roads.html",
+        "publisher": "Mangalore Today",
+        "published": "2024-10-22",
+        "quote": "Sahakarnagar, Thindlu and Bhoopasandra … were inundated"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Police closed the named underpass overnight. The two candidate spans are about 165 m apart. Discard the unsupported Mall of Asia qualifier for geocoding.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "bhoopasandra-underpass-2024-10-21",
+    "site_id": "bhoopasandra-underpass",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-22"
+    ],
+    "place": "Bhoopasandra underpass",
+    "sources": [
+      {
+        "source_id": "tnm_north_underpasses24",
+        "url": "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city",
+        "publisher": "The News Minute",
+        "published": "2024-10-22",
+        "quote": "three underpasses in Sahakarnagar, Thindlu, and Bhoopasandra were closed by the traffic police on Monday night due to flooding"
+      },
+      {
+        "source_id": "mt_oct22_north_underpasses24",
+        "url": "https://www.mangaloretoday.com/headlines/Heavy-overnight-rain-floods-Bengaluru-rsquo-s-homes-and-major-roads.html",
+        "publisher": "Mangalore Today",
+        "published": "2024-10-22",
+        "quote": "Sahakarnagar, Thindlu and Bhoopasandra … were inundated"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Police closed the named underpass overnight. The earlier weak pin coincides with the independently identified Devinagar structure. The two police reports give different names and dates, and no source establishes that the two underpass names are aliases.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "hebbal-2024-10-15",
+    "site_id": "hebbal-flyover-complex",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Hebbal flyover complex",
+    "sources": [
+      {
+        "source_id": "it_oct15_advisories24",
+        "url": "https://www.indiatoday.in/cities/bengaluru/story/holiday-schools-colleges-bengaluru-heavy-rain-work-from-home-officials-2617213-2024-10-15",
+        "publisher": "India Today",
+        "published": "2024-10-15",
+        "quote": "Hebbal flyover towards KR Puram was also closed for traffic … water logging was cleared"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Reports describe separately named ramps and lower-road approaches across the Hebbal complex. Retain the flyover as context until a dated report or photo resolves the wet segment.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kasturi-tin-factory-2024-10-15",
+    "site_id": "kasturi-nagar-tin-factory-junction",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Kasturi Nagar junction towards Tin Factory",
+    "sources": [
+      {
+        "source_id": "tnm_oct15_flood_advisories",
+        "url": "https://www.thenewsminute.com/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "publisher": "The News Minute",
+        "published": "2024-10-15",
+        "quote": "Water logging at the following areas/roads … Kasturi Nagar Jn towards Tin factory"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The traffic advisory gives a direction but no wet position. Several connecting arms or ramps fit the description.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "bellandur-up-ramp-2024-10-15",
+    "site_id": "bellandur-orr-up-ramp",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Outer Ring Road near Bellandur up-ramp",
+    "sources": [
+      {
+        "source_id": "tnm_oct15_flood_advisories",
+        "url": "https://www.thenewsminute.com/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "publisher": "The News Minute",
+        "published": "2024-10-15",
+        "quote": "Water logging at the following areas/roads … On ORR near Bellandur up ramp"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police advisory names an up ramp. Existing candidates identify different structures and the advisory does not locate the flooded approach or support a 50 m radius.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kogilu-cross-2024-10-22",
+    "site_id": "kogilu-cross-service-road",
+    "event_id": "bengaluru-2024-10-22",
+    "event_date_ist": "2024-10-22",
+    "event_window_ist": [
+      "2024-10-22",
+      "2024-10-22"
+    ],
+    "place": "Kogilu Cross airport-road service road towards IAF, Yelahanka",
+    "sources": [
+      {
+        "source_id": "oi_kogilu24_police",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rain-live-updates-heavy-rain-and-flood-situation-in-silicon-valley-of-india-381607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2024-10-22",
+        "quote": "Due to Water Logging at Kogilu Cross-Service Road towards IAF,The road is closed"
+      },
+      {
+        "source_id": "ie_oct22_kogilu_overflow24",
+        "url": "https://indianexpress.com/article/cities/bangalore/cloud-burst-north-bengaluru-flood-9632736/",
+        "publisher": "The Indian Express",
+        "published": "2024-10-22",
+        "quote": "service road from Kogilu junction towards IAF was closed to enable rescue operations"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police notice confirms waterlogging on the service road. Nearby lake overflow and the rescue closure leave the mechanism at the exact road segment unresolved. Exclude from the pluvial comparison unless location and cause are separately resolved.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "salem-orr-2024-10-02",
+    "site_id": "salem-railway-bridge-orr",
+    "event_id": "bengaluru-2024-10-02",
+    "event_date_ist": "2024-10-02",
+    "event_window_ist": [
+      "2024-10-02",
+      "2024-10-02"
+    ],
+    "place": "Salem railway bridge over Outer Ring Road, Doddanekkundi",
+    "sources": [
+      {
+        "source_id": "dh_oct02_waterlogging24",
+        "url": "https://www.deccanherald.com/india/karnataka/bengaluru/waterlogging-after-late-night-showers-3217372",
+        "publisher": "Deccan Herald",
+        "published": "2024-10-02",
+        "quote": "Salem railway bridge on the Outer Ring Road … heavy waterlogging"
+      }
+    ],
+    "longitude": 77.6986687125,
+    "latitude": 12.9730002981,
+    "positional_uncertainty_m": 45,
+    "geometry_role": "Mean of event-period crossings of the ORR carriageways below rail way 23515902.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 23515902,
+      "version": 7,
+      "timestamp": "2021-05-15T12:15:35Z"
+    },
+    "observed_condition": "The report confirms the named crossing, but no independent same-date source was verified. Retain the provisional point for review only.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "geddalahalli-2024-10-15",
+    "site_id": "geddalahalli-railway-underbridge",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Geddalahalli Railway Underbridge, Hennur Bagalur Road",
+    "sources": [
+      {
+        "source_id": "tnie_oct15_bbmp24",
+        "url": "https://www.newindianexpress.com/cities/bengaluru/2024/Oct/16/65-mm-rain-batters-city",
+        "publisher": "The New Indian Express",
+        "published": "2024-10-16",
+        "quote": "Geddalahalli Railway Under Bridge … reported water logging"
+      }
+    ],
+    "longitude": 77.6435616863,
+    "latitude": 13.0447530853,
+    "positional_uncertainty_m": 50,
+    "geometry_role": "Mean of four 2024 crossing points from road ways 537741942 v25 and 452221863 v25 with rail ways 30288224 v4 and 520581576 v2.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 537741942,
+      "version": 25,
+      "timestamp": "2024-02-12T08:46:45Z"
+    },
+    "observed_condition": "The BBMP control-room report names the underbridge itself among the waterlogged locations on Tuesday. Propose a provisional 50 m radius around the crossings. Review whether the source supports confining the flooded road to this radius. Count the structure once across dates.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]
