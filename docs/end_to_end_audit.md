@@ -1,5 +1,20 @@
 # TETHYS-AI end-to-end audit
 
+## Next-phase checks on 29 November 2026
+
+After the [next-phase work](next_phases_plan.md), the audit gained a step for the new outputs and was rerun in full. Results: **102 checks, with 67 passed**, 16 fixture-only, 8 blocked, 9 planned and **2 failed**. Both failures are still the missing Git repository in the project folder (the work itself is on GitHub).
+
+| New check | Result |
+| --- | --- |
+| Ward groundwater evidence | Passed. All 369 wards are `regional_evidence` from the GWRA 2024 city unit, and wells per ward reproduce by an independent point-in-polygon recount |
+| Inventory review aids | Passed. The BBMP list has 174 consecutive entries, and the inventory checksum is unchanged |
+| Ward change areas | Passed. 369 wards; class areas sum to valid area; ward former water does not exceed the raster total |
+| Citywide v0.3 stack | Passed. The manifest-validating loader accepts it, all 8 reviewed points are valid, and agreement with v0.2 is reported |
+| Exploratory benchmark dry run | Fixture-only (exploratory). The sampling manifest is real; positives are dated 2022–2024 only |
+| Landsat outputs kept out of predictors | Passed, after narrowing the check: no predictor-building or model-input script, and neither stack manifest, reads historical outputs. The ward-change reporting script legitimately does |
+
+The earlier logs are kept as `check_log_run1.json`. The current log is `check_log.json`.
+
 ## Follow-up rerun on 28 November 2026
 
 Codex fixed four groups of findings. The full audit was then rerun (20:28–20:38 IST). The rerun tests behaviour, not the earlier fixed verdicts:

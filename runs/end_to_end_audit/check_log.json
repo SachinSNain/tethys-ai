@@ -1,17 +1,17 @@
 {
  "audit": "TETHYS-AI end-to-end audit",
- "started": "2026-11-28T14:58:58+00:00",
- "finished": "2026-11-28T15:08:20+00:00",
+ "started": "2026-11-28T21:20:50+00:00",
+ "finished": "2026-11-28T21:23:14+00:00",
  "machine": {
   "python": "3.12.13",
   "cpu_threads": 16
  },
  "status_counts": {
-  "passed": 63,
+  "passed": 67,
   "blocked": 8,
   "failed": 2,
   "planned": 9,
-  "fixture-only": 15
+  "fixture-only": 16
  },
  "checks": [
   {
@@ -35,7 +35,7 @@
    "check": "requirements.txt pins installed in .venv",
    "command_or_file": "requirements.txt vs importlib.metadata",
    "expected": "every line pinned and installed at that version",
-   "observed": "{\"pins\": 15, \"unpinned\": [], \"missing\": [], \"mismatched\": [], \"history\": \"scikit-learn, shapely, xgboost and reportlab were absent from .venv earlier on 28 Nov and were installed with uv at their pins\"}",
+   "observed": "{\"pins\": 16, \"unpinned\": [], \"missing\": [], \"mismatched\": [], \"history\": \"scikit-learn, shapely, xgboost and reportlab were absent from .venv earlier on 28 Nov and were installed with uv at their pins\"}",
    "evidence": "requirements.txt",
    "status": "passed",
    "basis": "executed"
@@ -479,7 +479,7 @@
    "check": "Event IDs agree with event dates",
    "command_or_file": "event_id suffix vs event_date_ist",
    "expected": "same date, a recorded event window, or a storm-group ID whose downstream products display the observation date",
-   "observed": "{\"mismatches\": [[\"panathur-2022-09-07\", \"bengaluru-2022-09-05\", \"2022-09-07\"]], \"note\": \"Storm-group IDs are kept by the inventory owner; ward products carry observation_dates_ist (checked in C088). The inventory has no event_window_ist for this grouping.\"}",
+   "observed": "{\"mismatches\": [[\"panathur-2022-09-07\", \"bengaluru-2022-09-05\", \"2022-09-07\"]], \"note\": \"Storm-group IDs are kept by the inventory owner; ward products carry observation_dates_ist (see 'Displayed event dates match observation dates'). The inventory has no event_window_ist for this grouping.\"}",
    "evidence": "data/interim/flood_inventory.json",
    "status": "planned",
    "basis": "executed"
@@ -919,9 +919,9 @@
    "workstream": "5 Landsat historical change",
    "objective": "",
    "check": "Landsat outputs kept out of the predictor stack",
-   "command_or_file": "v0.2 manifest inputs; scripts referencing historical_change; raster tags",
-   "expected": "no predictor input or code path uses historical outputs; rasters tagged",
-   "observed": "{\"other_scripts_referencing\": [], \"tag\": \"historical reporting only; not a susceptibility predictor\"}",
+   "command_or_file": "v0.2 and v0.3 manifests; predictor and model-input scripts; raster tags",
+   "expected": "no predictor manifest or predictor/model-input script uses historical outputs; rasters tagged",
+   "observed": "{\"predictor_scripts_referencing\": [], \"reporting_scripts_referencing\": [\"build_historical_change.py\", \"fetch_historical_change.py\", \"hc_common.py\", \"qgis_historical_change.py\", \"reproduce_historical_change.py\", \"ward_change_summary.py\"], \"manifests_checked\": [\"v0.2\", \"v0.3\"], \"tag\": \"historical reporting only; not a susceptibility predictor\"}",
    "evidence": "runs/historical_change/v0.1/water_change.tif",
    "status": "passed",
    "basis": "executed"
@@ -1301,6 +1301,71 @@
    "observed": "{\"release_dir\": false}",
    "evidence": "-",
    "status": "planned",
+   "basis": "executed"
+  },
+  {
+   "id": "C098",
+   "phase": "5",
+   "workstream": "8 Next-phase products",
+   "objective": "O4/RQ4",
+   "check": "Ward groundwater evidence: status, unit and independent well-in-ward recount",
+   "command_or_file": "runs/groundwater/v0.1 (manifest, ward_groundwater.csv, wells_annex_4_6.csv)",
+   "expected": "369 wards regional_evidence from the GWRA 2024 city unit; well counts reproduce by point-in-polygon",
+   "observed": "{\"mismatched_outputs\": [], \"wards\": 369, \"wells\": 149, \"recount_mismatches\": [], \"wards_with_wells\": 98}",
+   "evidence": "runs/groundwater/v0.1",
+   "status": "passed",
+   "basis": "executed"
+  },
+  {
+   "id": "C099",
+   "phase": "2",
+   "workstream": "8 Next-phase products",
+   "objective": "",
+   "check": "Inventory review aids: complete BBMP list; inventory unchanged",
+   "command_or_file": "runs/inventory_leads/v0.1",
+   "expected": "174 consecutive serials; manifest inventory hash equals current inventory",
+   "observed": "{\"mismatched_outputs\": [], \"rows\": 174, \"worklist\": 20}",
+   "evidence": "runs/inventory_leads/v0.1",
+   "status": "passed",
+   "basis": "executed"
+  },
+  {
+   "id": "C100",
+   "phase": "5",
+   "workstream": "8 Next-phase products",
+   "objective": "O3/RQ3",
+   "check": "Ward change areas: complete, class sums and totals bounded by the raster",
+   "command_or_file": "runs/ward_change/v0.1",
+   "expected": "369 wards; class areas sum to valid area; ward former water <= raster total",
+   "observed": "{\"mismatched_outputs\": [], \"wards\": 369, \"ward_former_water_km2\": 3.667, \"raster_former_water_km2\": 8.393, \"drains\": \"628 OSM drain/stream lines from runs/phase2/v0.3/drains_osm_snapshot.geojson (snapshot 2021-01-01; completeness unverified; sensitivity layer per implementation.md s2)\"}",
+   "evidence": "runs/ward_change/v0.1",
+   "status": "passed",
+   "basis": "executed"
+  },
+  {
+   "id": "C101",
+   "phase": "2",
+   "workstream": "8 Next-phase products",
+   "objective": "O1",
+   "check": "v0.3 citywide stack loads; reviewed points valid; overlap with v0.2 reported",
+   "command_or_file": "load_tile(runs/phase2/v0.3); coverage_all_observations.json; comparison_with_v02.json",
+   "expected": "accepted by the loader; 8 reviewed points valid",
+   "observed": "{\"load\": {\"features\": 9, \"valid_cells\": 1675971, \"shape\": [1280, 1312]}, \"summary\": {\"observations\": 30, \"points_inside\": 17, \"points_valid\": 17, \"windows_fully_valid\": 8}, \"v02_agreement\": {\"elevation\": 0.01466, \"slope\": 0.008149, \"tpi_90m\": 0.004164, \"tpi_300m\": 0.000732, \"ndvi\": 1.0, \"ndbi\": 1.0, \"mndwi\": 1.0, \"built_up\": 0.992886, \"water_distance\": 1.0}}",
+   "evidence": "runs/phase2/v0.3",
+   "status": "passed",
+   "basis": "executed"
+  },
+  {
+   "id": "C102",
+   "phase": "3",
+   "workstream": "8 Next-phase products",
+   "objective": "O2",
+   "check": "Exploratory real-data benchmark dry run",
+   "command_or_file": "runs/benchmark_dry_run/v0.1",
+   "expected": "real sampling manifest; labelled exploratory; development dates only",
+   "observed": "{\"stack\": \"phase2-stack-v0.3.0\", \"sampler\": {\"rows\": 24048, \"manifest_sha256\": \"ba09cc14f77ba60673f9e499ace566a0bc05d7b001f5e656c16cb4a5fa5e9398\", \"partitions_with_embargo_pairs\": 0, \"partitions_with_64_cell_window_overlaps\": 1, \"shortfalls\": 0, \"refit_shortfalls\": []}, \"metadata\": {\"data_status\": \"real\", \"release_status\": \"provisional\", \"benchmark_status\": \"incomplete\"}, \"positive_observation_dates\": [\"2022-09-05\", \"2024-10-21\"]}",
+   "evidence": "runs\\benchmark_dry_run\\v0.1",
+   "status": "fixture-only",
    "basis": "executed"
   }
  ]

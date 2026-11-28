@@ -800,14 +800,22 @@ def landsat():
     record("5", A, "Agreement with independent products reported as agreement", "runs/historical_change/v0.1/cross_checks.csv",
            "rows present; not labelled accuracy", {"rows": len(rows), "first": rows[0]["check"]}, "runs/historical_change/v0.1/cross_checks.csv",
            "passed", basis="existing_artifact")
-    v2 = json.dumps(json.loads((ROOT / "runs/phase2/v0.2/feature_manifest.json").read_text(encoding="utf-8")))
-    users = [p.name for p in (ROOT / "scripts").glob("*.py") if "historical_change" in p.read_text(encoding="utf-8")
-             and not p.name.startswith(("hc_", "fetch_historical", "build_historical", "qgis_historical", "reproduce_historical", "test_hc"))]
+    manifests = {v: json.dumps(json.loads((ROOT / f"runs/phase2/{v}/feature_manifest.json").read_text(encoding="utf-8")))
+                 for v in ("v0.2", "v0.3") if (ROOT / f"runs/phase2/{v}/feature_manifest.json").exists()}
+    # Predictor-building and model-input code must never read historical outputs; reporting scripts may.
+    predictor_code = ("build_stack", "build_predictor", "fetch_phase2", "phase2_", "terrain", "osm_snapshot", "inference_",
+                      "check_model_inputs", "check_stack", "profile_neural", "benchmark_dry_run", "sample_backgrounds",
+                      "fetch_s2", "grass_watershed")
+    users = [p.name for p in (ROOT / "scripts").glob("*.py") if p.name.startswith(predictor_code)
+             and "historical_change" in p.read_text(encoding="utf-8")]
+    reporting = sorted(p.name for p in (ROOT / "scripts").glob("*.py") if "historical_change" in p.read_text(encoding="utf-8")
+                       and not p.name.startswith(predictor_code))
     tags = rasterio.open(H / "water_change.tif").tags().get("use", "")
-    ok = "historical_change" not in v2 and not users and "not a susceptibility predictor" in tags
-    record("5", A, "Landsat outputs kept out of the predictor stack", "v0.2 manifest inputs; scripts referencing historical_change; raster tags",
-           "no predictor input or code path uses historical outputs; rasters tagged", {"other_scripts_referencing": users, "tag": tags},
-           "runs/historical_change/v0.1/water_change.tif", "passed" if ok else "failed")
+    ok = not any("historical_change" in m for m in manifests.values()) and not users and "not a susceptibility predictor" in tags
+    record("5", A, "Landsat outputs kept out of the predictor stack", "v0.2 and v0.3 manifests; predictor and model-input scripts; raster tags",
+           "no predictor manifest or predictor/model-input script uses historical outputs; rasters tagged",
+           {"predictor_scripts_referencing": users, "reporting_scripts_referencing": reporting, "manifests_checked": list(manifests),
+            "tag": tags}, "runs/historical_change/v0.1/water_change.tif", "passed" if ok else "failed")
     ward_code = (ROOT / "scripts/build_ward_inputs.py").read_text(encoding="utf-8")
     record("5", A, "Ward overlays of change use area-weighted intersection", "scripts/build_ward_inputs.py",
            "change layers joined to wards by area weighting", "Not implemented: build_ward_inputs.py does not read any historical "
@@ -1218,6 +1226,106 @@ def qgis_projects():
                rel(target), "passed" if ok else "failed", objective="O1/O3")
 
 
+@guarded("8 Next-phase products", "5")
+def new_phases():
+    """Checks for the 29 November next-phase outputs (docs/next_phases_plan.md)."""
+    A = "8 Next-phase products"
+    import numpy as np
+    import shapely
+    from shapely.geometry import Point, shape
+
+    def outputs_match(folder, key="outputs"):
+        manifest = json.loads((ROOT / folder / "manifest.json").read_text(encoding="utf-8"))
+        bad = [n for n, d in manifest.get(key, {}).items() if sha(ROOT / folder / n) != d]
+        return manifest, bad
+
+    # Groundwater evidence.
+    folder = "runs/groundwater/v0.1"
+    if (ROOT / folder / "manifest.json").exists():
+        manifest, bad = outputs_match(folder)
+        with open(ROOT / folder / "ward_groundwater.csv", encoding="utf-8") as handle:
+            wards = list(csv.DictReader(handle))
+        with open(ROOT / folder / "wells_annex_4_6.csv", encoding="utf-8") as handle:
+            wells = list(csv.DictReader(handle))
+        features = json.loads((ROOT / "runs/ward_analysis/v0.1/ward_inputs.geojson").read_text(encoding="utf-8"))["features"]
+        geoms = {f["properties"]["ward_key"]: shape(f["geometry"]) for f in features}
+        recount = Counter()
+        for w in wells:
+            hits = [k for k, g in geoms.items() if g.contains(Point(float(w["longitude"]), float(w["latitude"])))]
+            if len(hits) == 1:
+                recount[hits[0]] += 1
+        mismatch = [r["ward_key"] for r in wards if int(r["wells_2023_2024_in_ward"]) != recount.get(r["ward_key"], 0)]
+        ok = (not bad and len(wards) == 369 and {r["groundwater_status"] for r in wards} == {"regional_evidence"}
+              and manifest["assessment_unit"]["stage_of_extraction_pct"] == 242.08 and not mismatch)
+        record("5", A, "Ward groundwater evidence: status, unit and independent well-in-ward recount",
+               "runs/groundwater/v0.1 (manifest, ward_groundwater.csv, wells_annex_4_6.csv)",
+               "369 wards regional_evidence from the GWRA 2024 city unit; well counts reproduce by point-in-polygon",
+               {"mismatched_outputs": bad, "wards": len(wards), "wells": len(wells), "recount_mismatches": mismatch[:5],
+                "wards_with_wells": sum(1 for v in recount.values() if v)}, folder, "passed" if ok else "failed", objective="O4/RQ4")
+    # Inventory leads.
+    folder = "runs/inventory_leads/v0.1"
+    if (ROOT / folder / "manifest.json").exists():
+        manifest, bad = outputs_match(folder)
+        with open(ROOT / folder / "bbmp_flood_prone_locations.csv", encoding="utf-8") as handle:
+            bbmp = list(csv.DictReader(handle))
+        serials = sorted(int(r["serial"]) for r in bbmp)
+        ok = (not bad and serials == list(range(1, len(serials) + 1)) and len(serials) == 174
+              and manifest["inputs"]["inventory"] == sha(ROOT / "data/interim/flood_inventory.json"))
+        record("2", A, "Inventory review aids: complete BBMP list; inventory unchanged",
+               "runs/inventory_leads/v0.1", "174 consecutive serials; manifest inventory hash equals current inventory",
+               {"mismatched_outputs": bad, "rows": len(serials), "worklist": manifest["worklist"]["observations"]},
+               folder, "passed" if ok else "failed")
+    # Ward change and RQ3 overlay.
+    folder = "runs/ward_change/v0.1"
+    if (ROOT / folder / "manifest.json").exists():
+        manifest, bad = outputs_match(folder)
+        with open(ROOT / folder / "ward_change.csv", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        import rasterio
+        with rasterio.open(ROOT / "runs/historical_change/v0.1/water_change.tif") as source:
+            former_cells = int(np.isin(source.read(1), (3, 4)).sum())
+        ward_former = sum(float(r.get("mapped_former_open_water_km2") or 0) for r in rows)
+        ok = not bad and len(rows) == 369 and manifest["checks"]["water_classes_sum_to_valid_area"] \
+            and ward_former <= former_cells * 0.0009 + 1e-6
+        record("5", A, "Ward change areas: complete, class sums and totals bounded by the raster",
+               "runs/ward_change/v0.1", "369 wards; class areas sum to valid area; ward former water <= raster total",
+               {"mismatched_outputs": bad, "wards": len(rows), "ward_former_water_km2": round(ward_former, 3),
+                "raster_former_water_km2": round(former_cells * 0.0009, 3), "drains": manifest.get("drains")},
+               folder, "passed" if ok else "failed", objective="O3/RQ3")
+    # v0.3 stack.
+    if (ROOT / "runs/phase2/v0.3/feature_manifest.json").exists():
+        from scripts.inference_adapters import load_tile
+        try:
+            tile = load_tile(ROOT / "runs/phase2/v0.3")
+            loaded = {"features": len(tile.feature_names), "valid_cells": int(tile.valid.sum()), "shape": list(tile.valid.shape)}
+        except Exception as error:
+            loaded = f"rejected: {error}"
+        coverage = json.loads((ROOT / "runs/phase2/v0.3/coverage_all_observations.json").read_text(encoding="utf-8"))
+        reviewed = [o for o in coverage["observations"] if o["benchmark_status"] == "pending_benchmark_freeze"]
+        comparison = json.loads((ROOT / "runs/phase2/v0.3/comparison_with_v02.json").read_text(encoding="utf-8"))
+        ok = isinstance(loaded, dict) and all(o["point_valid"] for o in reviewed) and len(reviewed) == 8
+        record("2", A, "v0.3 citywide stack loads; reviewed points valid; overlap with v0.2 reported",
+               "load_tile(runs/phase2/v0.3); coverage_all_observations.json; comparison_with_v02.json",
+               "accepted by the loader; 8 reviewed points valid", {"load": loaded, "summary": coverage["summary"],
+               "v02_agreement": {k: (v.get("identical_share") if isinstance(v, dict) else v) for k, v in comparison.items()
+                                 if k != "offset_rows_cols"}}, "runs/phase2/v0.3", "passed" if ok else "failed", objective="O1")
+    # Exploratory dry run.
+    folder = ROOT / "runs/benchmark_dry_run/v0.1"
+    if (folder / "dry_run_report.json").exists():
+        import pyarrow.parquet as pq
+        report = json.loads((folder / "dry_run_report.json").read_text(encoding="utf-8"))
+        meta = {k.decode(): v.decode() for k, v in (pq.read_table(folder / "sampling_manifest.parquet").schema.metadata or {}).items()}
+        dates = [o["event_date_ist"] for s in json.loads((folder / "sampler_input.json").read_text(encoding="utf-8"))["sites"]
+                 for o in s.get("observations", [])]
+        ok = (report["release_status"] == "exploratory" and meta.get("data_status") == "real"
+              and all("2022-01-01" <= d <= "2024-12-31" for d in dates) and report["stack"]["version"])
+        record("3", A, "Exploratory real-data benchmark dry run", "runs/benchmark_dry_run/v0.1",
+               "real sampling manifest; labelled exploratory; development dates only",
+               {"stack": report["stack"]["version"], "sampler": report["sampler"], "metadata": meta,
+                "positive_observation_dates": [min(dates), max(dates)] if dates else None}, str(folder.relative_to(ROOT)),
+               "fixture-only" if ok else "failed", objective="O2")
+
+
 def write_outputs():
     fields = ["id", "phase", "workstream", "objective", "check", "command_or_file", "expected", "observed", "evidence", "status", "basis"]
     summary = Counter(c["status"] for c in CHECKS)
@@ -1241,7 +1349,7 @@ def main():
         if leftovers:
             print(f"note: {len(leftovers)} locked file(s) left in {rel(d)}; they will be overwritten", flush=True)
     only = set(sys.argv[1:])
-    steps = [environment, provenance, gis, qgis_projects, inventory_and_audit, sampling, models, landsat, wards, dashboard, end_to_end]
+    steps = [environment, provenance, gis, qgis_projects, inventory_and_audit, sampling, models, landsat, wards, dashboard, end_to_end, new_phases]
     for step in steps:
         if not only or step.__name__ in only:
             started = time.time()
