@@ -1,0 +1,1788 @@
+{
+ "workstream": "B",
+ "event": "September 2022 (night of 4-5 Sep)",
+ "proposer": "claude-code",
+ "created": "2026-11-28T21:38:11+00:00",
+ "inventory_unchanged": true,
+ "summary": {
+  "proposed_for_review": 1,
+  "polygon_site_candidates": 4,
+  "by_status": {
+   "ambiguous_geocode": 3,
+   "context_only": 26,
+   "excluded": 3,
+   "pending_geocode_review": 1
+  }
+ },
+ "unreadable_sources": {
+  "deccanherald.com (8 articles: S03, S04, S07, S08, S11, S12, S13 and the live blog)": "HTTP 403 to automated reads",
+  "udayavani.com (S05)": "article removed (page not found)"
+ },
+ "geocoder": "runs/evidence_geocoding/v0.1/osm2021_gazetteer.parquet",
+ "records": [
+  {
+   "evidence_id": "spice-garden-hal-airport-road-2022-09-05",
+   "site_id": "spice-garden-hal-airport-road",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Spice Garden, HAL Airport Road towards Kundalahalli",
+   "draft_evidence_ids": [
+    "LA-018"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "a heavy water logging in spice garden towards kundanahalli traffic movement is very slow."
+    }
+   ],
+   "longitude": 77.7088966,
+   "latitude": 12.9563176,
+   "positional_uncertainty_m": 50,
+   "geometry_role": "OSM node 'Spice Garden'",
+   "location_source": {
+    "type": "osm_node",
+    "id": 2477336839,
+    "version": 2,
+    "timestamp": "2019-10-02",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "pending_geocode_review",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "HAL Airport Traffic Police tweet quoted by TNM; point is the event-area Spice Garden bus stop on HAL Airport Road. The reported stretch 'towards Kundanahalli' may exceed 50 m; reviewer to confirm extent.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "rainbow-drive-layout-2022-09-05",
+   "site_id": "rainbow-drive-layout",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Rainbow Drive Layout, Sarjapur Road",
+   "draft_evidence_ids": [
+    "LA-002"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    },
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "Fire fighters evacuate residents from flooded Rainbow Drive Layout after heavy monsoon rains at Sarjapur"
+    }
+   ],
+   "longitude": 77.6867591,
+   "latitude": 12.9059169,
+   "positional_uncertainty_m": 430,
+   "geometry_role": "centroid of the OSM outline 'Rainbow Drive Layout' (15.5 ha)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 101573097,
+    "version": 6,
+    "timestamp": "2018-07-22",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6853865,
+       12.9053802
+      ],
+      [
+       77.6854138,
+       12.904146499999998
+      ],
+      [
+       77.6857341,
+       12.9029015
+      ],
+      [
+       77.6861091,
+       12.9029891
+      ],
+      [
+       77.6875349,
+       12.902859600000001
+      ],
+      [
+       77.68761710000001,
+       12.903213899999999
+      ],
+      [
+       77.6875828,
+       12.905093899999999
+      ],
+      [
+       77.6883841,
+       12.905220799999999
+      ],
+      [
+       77.6881716,
+       12.906095999999998
+      ],
+      [
+       77.6878161,
+       12.9062597
+      ],
+      [
+       77.6875075,
+       12.906469099999995
+      ],
+      [
+       77.6875661,
+       12.906861300000001
+      ],
+      [
+       77.6875271,
+       12.9072534
+      ],
+      [
+       77.6876052,
+       12.9073296
+      ],
+      [
+       77.6884138,
+       12.9074095
+      ],
+      [
+       77.6883922,
+       12.9074831
+      ],
+      [
+       77.6882147,
+       12.908086200000001
+      ],
+      [
+       77.6881924,
+       12.908161799999998
+      ],
+      [
+       77.6875274,
+       12.9081972
+      ],
+      [
+       77.6873248,
+       12.9087644
+      ],
+      [
+       77.6873975,
+       12.9089315
+      ],
+      [
+       77.6869767,
+       12.909149299999997
+      ],
+      [
+       77.68716380000001,
+       12.9096331
+      ],
+      [
+       77.6871396,
+       12.909665799999999
+      ],
+      [
+       77.6867263,
+       12.9098044
+      ],
+      [
+       77.6864568,
+       12.909187599999996
+      ],
+      [
+       77.686574,
+       12.9091419
+      ],
+      [
+       77.6862732,
+       12.9085327
+      ],
+      [
+       77.6860857,
+       12.908201499999999
+      ],
+      [
+       77.6861951,
+       12.907900699999997
+      ],
+      [
+       77.6856756,
+       12.907896899999999
+      ],
+      [
+       77.6856365,
+       12.9066747
+      ],
+      [
+       77.6858826,
+       12.905429699999996
+      ],
+      [
+       77.6853865,
+       12.9053802
+      ]
+     ]
+    ]
+   },
+   "polygon_support_candidate": true,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Gated layout mapped as one OSM polygon (15.5 ha). Polygon-site candidate if the benchmark adds polygon support.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "sunny-brooks-layout-2022-09-05",
+   "site_id": "sunny-brooks-layout",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Sunny Brooks Layout, Sarjapur Road",
+   "draft_evidence_ids": [
+    "LA-003"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "This is from the posh Sunny Brooks Layout at Sarjapur road."
+    }
+   ],
+   "longitude": 77.6887457,
+   "latitude": 12.9132563,
+   "positional_uncertainty_m": 501,
+   "geometry_role": "centroid of the OSM outline 'Sunny Brooks' (20.7 ha)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 469401559,
+    "version": 3,
+    "timestamp": "2019-03-17",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6849591,
+       12.910678699999997
+      ],
+      [
+       77.6853777,
+       12.9104847
+      ],
+      [
+       77.6856082,
+       12.911009399999996
+      ],
+      [
+       77.6858276,
+       12.910927800000001
+      ],
+      [
+       77.6859418,
+       12.911218199999999
+      ],
+      [
+       77.68727,
+       12.910830799999996
+      ],
+      [
+       77.6873496,
+       12.911359299999999
+      ],
+      [
+       77.68741660000002,
+       12.911552799999999
+      ],
+      [
+       77.6878619,
+       12.911309000000003
+      ],
+      [
+       77.688004,
+       12.911231199999998
+      ],
+      [
+       77.6882528,
+       12.911130999999997
+      ],
+      [
+       77.688715,
+       12.911683600000002
+      ],
+      [
+       77.6893124,
+       12.9114445
+      ],
+      [
+       77.6901224,
+       12.911528199999996
+      ],
+      [
+       77.6901921,
+       12.9120824
+      ],
+      [
+       77.6903048,
+       12.912082399999996
+      ],
+      [
+       77.6903316,
+       12.912720299999997
+      ],
+      [
+       77.6899239,
+       12.9127622
+      ],
+      [
+       77.690176,
+       12.914231500000001
+      ],
+      [
+       77.6906481,
+       12.914194799999999
+      ],
+      [
+       77.6915011,
+       12.913844499999998
+      ],
+      [
+       77.692461,
+       12.914062599999996
+      ],
+      [
+       77.6923379,
+       12.9155046
+      ],
+      [
+       77.6892304,
+       12.915361199999998
+      ],
+      [
+       77.6882289,
+       12.9154865
+      ],
+      [
+       77.6876517,
+       12.913361600000002
+      ],
+      [
+       77.6866753,
+       12.9138458
+      ],
+      [
+       77.6849591,
+       12.910678699999997
+      ]
+     ]
+    ]
+   },
+   "polygon_support_candidate": true,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Embedded tweet (5 Sep 2022) shown in a flooding article; the quoted text has no flood word. Polygon (20.7 ha).",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "divyasree-77-place-2022-09-05",
+   "site_id": "divyasree-77-place",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "DivyaSree 77 Place, Yemalur Main Road (Marathahalli)",
+   "draft_evidence_ids": [
+    "LA-009"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167602",
+     "publisher": "The News Minute",
+     "published": "2022-09-06",
+     "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-rains-upscale-apartments-flooded-ceos-evacuated-tractors-167602",
+     "quote": "Around 100 cars are floating in the parking space."
+    },
+    {
+     "source_id": "tnm_sep22_167602",
+     "publisher": "The News Minute",
+     "published": "2022-09-06",
+     "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-rains-upscale-apartments-flooded-ceos-evacuated-tractors-167602",
+     "quote": "The water started entering the basement at 2 am in the night"
+    }
+   ],
+   "longitude": 77.6934921,
+   "latitude": 12.9488463,
+   "positional_uncertainty_m": 175,
+   "geometry_role": "centroid of the OSM outline 'DivyaSree 77 Place' (3.1 ha)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 636489361,
+    "version": 3,
+    "timestamp": "2020-04-10",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.692504,
+       12.948537799999999
+      ],
+      [
+       77.6926705,
+       12.948480599999998
+      ],
+      [
+       77.6930782,
+       12.948331599999998
+      ],
+      [
+       77.6938158,
+       12.948014
+      ],
+      [
+       77.6947318,
+       12.948026999999998
+      ],
+      [
+       77.6949155,
+       12.9480989
+      ],
+      [
+       77.6949277,
+       12.948319300000001
+      ],
+      [
+       77.69424130000002,
+       12.948342100000001
+      ],
+      [
+       77.694288,
+       12.948979300000003
+      ],
+      [
+       77.6941152,
+       12.9490157
+      ],
+      [
+       77.6941041,
+       12.9494964
+      ],
+      [
+       77.6938884,
+       12.949520099999999
+      ],
+      [
+       77.693877,
+       12.949589099999999
+      ],
+      [
+       77.6930924,
+       12.949570900000001
+      ],
+      [
+       77.6930878,
+       12.949616399999996
+      ],
+      [
+       77.6929893,
+       12.9498726
+      ],
+      [
+       77.6926314,
+       12.949785599999998
+      ],
+      [
+       77.6925414,
+       12.949266000000001
+      ],
+      [
+       77.692504,
+       12.948537799999999
+      ]
+     ]
+    ]
+   },
+   "polygon_support_candidate": true,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "uncertain",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Basement inundation of a 3.1 ha complex; surface flooding mechanism not stated. Polygon-site candidate.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "greenwood-regency-sarjapur-2022-09-05",
+   "site_id": "greenwood-regency-sarjapur",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Greenwood Regency, Sarjapur Road",
+   "draft_evidence_ids": [
+    "LA-011"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Residents of Greenwood Regency in Sarjapura road move their vehicles out of the basement."
+    }
+   ],
+   "longitude": 77.6822394,
+   "latitude": 12.9145776,
+   "positional_uncertainty_m": 210,
+   "geometry_role": "centroid of the OSM outline 'Greenwood Regency' (4.7 ha)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 129732438,
+    "version": 11,
+    "timestamp": "2018-10-30",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.6805835,
+       12.914204999999999
+      ],
+      [
+       77.6811286,
+       12.9141489
+      ],
+      [
+       77.6812977,
+       12.9142154
+      ],
+      [
+       77.68139,
+       12.9144909
+      ],
+      [
+       77.681258,
+       12.914665799999996
+      ],
+      [
+       77.68101100000001,
+       12.914590199999997
+      ],
+      [
+       77.6809785,
+       12.9151336
+      ],
+      [
+       77.6821515,
+       12.9152908
+      ],
+      [
+       77.6821665,
+       12.9148163
+      ],
+      [
+       77.681685,
+       12.9148265
+      ],
+      [
+       77.6817666,
+       12.914441400000001
+      ],
+      [
+       77.6816104,
+       12.913803899999998
+      ],
+      [
+       77.682572,
+       12.913530099999997
+      ],
+      [
+       77.6826544,
+       12.913974199999997
+      ],
+      [
+       77.6836558,
+       12.913367900000003
+      ],
+      [
+       77.6841288,
+       12.914243899999999
+      ],
+      [
+       77.6836501,
+       12.914509300000002
+      ],
+      [
+       77.68285030000001,
+       12.914578
+      ],
+      [
+       77.6826335,
+       12.914523799999998
+      ],
+      [
+       77.6824691,
+       12.915870499999997
+      ],
+      [
+       77.6806061,
+       12.915588900000003
+      ],
+      [
+       77.68068110000002,
+       12.9151193
+      ],
+      [
+       77.6806866,
+       12.914761
+      ],
+      [
+       77.6806895,
+       12.9145968
+      ],
+      [
+       77.6806749,
+       12.914493300000002
+      ],
+      [
+       77.6805835,
+       12.914204999999999
+      ]
+     ]
+    ]
+   },
+   "polygon_support_candidate": true,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "uncertain",
+   "confidence": "likely",
+   "proposed_status": "excluded",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Quote does not state flooding; held out unless another source confirms water.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "balagere-panathur-road-disha-2022-09-05",
+   "site_id": "balagere-panathur-road-disha",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Road opposite Disha apartment, Balagere-Panathur",
+   "draft_evidence_ids": [
+    "LA-013"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "The road opposite Disha apartment in Balagere Panathur was also inundated with vehicles trying to traverse through waterlogged roads that had thigh-deep rainwater."
+    }
+   ],
+   "longitude": 77.7128506,
+   "latitude": 12.937227,
+   "positional_uncertainty_m": 94,
+   "geometry_role": "centroid of the OSM outline 'Disha Central Park' (1.7 ha)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 702716215,
+    "version": 1,
+    "timestamp": "2019-07-09",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.7121851,
+       12.936710399999999
+      ],
+      [
+       77.7133316,
+       12.93656
+      ],
+      [
+       77.713549,
+       12.9377287
+      ],
+      [
+       77.7123324,
+       12.937885900000001
+      ],
+      [
+       77.7121851,
+       12.936710399999999
+      ]
+     ]
+    ]
+   },
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Disha Central Park (OSM residential polygon) locates the place; the inundated road segment along its frontage is not resolved to 50 m. Site may coincide with the existing Balagere-Vibgyor lead; reviewer to check.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "marathahalli-flyover-orr-2022-09-05",
+   "site_id": "marathahalli-flyover-orr",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Roads to Marathahalli flyover, Outer Ring Road",
+   "draft_evidence_ids": [
+    "LA-006"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "the roads to the Marathahalli flyover were under water, completely cutting the flyover to vehicles."
+    }
+   ],
+   "longitude": 77.7011194,
+   "latitude": 12.9569237,
+   "positional_uncertainty_m": 300,
+   "geometry_role": "reference feature 'Marathahalli Bridge' (corridor-scale place)",
+   "location_source": {
+    "type": "osm_node",
+    "id": 442065763,
+    "version": 7,
+    "timestamp": "2020-09-23",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Both flyover approaches on ORR; corridor-scale uncertainty.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "eco-2022-09-05",
+   "site_id": "ecospace-orr",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "ORR Bellandur near Eco Space",
+   "draft_evidence_ids": [
+    "LA-005"
+   ],
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "ORR Bellandur near Eco Space saw severe flooding due to rainwater that overflowed from stormwater drains and manholes."
+    },
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "At ground zero eco space 9:15 AM."
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": null,
+   "location_source": null,
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Additional sources for the existing inventory observation eco-2022-09-05 (same site and event); not a new site.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   },
+   "additional_sources_for_existing_observation": true
+  },
+  {
+   "evidence_id": "hallenayakanahalli-lake-streets-2022-09-05",
+   "site_id": "hallenayakanahalli-lake-streets",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Streets by Hallenayakanahalli lake and drain to Hadosiddapura lake",
+   "draft_evidence_ids": [
+    "LA-036"
+   ],
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The Hallenayakanahalli lake overflowed and the stormwater drain, connecting this lake and the Hadosidapura lake, flowed onto the streets"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": null,
+   "location_source": null,
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "lake_overflow",
+   "confidence": "corroborated",
+   "proposed_status": "excluded",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Lake overflow: recorded for audit, excluded from the pluvial benchmark (plan rules).",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "varthur-lake-flooding-2022-09-05",
+   "site_id": "varthur-lake-flooding",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Varthur, lake surroundings",
+   "draft_evidence_ids": [
+    "LA-015"
+   ],
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The lake in Varthur caused major flooding. Boats and canoes were deployed to transport people stuck in the floods."
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": null,
+   "location_source": null,
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "lake_overflow",
+   "confidence": "corroborated",
+   "proposed_status": "excluded",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Lake overflow; excluded from the pluvial benchmark.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "epsilon-residential-villas-2022-09-05",
+   "site_id": "epsilon-residential-villas",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Epsilon Residential Villas, Yemalur",
+   "draft_evidence_ids": [
+    "LA-001"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167602",
+     "publisher": "The News Minute",
+     "published": "2022-09-06",
+     "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-rains-upscale-apartments-flooded-ceos-evacuated-tractors-167602",
+     "quote": "Upscale apartment buildings and gated communities like Divyasree 77 Place, Epsilon Residential Villas, and Rohan Jharoka were among the worst hit by the torrential rains."
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": null,
+   "location_source": null,
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Not mapped in the 2021 OSM snapshot; needs an event-period outline before it can be a polygon site.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "rohan-jharoka-yemalur-2022-09-05",
+   "site_id": "rohan-jharoka-yemalur",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Rohan Jharoka, Yemalur/Kempapura",
+   "draft_evidence_ids": [
+    "LA-027"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167602",
+     "publisher": "The News Minute",
+     "published": "2022-09-06",
+     "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-rains-upscale-apartments-flooded-ceos-evacuated-tractors-167602",
+     "quote": "Upscale apartment buildings and gated communities like Divyasree 77 Place, Epsilon Residential Villas, and Rohan Jharoka were among the worst hit by the torrential rains."
+    }
+   ],
+   "longitude": 77.675759,
+   "latitude": 12.9468226,
+   "positional_uncertainty_m": null,
+   "geometry_role": "reference feature 'Rohan Jharoka Road' (area-scale place)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 193664736,
+    "version": 9,
+    "timestamp": "2020-03-25",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Complex mapped only by buildings and its service road (Rohan Jharoka Road); no outline.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "ramagondanahalli-apartments-2022-09-05",
+   "site_id": "ramagondanahalli-apartments",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Apartments in Ramagondanahalli",
+   "draft_evidence_ids": [
+    "LA-026"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167602",
+     "publisher": "The News Minute",
+     "published": "2022-09-06",
+     "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-rains-upscale-apartments-flooded-ceos-evacuated-tractors-167602",
+     "quote": "inflatable boats being used to evacuate residents from their apartments in Ramagondanahalli."
+    }
+   ],
+   "longitude": 77.7405826,
+   "latitude": 12.9558969,
+   "positional_uncertainty_m": null,
+   "geometry_role": "reference feature 'Ramagondanahalli' (area-scale place)",
+   "location_source": {
+    "type": "osm_node",
+    "id": 1170262388,
+    "version": 4,
+    "timestamp": "2015-01-22",
+    "snapshot": "osm_geofabrik_india_210101 (pre-event; confirm event-period version)"
+   },
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Village-scale place; apartments not named.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "indiranagar-sep22-2022-09-05",
+   "site_id": "indiranagar-sep22",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Indiranagar",
+   "draft_evidence_ids": [
+    "LA-029"
+   ],
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Indiranagar, too, saw major inundation, with water levels of the rainwater submerging cars upto the wheels."
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": null,
+   "location_source": null,
+   "polygon_lonlat": null,
+   "polygon_support_candidate": false,
+   "observed_condition": "flooding or waterlogging on the night of 4-5 Sep 2022",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "notes": "Neighbourhood-scale; no street named.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Spice Garden in Old Airport Road",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Borewell Road",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "DNA Apartments and surrounding areas",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Forum Value mall and surrounding areas",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Thubrahalli Extension",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Munnekolala (PR layout, Shanthinikethan Colony)",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Balagere Main Road and the surrounding areas",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167536",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-after-rains-traffic-advisory-issued-people-asked-stay-home-167536",
+     "quote": "On Monday morning, after rainfall through the night, around 30 apartment complexes are still inundated with water"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Sarjapur road",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Silk Board",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "HSR Layout",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Varthur",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Eco Space",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Bellandur",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Doddakanneli",
+   "sources": [
+    {
+     "source_id": "tnm_sep22_167535",
+     "publisher": "The News Minute",
+     "published": "2022-09-05",
+     "url": "https://www.thenewsminute.com/article/bengaluru-flooded-again-after-rains-marathahalli-orr-under-water-167535",
+     "quote": "Mahadevpura area has been worst affected with Sarjapur road, Silk Board, HSR Layout"
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Bellandur",
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The most affected areas include Bellandur, Sarjapur Road, Whitefield, Outer Ring Road (ORR), and BEML Layout."
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Sarjapur Road",
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The most affected areas include Bellandur, Sarjapur Road, Whitefield, Outer Ring Road (ORR), and BEML Layout."
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Whitefield",
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The most affected areas include Bellandur, Sarjapur Road, Whitefield, Outer Ring Road (ORR), and BEML Layout."
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Outer Ring Road (ORR)",
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The most affected areas include Bellandur, Sarjapur Road, Whitefield, Outer Ring Road (ORR), and BEML Layout."
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": null,
+   "site_id": null,
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "BEML Layout",
+   "sources": [
+    {
+     "source_id": "quint_sep22_lakes",
+     "publisher": "The Quint",
+     "published": "2022-09-05",
+     "url": "https://www.thequint.com/climate-change/rains-in-bengaluru-continue-to-wreak-havoc-three-lakes-overflow-into-homes",
+     "quote": "The most affected areas include Bellandur, Sarjapur Road, Whitefield, Outer Ring Road (ORR), and BEML Layout."
+    }
+   ],
+   "proposed_status": "context_only",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "notes": "Named only in a list of affected areas; no location proposed.",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:38:11+00:00",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  }
+ ]
+}

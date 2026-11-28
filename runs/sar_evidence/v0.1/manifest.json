@@ -1,0 +1,114 @@
+{
+ "version": "sar-evidence-v0.1",
+ "status": "weak labels and corroboration only; not reviewed sites; never predictors",
+ "built": "2026-11-28T21:31:06+00:00",
+ "thresholds": {
+  "water_vv_db": -15.0,
+  "vv_drop_db": 3.0,
+  "urban_rise_db": 3.0,
+  "dense_built_fraction": 0.5,
+  "min_patch_cells_30m": 3,
+  "speckle": "3 x 3 median filter on dB at 10 m"
+ },
+ "grid": {
+  "crs": "EPSG:32643",
+  "transform": [
+   30.0,
+   0.0,
+   765120.0,
+   0.0,
+   -30.0,
+   1456320.0
+  ],
+  "shape": [
+   1280,
+   1312
+  ],
+  "source": "runs/phase2/v0.3 lattice"
+ },
+ "events": {
+  "2022-09-05": {
+   "note": "Night of 4-5 Sep 2022 storm; pass at 06:10 IST on 5 Sep",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-07"
+   ],
+   "event_scene": {
+    "id": "S1A_IW_GRDH_1SDV_20220905T004028_20220905T004053_044862_055BB0_rtc",
+    "utc": "2022-09-05T00:40:40.864024+00:00",
+    "ist": "2022-09-05T06:10+00:00"
+   },
+   "reference_scenes": [
+    {
+     "id": "S1A_IW_GRDH_1SDV_20220707T004020_20220707T004045_043987_05402E_rtc",
+     "date": "2022-07-07"
+    },
+    {
+     "id": "S1A_IW_GRDH_1SDV_20220719T004021_20220719T004046_044162_054572_rtc",
+     "date": "2022-07-19"
+    },
+    {
+     "id": "S1A_IW_GRDH_1SDV_20220812T004026_20220812T004051_044512_054FD9_rtc",
+     "date": "2022-08-12"
+    }
+   ],
+   "cells_by_class": {
+    "observable, no water change": 988943,
+    "transient open water candidate": 5197,
+    "permanent water": 47006,
+    "urban brightening (ambiguous)": 153977,
+    "unknown visibility (dense built-up)": 484237,
+    "no data": 0
+   },
+   "transient_water_km2": 4.677,
+   "patches_kept": 337,
+   "patches_before_min_size": 790,
+   "observable_share": 0.62
+  },
+  "2024-10-24": {
+   "note": "Pass two to nine days after the 15 and 21-22 Oct 2024 storms; standing water only",
+   "event_window_ist": [
+    "2024-10-15",
+    "2024-10-23"
+   ],
+   "event_scene": {
+    "id": "S1A_IW_GRDH_1SDV_20241024T004029_20241024T004054_056237_06E2A7_rtc",
+    "utc": "2024-10-24T00:40:41.844823+00:00",
+    "ist": "2024-10-24T06:10+00:00"
+   },
+   "reference_scenes": [
+    {
+     "id": "S1A_IW_GRDH_1SDV_20240906T004028_20240906T004053_055537_06C6FA_rtc",
+     "date": "2024-09-06"
+    },
+    {
+     "id": "S1A_IW_GRDH_1SDV_20240918T004029_20240918T004054_055712_06CDE6_rtc",
+     "date": "2024-09-18"
+    },
+    {
+     "id": "S1A_IW_GRDH_1SDV_20240930T004029_20240930T004054_055887_06D4D6_rtc",
+     "date": "2024-09-30"
+    }
+   ],
+   "cells_by_class": {
+    "observable, no water change": 991836,
+    "transient open water candidate": 2047,
+    "permanent water": 47316,
+    "urban brightening (ambiguous)": 128032,
+    "unknown visibility (dense built-up)": 510129,
+    "no data": 0
+   },
+   "transient_water_km2": 1.842,
+   "patches_kept": 150,
+   "patches_before_min_size": 363,
+   "observable_share": 0.62
+  }
+ },
+ "outputs": {
+  "sar_evidence_20220905.tif": "1685848d05157be0a5ccc0eea90082039e64dcceca98284909518d9b1d6ef700",
+  "sar_evidence_20241024.tif": "354309dcaa97626e9ea1176dd8b2512033cd72ca44393d01e143f04e48efe884"
+ },
+ "code": {
+  "scripts/sar_flood_evidence.py": "a3b1a16dafd56f8b3dca8a192ecb2a46427babc83f23437f17a492e56926d033"
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "workstream": "C",
+ "proposer": "claude-code",
+ "created": "2026-11-28T21:41:16+00:00",
+ "inventory_unchanged": true,
+ "method": "BBMP Annexure 15 entries naming point-like structures (29 of 174) were cross-matched to drafts and searched for dated 2022-2024 reports; Deccan Herald pages are unreadable to automated fetches (HTTP 403).",
+ "structure_entries": 29,
+ "searched": 7,
+ "records": [
+  {
+   "evidence_id": "okalipuram-railway-underbridge-2022-09-05",
+   "site_id": "okalipuram-railway-underbridge",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Railway underbridge at Okalipuram",
+   "draft_evidence_ids": [
+    "LA-030"
+   ],
+   "sources": [
+    {
+     "source_id": "asianet_sep22_rains",
+     "publisher": "Asianet Newsable",
+     "published": "2022-09-05",
+     "url": "https://newsable.asianetnews.com/amp/india/bengaluru-rains-affect-traffic-residential-areas-flooded-netizens-cant-keep-calm-gcw-rhpy4z",
+     "quote": "Rainwater was more than three feet deep in the railway underbridges at Majestic, Okalipuram and Kasturinagar."
+    }
+   ],
+   "bbmp_list_support": "#162 Okalipuram junction (ward 95, West)",
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geocode_candidates": [
+    {
+     "osm_way": 95933749,
+     "name": "Link Road (tunnel=yes)",
+     "lat": 12.983337,
+     "lon": 77.560352,
+     "snapshot": "2021-01-01"
+    }
+   ],
+   "observed_condition": "more than three feet of rainwater in the underbridge",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:41:16+00:00",
+   "notes": "Dated, specific structure type; the underbridge itself is unnamed in OSM. Resolve with event-period OSM history (road segment with tunnel=yes under the railway at Okalipuram) before assigning a <=50 m point.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "kasturinagar-railway-underbridge-2022-09-05",
+   "site_id": "kasturinagar-railway-underbridge",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Railway underbridge at Kasturinagar",
+   "draft_evidence_ids": [
+    "LA-031"
+   ],
+   "sources": [
+    {
+     "source_id": "asianet_sep22_rains",
+     "publisher": "Asianet Newsable",
+     "published": "2022-09-05",
+     "url": "https://newsable.asianetnews.com/amp/india/bengaluru-rains-affect-traffic-residential-areas-flooded-netizens-cant-keep-calm-gcw-rhpy4z",
+     "quote": "Rainwater was more than three feet deep in the railway underbridges at Majestic, Okalipuram and Kasturinagar."
+    }
+   ],
+   "bbmp_list_support": "#26 Kasturinagar down ramp (ward 50 Benniganahalli, East)",
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geocode_candidates": [
+    {
+     "osm_way": 270572419,
+     "name": "F C I Main Road (tunnel=yes)",
+     "lat": 12.999171,
+     "lon": 77.667171,
+     "snapshot": "2021-01-01"
+    }
+   ],
+   "observed_condition": "more than three feet of rainwater in the underbridge",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:41:16+00:00",
+   "notes": "Candidate tunnel lies ~750 m from the Kasturi Nagar anchors; the BBMP 'down ramp' entry supports the site identity. Reviewer to confirm the structure.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "majestic-railway-underbridge-2022-09-05",
+   "site_id": "majestic-railway-underbridge",
+   "event_id": "bengaluru-2022-09-05",
+   "event_date_ist": "2022-09-05",
+   "event_window_ist": [
+    "2022-09-04",
+    "2022-09-05"
+   ],
+   "place": "Railway underbridge at Majestic",
+   "draft_evidence_ids": [
+    "LA-032"
+   ],
+   "sources": [
+    {
+     "source_id": "asianet_sep22_rains",
+     "publisher": "Asianet Newsable",
+     "published": "2022-09-05",
+     "url": "https://newsable.asianetnews.com/amp/india/bengaluru-rains-affect-traffic-residential-areas-flooded-netizens-cant-keep-calm-gcw-rhpy4z",
+     "quote": "Rainwater was more than three feet deep in the railway underbridges at Majestic, Okalipuram and Kasturinagar."
+    }
+   ],
+   "bbmp_list_support": null,
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geocode_candidates": [],
+   "observed_condition": "more than three feet of rainwater in the underbridge",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-28T21:41:16+00:00",
+   "notes": "Several road underbridges surround KSR Bengaluru station and the Majestic bus stand; the report does not say which.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  }
+ ],
+ "search_log": [
+  {
+   "bbmp_entry": "#28 Benniganahalli railway underpass",
+   "result": "Deccan Herald monsoon RUB report (undated in results; unreadable); TNM May report with no year in excerpt. No dated 2022-2024 evidence verified."
+  },
+  {
+   "bbmp_entry": "#43 Frazer Town underpass",
+   "result": "No dated 2022-2024 report naming the underpass."
+  },
+  {
+   "bbmp_entry": "#162 Okalipuram junction / RUB",
+   "result": "Sep 2022 Asianet Newsable report (verified, record above); other results undated or 2026."
+  },
+  {
+   "bbmp_entry": "#48 Shivananda circle railway underpass",
+   "result": "Deccan Herald reports of closure after the 21 May 2023 storm (unreadable; year inferred); a 2026 report excluded. Needs a readable dated source."
+  },
+  {
+   "bbmp_entry": "#26 Kasturinagar down ramp",
+   "result": "Sep 2022 Asianet Newsable report (verified, record above)."
+  },
+  {
+   "bbmp_entry": "#44 Jeevanahalli under bridge / #164 RUB near Kino theatre",
+   "result": "No Jeevanahalli results; Kino theatre RUB reports undated (Deccan Herald)."
+  }
+ ],
+ "remaining": "22 structure entries not yet searched; 145 non-structure entries (layouts, roads) need polygon support or stay context."
+}
