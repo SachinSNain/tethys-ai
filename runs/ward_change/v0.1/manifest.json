@@ -1,0 +1,34 @@
+{
+ "version": "ward-change-v0.1",
+ "data_status": "real",
+ "release_status": "provisional",
+ "accuracy_status": "not assessed: Landsat reference sample unlabelled",
+ "built": "2026-11-28T21:14:38+00:00",
+ "meaning": "Mapped dry-season open water and built-up change; 'former open water' is mapped loss of persistent open water and may include weed-covered lakes. Not lake loss or encroachment.",
+ "area_method": "exact fractional overlap, 10x10 subcells per 30 m Landsat cell, EPSG:32643",
+ "drains": "628 OSM drain/stream lines from runs/phase2/v0.3/drains_osm_snapshot.geojson (snapshot 2021-01-01; completeness unverified; sensitivity layer per implementation.md s2)",
+ "inputs": {
+  "runs/historical_change/v0.1/water_change.tif": "9136e255bf199f0c476f2f0ca1ce82c79bc0c4d098a2b8c7f1681e0bf9ac72a2",
+  "runs/historical_change/v0.1/built_change.tif": "30b8994bf79e3272619d5781be57b496411ce45410be1d8dcf3410680f829594",
+  "runs/historical_change/v0.1/common_valid_footprint.tif": "8021ec95d829b1512260f78dbbcec372923f02058e26fc79f350e6ceaed152dd",
+  "runs/ward_analysis/v0.1/ward_inputs.geojson": "812049dfdc5d10549463d4ffa2b30e4f0f1512dc25d9c7b09c7bd9eae116704a",
+  "data/interim/flood_inventory.json": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420",
+  "runs/phase2/v0.3/drains_osm_snapshot.geojson": "3553cb62863c9346ebba5b585b8d9688aff2890de000cc6724266a18af24df3b"
+ },
+ "code": {
+  "scripts/ward_change_summary.py": "61b586e41a0d969db5de3b7c68ea9c9773e5b7b09e812ec733ada936e2d39456"
+ },
+ "checks": {
+  "wards": 369,
+  "wards_with_landsat_coverage": 369,
+  "max_relative_difference_ward_area_vs_grid_overlap": 0.00102,
+  "water_classes_sum_to_valid_area": true,
+  "built_classes_sum_to_valid_area": true
+ },
+ "outputs": {
+  "ward_change.parquet": "d7bc46ca0f24ce18f2a05693dc4900cde429c0cf06369ec59a4294ed27872065",
+  "ward_change.csv": "2df3dedcf8ea7e7a6b2e42c8fb8648567c1356c8e27dd8ffce37fe7b57d5f947",
+  "site_overlay.csv": "b90562052fbf959fa8d3d4e39ccc26cece3bd1770f0fa6eb3858b8f940b43025",
+  "overlay_summary.json": "9f663e25cf30df0dba8e79e7bb7c7b97324233ab49139a86a595e2e6948f2405"
+ }
+}

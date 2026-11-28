@@ -1,0 +1,24 @@
+site_id,reviewed_positive,observations,max_uncertainty_m,inside_landsat_grid,valid_change_support,geocode,former_water_exact,former_water_possible,possible_former_water_exact,possible_former_water_possible,drain_25m_exact,drain_25m_possible,drain_50m_exact,drain_50m_possible,drain_100m_exact,drain_100m_possible
+balagere-vibgyor-junction,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+bellandur-orr-up-ramp,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+bhoopasandra-underpass,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+cantonment-railway-bridge,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+ecospace-orr,False,2,150,True,True,,False,False,False,True,False,True,False,True,True,True
+geddalahalli-railway-underbridge,False,2,50,True,True,,False,False,False,False,False,False,False,False,False,False
+hebbal-flyover-complex,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+jayanthi-nagar-circle-horamavu,False,1,50,True,True,,False,False,False,False,False,False,False,True,True,True
+kalyan-nagar-underbridge,True,1,40,True,True,,False,False,False,False,False,False,False,False,False,False
+kasturi-nagar-tin-factory-junction,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+khoday-underpass-corridor,False,2,,False,False,withheld or unresolved,,,,,,,,,,
+kogilu-cross-service-road,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+kr-circle-underpass,True,2,30,True,True,,False,False,False,False,False,False,False,False,False,False
+lingarajapuram-dr-rajkumar-underpass,True,1,30,True,True,,False,False,False,False,False,False,False,False,False,False
+lowry-railway-underpass,True,1,30,True,True,,False,False,False,False,False,False,False,False,False,False
+nagavara-junction,False,2,,False,False,withheld or unresolved,,,,,,,,,,
+panathur-railway-underpass,True,3,30,True,True,,False,False,False,False,False,False,False,False,False,False
+ramamurthy-nagar-underpass,False,1,45,True,True,,False,False,False,False,False,False,False,False,False,False
+sahakar-nagar-underpass,False,1,,False,False,withheld or unresolved,,,,,,,,,,
+salem-railway-bridge-orr,False,1,45,True,True,,False,False,False,False,False,False,False,False,False,True
+thindlu-kodigehalli-railway-underpass,True,1,40,True,True,,False,False,False,False,False,False,False,False,False,False
+vaddarapalya-hennur-bagalur-junction,False,1,50,True,True,,False,False,False,False,False,False,False,False,False,True
+windsor-manor-underbridge,False,1,,False,False,withheld or unresolved,,,,,,,,,,

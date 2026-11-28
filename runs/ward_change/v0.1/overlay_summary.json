@@ -1,0 +1,100 @@
+{
+ "reviewed_sites": {
+  "sites": 6,
+  "denominator_valid_change_support": 6,
+  "excluded_outside_or_unknown": 0,
+  "former_water_exact": 0,
+  "former_water_possible": 0,
+  "possible_former_water_exact": 0,
+  "possible_former_water_possible": 0,
+  "drain_25m_exact": 0,
+  "former_water_and_drain_25m_exact": {
+   "both": 0,
+   "one": 0,
+   "neither": 6
+  },
+  "drain_25m_possible": 0,
+  "former_water_and_drain_25m_possible": {
+   "both": 0,
+   "one": 0,
+   "neither": 6
+  },
+  "drain_50m_exact": 0,
+  "former_water_and_drain_50m_exact": {
+   "both": 0,
+   "one": 0,
+   "neither": 6
+  },
+  "drain_50m_possible": 0,
+  "former_water_and_drain_50m_possible": {
+   "both": 0,
+   "one": 0,
+   "neither": 6
+  },
+  "drain_100m_exact": 0,
+  "former_water_and_drain_100m_exact": {
+   "both": 0,
+   "one": 0,
+   "neither": 6
+  },
+  "drain_100m_possible": 0,
+  "former_water_and_drain_100m_possible": {
+   "both": 0,
+   "one": 0,
+   "neither": 6
+  }
+ },
+ "all_inventory_sites": {
+  "sites": 23,
+  "denominator_valid_change_support": 12,
+  "excluded_outside_or_unknown": 11,
+  "former_water_exact": 0,
+  "former_water_possible": 0,
+  "possible_former_water_exact": 0,
+  "possible_former_water_possible": 1,
+  "drain_25m_exact": 0,
+  "former_water_and_drain_25m_exact": {
+   "both": 0,
+   "one": 0,
+   "neither": 12
+  },
+  "drain_25m_possible": 1,
+  "former_water_and_drain_25m_possible": {
+   "both": 0,
+   "one": 1,
+   "neither": 11
+  },
+  "drain_50m_exact": 0,
+  "former_water_and_drain_50m_exact": {
+   "both": 0,
+   "one": 0,
+   "neither": 12
+  },
+  "drain_50m_possible": 2,
+  "former_water_and_drain_50m_possible": {
+   "both": 0,
+   "one": 2,
+   "neither": 10
+  },
+  "drain_100m_exact": 2,
+  "former_water_and_drain_100m_exact": {
+   "both": 0,
+   "one": 2,
+   "neither": 10
+  },
+  "drain_100m_possible": 4,
+  "former_water_and_drain_100m_possible": {
+   "both": 0,
+   "one": 4,
+   "neither": 8
+  }
+ },
+ "area_context": {
+  "common_valid_km2": 1451.38,
+  "mapped_former_open_water_share_of_valid": 0.00578,
+  "note": "Share of the common valid footprint that is mapped former open water: the overlap a randomly placed point would have. Matched-location comparison (s9.6) is not done yet.",
+  "drain_25m_share_of_valid": 0.01975,
+  "drain_50m_share_of_valid": 0.03957,
+  "drain_100m_share_of_valid": 0.07879
+ }
+}
