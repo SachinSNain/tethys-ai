@@ -1,0 +1,280 @@
+"""Explore the provisional ward reporting products locally."""
+
+import csv
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import altair as alt
+import pyarrow as pa
+import pyarrow.parquet as pq
+from shapely import orient_polygons
+from shapely.geometry import mapping, shape
+import streamlit as st
+
+from app.ward_answers import answer_question
+from app.ward_report import BOUNDARY_SOURCE, build_ward_pdf
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WARD_RUN = ROOT / "runs/ward_analysis/v0.1"
+POPULATION = "population_estimate_2025_on_valid_support"
+COVERED_POPULATION = "population_estimate_2025_inside_valid_predictor_area"
+VALID_SHARE = "predictor_valid_fraction_of_ward"
+EXTENT_SHARE = "predictor_extent_fraction_of_ward"
+COVERAGE = ("Fully inside grid", "Partly inside grid", "Outside grid")
+COLORS = ("#14766F", "#DD9B42", "#B9C4CC")
+
+
+@st.cache_data(show_spinner=False)
+def load_ward_run(directory, expected_files):
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    if (manifest.get("data_status"), manifest.get("release_status")) != ("real", "provisional"):
+        raise ValueError("Expected a real, provisional ward run.")
+    payloads = {}
+    for name in ("ward_inputs.parquet", "ward_inputs.geojson"):
+        payload = (directory / name).read_bytes()
+        if sha256(payload).hexdigest() != manifest["output_sha256"][name]:
+            raise ValueError(f"Checksum mismatch for {name}. Rebuild the ward outputs.")
+        payloads[name] = payload
+
+    table = pq.read_table(pa.BufferReader(payloads["ward_inputs.parquet"]))
+    metadata = table.schema.metadata or {}
+    for key in ("version", "data_status", "release_status", "benchmark_status"):
+        if metadata.get(key.encode()) != manifest[key].encode():
+            raise ValueError(f"Manifest and Parquet disagree on {key}.")
+    wards = {row["ward_key"]: row for row in table.to_pylist()}
+    features = json.loads(payloads["ward_inputs.geojson"])["features"]
+    if (len(wards) != table.num_rows or len(wards) != len(features) or len(wards) != manifest["wards"]
+            or set(wards) != {f["properties"]["ward_key"] for f in features}):
+        raise ValueError("The ward table and geometry do not match.")
+
+    simplified = {}
+    for feature in features:
+        key = feature["properties"]["ward_key"]
+        polygon = orient_polygons(
+            shape(feature["geometry"]).simplify(0.00005, preserve_topology=True), exterior_cw=True,
+        )
+        simplified[key] = {"type": "Feature", "geometry": mapping(polygon), "properties": {
+            "ward": ward_label(wards[key]), "coverage": extent_label(wards[key][EXTENT_SHARE]),
+            "valid_share": wards[key][VALID_SHARE],
+        }}
+    return manifest, wards, simplified
+
+
+def ward_label(row):
+    return f"{row['ward_name_source']} · {row['corporation']} ward {row['ward_id']}"
+
+
+def extent_label(fraction):
+    if not fraction:
+        return COVERAGE[2]
+    return COVERAGE[0] if fraction >= 1 - 1e-8 else COVERAGE[1]
+
+
+def percent(value):
+    return f"{value:.1%}" if value is not None else "Unknown"
+
+
+def people(value):
+    return f"{value:,.0f}" if value is not None else "Unknown"
+
+
+def ward_map(shapes, selected, visible):
+    selected = set(selected)
+    values = [{**shapes[key], "selected": key in selected} for key in visible]
+    marked = "datum.selected === true"
+    chart = alt.Chart(alt.Data(values=values)).mark_geoshape().encode(
+        color=alt.Color("properties.coverage:N", title="Predictor extent",
+                        scale=alt.Scale(domain=COVERAGE, range=COLORS)),
+        stroke=alt.condition(marked, alt.value("#212B39"), alt.value("#FFFFFF")),
+        strokeWidth=alt.condition(marked, alt.value(2), alt.value(0.45)),
+        tooltip=[
+            alt.Tooltip("properties.ward:N", title="Ward"),
+            alt.Tooltip("properties.coverage:N", title="Grid extent"),
+            alt.Tooltip("properties.valid_share:Q", title="Ward with valid predictors", format=".1%"),
+        ],
+    )
+    st.altair_chart(chart.project(type="mercator").properties(height=460), width="stretch")
+
+
+def comparison_rows(wards, selected):
+    return [{
+        "Ward": ward_label(wards[key]),
+        "Ward key": key,
+        "Area (km²)": round(wards[key]["ward_area_km2"], 2),
+        "Within predictor extent": percent(wards[key][EXTENT_SHARE]),
+        "Ward with valid predictors": percent(wards[key][VALID_SHARE]),
+        "Est. population in ward": people(wards[key][POPULATION]),
+        "Est. population where predictors are valid": people(wards[key][COVERED_POPULATION]),
+        "Ward with population data": percent(wards[key]["population_valid_fraction_of_ward"]),
+        "Assigned reviewed sites": wards[key]["known_reviewed_flood_sites"],
+        "Assigned reviewed site-events": wards[key]["known_reviewed_site_events"],
+        "Groundwater evidence": wards[key]["groundwater_status"].capitalize(),
+    } for key in selected]
+
+
+def evidence_rows(manifest, wards, selected):
+    assignments = manifest["reviewed_site_assignments"]
+    evidence = []
+    for row in assignments:
+        candidates = set(row["candidate_ward_keys"]) & set(selected)
+        if not candidates:
+            continue
+        evidence.append({
+            "Site ID": row["site_id"],
+            "Ward assignment": "Assigned" if row["ward_key"] else "Crosses a ward boundary",
+            "Wards intersecting the reported location": ", ".join(ward_label(wards[k]) for k in row["candidate_ward_keys"]),
+            "Event dates": ", ".join(row.get("observation_dates_ist", ())) or "Unknown",
+            "Evidence IDs": ", ".join(row["evidence_ids"]),
+        })
+    return evidence
+
+
+def show_evidence(evidence):
+    st.subheader("Reviewed flood evidence")
+    if evidence:
+        st.dataframe(evidence, hide_index=True, width="stretch")
+    else:
+        st.info("No reviewed sites in the working inventory intersect the selected wards.")
+    st.caption("Counts include sites assigned to one ward. A zero means there is no assigned record in this inventory.")
+
+
+def export_csv(wards, selected):
+    stream = StringIO()
+    writer = csv.DictWriter(stream, fieldnames=wards[selected[0]].keys())
+    writer.writeheader()
+    writer.writerows(wards[key] for key in selected)
+    return stream.getvalue()
+
+
+def evidence_source_links(manifest, inventory_path, sources_path):
+    raw = inventory_path.read_bytes()
+    if sha256(raw).hexdigest() != manifest["input_sha256"]["inventory"]:
+        raise ValueError("The inventory has changed. Rebuild the ward outputs before exporting a report.")
+    with sources_path.open(encoding="utf-8-sig", newline="") as handle:
+        sources = {row["source_id"]: row["url_or_asset"] for row in csv.DictReader(handle)}
+    ids = {evidence_id for assignment in manifest["reviewed_site_assignments"]
+           for evidence_id in assignment["evidence_ids"]}
+    links = {}
+    for row in json.loads(raw)["observations"]:
+        if row["evidence_id"] not in ids:
+            continue
+        for key in row["source_ids"]:
+            url = sources.get(key, "")
+            parsed = urlsplit(url)
+            if parsed.scheme in ("https", "http") and parsed.netloc:
+                links[row["evidence_id"]] = url
+                break
+    if ids - links.keys():
+        raise ValueError("The source register is missing links for one or more reviewed observations.")
+    return links
+
+
+def show_ward_answers(rows, evidence, links, manifest):
+    with st.expander("Ask the ward data"):
+        st.caption("Template mode · Answers use only the selected wards and the current data snapshot.")
+        with st.form("ward_question"):
+            question = st.text_input("Question", max_chars=240, placeholder="Compare predictor coverage")
+            submitted = st.form_submit_button("Answer question")
+        st.caption("Try “Compare population”, “Show reviewed flood evidence” or “Groundwater status”.")
+        if not submitted:
+            return
+        answer = answer_question(question, rows, evidence, links, manifest)
+        if answer.status in {"unsupported", "needs_ward"}:
+            st.info(answer.message)
+        else:
+            st.markdown(f"**{answer.message}**")
+            st.dataframe(answer.rows, hide_index=True, width="stretch")
+        if answer.evidence:
+            st.dataframe(answer.evidence, hide_index=True, width="stretch")
+        for note in answer.notes:
+            st.caption(note)
+        if answer.sources:
+            citations = [f"[{source.label}](<{source.url}>)" if source.url else source.label
+                         for source in answer.sources]
+            st.markdown("**Sources**  \n" + " · ".join(citations))
+
+
+def main():
+    st.set_page_config(page_title="TETHYS-AI · Bengaluru wards", layout="wide")
+    st.title("Bengaluru ward explorer")
+    st.caption("TETHYS-AI · Provisional development view")
+    try:
+        paths = [WARD_RUN / name for name in ("manifest.json", "ward_inputs.parquet", "ward_inputs.geojson")]
+        fingerprints = tuple((info.st_size, info.st_mtime_ns) for info in (path.stat() for path in paths))
+        manifest, wards, shapes = load_ward_run(WARD_RUN, fingerprints)
+    except (FileNotFoundError, KeyError, ValueError, pa.ArrowException) as error:
+        st.error(f"Ward results could not be loaded. {error}")
+        st.markdown("Build the ward outputs using the command in the project README.")
+        st.stop()
+
+    with st.sidebar:
+        st.header("Find wards")
+        corporation = st.selectbox("Corporation", ["All", *sorted({r["corporation"] for r in wards.values()})])
+        coverage = st.selectbox("Predictor extent", ["All", *COVERAGE])
+    visible = [
+        key for key, row in wards.items()
+        if (corporation == "All" or row["corporation"] == corporation)
+        and (coverage == "All" or extent_label(row[EXTENT_SHARE]) == coverage)
+    ]
+    if not visible:
+        st.info("No wards match these filters.")
+        st.stop()
+    defaults = [key for key in ("3:48", "1:4") if key in visible] or visible[:1]
+    selected = st.multiselect(
+        "Compare wards", visible, default=defaults, max_selections=4, format_func=lambda key: ward_label(wards[key]),
+    )
+    map_col, stats = st.columns([3, 2], gap="large")
+    with map_col:
+        st.subheader("Predictor coverage")
+        ward_map(shapes, selected, visible)
+        st.caption("Colours show how much of the ward lies inside the predictor grid. The table reports valid pixels separately.")
+    with stats:
+        st.subheader("Wards shown")
+        fully = sum(extent_label(wards[key][EXTENT_SHARE]) == COVERAGE[0] for key in visible)
+        partly = sum(extent_label(wards[key][EXTENT_SHARE]) == COVERAGE[1] for key in visible)
+        for label, count in zip(COVERAGE, (fully, partly, len(visible) - fully - partly), strict=True):
+            st.metric(label, count)
+        st.info("Flood susceptibility, population exposure to flooding, and intervention ranks are pending.")
+
+    rows, evidence, links = [], [], {}
+    if selected:
+        st.subheader("Ward comparison")
+        rows = comparison_rows(wards, selected)
+        evidence = evidence_rows(manifest, wards, selected)
+        st.dataframe(rows, hide_index=True, width="stretch")
+        csv_col, pdf_col = st.columns(2)
+        csv_col.download_button("Download selected ward data", export_csv(wards, selected),
+                                "tethys_provisional_wards.csv", "text/csv")
+        try:
+            links = evidence_source_links(
+                manifest, ROOT / "data/interim/flood_inventory.json", ROOT / "configs/sources.csv",
+            )
+        except (OSError, KeyError, ValueError) as error:
+            pdf_col.caption(f"PDF unavailable. {error}")
+        else:
+            evidence_by_ward = {key: evidence_rows(manifest, wards, [key]) for key in selected}
+            pdf = build_ward_pdf(rows, evidence_by_ward, shapes, manifest, links)
+            pdf_col.download_button("Download cited ward brief", pdf, "tethys_provisional_wards.pdf",
+                                    "application/pdf", on_click="ignore")
+        show_evidence(evidence)
+
+    show_ward_answers(rows, evidence, links, manifest)
+
+    with st.expander("Sources and coverage"):
+        st.markdown(
+            "- Ward boundaries and names use the 2025 GBA mirror. Use corporation and ward IDs for joins. "
+            f"[Boundary source]({BOUNDARY_SOURCE})\n"
+            "- Population is a 2025 modelled residential estimate on available raster cells. "
+            "Values within valid predictor coverage describe residents in that area. "
+            f"[WorldPop dataset](https://doi.org/{manifest['population_source']['doi']})\n"
+            "- Predictor data use the v0.2 30 m validity mask. Reviewed flood evidence covers 2022–2024."
+        )
+        st.caption(f"Ward data version {manifest['version']}")
+
+
+if __name__ == "__main__":
+    main()
