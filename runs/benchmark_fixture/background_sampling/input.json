@@ -1,0 +1,202 @@
+{
+  "data_status": "fixture",
+  "crs": "EPSG:32643",
+  "split_version": "fixture-v1",
+  "candidate_domain_id": "synthetic-roads-v1",
+  "sites": [
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "local",
+      "site_id": "west-local-flood",
+      "label_type": "positive",
+      "observations": [
+        {
+          "evidence_id": "west-local-2024",
+          "event_date_ist": "2024-10-15",
+          "x": 780450,
+          "y": 1431100,
+          "uncertainty_m": 30
+        }
+      ]
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "local",
+      "site_id": "west-local-bg",
+      "label_type": "background",
+      "x": 780450,
+      "y": 1431550
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "edge",
+      "site_id": "west-edge-flood",
+      "label_type": "positive",
+      "observations": [
+        {
+          "evidence_id": "west-edge-2024",
+          "event_date_ist": "2024-10-15",
+          "x": 780600,
+          "y": 1431100,
+          "uncertainty_m": 30
+        },
+        {
+          "evidence_id": "west-edge-2023",
+          "event_date_ist": "2023-11-06",
+          "x": 780601,
+          "y": 1431100,
+          "uncertainty_m": 30
+        }
+      ]
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "edge",
+      "site_id": "west-edge-bg",
+      "label_type": "background",
+      "x": 781995,
+      "y": 1431100
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "local",
+      "site_id": "east-local-flood",
+      "label_type": "positive",
+      "observations": [
+        {
+          "evidence_id": "east-local-2024",
+          "event_date_ist": "2024-10-15",
+          "x": 782450,
+          "y": 1431100,
+          "uncertainty_m": 30
+        }
+      ]
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "local",
+      "site_id": "east-local-bg",
+      "label_type": "background",
+      "x": 782450,
+      "y": 1431550
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "edge",
+      "site_id": "east-edge-flood",
+      "label_type": "positive",
+      "observations": [
+        {
+          "evidence_id": "east-edge-2024",
+          "event_date_ist": "2024-10-15",
+          "x": 782025,
+          "y": 1431100,
+          "uncertainty_m": 30
+        }
+      ]
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "edge",
+      "site_id": "east-edge-bg",
+      "label_type": "background",
+      "x": 782600,
+      "y": 1431550
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "local",
+      "site_id": "far-local-flood",
+      "label_type": "positive",
+      "observations": [
+        {
+          "evidence_id": "far-local-2024",
+          "event_date_ist": "2024-10-15",
+          "x": 788450,
+          "y": 1431100,
+          "uncertainty_m": 30
+        }
+      ]
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "local",
+      "site_id": "far-local-bg",
+      "label_type": "background",
+      "x": 788450,
+      "y": 1431550
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "edge",
+      "site_id": "far-edge-flood",
+      "label_type": "positive",
+      "observations": [
+        {
+          "evidence_id": "far-edge-2024",
+          "event_date_ist": "2024-10-15",
+          "x": 788600,
+          "y": 1431100,
+          "uncertainty_m": 30
+        }
+      ]
+    },
+    {
+      "catchment_id": "fixture-catchment",
+      "built_up_class": "high",
+      "road_class": "edge",
+      "site_id": "far-edge-bg",
+      "label_type": "background",
+      "x": 788600,
+      "y": 1431550
+    }
+  ],
+  "outer_folds": {
+    "west": [
+      "390:715"
+    ],
+    "east": [
+      "391:715"
+    ],
+    "far": [
+      "394:715"
+    ]
+  },
+  "inner_folds": {
+    "west": {
+      "east": [
+        "391:715"
+      ],
+      "far": [
+        "394:715"
+      ]
+    },
+    "east": {
+      "west": [
+        "390:715"
+      ],
+      "far": [
+        "394:715"
+      ]
+    },
+    "far": {
+      "west": [
+        "390:715"
+      ],
+      "east": [
+        "391:715"
+      ]
+    }
+  }
+}

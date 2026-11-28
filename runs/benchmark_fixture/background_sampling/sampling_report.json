@@ -1,0 +1,386 @@
+{
+  "data_status": "fixture",
+  "release_status": "provisional",
+  "benchmark_status": "unavailable",
+  "settings": {
+    "policy_version": "matched-background-v1",
+    "split_version": "fixture-v1",
+    "sampling_seed": 42,
+    "backgrounds_per_positive": 1,
+    "positive_exclusion_m": 100,
+    "matching_fields": [
+      "catchment_id",
+      "built_up_class",
+      "road_class"
+    ],
+    "candidate_domain_id": "synthetic-roads-v1",
+    "cross_partition_embargo_m": 200,
+    "window_sizes_cells": [
+      32,
+      64
+    ]
+  },
+  "partition_checks": [
+    {
+      "outer_fold": "east",
+      "inner_fold": null,
+      "counts": {
+        "train": {
+          "background": 4,
+          "positive": 4
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {
+        "embargo_pairs": [
+          [
+            "west-edge-bg",
+            "east-edge-flood"
+          ]
+        ]
+      },
+      "window_overlap_pairs": {
+        "32": [
+          [
+            "west-edge-bg",
+            "east-edge-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-edge-flood"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-flood"
+          ]
+        ],
+        "64": [
+          [
+            "west-edge-bg",
+            "east-edge-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-edge-flood"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-flood"
+          ],
+          [
+            "west-edge-flood",
+            "east-edge-flood"
+          ]
+        ]
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "east",
+      "inner_fold": "far",
+      "counts": {
+        "train": {
+          "background": 2,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "east",
+      "inner_fold": "west",
+      "counts": {
+        "train": {
+          "background": 2,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "far",
+      "inner_fold": null,
+      "counts": {
+        "train": {
+          "background": 3,
+          "positive": 4
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [
+          {
+            "stratum": {
+              "catchment_id": "fixture-catchment",
+              "built_up_class": "high",
+              "road_class": "edge"
+            },
+            "requested": 2,
+            "available": 1
+          }
+        ],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "far",
+      "inner_fold": "east",
+      "counts": {
+        "train": {
+          "background": 2,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {
+        "embargo_pairs": [
+          [
+            "west-edge-bg",
+            "east-edge-flood"
+          ]
+        ]
+      },
+      "window_overlap_pairs": {
+        "32": [
+          [
+            "west-edge-bg",
+            "east-edge-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-edge-flood"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-flood"
+          ]
+        ],
+        "64": [
+          [
+            "west-edge-bg",
+            "east-edge-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-edge-flood"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-bg"
+          ],
+          [
+            "west-edge-bg",
+            "east-local-flood"
+          ],
+          [
+            "west-edge-flood",
+            "east-edge-flood"
+          ]
+        ]
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "far",
+      "inner_fold": "west",
+      "counts": {
+        "train": {
+          "background": 2,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 1,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": [
+          {
+            "stratum": {
+              "catchment_id": "fixture-catchment",
+              "built_up_class": "high",
+              "road_class": "edge"
+            },
+            "requested": 1,
+            "available": 0
+          }
+        ]
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": [
+          [
+            "east-edge-flood",
+            "west-edge-flood"
+          ]
+        ]
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "west",
+      "inner_fold": null,
+      "counts": {
+        "train": {
+          "background": 4,
+          "positive": 4
+        },
+        "evaluation": {
+          "background": 1,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": [
+          {
+            "stratum": {
+              "catchment_id": "fixture-catchment",
+              "built_up_class": "high",
+              "road_class": "edge"
+            },
+            "requested": 1,
+            "available": 0
+          }
+        ]
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": [
+          [
+            "east-edge-flood",
+            "west-edge-flood"
+          ]
+        ]
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "west",
+      "inner_fold": "east",
+      "counts": {
+        "train": {
+          "background": 2,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "west",
+      "inner_fold": "far",
+      "counts": {
+        "train": {
+          "background": 2,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 2,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    }
+  ],
+  "refit_shortfalls": [
+    {
+      "stratum": {
+        "catchment_id": "fixture-catchment",
+        "built_up_class": "high",
+        "road_class": "edge"
+      },
+      "requested": 3,
+      "available": 2
+    }
+  ],
+  "scope": "Point supports and U-Net windows. Predictor validity and observation opportunity come from the upstream candidate domain.",
+  "input_sha256": "39bfb4c929cc148f6c4db48d6539e299f11b77ead98fa31e775a58eb051cf6a3",
+  "rows": 96,
+  "sampling_manifest_sha256": "a0c58874dc8e955c97f979f208d0ce5d024e9ab4fce8bd4a7f9743dd4ae82cf4"
+}
