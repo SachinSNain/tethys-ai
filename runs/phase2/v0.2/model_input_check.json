@@ -1,0 +1,26 @@
+{
+  "data_status": "real predictors, fixture weights and fixture scaler",
+  "manifest_sha256": "1fad4b40d21ebd1bce3402ebfb4063e09cb914e82f14f71a0d75b052ed5d0ed7",
+  "adapter_sha256": "d88d0027c10f5fceb888ef330dc7a8b91214876f6d136bb2ca7ec33558387139",
+  "window_lattice_sha256": "a0dfefeef5f928025f67079cedc0d557e02a8d2caaef00db806ab061ca7f7be6",
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "ft_input_shape": [
+    398963,
+    9
+  ],
+  "required_windows_read_without_padding": 6,
+  "hydro_unet_prior_channels": {
+    "water_distance": 8
+  },
+  "unet_scored_every_valid_cell_once": true
+}

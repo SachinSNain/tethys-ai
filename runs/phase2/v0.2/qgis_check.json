@@ -1,0 +1,587 @@
+{
+  "qgis_version": "3.44.15-Solothurn",
+  "gdal_version": "3.13.3",
+  "mode": "headless",
+  "stack_version": "phase2-stack-v0.2.0",
+  "manifest_sha256": "1fad4b40d21ebd1bce3402ebfb4063e09cb914e82f14f71a0d75b052ed5d0ed7",
+  "checks": 115,
+  "failed": 0,
+  "visual_check": "not covered by this script",
+  "results": [
+    {
+      "check": "predictors_30m.tif: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid_mask_30m.tif: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "qa_30m.tif: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "water_osm_snapshot.geojson: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "drains_osm_snapshot.geojson: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reviewed_points.geojson: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "required_windows.geojson: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "validation_report.json: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "coverage_report.json: checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "predictors_30m.tif: loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "predictors_30m.tif: CRS",
+      "passed": true,
+      "detail": "EPSG:32643"
+    },
+    {
+      "check": "predictors_30m.tif: dimensions",
+      "passed": true,
+      "detail": "[658, 608]"
+    },
+    {
+      "check": "predictors_30m.tif: extent",
+      "passed": true,
+      "detail": "[777120.0, 1427460.0, 795360.0, 1447200.0]"
+    },
+    {
+      "check": "predictors_30m.tif: transform",
+      "passed": true,
+      "detail": "[777120.0, 30.0, 0.0, 1447200.0, 0.0, -30.0]"
+    },
+    {
+      "check": "predictors_30m.tif: on the zero-anchored 30 m lattice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid_mask_30m.tif: loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid_mask_30m.tif: CRS",
+      "passed": true,
+      "detail": "EPSG:32643"
+    },
+    {
+      "check": "valid_mask_30m.tif: dimensions",
+      "passed": true,
+      "detail": "[658, 608]"
+    },
+    {
+      "check": "valid_mask_30m.tif: extent",
+      "passed": true,
+      "detail": "[777120.0, 1427460.0, 795360.0, 1447200.0]"
+    },
+    {
+      "check": "valid_mask_30m.tif: transform",
+      "passed": true,
+      "detail": "[777120.0, 30.0, 0.0, 1447200.0, 0.0, -30.0]"
+    },
+    {
+      "check": "valid_mask_30m.tif: on the zero-anchored 30 m lattice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "qa_30m.tif: loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "qa_30m.tif: CRS",
+      "passed": true,
+      "detail": "EPSG:32643"
+    },
+    {
+      "check": "qa_30m.tif: dimensions",
+      "passed": true,
+      "detail": "[658, 608]"
+    },
+    {
+      "check": "qa_30m.tif: extent",
+      "passed": true,
+      "detail": "[777120.0, 1427460.0, 795360.0, 1447200.0]"
+    },
+    {
+      "check": "qa_30m.tif: transform",
+      "passed": true,
+      "detail": "[777120.0, 30.0, 0.0, 1447200.0, 0.0, -30.0]"
+    },
+    {
+      "check": "qa_30m.tif: on the zero-anchored 30 m lattice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band count",
+      "passed": true,
+      "detail": "9"
+    },
+    {
+      "check": "omitted bands absent",
+      "passed": true,
+      "detail": "['hand', 'log_flow', 'twi']"
+    },
+    {
+      "check": "former-water decision recorded",
+      "passed": true,
+      "detail": "Omitted from this candidate stack"
+    },
+    {
+      "check": "feature order hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 1 elevation: order",
+      "passed": true,
+      "detail": "Band 1: elevation"
+    },
+    {
+      "check": "band 1 elevation: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 1 elevation: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 1 elevation: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 1 elevation: range",
+      "passed": true,
+      "detail": "(855.9011, 963.5588)"
+    },
+    {
+      "check": "band 2 slope: order",
+      "passed": true,
+      "detail": "Band 2: slope"
+    },
+    {
+      "check": "band 2 slope: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 2 slope: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 2 slope: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 2 slope: range",
+      "passed": true,
+      "detail": "(0.0, 22.2563)"
+    },
+    {
+      "check": "band 3 tpi_90m: order",
+      "passed": true,
+      "detail": "Band 3: tpi_90m"
+    },
+    {
+      "check": "band 3 tpi_90m: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 3 tpi_90m: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 3 tpi_90m: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 3 tpi_90m: range",
+      "passed": true,
+      "detail": "(-13.7403, 13.1158)"
+    },
+    {
+      "check": "band 4 tpi_300m: order",
+      "passed": true,
+      "detail": "Band 4: tpi_300m"
+    },
+    {
+      "check": "band 4 tpi_300m: dates",
+      "passed": true,
+      "detail": "('2010-12-01', '2015-01-31')"
+    },
+    {
+      "check": "band 4 tpi_300m: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 4 tpi_300m: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 4 tpi_300m: range",
+      "passed": true,
+      "detail": "(-25.113, 24.1061)"
+    },
+    {
+      "check": "band 5 ndvi: order",
+      "passed": true,
+      "detail": "Band 5: ndvi"
+    },
+    {
+      "check": "band 5 ndvi: dates",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29')"
+    },
+    {
+      "check": "band 5 ndvi: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 5 ndvi: NoData count",
+      "passed": true,
+      "detail": "1101"
+    },
+    {
+      "check": "band 5 ndvi: range",
+      "passed": true,
+      "detail": "(-0.6745, 0.9102)"
+    },
+    {
+      "check": "band 6 ndbi: order",
+      "passed": true,
+      "detail": "Band 6: ndbi"
+    },
+    {
+      "check": "band 6 ndbi: dates",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29')"
+    },
+    {
+      "check": "band 6 ndbi: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 6 ndbi: NoData count",
+      "passed": true,
+      "detail": "1101"
+    },
+    {
+      "check": "band 6 ndbi: range",
+      "passed": true,
+      "detail": "(-0.7476, 0.4944)"
+    },
+    {
+      "check": "band 7 mndwi: order",
+      "passed": true,
+      "detail": "Band 7: mndwi"
+    },
+    {
+      "check": "band 7 mndwi: dates",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29')"
+    },
+    {
+      "check": "band 7 mndwi: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 7 mndwi: NoData count",
+      "passed": true,
+      "detail": "1101"
+    },
+    {
+      "check": "band 7 mndwi: range",
+      "passed": true,
+      "detail": "(-0.7159, 0.7696)"
+    },
+    {
+      "check": "band 8 built_up: order",
+      "passed": true,
+      "detail": "Band 8: built_up"
+    },
+    {
+      "check": "band 8 built_up: dates",
+      "passed": true,
+      "detail": "('2021-01-01', '2021-12-31')"
+    },
+    {
+      "check": "band 8 built_up: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 8 built_up: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 8 built_up: range",
+      "passed": true,
+      "detail": "(0.0, 1.0)"
+    },
+    {
+      "check": "band 9 water_distance: order",
+      "passed": true,
+      "detail": "Band 9: water_distance"
+    },
+    {
+      "check": "band 9 water_distance: dates",
+      "passed": true,
+      "detail": "('2008-10-25', '2021-01-01')"
+    },
+    {
+      "check": "band 9 water_distance: Float32 and NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "band 9 water_distance: NoData count",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "band 9 water_distance: range",
+      "passed": true,
+      "detail": "(0.0, 3362.1421)"
+    },
+    {
+      "check": "mask matches NoData",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mask valid count",
+      "passed": true,
+      "detail": "398963"
+    },
+    {
+      "check": "Sentinel-2 scene dates within cutoff",
+      "passed": true,
+      "detail": "('2019-01-04', '2021-03-29', 54)"
+    },
+    {
+      "check": "OSM snapshot timestamp within cutoff",
+      "passed": true,
+      "detail": "2021-01-01T21:42:03+00:00"
+    },
+    {
+      "check": "water_osm_snapshot.geojson: loads",
+      "passed": true,
+      "detail": "193"
+    },
+    {
+      "check": "drains_osm_snapshot.geojson: loads",
+      "passed": true,
+      "detail": "545"
+    },
+    {
+      "check": "required_windows.geojson: loads",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "check": "reviewed_points.geojson: loads",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "check": "water_osm_snapshot.geojson: every last edit within cutoff",
+      "passed": true,
+      "detail": "2020-11-14 10:11:34+00:00"
+    },
+    {
+      "check": "drains_osm_snapshot.geojson: every last edit within cutoff",
+      "passed": true,
+      "detail": "2020-11-26 07:20:23+00:00"
+    },
+    {
+      "check": "water_distance maximum is inside the exported vector margin",
+      "passed": true,
+      "detail": "3362.14208984375"
+    },
+    {
+      "check": "GDAL water rasterization agrees with the build",
+      "passed": true,
+      "detail": "0.000000 of cells differ"
+    },
+    {
+      "check": "water_distance reproduced from vectors within one cell",
+      "passed": true,
+      "detail": "1.000000 of cells; largest difference 6.3 m"
+    },
+    {
+      "check": "all reviewed observations present",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "check": "panathur-2022-09-07: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(519, 555)"
+    },
+    {
+      "check": "panathur-2022-09-07: window (480, 512) footprint and valid cells",
+      "passed": true,
+      "detail": "4088"
+    },
+    {
+      "check": "panathur-2022-09-07: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kalyan-underbridge-2022-09-05: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(196, 319)"
+    },
+    {
+      "check": "kalyan-underbridge-2022-09-05: window (160, 288) footprint and valid cells",
+      "passed": true,
+      "detail": "4096"
+    },
+    {
+      "check": "kalyan-underbridge-2022-09-05: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kr-circle-2023-05-21: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(377, 119)"
+    },
+    {
+      "check": "kr-circle-2023-05-21: window (352, 96) footprint and valid cells",
+      "passed": true,
+      "detail": "4096"
+    },
+    {
+      "check": "kr-circle-2023-05-21: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lingarajapuram-2023-11-06: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(256, 245)"
+    },
+    {
+      "check": "lingarajapuram-2023-11-06: window (224, 224) footprint and valid cells",
+      "passed": true,
+      "detail": "4096"
+    },
+    {
+      "check": "lingarajapuram-2023-11-06: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "panathur-2024-10-15: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(519, 555)"
+    },
+    {
+      "check": "panathur-2024-10-15: window (480, 512) footprint and valid cells",
+      "passed": true,
+      "detail": "4088"
+    },
+    {
+      "check": "panathur-2024-10-15: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "panathur-2024-10-21: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(519, 555)"
+    },
+    {
+      "check": "panathur-2024-10-21: window (480, 512) footprint and valid cells",
+      "passed": true,
+      "detail": "4088"
+    },
+    {
+      "check": "panathur-2024-10-21: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "thindlu-underpass-2024-10-21: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(60, 68)"
+    },
+    {
+      "check": "thindlu-underpass-2024-10-21: window (32, 32) footprint and valid cells",
+      "passed": true,
+      "detail": "4096"
+    },
+    {
+      "check": "thindlu-underpass-2024-10-21: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lowry-2024-10-15: QGIS row/column and identify",
+      "passed": true,
+      "detail": "(281, 457)"
+    },
+    {
+      "check": "lowry-2024-10-15: window (256, 416) footprint and valid cells",
+      "passed": true,
+      "detail": "4096"
+    },
+    {
+      "check": "lowry-2024-10-15: uncertainty circle inside the window core",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "QGIS project saved",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

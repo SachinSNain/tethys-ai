@@ -1,0 +1,329 @@
+{
+  "stack_version": "phase2-stack-v0.2.0",
+  "criteria_file": "phase2_v02_validation.json",
+  "criteria_sha256": "857d217614fa152cd5c530f6941a8337ae41a9cdf1153faf4c24081736f6c856",
+  "criteria": {
+    "version": "phase2-v0.2-criteria-2",
+    "revision_note": "Revision 2 changes only the OSM source, before any water or routing result existed. The southern-zone-220101 extract was rejected because its header data timestamp is 2022-01-01T21:21:26Z. Gates and thresholds are unchanged.",
+    "status": "Provisional engineering thresholds. Written on 2026-11-28 before any v0.2 water or routing comparison was computed. The v0.1 overlays had already been seen.",
+    "predictor_cutoff": "2021-12-31",
+    "osm_snapshot": {
+      "url": "https://download.geofabrik.de/asia/india-210101.osm.pbf",
+      "sha256": "8b56c2ff74344cb6f9227d017952e62af32af13f2dd6b31f35571ba3dc22369f",
+      "latest_allowed_timestamp": "2021-12-31T23:59:59Z"
+    },
+    "water_selection": {
+      "include": "closed areas tagged natural=water or landuse=reservoir",
+      "exclude_water_values": [
+        "river",
+        "stream",
+        "canal",
+        "drain",
+        "ditch",
+        "wastewater",
+        "pool",
+        "reflecting_pool",
+        "fountain"
+      ],
+      "exclude_tags": {
+        "intermittent": "yes",
+        "seasonal": "yes"
+      },
+      "minimum_area_m2": 10000,
+      "sensitivity_minimum_area_m2": 2500
+    },
+    "drain_reference": {
+      "waterway_values": [
+        "river",
+        "stream",
+        "canal",
+        "drain"
+      ],
+      "exclude": "ways with a tunnel tag other than no"
+    },
+    "water_distance_gates": {
+      "reference_patch_minimum_cells": 11,
+      "match_distance_m": 60,
+      "worldcover_2021_water_recall_min": 0.8,
+      "sentinel2_mndwi_water_recall_min": 0.8,
+      "rule": "Both recalls must pass on the whole stack and in the Bellandur area. Recall is the fraction of independent open-water cells, in patches of at least the minimum size, within the match distance of selected OSM water."
+    },
+    "flow_gates": {
+      "applies_to": [
+        "twi",
+        "log_flow",
+        "hand"
+      ],
+      "channel_area_m2": 250000,
+      "major_channel_area_m2": 1000000,
+      "match_distance_m": 60,
+      "mapped_drain_recall_min": 0.7,
+      "recall_over_chance_min": 2.0,
+      "major_channel_precision_min": 0.7,
+      "grass_agreement_distance_m": 45,
+      "grass_agreement_min": 0.8,
+      "rule": "All gates must pass on the whole stack and in the Bellandur area. The three bands share one routing, so they pass or fail together. Cells inside mapped water are excluded from drain comparisons.",
+      "gate_definitions": {
+        "mapped_drain_recall": "Fraction of mapped drain cells within the match distance of a derived channel",
+        "recall_over_chance": "Mapped drain recall divided by the same fraction for all land cells",
+        "major_channel_precision": "Fraction of derived major-channel cells within the match distance of a mapped drain or selected water",
+        "grass_agreement": "Both directions: fraction of channel cells within the agreement distance of a channel from GRASS r.watershed single-flow routing on the same elevation"
+      }
+    },
+    "bellandur_area_bounds": [
+      788280,
+      1428420,
+      793290,
+      1433430
+    ]
+  },
+  "water_distance": {
+    "passed": true,
+    "results": {
+      "stack": {
+        "worldcover_2021": {
+          "reference_cells": 4219,
+          "recall_selected": 0.979378999762977,
+          "recall_sensitivity_smaller_areas": 0.982460298648969,
+          "recall_rejected_v01_jrc50": 0.6423323062337046,
+          "required": 0.8,
+          "passed": true
+        },
+        "sentinel2_mndwi": {
+          "reference_cells": 3334,
+          "recall_selected": 0.9937012597480503,
+          "recall_sensitivity_smaller_areas": 0.9937012597480503,
+          "recall_rejected_v01_jrc50": 0.8221355728854229,
+          "required": 0.8,
+          "passed": true
+        }
+      },
+      "bellandur": {
+        "worldcover_2021": {
+          "reference_cells": 291,
+          "recall_selected": 0.8247422680412371,
+          "recall_sensitivity_smaller_areas": 0.8247422680412371,
+          "recall_rejected_v01_jrc50": 0.2027491408934708,
+          "required": 0.8,
+          "passed": true
+        },
+        "sentinel2_mndwi": {
+          "reference_cells": 595,
+          "recall_selected": 1.0,
+          "recall_sensitivity_smaller_areas": 1.0,
+          "recall_rejected_v01_jrc50": 0.7596638655462185,
+          "required": 0.8,
+          "passed": true
+        }
+      }
+    },
+    "gates_test": "Completeness only. They do not limit mapped water that is dry, vegetated or mistagged",
+    "post_hoc_support_diagnostic_not_a_gate": {
+      "stack": {
+        "mapped_water_cells": 13006,
+        "share_with_water_or_wetland_signal_within_one_cell": 0.44664001230201444
+      },
+      "bellandur": {
+        "mapped_water_cells": 3497,
+        "share_with_water_or_wetland_signal_within_one_cell": 0.27423505862167574
+      },
+      "stack_patches": {
+        "total": 134,
+        "under_10_percent_supported": 84,
+        "cells_in_those_patches": 3339
+      }
+    },
+    "snapshot_timestamp": "2021-01-01T21:42:03+00:00",
+    "latest_element_edit": "2020-12-19T16:37:17+00:00",
+    "selected_areas_in_domain": 354,
+    "named_selected_areas_near_stack": [
+      "Abbigere Lake",
+      "Agara Lake",
+      "Akshaynagar Lake",
+      "Allalasandra Lake",
+      "Ambalipura Lake",
+      "Ambalipura Lower Lake",
+      "Amruthalli Lake",
+      "Arekere",
+      "Attur Lake",
+      "Avalahalli Kere",
+      "B Narayanapura Lake",
+      "Bagalagunte Lake",
+      "Bagmane Lake",
+      "Begur Lake",
+      "Bellandur Lake",
+      "Benniganahalli Lake",
+      "Byrasandra Lake",
+      "Chelekere Lake",
+      "Chikka Gubbi Kere",
+      "Chikka Togur Lake",
+      "Chikkabanavara Lake",
+      "Chikkalasandra lake",
+      "Chinnappanahalli Lake",
+      "Chunchagatta Lake",
+      "Dasarahalli Tank",
+      "Devasandra lake",
+      "Deverabisanahalli Lake",
+      "Dodda Gubbi Kere",
+      "Doddabommasandra Kere",
+      "Doddakalasandra Lake",
+      "Doddanekundi Lake",
+      "Dore Kere",
+      "Gattahalli Lake",
+      "Goshala Lake",
+      "Gottigere Tank",
+      "Gowdana Kere",
+      "Gunjuru Lake",
+      "Hadosiddapura Lake",
+      "Halagevaderhalli Lake",
+      "Halanayakanahalli Lake",
+      "Harlur Lake",
+      "Hebbal Lake",
+      "Hoodi Lake",
+      "Horamavu Agara Lake",
+      "Horamavu Lake",
+      "Hosakerahalli Lake",
+      "Hosakere",
+      "Hosakote lake",
+      "Hulimavu Lake",
+      "Huskur Lake",
+      "ISRO Layout Lake",
+      "Iblur Lake",
+      "Jakkur Lake",
+      "Kaggadasapura Lake",
+      "Kaikondrahalli Lake",
+      "Kalkere Lake",
+      "Kasavanahalli Lake",
+      "Kelagiankare Lake",
+      "Kempambudhi Kere",
+      "Kogilu Lake",
+      "Konadasapura lake",
+      "Kowdenahalli Lake",
+      "Kundalahalli Lake",
+      "Lal Bahadur Shastri Nagar Lake",
+      "Lalbagh Tank",
+      "Madivala Lake",
+      "Mahadevapura Lake",
+      "Mallasandra Lake",
+      "Mathikere",
+      "Meenakshi Lake",
+      "Munekolala Lake",
+      "Nagawara Lake",
+      "Nallurahalli Lake",
+      "Narsipura Lake",
+      "Nayandahalli Lake",
+      "Palace Grounds Lake",
+      "Panathuru Kere",
+      "Pattanagere Lake",
+      "Pattandur Agrahara Lake",
+      "Prestige Tranquility Lake",
+      "Puttenahalli Lake",
+      "Rachenahalli Lake",
+      "Ramapura Lake",
+      "Sadaramangala Lake",
+      "Sankey Tank",
+      "Sarakki Kere",
+      "Saul Kere",
+      "Seetharampalya Lake",
+      "Sheelavanthakere",
+      "Shivapura Old Lake",
+      "Singapura Kere",
+      "Singasandra Lake",
+      "Somasundarapalya Lake",
+      "Thalaghattapura Lake",
+      "Thubarahalli Lake",
+      "Ulsoor Lake",
+      "Uttarahalli Lake",
+      "Varthur Lake",
+      "Vengayyana Lake",
+      "Vidyaranyapura Kere",
+      "Yediyur Lake",
+      "Yelachenahalli Kere",
+      "Yelahanka Lake",
+      "Yellamallappa Chetty Lake"
+    ]
+  },
+  "flow": {
+    "passed": false,
+    "bands": [
+      "twi",
+      "log_flow",
+      "hand"
+    ],
+    "results": {
+      "stack": {
+        "gates": {
+          "mapped_drain_recall": {
+            "value": 0.6273845381526104,
+            "required": 0.7,
+            "passed": false
+          },
+          "recall_over_chance": {
+            "value": 3.81077796977972,
+            "required": 2.0,
+            "passed": true
+          },
+          "major_channel_precision": {
+            "value": 0.4667660208643815,
+            "required": 0.7,
+            "passed": false
+          },
+          "d8_channels_near_grass": {
+            "value": 0.9216823785351704,
+            "required": 0.8,
+            "passed": true
+          },
+          "grass_channels_near_d8": {
+            "value": 0.9174403183023873,
+            "required": 0.8,
+            "passed": true
+          }
+        },
+        "context": {
+          "mapped_drain_land_cells": 7968,
+          "land_fraction_near_d8_channel": 0.16463424086312645,
+          "mapped_drain_recall_using_grass_channels": 0.6316516064257028,
+          "d8_channel_cells_inside_mapped_water": 1708
+        }
+      },
+      "bellandur": {
+        "gates": {
+          "mapped_drain_recall": {
+            "value": 0.5028735632183908,
+            "required": 0.7,
+            "passed": false
+          },
+          "recall_over_chance": {
+            "value": 3.083482140277272,
+            "required": 2.0,
+            "passed": true
+          },
+          "major_channel_precision": {
+            "value": 0.36,
+            "required": 0.7,
+            "passed": false
+          },
+          "d8_channels_near_grass": {
+            "value": 0.7825719120135364,
+            "required": 0.8,
+            "passed": false
+          },
+          "grass_channels_near_d8": {
+            "value": 0.7962962962962963,
+            "required": 0.8,
+            "passed": false
+          }
+        },
+        "context": {
+          "mapped_drain_land_cells": 348,
+          "land_fraction_near_d8_channel": 0.16308625778943917,
+          "mapped_drain_recall_using_grass_channels": 0.5919540229885057,
+          "d8_channel_cells_inside_mapped_water": 366
+        }
+      }
+    },
+    "mapped_drain_ways_in_domain": 625,
+    "grass_version": "GRASS 8.5.0",
+    "tile_cells_with_edge_truncated_catchment": 0
+  }
+}

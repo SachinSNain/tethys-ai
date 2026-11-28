@@ -1,0 +1,48 @@
+{
+  "version": "phase2-v0.2-criteria-2",
+  "revision_note": "Revision 2 changes only the OSM source, before any water or routing result existed. The southern-zone-220101 extract was rejected because its header data timestamp is 2022-01-01T21:21:26Z. Gates and thresholds are unchanged.",
+  "status": "Provisional engineering thresholds. Written on 2026-11-28 before any v0.2 water or routing comparison was computed. The v0.1 overlays had already been seen.",
+  "predictor_cutoff": "2021-12-31",
+  "osm_snapshot": {
+    "url": "https://download.geofabrik.de/asia/india-210101.osm.pbf",
+    "sha256": "8b56c2ff74344cb6f9227d017952e62af32af13f2dd6b31f35571ba3dc22369f",
+    "latest_allowed_timestamp": "2021-12-31T23:59:59Z"
+  },
+  "water_selection": {
+    "include": "closed areas tagged natural=water or landuse=reservoir",
+    "exclude_water_values": ["river", "stream", "canal", "drain", "ditch", "wastewater", "pool", "reflecting_pool", "fountain"],
+    "exclude_tags": {"intermittent": "yes", "seasonal": "yes"},
+    "minimum_area_m2": 10000,
+    "sensitivity_minimum_area_m2": 2500
+  },
+  "drain_reference": {
+    "waterway_values": ["river", "stream", "canal", "drain"],
+    "exclude": "ways with a tunnel tag other than no"
+  },
+  "water_distance_gates": {
+    "reference_patch_minimum_cells": 11,
+    "match_distance_m": 60,
+    "worldcover_2021_water_recall_min": 0.8,
+    "sentinel2_mndwi_water_recall_min": 0.8,
+    "rule": "Both recalls must pass on the whole stack and in the Bellandur area. Recall is the fraction of independent open-water cells, in patches of at least the minimum size, within the match distance of selected OSM water."
+  },
+  "flow_gates": {
+    "applies_to": ["twi", "log_flow", "hand"],
+    "channel_area_m2": 250000,
+    "major_channel_area_m2": 1000000,
+    "match_distance_m": 60,
+    "mapped_drain_recall_min": 0.7,
+    "recall_over_chance_min": 2.0,
+    "major_channel_precision_min": 0.7,
+    "grass_agreement_distance_m": 45,
+    "grass_agreement_min": 0.8,
+    "rule": "All gates must pass on the whole stack and in the Bellandur area. The three bands share one routing, so they pass or fail together. Cells inside mapped water are excluded from drain comparisons.",
+    "gate_definitions": {
+      "mapped_drain_recall": "Fraction of mapped drain cells within the match distance of a derived channel",
+      "recall_over_chance": "Mapped drain recall divided by the same fraction for all land cells",
+      "major_channel_precision": "Fraction of derived major-channel cells within the match distance of a mapped drain or selected water",
+      "grass_agreement": "Both directions: fraction of channel cells within the agreement distance of a channel from GRASS r.watershed single-flow routing on the same elevation"
+    }
+  },
+  "bellandur_area_bounds": [788280, 1428420, 793290, 1433430]
+}
