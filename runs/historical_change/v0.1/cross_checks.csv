@@ -1,0 +1,11 @@
+check,mapped_cells,product_cells,both_cells,share_of_mapped_confirmed_by_product,share_of_product_found_in_map,cells_compared,mapped_built_share_where_product_below_0.05,one_km_block_correlation,blocks
+historical persistent water vs JRC first-year permanent water,27953,3443,3023,0.1081,0.878,1612304,,,
+recent persistent water vs JRC 2021 permanent water,20838,3086,2828,0.1357,0.9164,1612304,,,
+"historical persistent water vs JRC first-year water, any {1, 3, 4, 6, 7, 8}",27953,25731,21105,0.755,0.8202,1612304,,,
+"recent persistent water vs JRC 2021 water, any {1, 2, 4, 5, 7, 8}",20838,22603,14363,0.6893,0.6354,1612304,,,
+recent persistent water vs Impact Observatory 2023 water >= 0.5,21178,37709,19989,0.9439,0.5301,1612644,,,
+"mapped water loss (classes 3, 4) vs JRC lost water {3, 6}",9326,13213,4157,0.4457,0.3146,1612304,,,
+mapped stable water (class 1) vs JRC permanent {1},12621,1273,1118,0.0886,0.8782,1612304,,,
+"mapped water gain (class 2) vs JRC new water {2, 5}",2362,10085,1373,0.5813,0.1361,1612304,,,
+historical persistent built-up vs GHSL 1990 built fraction >= 0.5,286258,54366,53432,0.1867,0.9828,1612644,0.0474,0.9424,1444
+recent persistent built-up vs WSF 2019 settlement fraction >= 0.5,752806,448785,433033,0.5752,0.9649,1612644,0.1521,0.9505,1444

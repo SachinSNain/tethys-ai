@@ -1,0 +1,9 @@
+epoch,layer,persistent_km2_common_footprint
+historical,"water, none (primary)",25.464
+historical,"water, roy2016_ols",17.101
+recent,"water, none (primary)",19.06
+recent,"water, roy2016_ols",19.06
+historical,"built-up, roy2016_ols (primary)",257.632
+historical,"built-up, none",261.795
+recent,"built-up, roy2016_ols (primary)",677.525
+recent,"built-up, none",656.317

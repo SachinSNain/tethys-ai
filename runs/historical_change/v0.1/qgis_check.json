@@ -1,0 +1,469 @@
+{
+ "qgis": "3.44.15-Solothurn",
+ "passed": 86,
+ "total": 86,
+ "checks": [
+  {
+   "check": "checksum area_summary.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum built_1988_1992.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum built_2023_2025.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum built_change.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum common_valid_footprint.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum composite_1988_1992.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum composite_2023_2025.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum coverage.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum cross_checks.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum grid.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum observations_1988_1992.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum observations_2023_2025.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum reference_review/reference_key_do_not_share_with_reviewers.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum reference_review/review_sheet_blind.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum reference_review/stratum_areas.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum scenes.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum sensitivity.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum vectors/former_water.geojson",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum vectors/reference_points_blind.geojson",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum vectors/water_1988_1992.geojson",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum vectors/water_2023_2025.geojson",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum water_1988_1992.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum water_2023_2025.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "checksum water_change.tif",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_1988_1992.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "built_1988_1992.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_1988_1992.tif class values",
+   "passed": true,
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "check": "built_2023_2025.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "built_2023_2025.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_2023_2025.tif class values",
+   "passed": true,
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "check": "built_change.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "built_change.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_change.tif class values",
+   "passed": true,
+   "detail": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "check": "common_valid_footprint.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "common_valid_footprint.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "common_valid_footprint.tif class values",
+   "passed": true,
+   "detail": [
+    1
+   ]
+  },
+  {
+   "check": "composite_1988_1992.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "composite_1988_1992.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "composite_1988_1992.tif NoData -9999",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "composite_1988_1992.tif reflectance range",
+   "passed": true,
+   "detail": "0.030..0.227"
+  },
+  {
+   "check": "composite_2023_2025.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "composite_2023_2025.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "composite_2023_2025.tif NoData -9999",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "composite_2023_2025.tif reflectance range",
+   "passed": true,
+   "detail": "-0.005..0.370"
+  },
+  {
+   "check": "observations_1988_1992.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "observations_1988_1992.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "observations_2023_2025.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "observations_2023_2025.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_1988_1992.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "water_1988_1992.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_1988_1992.tif class values",
+   "passed": true,
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "check": "water_2023_2025.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "water_2023_2025.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_2023_2025.tif class values",
+   "passed": true,
+   "detail": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "check": "water_change.tif grid",
+   "passed": true,
+   "detail": "1286x1254 (765165.0, 30.0, 0.0, 1456095.0, 0.0, -30.0)"
+  },
+  {
+   "check": "water_change.tif is tiled with overviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_change.tif class values",
+   "passed": true,
+   "detail": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "check": "water_change.tif unknown exactly outside common footprint",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_change.tif unknown exactly outside common footprint",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_change marks persistent water where water_change says stable or lost water",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_change area table matches raster",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "built_change area table matches raster",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "former_water vector CRS",
+   "passed": true,
+   "detail": "EPSG:32643"
+  },
+  {
+   "check": "former_water written to GeoPackage",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "former_water feature count",
+   "passed": true,
+   "detail": 2577
+  },
+  {
+   "check": "reference_points_blind vector CRS",
+   "passed": true,
+   "detail": "EPSG:32643"
+  },
+  {
+   "check": "reference_points_blind written to GeoPackage",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "reference_points_blind feature count",
+   "passed": true,
+   "detail": 165
+  },
+  {
+   "check": "water_1988_1992 vector CRS",
+   "passed": true,
+   "detail": "EPSG:32643"
+  },
+  {
+   "check": "water_1988_1992 written to GeoPackage",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_1988_1992 feature count",
+   "passed": true,
+   "detail": 224
+  },
+  {
+   "check": "water_2023_2025 vector CRS",
+   "passed": true,
+   "detail": "EPSG:32643"
+  },
+  {
+   "check": "water_2023_2025 written to GeoPackage",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "water_2023_2025 feature count",
+   "passed": true,
+   "detail": 401
+  },
+  {
+   "check": "reference points match change rasters (QGIS identify)",
+   "passed": true,
+   "detail": "165 points, 0 mismatches"
+  },
+  {
+   "check": "review sheet hides map classes",
+   "passed": true,
+   "detail": "point_id,lat,lon,x,y,chip,historical_water,historical_built,recent_water,recent_built,confidence_1to3,imagery_used,reviewer,review_date,notes"
+  },
+  {
+   "check": "one chip per reference point",
+   "passed": true,
+   "detail": 165
+  },
+  {
+   "check": "project saved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "project reopens with all layers valid",
+   "passed": true,
+   "detail": 15
+  },
+  {
+   "check": "project uses relative paths",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "review map water_change_overview saved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "review map built_change_overview saved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "review map composite_1988_1992 saved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "review map composite_2023_2025 saved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "review map bellandur_1988_1992 saved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "review map bellandur_2023_2025 saved",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

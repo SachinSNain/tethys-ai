@@ -1,0 +1,94 @@
+{
+  "version": "historical_change_v0.1",
+  "revision": 2,
+  "written": "2026-11-28, before any Landsat composite, classification or change result was computed",
+  "purpose": "Reporting layers for implementation.md section 9 (RQ3 context). Not susceptibility predictors.",
+  "grid": {
+    "crs": "EPSG:32643",
+    "note": "Native Landsat Collection 2 lattice (pixel edges at 15 m modulo 30 m), so reflectance is never resampled. Offset by 15 m in x and y from the predictor lattice on purpose.",
+    "west": 765165, "north": 1456095, "width": 1286, "height": 1254, "cell": 30,
+    "extent_rule": "Bounding box of the GBA 2025 ward layer (data/raw/pilot/gba_wards_2025_bharatlas.geojson) plus at least 1.5 km, snapped outward to the Landsat lattice. Ward geometry is read only for this box."
+  },
+  "scenes": {
+    "collection": "Planetary Computer landsat-c2-l2 (USGS Collection 2 Level-2)",
+    "wrs_path_row": "144/051",
+    "tier": "T1",
+    "max_scene_cloud_cover": 60,
+    "season": "January 1 to March 31 (provisional dry season)",
+    "epochs": {
+      "historical": {"years": [1988, 1989, 1990, 1991, 1992], "platforms": ["landsat-5"]},
+      "recent": {"years": [2023, 2024, 2025], "platforms": ["landsat-8", "landsat-9"]}
+    },
+    "excluded": "Landsat 7 (scan-line-corrector gaps since 2003 and orbit drift). No Landsat 4 scenes exist for this path/row and window."
+  },
+  "qa": {
+    "qa_pixel_reject_bits": {"0": "fill", "1": "dilated cloud", "2": "cirrus (OLI)", "3": "cloud", "4": "cloud shadow", "5": "snow"},
+    "qa_radsat_reject_bits": {"TM": [0, 1, 2, 3, 4, 6], "OLI": [1, 2, 3, 4, 5, 6, 11]},
+    "reflectance": "DN * 0.0000275 - 0.2; DN 0 is fill; reflectance above 1.0 rejected; negative values kept",
+    "index": "(a - b) / (a + b); invalid where |a + b| < 1e-4; values beyond [-1, 1] (only possible with a negative input) clipped and counted",
+    "min_clear_observations_per_year": 1,
+    "epoch_valid": "at least 2 distinct valid years and at least 3 clear observations"
+  },
+  "harmonization": {
+    "band_mapping": {"blue": ["TM B1", "OLI B2"], "green": ["TM B2", "OLI B3"], "red": ["TM B3", "OLI B4"], "nir": ["TM B4", "OLI B5"], "swir1": ["TM B5", "OLI B6"], "swir2": ["TM B7", "OLI B7"]},
+    "primary": "roy2016_ols",
+    "roy2016_ols": {
+      "source": "Roy et al. 2016, Remote Sensing of Environment 185:57-70, Table 2 OLS ETM+ to OLI surface reflectance; applied to TM as an approximation",
+      "slope": {"blue": 0.8474, "green": 0.8483, "red": 0.9047, "nir": 0.8462, "swir1": 0.8937, "swir2": 0.9071},
+      "intercept": {"blue": 0.0003, "green": 0.0088, "red": 0.0061, "nir": 0.0412, "swir1": 0.0254, "swir2": 0.0172}
+    },
+    "water_index_variant_rule": "Compute historical and recent median MNDWI over pseudo-invariant water (JRC v1.4 occurrence >= 80 and transitions class 1 'permanent', eroded by 1 cell). Use the variant (none or roy2016_ols) with the smaller absolute difference; ties go to roy2016_ols. If fewer than 100 cells qualify, use the primary variant. These cells are excluded from JRC cross-check statistics.",
+    "water_index_variant_rule_revision_2": "Revision 1 used occurrence >= 95 and 2-cell erosion. JRC occurrence peaks at 96 on this grid, leaving 0 cells. Revised using JRC cell counts only (340 cells in 11 patches), before any Landsat composite or classification was computed.",
+    "built_features": "Always roy2016_ols. The unharmonized run is reported as a sensitivity."
+  },
+  "compositing": {"per_year": "per-band median of clear observations in that year's window", "per_epoch_display": "per-band median of all clear epoch observations"},
+  "water": {
+    "rule": "water in a year if MNDWI > t_water and MNDWI > NDVI on that year's composite",
+    "t_water_fit": "maximise balanced accuracy over -0.30 to 0.60 in 0.01 steps on recent fit cells; ties go to the lowest threshold",
+    "fit_references": "WorldCover 2021 water fraction = 1 (water) versus fraction of classes 10, 20, 30, 40, 50, 60 = 1 (non-water); wetland (90) excluded. Fit blocks only. Random sample of at most 3000 water and 6000 non-water cells (seed 42); one row per cell and valid recent year.",
+    "min_patch_cells_candidates": [1, 2, 3, 5, 8],
+    "min_patch_fit": "8-connected; choose the candidate with the highest cell F1 of recent persistent water against WorldCover 2021 water fraction >= 0.5 in fit blocks; ties go to the smaller value. Same value applied to both epochs. Removed patches become absent.",
+    "meaning": "Open surface water in the dry season. Weed-covered or drained lake beds are not open water."
+  },
+  "built": {
+    "classifier": {"type": "sklearn RandomForestClassifier", "n_estimators": 300, "min_samples_leaf": 3, "max_features": "sqrt", "class_weight": "balanced", "random_state": 42},
+    "features": ["blue", "green", "red", "nir", "swir1", "swir2", "ndvi", "ndbi", "mndwi"],
+    "probability_cutoff": 0.5,
+    "fit_references": {
+      "historical": "built: WSF Evolution settled by 1990 over >= 90% of the cell; non-built: no WSF Evolution settlement through 2015 in the cell or its 8 neighbours. Cells with any JRC occurrence > 0 excluded.",
+      "recent": "built: WorldCover 2021 class 50 >= 90% and Impact Observatory 2023 class 7 >= 90%; non-built: WorldCover classes 10, 20, 30, 40, 60 >= 90% and Impact Observatory classes 2, 5, 8, 11 >= 90%."
+    },
+    "max_fit_cells_per_class_per_epoch": 2000,
+    "rows": "one row per fit cell and valid year",
+    "adequacy": "at least 300 fit cells per class per epoch and held-out-block balanced accuracy against the fit products of at least 0.80 in each epoch; otherwise publish the layer as a labelled spectral proxy"
+  },
+  "persistence": "per epoch with v valid years and k positive years: unknown if v < 2; persistent if k >= 2 and k / v >= 0.6; absent if k = 0; otherwise intermittent. Same rule for water and built-up.",
+  "blocks": {"size_m": 2000, "held_out_fraction": 0.2, "seed": 42, "use": "Fit cells come only from fit blocks; held-out blocks give agreement with the fit products, which is not accuracy."},
+  "change_classes": {
+    "water_change": {"1": "stable water", "2": "water gain", "3": "water loss, built-up now", "4": "water loss, other now", "5": "intermittent or uncertain in an epoch", "6": "stable non-water", "255": "unknown (outside common valid footprint)"},
+    "built_change": {"1": "stable built-up", "2": "new built-up", "3": "built-up to non-built (likely error; review)", "4": "stable non-built", "5": "intermittent or uncertain in an epoch", "6": "persistent water in an epoch", "255": "unknown (outside common valid footprint)"},
+    "common_valid_footprint": "valid in both epochs"
+  },
+  "cross_checks": {
+    "note": "Agreement with independent products, not accuracy. Products used for fitting are not used as cross-checks of the same layer.",
+    "water_historical": "JRC v1.4 transitions, first-year water classes (time mismatch: first year of record)",
+    "water_recent": "JRC v1.4 transitions last-year (2021) water; Impact Observatory 2023 water fraction >= 0.5",
+    "water_change": "JRC v1.4 transitions: stable {1}, loss {3, 6}, gain {2, 5}",
+    "built_historical": "GHSL GHS-BUILT-S R2023A E1990 (100 m) built fraction",
+    "built_recent": "WSF 2019 (10 m)"
+  },
+  "reference_sample": {
+    "design": "stratified random on the combined change stratum, inside the common valid footprint",
+    "stratum_rule": "water_change class if 1-5, otherwise built_change class (non-water)",
+    "target_per_stratum": {"stable water": 20, "water gain": 15, "water loss, built-up now": 15, "water loss, other now": 15, "intermittent or uncertain water": 10, "stable built-up": 20, "new built-up": 25, "built-up to non-built": 10, "stable non-built": 25, "intermittent or uncertain built-up": 10},
+    "min_distance_to_fit_cell_m": 150,
+    "min_spacing_m": 300,
+    "seed": 20261128,
+    "labels": "Blind human interpretation of time-matched imagery. The review sheet hides map classes. No accuracy is reported until labels exist."
+  },
+  "claims": {
+    "allowed_now": "mapped area of each class on the common valid footprint, with coverage, and agreement with named products",
+    "not_supported_until_review": ["user's or producer's accuracy", "area-adjusted change estimates with confidence intervals"],
+    "not_supported_by_this_design": ["wetland loss (no independent historical wetland evidence)", "lake encroachment, legal status or drainage-capacity loss", "seasonality outside January to March", "impervious fraction"]
+  }
+}

@@ -1,0 +1,11 @@
+stratum,cells_in_footprint,area_km2,eligible_cells,target,drawn
+stable water,12961,11.665,6766,20,20
+water gain,2362,2.126,927,15,15
+"water loss, built-up now",470,0.423,331,15,15
+"water loss, other now",8856,7.97,6348,15,15
+intermittent or uncertain water,39932,35.939,20801,10,10
+stable built-up,235593,212.034,107167,20,20
+new built-up,354965,319.469,230362,25,25
+built-up to non-built,33077,29.769,18914,10,10
+stable non-built,525969,473.372,298297,25,25
+intermittent or uncertain built-up,398459,358.613,242067,10,10

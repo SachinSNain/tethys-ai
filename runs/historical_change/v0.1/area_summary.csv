@@ -1,0 +1,31 @@
+layer,class_code,class,cells,area_km2,share_of_footprint
+water_1988_1992,0,absent,1552465,1397.218,0.96268
+water_1988_1992,1,intermittent,31886,28.697,0.01977
+water_1988_1992,2,persistent,28293,25.464,0.01754
+water_1988_1992,255,unknown,0,0.0,
+built_1988_1992,0,absent,995307,895.776,0.61719
+built_1988_1992,1,intermittent,331079,297.971,0.2053
+built_1988_1992,2,persistent,286258,257.632,0.17751
+built_1988_1992,255,unknown,0,0.0,
+water_2023_2025,0,absent,1579526,1421.573,0.97946
+water_2023_2025,1,intermittent,11940,10.746,0.0074
+water_2023_2025,2,persistent,21178,19.06,0.01313
+water_2023_2025,255,unknown,0,0.0,
+built_2023_2025,0,absent,735659,662.093,0.45618
+built_2023_2025,1,intermittent,124179,111.761,0.077
+built_2023_2025,2,persistent,752806,677.525,0.46681
+built_2023_2025,255,unknown,0,0.0,
+water_change,1,stable water,12961,11.665,0.00804
+water_change,2,water gain,2362,2.126,0.00146
+water_change,3,"water loss, built-up now",470,0.423,0.00029
+water_change,4,"water loss, other now",8856,7.97,0.00549
+water_change,5,intermittent or uncertain in an epoch,39932,35.939,0.02476
+water_change,6,stable non-water,1548063,1393.257,0.95995
+water_change,255,unknown (outside common valid footprint),0,0.0,
+built_change,1,stable built-up,236406,212.765,0.1466
+built_change,2,new built-up,355887,320.298,0.22069
+built_change,3,built-up to non-built (likely error; review),34394,30.955,0.02133
+built_change,4,stable non-built,537797,484.017,0.33349
+built_change,5,intermittent or uncertain in an epoch,411650,370.485,0.25526
+built_change,6,persistent water in an epoch,36510,32.859,0.02264
+built_change,255,unknown (outside common valid footprint),0,0.0,

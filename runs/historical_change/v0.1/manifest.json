@@ -1,0 +1,364 @@
+{
+ "version": "historical_change_v0.1",
+ "status": "provisional",
+ "built": "2026-11-28T13:08:51+00:00",
+ "use": "historical reporting layers (implementation.md section 9). Not susceptibility predictors.",
+ "config": {
+  "path": "configs/historical_change_v0.1.json",
+  "sha256": "1138160cf0486aaa6a16322069ae6eb28f41429b4ff881304d58f8cda8b4b643"
+ },
+ "code": {
+  "scripts/hc_common.py": "574e702e0a19d390437ae07455e96858114ec78add0e548e78a4f3e35e75b9bc",
+  "scripts/fetch_historical_change.py": "d45c5a9afa2c7ae355d6c63f950a3a6b054244a8e7d77b25f3b572906dcab23c",
+  "scripts/build_historical_change.py": "bf1a07260b5223b24a55745754cb5252d4e272fee176e6821d2be7887c968bc3"
+ },
+ "scenes_searched": "2026-11-28T12:42:19+00:00",
+ "scene_count": {
+  "historical": 10,
+  "recent": 29
+ },
+ "inputs": {
+  "scenes_json": "62667bc16232ffcb3e58456d69d343acf21022b1d9089b674795a5280f128066",
+  "references_npz": "666fbc6cc81fbef7cbab08552b6c96c1183af94597e4832d52f87cb3cfa572c0",
+  "landsat_npz": {
+   "LT05_L2SP_144051_19880119_02_T1": "35cc1241acb161206153ed7a96d067c12749acd8b666843a8b34ca0db04c2938",
+   "LT05_L2SP_144051_19890222_02_T1": "f08864001922e86e225e12cb333c1f90b6c6f022ce200123981dfdc0c5598fcf",
+   "LT05_L2SP_144051_19900313_02_T1": "c936b5e005e2c7c90a20afd216629d5cb05ea0b72698bdc685589d628ba6e75e",
+   "LT05_L2SP_144051_19900329_02_T1": "5fa2b65aaf1b4474632d94d6bba16a296979758631d9ee978334fad1076e8620",
+   "LT05_L2SP_144051_19910212_02_T1": "f739b0e0915a493ede0210645f6b6982b46dc3286944e586f20c31eaedee7b8c",
+   "LT05_L2SP_144051_19910228_02_T1": "db43221a9149c5c53c4ee8bf322f2d30f1b39306b1b2901ec8a01515d5a1e3c4",
+   "LT05_L2SP_144051_19910316_02_T1": "e53de0f58d85b27222be6d5e333de438a94b3dc6b0dc82a568b6555a5dcafad9",
+   "LT05_L2SP_144051_19920114_02_T1": "d767c2514823824cdf6509fcf166e9038d069f3a6a2fcffd14ace99a3ec394e5",
+   "LT05_L2SP_144051_19920130_02_T1": "6655f3ffb4131f13dda66968b7003dedcfb0e1f2adfc9f4b8656395f1df48036",
+   "LT05_L2SP_144051_19920318_02_T1": "7f2821a70e8d7ef793041a17175ce5fb00713fd3d1e6ace3c4c8d44613bf8dee",
+   "LC08_L2SP_144051_20230103_02_T1": "4ff17163c53584fa99d5be7cf5c6883e9781f74fa95d7fdb8956c2bc86dcdcef",
+   "LC09_L2SP_144051_20230111_02_T1": "0a3869d8e4cbb7d112540f4dfc453fea6e442a1d39f2def3e955dec2deb42c9f",
+   "LC08_L2SP_144051_20230119_02_T1": "d7a33ca6180c8a5c1981360c4c862568f29bffb2201ce07d83008d2a88704859",
+   "LC09_L2SP_144051_20230127_02_T1": "cf0902f7597d2f229dec1c00200abbf80f9e4254a1a09caca4fe756a72c14bcc",
+   "LC08_L2SP_144051_20230204_02_T1": "1931a80ebab51b6b13efdac86a7b36b02c7d2fc602b19ece6d46aa11c3be7f8f",
+   "LC09_L2SP_144051_20230212_02_T1": "b0425108cbd0f5c3737b14303c870d4fdca22b71c1ee3d45489f001cedb77de5",
+   "LC08_L2SP_144051_20230220_02_T1": "eca105ca809ea90086af06cc110964ea514c76947af2aaf3fe37729b732fd80a",
+   "LC08_L2SP_144051_20230324_02_T1": "dc1b4bee59bf204c2432503a22a26f8a1bc99cd13fbffe74d4fe36058bb3b212",
+   "LC08_L2SP_144051_20240106_02_T1": "e14d5fee468c98e5abc7031108eac1f634023d8d4a0e6a5013c15291752ac42d",
+   "LC09_L2SP_144051_20240114_02_T1": "ff66f961131b44f371322e804fda5c78eb7e4c0bd58da152a633b1dc1c84f8b5",
+   "LC08_L2SP_144051_20240122_02_T1": "9bb571a0a54a2785bb28b6aff3796006769c64af53109312e2a3038a298939f3",
+   "LC09_L2SP_144051_20240130_02_T1": "231b5474aff84b83e1ca3e2c09798e836787b90cf77f8adb5238a88e45d96f48",
+   "LC08_L2SP_144051_20240207_02_T1": "20eb2eb453f4cd3b6da10b4a9ebbad8594060f42fb15d33ae4c4d56493ab1d55",
+   "LC09_L2SP_144051_20240215_02_T1": "fdbd3fb4f3a9a701263bf04b6658856d33d319b6fc6f1f80e019ac6e69f90490",
+   "LC08_L2SP_144051_20240223_02_T1": "fc9c929965dc7ccaa7792f57c95fcf8853964e7ee1174d5ebde05c862b308955",
+   "LC09_L2SP_144051_20240302_02_T1": "1e9d611e0067a4b88c06e5a5212d24ee7036af8c61addd30cd977402437273d4",
+   "LC08_L2SP_144051_20240310_02_T1": "0abc49fac4c363723d17e75bc5dd23a7a6f54af078c8173e83673ab23b47d34f",
+   "LC09_L2SP_144051_20240318_02_T1": "9a7780c648c25267797f6be056e7293ab1eb6cb17c2823480420c4ad35b4cc63",
+   "LC08_L2SP_144051_20240326_02_T1": "6fe87f44e3c520178e85ac63e07e8da50286a86a5a3fcbbfb5b631d6ea57d803",
+   "LC08_L2SP_144051_20250108_02_T1": "30293afb822288a20b518841a4036ca9ecadc3a224c085b88b97a8f7c498e744",
+   "LC09_L2SP_144051_20250116_02_T1": "28c8d6ff0efab3015bba96a48c3c29251acc84a8d1740113f667f64f9900ca04",
+   "LC08_L2SP_144051_20250124_02_T1": "0b167df07382ac79212f0966725e73433698e3b71a8b23c9b2fff56c14752bae",
+   "LC09_L2SP_144051_20250201_02_T1": "f34a7081a3d8661053d8c00aa49c04fc858ca8492e75adb8c130b5710446c686",
+   "LC08_L2SP_144051_20250209_02_T1": "9b126ab18d73bcfc9147c33fec30c62d78eb284b6a4b9b50fc872dfefeb0082f",
+   "LC09_L2SP_144051_20250217_02_T1": "c6d65c99edb45e416be3a35e01db8dcc5ae2d952891c54a3bfd1edfaa3354ecd",
+   "LC08_L2SP_144051_20250225_02_T1": "2b2dd130c1950b810d5f798324fc2878197fc2f075be7ca1133ba79034bce6f9",
+   "LC08_L2SP_144051_20250313_02_T1": "40a7507fc22f748faeddcf75d10406ff5720689d2ec5b950a7a3040b59fd0c5b",
+   "LC09_L2SP_144051_20250321_02_T1": "61386b8f149aa2e306a5475988964f3d48ef97c84d52ecdfb3fb10b52b0f9bd8",
+   "LC08_L2SP_144051_20250329_02_T1": "3799642782deb9a3c0ba42ecaf8c66beea0f88722885a58b6143a0f0b64082a5"
+  },
+  "reference_downloads": {
+   "wsf_evolution": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/wsf_evolution/WSFevolution_v1_76_12.tif",
+    "url": "https://download.geoservice.dlr.de/WSF_EVO/files/WSFevolution_v1_76_12/WSFevolution_v1_76_12.tif",
+    "sha256": "377c0db10a8b4be6b5e4486d010d4591cc6165e58f208b821166b0c25aa03683"
+   },
+   "wsf_2019": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/wsf_2019/WSF2019_v1_76_12.tif",
+    "url": "https://download.geoservice.dlr.de/WSF2019/files/WSF2019_v1_76_12.tif",
+    "sha256": "7b029361e55870edc73885b38f957021beba0e8abd4a601e0b6fe58ac8d9b058"
+   },
+   "jrc_transitions": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/jrc_transitions/transitions_70E_20Nv1_4_2021.tif",
+    "url": "https://storage.googleapis.com/global-surface-water/downloads2021/transitions/transitions_70E_20Nv1_4_2021.tif",
+    "sha256": "23efd8b1f3ecfcf9e3d77fe2d371c9fa0619e8140f75f41ebb97b638e52a01b1"
+   },
+   "jrc_occurrence": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/jrc_occurrence/occurrence_70E_20Nv1_4_2021.tif",
+    "url": "https://storage.googleapis.com/global-surface-water/downloads2021/occurrence/occurrence_70E_20Nv1_4_2021.tif",
+    "sha256": "0510b9110b7596e7bdbd02fa2f6c1a259545e372c2432c86beb758665b5fdd14"
+   },
+   "ghsl_built_s_1990": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/ghsl_built_s_1990/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+    "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+    "sha256": "8126cab2d0ff58855729c1e6a4099bae4eb2996d751ba6ede2027f225218de82"
+   },
+   "ghsl_built_s_1990_tif": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/ghsl_built_s_1990/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R8_C26.tif",
+    "url": null,
+    "sha256": "f5ce47508063b70339d03c17ba75bffe4a80f8ab12c45d7291ab28c6ce9bae6d"
+   },
+   "worldcover_2021_clip": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/worldcover_2021/worldcover_2021_clip.tif",
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E075_Map.tif",
+    "sha256": "9b9438ed9333c4edf794ba571f46562889983b8877ece699ab8f0e78ceefcdf0"
+   },
+   "io_lulc_2023_clip": {
+    "path": "raw/historical_change/grid_765165_1456095_1286x1254/references/io_lulc_2023/io_lulc_2023_clip.tif",
+    "url": null,
+    "sha256": "e409d09025bb0c479df617784b80a2398f1ff117cbe5fead44c83a266e934ee5"
+   }
+  }
+ },
+ "harmonization": {
+  "built_features": "roy2016_ols",
+  "water_index": "none",
+  "water_index_rule": {
+   "pseudo_invariant_cells": 340,
+   "recent_median_mndwi": 0.5662370920181274,
+   "historical_median_mndwi_none": 0.5744454860687256,
+   "historical_median_mndwi_roy2016_ols": 0.36279529333114624,
+   "absolute_difference": {
+    "none": 0.0082,
+    "roy2016_ols": 0.2034
+   },
+   "chosen": "none"
+  }
+ },
+ "index_counters": {
+  "clipped": 54,
+  "zero_denominator": 0
+ },
+ "water_fit": {
+  "threshold": 0.01,
+  "balanced_accuracy_fit": 0.9351664845577841,
+  "rows": 26999,
+  "water_cells": 3000,
+  "non_water_cells": 6000,
+  "scan": {
+   "-0.30": 0.9351,
+   "-0.29": 0.9351,
+   "-0.28": 0.9351,
+   "-0.27": 0.9351,
+   "-0.26": 0.9351,
+   "-0.25": 0.9351,
+   "-0.24": 0.9351,
+   "-0.23": 0.9351,
+   "-0.22": 0.9351,
+   "-0.21": 0.9351,
+   "-0.20": 0.9351,
+   "-0.19": 0.9351,
+   "-0.18": 0.9351,
+   "-0.17": 0.9351,
+   "-0.16": 0.9351,
+   "-0.15": 0.9351,
+   "-0.14": 0.9351,
+   "-0.13": 0.9351,
+   "-0.12": 0.9351,
+   "-0.11": 0.9351,
+   "-0.10": 0.9351,
+   "-0.09": 0.9351,
+   "-0.08": 0.9351,
+   "-0.07": 0.9351,
+   "-0.06": 0.9351,
+   "-0.05": 0.9351,
+   "-0.04": 0.9351,
+   "-0.03": 0.9351,
+   "-0.02": 0.9351,
+   "-0.01": 0.9351,
+   "0.00": 0.9351,
+   "0.01": 0.9352,
+   "0.02": 0.9352,
+   "0.03": 0.9351,
+   "0.04": 0.9351,
+   "0.05": 0.9351,
+   "0.06": 0.9349,
+   "0.07": 0.9349,
+   "0.08": 0.9347,
+   "0.09": 0.9345,
+   "0.10": 0.9345,
+   "0.11": 0.9344,
+   "0.12": 0.9341,
+   "0.13": 0.9339,
+   "0.14": 0.9336,
+   "0.15": 0.9333,
+   "0.16": 0.933,
+   "0.17": 0.9324,
+   "0.18": 0.9311,
+   "0.19": 0.9307,
+   "0.20": 0.9292,
+   "0.21": 0.928,
+   "0.22": 0.9266,
+   "0.23": 0.9252,
+   "0.24": 0.9229,
+   "0.25": 0.9209,
+   "0.26": 0.9183,
+   "0.27": 0.9152,
+   "0.28": 0.9119,
+   "0.29": 0.9084,
+   "0.30": 0.906,
+   "0.31": 0.9029,
+   "0.32": 0.8989,
+   "0.33": 0.8935,
+   "0.34": 0.8874,
+   "0.35": 0.8802,
+   "0.36": 0.8739,
+   "0.37": 0.8671,
+   "0.38": 0.8619,
+   "0.39": 0.8549,
+   "0.40": 0.8489,
+   "0.41": 0.8416,
+   "0.42": 0.8336,
+   "0.43": 0.8241,
+   "0.44": 0.8147,
+   "0.45": 0.8038,
+   "0.46": 0.7885,
+   "0.47": 0.7725,
+   "0.48": 0.758,
+   "0.49": 0.7443,
+   "0.50": 0.7291,
+   "0.51": 0.7162,
+   "0.52": 0.7049,
+   "0.53": 0.6936,
+   "0.54": 0.6836,
+   "0.55": 0.6712,
+   "0.56": 0.6613,
+   "0.57": 0.6503,
+   "0.58": 0.6378,
+   "0.59": 0.6254,
+   "0.60": 0.6152
+  },
+  "held_out": {
+   "balanced_accuracy": 0.9487,
+   "water_detected": 0.9012,
+   "land_kept": 0.9963,
+   "rows": 22302,
+   "false_water_rate_by_worldcover_class": {
+    "tree": 0.0007,
+    "shrub": 0.0074,
+    "grass": 0.0027,
+    "crop": 0.0096,
+    "built": 0.0001,
+    "bare": 0.0172,
+    "darkest_10pct_land": 0.0356
+   },
+   "note": "Agreement with WorldCover 2021 in held-out blocks; not accuracy."
+  },
+  "min_patch_cells": 2,
+  "f1_by_candidate": {
+   "1": 0.5361,
+   "2": 0.5364,
+   "3": 0.5362,
+   "5": 0.5348,
+   "8": 0.5338
+  }
+ },
+ "built_fit": {
+  "fit_cells": {
+   "historical_built": 2000,
+   "historical_non_built": 2000,
+   "recent_built": 2000,
+   "recent_non_built": 2000
+  },
+  "fit_rows": 31527,
+  "held_out_agreement": {
+   "historical": {
+    "balanced_accuracy": 0.9176,
+    "built_detected": 0.9036,
+    "non_built_kept": 0.9316,
+    "rows": 19542
+   },
+   "recent": {
+    "balanced_accuracy": 0.9695,
+    "built_detected": 0.9763,
+    "non_built_kept": 0.9627,
+    "rows": 12000
+   }
+  },
+  "adequate": true,
+  "feature_importance": {
+   "blue": 0.076,
+   "green": 0.057,
+   "red": 0.0231,
+   "nir": 0.0546,
+   "swir1": 0.0787,
+   "swir2": 0.0787,
+   "ndvi": 0.1169,
+   "ndbi": 0.0844,
+   "mndwi": 0.4305
+  },
+  "note": "Held-out agreement is with the fit products in held-out blocks, not accuracy.",
+  "unharmonized_sensitivity_held_out": {
+   "historical": {
+    "balanced_accuracy": 0.9171,
+    "built_detected": 0.9061,
+    "non_built_kept": 0.9281,
+    "rows": 19542
+   },
+   "recent": {
+    "balanced_accuracy": 0.9698,
+    "built_detected": 0.9705,
+    "non_built_kept": 0.9692,
+    "rows": 12000
+   }
+  }
+ },
+ "coverage": [
+  {
+   "epoch": "historical",
+   "scenes": 10,
+   "years": 5,
+   "valid_cells": 1612644,
+   "valid_share_of_grid": 1.0,
+   "median_clear_observations": 9.0,
+   "median_valid_years": 5.0,
+   "cells_below_3_clear_observations": 0
+  },
+  {
+   "epoch": "recent",
+   "scenes": 29,
+   "years": 3,
+   "valid_cells": 1612644,
+   "valid_share_of_grid": 1.0,
+   "median_clear_observations": 26.0,
+   "median_valid_years": 3.0,
+   "cells_below_3_clear_observations": 0
+  },
+  {
+   "epoch": "common valid footprint",
+   "scenes": 39,
+   "years": null,
+   "valid_cells": 1612644,
+   "valid_share_of_grid": 1.0,
+   "median_clear_observations": null,
+   "median_valid_years": null,
+   "cells_below_3_clear_observations": null
+  }
+ ],
+ "predictor_stack_unchanged": {
+  "runs/phase2/v0.2/predictors_30m.tif": "63c5d0e4a2780c87cad1928d3877983a3bfee2a0272a157d84f2c657670b5b88",
+  "runs/phase2/v0.2/valid_mask_30m.tif": "3917723926c349090540b370b5cdf575147fca0c3f3c21a6fd03a118fdf7ae5c",
+  "runs/phase2/v0.2/feature_manifest.json": "1fad4b40d21ebd1bce3402ebfb4063e09cb914e82f14f71a0d75b052ed5d0ed7"
+ },
+ "python": "3.12.13",
+ "outputs": {
+  "area_summary.csv": "61990aefa230c2e02cab7ba7fd47efa9d366f4976ad8a9dd77b65fe584b51047",
+  "built_1988_1992.tif": "025962e808c2e7ce70d9e33e03daca325ef1cd674ec5ccb627ffcc7d4a1d4b0a",
+  "built_2023_2025.tif": "1abaaa40f611ae0ca629bafc79c44b2dd4b4d729b68e151997612e607edf69c5",
+  "built_change.tif": "30b8994bf79e3272619d5781be57b496411ce45410be1d8dcf3410680f829594",
+  "common_valid_footprint.tif": "8021ec95d829b1512260f78dbbcec372923f02058e26fc79f350e6ceaed152dd",
+  "composite_1988_1992.tif": "86e86d9bdd8a7b3c56778e335ffc839f44514c48109d7b8ac9bbb3fbde3abd8e",
+  "composite_2023_2025.tif": "e61d5f5bd242ec89571bf3905280cef8c0e509f76b276f348fa009c9e248715b",
+  "coverage.csv": "2d4a8f806ec90127db95f20de46ce1e5d5712cc126cca17af95c0a199e0b9c1f",
+  "cross_checks.csv": "e5300128ed78bc0313efff3a314505ff2e3777bc7414ce653eca668e693cb66b",
+  "grid.json": "1e1798db316ae104a7c7635d070a88dc0690ba79496e20fbdbce8378a59a8fa2",
+  "observations_1988_1992.tif": "5e2adc1efa61e86433bdd03bcebcd477a9488f22f14f5e38a02541e8b604bf17",
+  "observations_2023_2025.tif": "41a6948b45b832fb92641df18cda518cdd30159a451afc8cd1dc7368e28d4553",
+  "reference_review/reference_key_do_not_share_with_reviewers.csv": "3c9937bfcd0903697816037cb0a86f91511d5a2f16519664264f91a773ce78ac",
+  "reference_review/review_sheet_blind.csv": "c9090c29e5303776256a356b9b7e44945dd95f337d63a153d327312c4d23f3db",
+  "reference_review/stratum_areas.csv": "eeb35b4addf3882d27a55f781421143245e80d311b77a47b6dd4fb502c93f310",
+  "scenes.csv": "afe47b96e4045989ebad0d0c4ebb3c3e90704335da0310aa4fc01974f286f400",
+  "sensitivity.csv": "03e23380b935166a0e29d764ad946ecf4512d534365c0870467d99f1b91d30a6",
+  "vectors/former_water.geojson": "594d2d1854ddb92573f98fed97d29137e4eab293465705e68a499005f0c80972",
+  "vectors/reference_points_blind.geojson": "17d346b965aa2590d513017205b2c1a31d631b2390af014a9b64ad076e272cde",
+  "vectors/water_1988_1992.geojson": "65d80895576e85f3abe85a01d6e3859e1e463e9bfcbcb63cd076fbff0c9a0868",
+  "vectors/water_2023_2025.geojson": "7ab42ab5833dff4841063dc61e46fffd2155a5bc3222182751ac80436d05216e",
+  "water_1988_1992.tif": "96c4c712001ecad87d1284f1016d19c1d860832e9572aa1ab61c67df7c3e6072",
+  "water_2023_2025.tif": "606f9b0828e7a1748611832dc32d382c19a10527ba0e9ac3356dc01e54dad8d7",
+  "water_change.tif": "9136e255bf199f0c476f2f0ca1ce82c79bc0c4d098a2b8c7f1681e0bf9ac72a2"
+ }
+}
