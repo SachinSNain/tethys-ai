@@ -1,0 +1,170 @@
+{
+ "status": "PROVISIONAL: AI-interpreted blind labels, not independent human review (implementation.md s9.4)",
+ "labelled_points": 165,
+ "missing_labels": [],
+ "confidence_counts": {
+  "2": 112,
+  "1": 31,
+  "3": 22
+ },
+ "layers": {
+  "water_1988_1992": {
+   "n": 135,
+   "map_yes_ref_yes": 37,
+   "map_yes_ref_no": 0,
+   "map_no_ref_yes": 1,
+   "map_no_ref_no": 97,
+   "agreement": 0.993,
+   "users_accuracy_yes": 1.0,
+   "producers_accuracy_yes": 0.974,
+   "excluded": {
+    "map_intermittent": 9,
+    "reference_unclear": 21
+   },
+   "note": "unweighted sample counts (strata over-sample rare classes)"
+  },
+  "water_2023_2025": {
+   "n": 150,
+   "map_yes_ref_yes": 26,
+   "map_yes_ref_no": 2,
+   "map_no_ref_yes": 4,
+   "map_no_ref_no": 118,
+   "agreement": 0.96,
+   "users_accuracy_yes": 0.929,
+   "producers_accuracy_yes": 0.867,
+   "excluded": {
+    "reference_unclear": 14,
+    "map_intermittent": 1
+   },
+   "note": "unweighted sample counts (strata over-sample rare classes)"
+  },
+  "built_1988_1992": {
+   "n": 129,
+   "map_yes_ref_yes": 5,
+   "map_yes_ref_no": 29,
+   "map_no_ref_yes": 0,
+   "map_no_ref_no": 95,
+   "agreement": 0.775,
+   "users_accuracy_yes": 0.147,
+   "producers_accuracy_yes": 1.0,
+   "excluded": {
+    "map_intermittent": 27,
+    "reference_unclear": 9
+   },
+   "note": "unweighted sample counts (strata over-sample rare classes)"
+  },
+  "built_2023_2025": {
+   "n": 135,
+   "map_yes_ref_yes": 46,
+   "map_yes_ref_no": 12,
+   "map_no_ref_yes": 6,
+   "map_no_ref_no": 71,
+   "agreement": 0.867,
+   "users_accuracy_yes": 0.793,
+   "producers_accuracy_yes": 0.885,
+   "excluded": {
+    "map_intermittent": 9,
+    "reference_unclear": 21
+   },
+   "note": "unweighted sample counts (strata over-sample rare classes)"
+  }
+ },
+ "change": {
+  "stable water": {
+   "points": 20,
+   "decided": 17,
+   "supported": 16,
+   "users_accuracy": 0.941,
+   "wilson_95": [
+    0.73,
+    0.99
+   ],
+   "lake_bed_with_non_open_surface_recent": 0
+  },
+  "water gain": {
+   "points": 15,
+   "decided": 7,
+   "supported": 6,
+   "users_accuracy": 0.857,
+   "wilson_95": [
+    0.487,
+    0.974
+   ],
+   "lake_bed_with_non_open_surface_recent": 1
+  },
+  "water loss, built-up now": {
+   "points": 15,
+   "decided": 8,
+   "supported": 7,
+   "users_accuracy": 0.875,
+   "wilson_95": [
+    0.529,
+    0.978
+   ],
+   "lake_bed_with_non_open_surface_recent": 3
+  },
+  "water loss, other now": {
+   "points": 15,
+   "decided": 7,
+   "supported": 7,
+   "users_accuracy": 1.0,
+   "wilson_95": [
+    0.646,
+    1.0
+   ],
+   "lake_bed_with_non_open_surface_recent": 8
+  },
+  "new built-up": {
+   "points": 25,
+   "decided": 19,
+   "supported": 18,
+   "users_accuracy": 0.947,
+   "wilson_95": [
+    0.754,
+    0.991
+   ]
+  },
+  "stable built-up": {
+   "points": 20,
+   "decided": 15,
+   "supported": 5,
+   "users_accuracy": 0.333,
+   "wilson_95": [
+    0.152,
+    0.583
+   ]
+  },
+  "built-up to non-built": {
+   "points": 10,
+   "decided": 5,
+   "supported": 0,
+   "users_accuracy": 0.0,
+   "wilson_95": [
+    -0.0,
+    0.434
+   ]
+  }
+ },
+ "area_estimates": {
+  "open_water_lost_km2": {
+   "estimate": 4.64,
+   "se": 1.22,
+   "ci95": [
+    2.25,
+    7.04
+   ],
+   "points_used": 165,
+   "method": "stratified estimator over the sample strata (unclear labels counted as not meeting the test)"
+  },
+  "new_built_up_km2": {
+   "estimate": 690.6,
+   "se": 68.93,
+   "ci95": [
+    555.49,
+    825.7
+   ],
+   "points_used": 165,
+   "method": "stratified estimator over the sample strata (unclear labels counted as not meeting the test)"
+  }
+ }
+}

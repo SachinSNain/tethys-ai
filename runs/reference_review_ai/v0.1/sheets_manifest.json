@@ -1,0 +1,7 @@
+{
+ "points": 165,
+ "sentinel2_scene": "S2A_MSIL2A_20240207T051001_R019_T43PGQ_20240207T101743",
+ "landsat_composites": "runs/historical_change/v0.1/composite_*.tif",
+ "layout": "row 1: Landsat 1988-1992 FC, TC, Landsat 2023-2025 FC; row 2: Landsat 2023-2025 TC, Sentinel-2 TC, FC",
+ "blind": "no map class, stratum or answer key used"
+}

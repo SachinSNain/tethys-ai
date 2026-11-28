@@ -1,0 +1,55 @@
+{
+ "status": "PROVISIONAL AI blind interpretation",
+ "sample": 45,
+ "by_band": {
+  "low_under_10pct": {
+   "dry_lake_bed": 8,
+   "vegetated_lake_bed": 7,
+   "partly_open": 3,
+   "unclear": 1,
+   "open_water": 1
+  },
+  "high_50pct_plus": {
+   "open_water": 10
+  },
+  "mid_10_to_50pct": {
+   "open_water": 6,
+   "partly_open": 9
+  }
+ },
+ "outline_fit_by_band": {
+  "low_under_10pct": {
+   "partial": 14,
+   "good": 5,
+   "poor": 1
+  },
+  "high_50pct_plus": {
+   "good": 10
+  },
+  "mid_10_to_50pct": {
+   "good": 13,
+   "partial": 2
+  }
+ },
+ "polygons_by_band": {
+  "low_under_10pct": 155,
+  "mid_10_to_50pct": 47,
+  "high_50pct_plus": 61
+ },
+ "weighted_estimate_polygons": {
+  "open_water": 87.5,
+  "partly_open": 51.5,
+  "vegetated_lake_bed": 54.2,
+  "dry_lake_bed": 62.0,
+  "not_a_lake": 0.0,
+  "unclear": 7.8
+ },
+ "weighted_estimate_share": {
+  "open_water": 0.333,
+  "partly_open": 0.196,
+  "vegetated_lake_bed": 0.206,
+  "dry_lake_bed": 0.236,
+  "not_a_lake": 0.0,
+  "unclear": 0.029
+ }
+}

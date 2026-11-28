@@ -31,3 +31,9 @@ __pycache__/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+
+# Keep per-point AI labels, map-class comparisons and sampling keys local so later human review stays blind
+/runs/reference_review_ai/*/labels/
+/runs/reference_review_ai/*/point_comparison_*.csv
+/runs/reference_review_ai/*/water_outlines/labels.json
+/runs/reference_review_ai/*/water_outlines/*key*
