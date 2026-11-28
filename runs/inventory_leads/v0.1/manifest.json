@@ -1,0 +1,40 @@
+{
+ "version": "inventory-leads-v0.1",
+ "built": "2026-11-28T20:51:50+00:00",
+ "status": "review aids only; the inventory is unchanged",
+ "bbmp_list": {
+  "rows": 174,
+  "pdf_pages": [
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225
+  ],
+  "zones_parsed": 174,
+  "ward_numbers": "BBMP 198-ward scheme (report); not joined to GBA 2025 wards by name or number"
+ },
+ "worklist": {
+  "observations": 20,
+  "by_status": {
+   "ambiguous_geocode": 13,
+   "pending_event_corroboration": 2,
+   "pending_geocode_review": 5
+  },
+  "with_bbmp_name_match": 9,
+  "matching": "shared place-name words (4+ letters, common road words removed): a prompt for a reviewer, not a geocode or corroboration"
+ },
+ "inputs": {
+  "report": "694504860a2283729a49faa671e6a9b4ade7064ac16e9216fa1f508b299970a9",
+  "inventory": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420"
+ },
+ "code": {
+  "scripts/inventory_leads.py": "d13dda96efbfdeeeecdc373fdcba06ca69c1f1a20def352a437421ab134cf11d"
+ },
+ "outputs": {
+  "bbmp_flood_prone_locations.csv": "88bf701b482dd2fcd0911dc3c57fc1e1a9dab0d8ccf25049d0a4c88351a803aa",
+  "pending_geocode_worklist.csv": "8e41f69804f73aebd474ff66e42211466a713f409b8e9a472ad9b25bc8845a75"
+ }
+}
