@@ -13,3 +13,4 @@ osmium==4.3.2
 scikit-learn==1.9.1
 torch==2.9.1
 xgboost==3.4.1
+pypdf==7.2.0

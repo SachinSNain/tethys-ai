@@ -1,0 +1,78 @@
+{
+ "version": "groundwater-evidence-v0.1",
+ "data_status": "real",
+ "release_status": "provisional",
+ "built": "2026-11-28T20:47:35+00:00",
+ "source": {
+  "id": "cgwb_bengaluru_aquifer",
+  "file": "data/raw/pilot/cgwb_bengaluru_aquifer_1957.pdf",
+  "sha256": "694504860a2283729a49faa671e6a9b4ade7064ac16e9216fa1f508b299970a9",
+  "title": "Aquifer Management Plan of Bengaluru City, Karnataka (NAQUIM 2.0, AAP 2023-24, 2024-25)",
+  "pages": 233
+ },
+ "assessment_unit": {
+  "unit_id": "cgwb_gwra2024_bengaluru_city",
+  "name": "Bengaluru city (BBMP area, about 711 km2)",
+  "assessment": "Dynamic Ground Water Resources Assessment, Karnataka 2024 (GWRA 2024), as reported by CGWB",
+  "stage_of_extraction_pct": 242.08,
+  "category": "Over-exploited",
+  "annual_recharge_mcm": 91.89,
+  "annual_extraction_mcm": 200.21,
+  "statement": "Stage of groundwater extraction in the city: 242.08 % (Overexploited)",
+  "pdf_pages": [
+   11,
+   14,
+   130
+  ]
+ },
+ "unit_to_ward_mapping": {
+  "rule": "All 369 GBA 2025 wards lie in the city assessment unit, whose area the report gives as about 711 km2.",
+  "ward_union_km2_check": "The ward table's areas sum to 716.4 km2 (0.8% above the unit area); the unit boundary is not published with the report, so fringe wards are assumed inside."
+ },
+ "wells": {
+  "rows_with_coordinates": 149,
+  "by_table": {
+   "dugwell_2023_2024": 17,
+   "borewell_piezometer_2023": 41,
+   "borewell_piezometer_2024": 91
+  },
+  "inside_one_ward": 142,
+  "outside_wards": 7,
+  "shared_coordinates": {
+   "dugwell_2023_2024 12.9925,77.5961": [
+    "9 Malleswaram Dugwell",
+    "10 Rajajinagara Dugwell"
+   ],
+   "borewell_piezometer_2023 13.06,77.51": [
+    "16 Bagalagunte BW 108",
+    "29 Byadarahalli BW 65"
+   ],
+   "borewell_piezometer_2024 13.097,77.6476": [
+    "23 Kannuru_phc_pz_cgwb",
+    "31 Kannuru"
+   ],
+   "borewell_piezometer_2024 12.9158,77.5804": [
+    "51 VR Layout",
+    "54 Jayanagar"
+   ]
+  }
+ },
+ "ward_status_counts": {
+  "regional_evidence": 369,
+  "direct_observations": 0
+ },
+ "wards_with_any_2023_2024_well": 98,
+ "not_joined": [
+  "Table 10 (wards vulnerable to groundwater scarcity) and Annexure 16 (wards prioritised for recharge) name wards in the older BBMP scheme; implementation.md s2 forbids joining by name.",
+  "Annexure 15 lists frequently flood-prone locations: an undated official list for the inventory owner to review, not development evidence."
+ ],
+ "dual_stress": "Groundwater stress is supported for every ward by the city unit, but the dual-stress count also needs ward susceptibility, which does not exist yet.",
+ "code": {
+  "scripts/groundwater_evidence.py": "3dd9438857862d0d2f8baafae55aa6b6311fa50deba9a8225ea74b6c35a6a31e"
+ },
+ "outputs": {
+  "wells_annex_4_6.csv": "132424d23d2a7d830817e77b6cbd13f1b09e3cfd7c6a19f12170de257b34f693",
+  "ward_groundwater.csv": "26f356b824e355959666bcf9c42263fd5b410d182ddceca8b4b7ca3fd782a39a",
+  "ward_groundwater.parquet": "6d49f8b556a0f30731b59b3effcba1ffe5346ad322adf674898a6f4129a4526c"
+ }
+}

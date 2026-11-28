@@ -1,0 +1,150 @@
+annex,table,page,latitude,longitude,label,values_after_coordinates,ward_key,ward_match
+Annexure 4,dugwell_2023_2024,143,12.9486,77.5719,1 Basavanagudi Dugwell,4.45 6.53 5.85 3.95,1:42,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.8833,77.6217,2 Beguru Dugwell,9.15 11.85 dry 7.2,4:36,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9333,77.5892,3 Byrasandra Dugwell,2.97 4.02 4.13 2.82,4:7,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9447,77.5542,Dugwell,2.85 4.35 4.6 2.02,5:102,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.8631,77.5653,5 Gollahalli Dugwell,1.85 1.85 6.5 2.77,4:41,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.8142,77.6656,6 Gottigere Dugwell,1.2 0.93 3.19 2.03,,outside wards
+Annexure 4,dugwell_2023_2024,143,12.9233,77.5786,7 Jayanagara Dugwell,4.75 - 7.42 3.06,4:12,inside one ward
+Annexure 4,dugwell_2023_2024,143,13.0578,77.5906,8 Kodigehalli Dugwell,4.03 3.58 4.91 4.9,2:14,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9925,77.5961,9 Malleswaram Dugwell,4.25 4.50 3.5 3.6,1:3,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9925,77.5961,10 Rajajinagara Dugwell,3.65 3.1 3.6 3.5,1:3,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9444,77.5542,11 Srinagara Dugwell,1.82 2.65 1.76 2.5,5:102,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9756,77.6236,12 Ulsoor Dugwell,3.6 3.57 3.87 3.83,1:8,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.92,77.6506,13 Vasanthanagar Dugwell,1.45 2 2.25 1.51,4:70,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.895,77.5533,14 Vasanthpur Dugwell,5.5 5.25 6.73 4.75,4:49,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9489,77.5969,15 Wilsongarden Dugwell,5.14 5.3 5.28 5.13,1:35,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9189,77.6503,16 HSR Layout Dugwell,3.46 3.2 3.18 2.49,4:71,inside one ward
+Annexure 4,dugwell_2023_2024,143,12.9228,77.5689,Dugwell,7.06 5.85 2.13 2,5:108,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.94,77.72,1 Panathur BW 243.84,869 41.7 82.8 -41.1,3:48,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.03,77.59,2 HEBBAL PZ 77,912 33.35 65.06 -31.71,2:56,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.05,77.61,3 Hebbala kempapura (New BW) BW 270,900 41.2 58.1 -16.9,2:18,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.87,77.62,4 DLF KPTCL BW 320.84,898 5.09 18.87 -13.78,4:37,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.87,77.65,5 SINGASANDRA PZ 74,901 14 25.36 -11.36,4:34,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.95,77.51,6 B'LORE UNIVERSITY PZ 200,855 11.39 20.65 -9.26,5:24,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.87,77.54,7 Vajarahalli BW 300,888 32.3 39.5 -7.2,4:52,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.96,77.76,8 Immadihally PZ 200,893 85.5 92.6 -7.1,3:39,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.89,77.6,9 IIM(Bannerughatta) PZ 109,928 16.95 23.92 -6.97,4:58,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.03,77.67,10 Kalkere (New Drilled) BW 270,886 35.9 42.5 -6.6,3:6,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.05,77.65,11 Gedlahalli BW 228.6,907 36.4 41.7 -5.3,3:28,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.92,77.58,12 Jayanagara(pz) PZ 45,942 4.75 9.94 -5.19,4:12,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.02,77.71,13 Bhattarahalli PZ 200,905 5.7 10.62 -4.92,3:10,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.09,77.57,14 YELEHANKA PZ 75,946 11.97 15.55 -3.58,2:12,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.96,77.73,15 Siddapura BW 210,880 32.5 35.9 -3.4,3:37,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.06,77.51,16 Bagalagunte BW 108,888 14.7 17.1 -2.4,2:67,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.92,77.69,17 Devarabeesanahalli (New BW) BW 290,874 8.73 11.1 -2.37,3:49,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.88,77.63,18 Beguru BW 71,891 19.2 21.5 -2.3,4:35,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.91,77.7,19 Doddakannahalli (New BW) BW 300,880 44.3 46.5 -2.2,3:50,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.93,77.62,20 Sadashivanagara BW 147,886 4.5 6.7 -2.2,4:29,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.95,77.59,21 Lalbhag(pz) PZ 60,923 4.56 6.23 -1.67,1:40,inside one ward
+Annexure 5,borewell_piezometer_2023,144,13.0,77.69,22 PPS Ford Mahadevapura BW 243.84,920 20.23 21.57 -1.34,3:13,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.98,77.6,23 High Court BW 180,920 8.9 10.1 -1.2,1:25,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.95,77.76,,902 29.96 31.13 -1.17,3:40,inside one ward
+Annexure 5,borewell_piezometer_2023,144,12.94,77.61,25 Adugodi(pz) PZ 58,921 4.21 5.1 -0.89,4:29,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.99,77.7,26 Mahadevapura (New BW) BW 300,907 4.1 4.9 -0.8,3:35,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.05,77.54,27 Jalahalli BW 108,917 19.8 20.5 -0.7,2:60,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.02,77.52,28 Laggere(peenya) (New BW) BW 250,828 13.2 13.8 -0.6,5:4,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.06,77.51,29 Byadarahalli BW 65,876 34.7 35.3 -0.6,2:67,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.96,77.68,30 Vibhuthipura BW 244,880 16.1 16.5 -0.4,3:27,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.01,77.69,31 KPTCL Tin Factory BW 320,907 20.96 21.3 -0.34,3:8,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.98,77.64,32 INDIRANAGAR PZ 80,939 9.33 9.66 -0.33,1:9,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.92,77.51,BW 152,823 17.49 17.8 -0.31,5:21,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.98,77.54,34 Thimmenahalli BW 50,880 23 23.1 -0.1,5:69,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.94,77.75,35 VARTHUR PZ 54,902 31.25 31.13 0.12,3:40,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.1,77.59,36 Yelahanka (New BW) BW 275,850 11.1 10.9 0.2,2:1,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.06,77.67,37 Bileshivale (NEW BW) BW 270,900 35.8 34.7 1.1,3:28,inside one ward
+Annexure 5,borewell_piezometer_2023,145,13.0,77.73,38 Sadaramangala PZ 200,893 8.65 6.16 2.49,3:30,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.94,77.59,39 NIMHANS PZ 101,945 18.21 11.2 7.01,1:38,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.97,77.59,40 Cubbon Park(pz) PZ 60,920 10.58 3.19 7.39,1:4,inside one ward
+Annexure 5,borewell_piezometer_2023,145,12.91,77.57,41 GSI(pz) PZ 200,911 18.85 4.25 14.6,4:4,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.9921,77.6692,1 Gangappa layout_BWSSB,304.8 913 67.72 135.15 -67.43,3:21,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.9646,77.7591,2 Immadihally,200 893 98 129.72 -31.72,3:39,inside one ward
+Annexure 6,borewell_piezometer_2024,146,13.062,77.6421,,304.8 913 14.79 41.84 -27.05,3:1,inside one ward
+Annexure 6,borewell_piezometer_2024,146,13.0643,77.6096,,100.88 911 15.6 34.05 -18.45,2:17,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.9644,77.6776,5 Vibhuthipura,244 915 18.1 40.1 -22,3:27,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.9071,77.6757,,305 915 12.49 26.76 -14.27,4:31,inside one ward
+Annexure 6,borewell_piezometer_2024,146,13.0993,77.6425,,305 920 27.5 38.48 -10.98,2:21,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.8773,77.6266,8 Begur_Panchalingeshwar temple,335 910 31.91 41.57 -9.66,4:36,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.8735,77.5428,9 Vajarahalli,300 913 20.8 28.2 -7.4,4:52,inside one ward
+Annexure 6,borewell_piezometer_2024,146,13.0132,77.7327,10 Sonnenahalli,335 900 39.84 47.24 -7.4,,outside wards
+Annexure 6,borewell_piezometer_2024,146,12.9478,77.7092,,50 899 32.46 39.75 -7.29,3:41,inside one ward
+Annexure 6,borewell_piezometer_2024,146,13.0996,77.6432,12 Mitganahalli_BWSSB,360 929 27.97 34.72 -6.75,2:21,inside one ward
+Annexure 6,borewell_piezometer_2024,146,12.9301,77.5756,13 Opp. Saplamma temple jayanagar,939 14.66 21.33 -6.67,5:106,inside one ward
+Annexure 6,borewell_piezometer_2024,146,13.0496,77.6465,14 Nammura Govt LPS_Gedlahalli,365.76 907 39.19 45.45 -6.26,3:2,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.946,77.6727,15 GPS_Belur,152 906 33.38 38.2 -4.82,3:46,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.9665,77.6486,,213 912 15.23 19.46 -4.23,1:20,inside one ward
+Annexure 6,borewell_piezometer_2024,147,13.0573,77.6705,17 Bileshivale,365.76 917 78.34 82.5 -4.16,3:28,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.9841,77.7188,18 Basavannanagar_govt.school,317 912 36.69 40.31 -3.62,3:34,inside one ward
+Annexure 6,borewell_piezometer_2024,147,13.0133,77.6437,19 Subbaiahnapalya_BWSSB,NA 920 57.04 60.03 -2.99,2:31,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.9644,77.7308,20 Nallurhalli_Muneshwara temple,213 910 28.4 30.04 -1.64,3:33,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.9464,77.617,,67 906 10.06 11.5 -1.44,4:25,inside one ward
+Annexure 6,borewell_piezometer_2024,147,13.0105,77.6794,22 Vibhutipura_bwssb,183 911 2.69 3.06 -0.37,3:16,inside one ward
+Annexure 6,borewell_piezometer_2024,147,13.097,77.6476,23 Kannuru_phc_pz_cgwb,200 920 53.78 54.14 -0.36,,outside wards
+Annexure 6,borewell_piezometer_2024,147,12.9845,77.642,24 Indiranagar,80 939 14.3 14.64 -0.34,1:15,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.9939,77.6969,25 Mahadevapura (New BW),300 921 3.8 4.1 -0.3,3:35,inside one ward
+Annexure 6,borewell_piezometer_2024,147,13.0111,77.6798,,122 916 2.46 2.71 -0.25,3:16,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.8788,77.6544,27 AECS Layout_BWSSB,366 940 27.73 27.7 0.03,4:66,inside one ward
+Annexure 6,borewell_piezometer_2024,147,13.0478,77.6553,28 Kalkere Lake,200 898 2.15 2.1 0.05,3:28,inside one ward
+Annexure 6,borewell_piezometer_2024,147,12.9021,77.4866,29 Kodipallya,NA 808 34.1 33.83 0.27,5:20,inside one ward
+Annexure 6,borewell_piezometer_2024,148,12.9017,77.6088,,335 910 49.46 49.13 0.33,4:60,inside one ward
+Annexure 6,borewell_piezometer_2024,148,13.097,77.6476,31 Kannuru,200 920 54.22 53.69 0.53,,outside wards
+Annexure 6,borewell_piezometer_2024,148,12.8971,77.4759,32 Doddabele BWSSB STP 2,200 806 15.84 15.2 0.64,,outside wards
+Annexure 6,borewell_piezometer_2024,148,13.1226,77.6104,,198 944 15.19 14.5 0.69,2:2,inside one ward
+Annexure 6,borewell_piezometer_2024,148,12.9778,77.5972,34 High Court,180 949 9.3 8.5 0.8,1:4,inside one ward
+Annexure 6,borewell_piezometer_2024,148,12.9199,77.6579,35 Agara,921 12.9 11.9 1,1:24,inside one ward
+Annexure 6,borewell_piezometer_2024,148,12.8539,77.5266,36 Thalaghattapura pz,860 9.88 8.83 1.05,4:52,inside one ward
+Annexure 6,borewell_piezometer_2024,148,13.0643,77.5136,37 Mallasandra govt borewell,910 30.41 29.32 1.09,2:67,inside one ward
+Annexure 6,borewell_piezometer_2024,148,13.0198,77.705,,274 911 15.95 14.81 1.14,3:9,inside one ward
+Annexure 6,borewell_piezometer_2024,148,13.097,77.5927,39 Yelahanka (New BW),275 941 11 9.8 1.2,2:1,inside one ward
+Annexure 6,borewell_piezometer_2024,148,13.0953,77.6275,,213 933 21.49 20.22 1.27,2:20,inside one ward
+Annexure 6,borewell_piezometer_2024,148,13.0169,77.5382,41 Rajiv Gandhi Nagara Govt Well,396 907 48.52 47.23 1.29,5:37,inside one ward
+Annexure 6,borewell_piezometer_2024,148,12.8769,77.6253,42 Beguru,71 922 23.8 22.5 1.3,4:36,inside one ward
+Annexure 6,borewell_piezometer_2024,148,12.9558,77.617,43 Neelasandra Rose garden_BWSSB,183 911 24.71 23.25 1.46,1:29,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.92,77.5123,,152 838 15.6 13.9 1.7,5:23,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.9281,77.6169,45 Sadashivanagara,147 922 7 5.3 1.7,4:29,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.0803,77.6172,47 Sampigehalli_near SLN Flour Mill,305 922 44.59 42.73 1.86,2:20,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.8761,77.5617,48 Doddakalasandra,200 922 7.3 5.42 1.88,4:40,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.0277,77.615,,189 919 43.67 41.75 1.92,2:38,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.9459,77.5058,50 Bangalore University,200 855 23.19 21.2 1.99,5:24,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.9158,77.5804,51 VR Layout,NA 942 11.62 9.6 2.02,4:15,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.9378,77.7465,52 Varathur,NA 902 32.28 30.16 2.12,3:50,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.1304,77.6024,53 BSF Yelahanka EW,200 943 4.75 2 2.75,2:2,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.9158,77.5804,54 Jayanagar,110 942 12.66 9.84 2.82,4:15,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.0457,77.5335,55 CICEF Central Govt Office,NA 952 11.61 8.7 2.91,2:61,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.8763,77.4905,56 Varahasandra,200 839 16.52 13.58 2.94,5:20,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.0253,77.618,,91 913 16.92 13.88 3.04,2:26,inside one ward
+Annexure 6,borewell_piezometer_2024,149,12.9213,77.5463,58 Ittamadu#56 9th Cross,NA  887 51.44 48.1 3.34,5:110,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.1142,77.5685,59 Ananthpura main road govt bw,NA 933 33.46 30.11 3.35,2:6,inside one ward
+Annexure 6,borewell_piezometer_2024,149,13.0755,77.5322,60 Singapura Govt Borewell,NA 916 28.64 25.03 3.61,2:9,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.9542,77.585,61 Lalbagh garden,60 923 8.74 5.06 3.68,1:35,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.0116,77.538,62 Nandini Layout Govt BW,NA 903 35.87 32.1 3.77,5:39,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.9894,77.4797,63 Byadarahalli,65 921 35.2 31.4 3.8,5:13,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.8742,77.4796,64 H. Golahalli,200 802 11.39 7.45 3.94,,outside wards
+Annexure 6,borewell_piezometer_2024,150,12.8716,77.653,65 Singasandra,74 901 32.35 27.9 4.45,4:66,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.9234,77.6918,66 Devarabeesanahalli (New BW),290 908 8.7 4.1 4.6,3:49,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.9994,77.7275,67 Sadaramangala,200 893 8.35 3.45 4.9,3:30,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.005,77.6542,68 Kasturi Nagar_OMBR_BWSSB,244 937 33.28 27.87 5.41,1:12,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.0869,77.5711,69 Yelahanka,75 946 18.81 13.32 5.49,2:12,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.8867,77.4852,70 Konasandra,NA 815 23.77 18.2 5.57,5:20,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.0227,77.7096,71 Bhattarahalli,200 905 15.76 9.36 6.4,3:9,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.0236,77.5224,72 Laggere(peenya) (New BW),250 941 22.9 15.9 7,5:34,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.0496,77.6109,,296 919 44.14 37.12 7.02,2:18,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.8964,77.4763,74 Doddabele BWSSB STP,NA 805 29.83 22.72 7.11,,outside wards
+Annexure 6,borewell_piezometer_2024,150,13.046,77.5438,75 Jalahalli,108 941 26.7 17.8 8.9,2:60,inside one ward
+Annexure 6,borewell_piezometer_2024,150,13.0166,77.5068,76 Peenya 2nd stage,305 931 18.01 9.1 8.91,5:6,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.9764,77.5361,77 Thimmenahalli,50 911 22.6 13 9.6,5:71,inside one ward
+Annexure 6,borewell_piezometer_2024,150,12.8936,77.5995,78 IIM Bannerughatta,109 928 45.32 35.68 9.64,4:59,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9105,77.7033,,396 924 54.03 44.22 9.81,3:50,inside one ward
+Annexure 6,borewell_piezometer_2024,151,13.0572,77.5071,80 Bagalagunte,108 920 24.1 13 11.1,2:69,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9958,77.6165,,80 925 16.45 3.5 12.95,2:47,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9387,77.5921,82 Nimhans,101 945 23.2 9.96 13.24,1:38,inside one ward
+Annexure 6,borewell_piezometer_2024,151,13.06,77.5737,83 kodigehalli,55 927 18.34 4 14.34,2:13,inside one ward
+Annexure 6,borewell_piezometer_2024,151,13.0316,77.6748,84 Kalkere,270 918 67.8 52.8 15,3:6,inside one ward
+Annexure 6,borewell_piezometer_2024,151,13.0636,77.5975,85 Amruthalli,NA 923 39.71 22.3 17.41,2:16,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9625,77.5524,86 Padarayana Pura,NA 899 40.99 21.2 19.79,1:50,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9457,77.5095,88 Bangalore University,200 855 42.78 20.75 22.03,5:24,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9665,77.4745,89 Ullal,200 890 81.71 38 43.71,5:16,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.8799,77.5163,90 Chikkegowdanapallya 1st Phase,200 878 135.28 88.3 46.98,4:52,inside one ward
+Annexure 6,borewell_piezometer_2024,151,13.0519,77.6062,91 Hebbala kempapura (New BW),270 936 72.3 23 49.3,2:18,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.912,77.4986,92 Mylasandra,305 829 163.51 112.53 50.98,5:21,inside one ward
+Annexure 6,borewell_piezometer_2024,151,12.9218,77.6362,,366 910 136.26 77.08 59.18,4:30,inside one ward
