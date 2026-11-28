@@ -21,12 +21,26 @@ FEATURES = (
 PRIORS = tuple(FEATURES.index(name) for name in ("hand", "twi", "water_distance"))
 
 
-def fixtures(samples, patch_size):
-    pixels = torch.randn(samples, len(FEATURES))
-    labels = (pixels[:, 4] - pixels[:, 6] + pixels[:, 10] > 0).float()
+def feature_contract(manifest):
+    names = tuple(manifest["feature_names"])
+    if len(names) < 2 or len(names) != len(set(names)):
+        raise ValueError("Expected at least two unique feature names")
+    impact = manifest.get("model_contract_impact", {})
+    priors = impact.get("hydro_unet_priors_available", [FEATURES[i] for i in PRIORS if FEATURES[i] in names])
+    if len(priors) != len(set(priors)) or not set(priors) <= set(names):
+        raise ValueError("Manifest hydrology priors must be unique members of the feature list")
+    return names, tuple(names.index(name) for name in priors)
+
+
+def fixtures(samples, patch_size, names=FEATURES):
+    # Keep the legacy synthetic target and use available columns for other contracts.
+    a, b, c = (names.index(name) if name in names else index % len(names)
+               for index, name in enumerate(("twi", "hand", "built_up")))
+    pixels = torch.randn(samples, len(names))
+    labels = (pixels[:, a] - pixels[:, b] + pixels[:, c] > 0).float()
     pixels[::13, 1] = torch.nan
-    patches = torch.randn(samples, len(FEATURES), patch_size, patch_size)
-    wet = (patches[:, 4] - patches[:, 6] + patches[:, 10] > 0).float()
+    patches = torch.randn(samples, len(names), patch_size, patch_size)
+    wet = (patches[:, a] - patches[:, b] + patches[:, c] > 0).float()
     sparse = torch.full_like(wet, -1)
     centre = patch_size // 2
     sparse[:, centre - 1:centre + 2, centre - 1:centre + 2] = (
@@ -96,19 +110,20 @@ def validate(model, loader, preprocess, device):
 @torch.inference_mode()
 def profile_tile(model, name, transform, patch_size, device):
     """Score a fixture tile using each model's expected input shape."""
-    tile = torch.randn(2 * patch_size, 2 * patch_size, len(FEATURES), device=device)
+    names = transform.feature_names
+    tile = torch.randn(2 * patch_size, 2 * patch_size, len(names), device=device)
     synchronize(device)
     start = perf_counter()
     if name == "ft_transformer":
         rows = tile.reshape(-1, tile.shape[-1])
         scores = torch.cat([
-            model(transform.apply(chunk, FEATURES)).sigmoid()
+            model(transform.apply(chunk, names)).sigmoid()
             for chunk in rows.split(256)
         ]).reshape(tile.shape[:2])
     else:
         core = patch_size // 2
         halo = (patch_size - core) // 2
-        feature_tile = transform.apply(tile, FEATURES).permute(2, 0, 1)
+        feature_tile = transform.apply(tile, names).permute(2, 0, 1)
         padded = F.pad(feature_tile.unsqueeze(0), (halo, halo, halo, halo), mode="replicate")
         scores = tile.new_empty(tile.shape[:2])
         for y in range(0, tile.shape[0], core):
@@ -142,8 +157,8 @@ def verify_reload(factory, model, transform, sample, name, device):
 
 def transform_batch(inputs, transform, name):
     if name == "ft_transformer":
-        return transform.apply(inputs, FEATURES)
-    return transform.apply(inputs.movedim(1, -1), FEATURES).movedim(-1, 1)
+        return transform.apply(inputs, transform.feature_names)
+    return transform.apply(inputs.movedim(1, -1), transform.feature_names).movedim(-1, 1)
 
 
 def verify_mask():
@@ -159,14 +174,14 @@ def verify_mask():
         raise RuntimeError("Empty U-Net batches must be skipped")
 
 
-def profile(name, factory, training, validation, batch_size, patch_size, device, amp):
+def profile(name, factory, training, validation, batch_size, patch_size, device, amp, feature_names=FEATURES):
     train_loader = DataLoader(training, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(validation, batch_size=batch_size)
     train_inputs = training.tensors[0]
     train_rows = train_inputs if name == "ft_transformer" else (
-        train_inputs.movedim(1, -1).reshape(-1, len(FEATURES))
+        train_inputs.movedim(1, -1).reshape(-1, len(feature_names))
     )
-    transform = NumericTransform.fit(train_rows, FEATURES)
+    transform = NumericTransform.fit(train_rows, feature_names)
     if device.type == "cuda":
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats(device)
@@ -209,6 +224,7 @@ def main():
     parser.add_argument("--transformer-batch", type=int, default=64)
     parser.add_argument("--unet-batch", type=int, default=8)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--manifest", type=Path, help="Use the predictor manifest's ordered feature contract")
     args = parser.parse_args()
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA is unavailable in this PyTorch environment")
@@ -217,15 +233,21 @@ def main():
     if min(args.transformer_batch, args.unet_batch) < 1:
         parser.error("Batch sizes must be positive")
     device = torch.device(args.device)
+    names, priors = FEATURES, PRIORS
+    if args.manifest:
+        try:
+            names, priors = feature_contract(json.loads(args.manifest.read_bytes()))
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            parser.error(str(error))
     torch.manual_seed(42)
     torch.set_num_threads(2)
     verify_mask()
-    train_tab, train_patches = fixtures(64, args.patch_size)
-    val_tab, val_patches = fixtures(16, args.patch_size)
+    train_tab, train_patches = fixtures(64, args.patch_size, names)
+    val_tab, val_patches = fixtures(16, args.patch_size, names)
     with torch.no_grad():
-        transform = NumericTransform.fit(train_tab.tensors[0], FEATURES)
-        missing_rows = torch.full((1, len(FEATURES)), torch.nan)
-        torch.testing.assert_close(transform.apply(missing_rows, FEATURES), torch.zeros_like(missing_rows))
+        transform = NumericTransform.fit(train_tab.tensors[0], names)
+        missing_rows = torch.full((1, len(names)), torch.nan)
+        torch.testing.assert_close(transform.apply(missing_rows, names), torch.zeros_like(missing_rows))
 
     report = {
         "data_status": "fixture", "release_status": "provisional",
@@ -235,18 +257,22 @@ def main():
         "device": torch.cuda.get_device_name(device) if args.device == "cuda" else "CPU",
         "training_precision": "fp16_amp" if args.amp else "fp32",
         "inference_precision": "fp32", "patch_size": args.patch_size,
-        "feature_names": FEATURES, "ignored_pixels_verified": True,
+        "feature_names": names, "hydrology_prior_channels": {names[i]: i for i in priors},
+        "ignored_pixels_verified": True,
         "models": {
             "ft_transformer": profile(
-                "ft_transformer", lambda: FTTransformer(len(FEATURES)),
-                train_tab, val_tab, args.transformer_batch, args.patch_size, device, args.amp,
-            ),
-            "hydro_unet": profile(
-                "hydro_unet", lambda: HydroUNet(len(FEATURES), PRIORS),
-                train_patches, val_patches, args.unet_batch, args.patch_size, device, args.amp,
+                "ft_transformer", lambda: FTTransformer(len(names)),
+                train_tab, val_tab, args.transformer_batch, args.patch_size, device, args.amp, names,
             ),
         },
     }
+    if priors:
+        report["models"]["hydro_unet"] = profile(
+            "hydro_unet", lambda: HydroUNet(len(names), priors),
+            train_patches, val_patches, args.unet_batch, args.patch_size, device, args.amp, names,
+        )
+    else:
+        report["hydro_unet_status"] = "unavailable_without_manifest_priors"
     formatted = json.dumps(report, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

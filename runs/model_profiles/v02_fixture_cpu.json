@@ -1,0 +1,62 @@
+{
+  "data_status": "fixture",
+  "release_status": "provisional",
+  "benchmark_status": "unavailable",
+  "seed": 42,
+  "python": "3.12.13",
+  "pytorch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "device": "CPU",
+  "training_precision": "fp32",
+  "inference_precision": "fp32",
+  "patch_size": 32,
+  "feature_names": [
+    "elevation",
+    "slope",
+    "tpi_90m",
+    "tpi_300m",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "water_distance"
+  ],
+  "hydrology_prior_channels": {
+    "water_distance": 8
+  },
+  "ignored_pixels_verified": true,
+  "models": {
+    "ft_transformer": {
+      "parameters": 17793,
+      "batch_size": 64,
+      "training_samples": 64,
+      "validation_samples": 16,
+      "train_bce": 0.6790847182273865,
+      "validation_bce": 0.6363369226455688,
+      "train_seconds": 0.07648989999142941,
+      "train_loader_seconds": 0.004269099998055026,
+      "validation_seconds": 0.007811899995431304,
+      "tile_cells": 4096,
+      "tile_inference_seconds": 0.37146369999391027,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "checkpoint_reload_verified": true
+    },
+    "hydro_unet": {
+      "parameters": 475425,
+      "batch_size": 8,
+      "training_samples": 64,
+      "validation_samples": 16,
+      "train_bce": 0.6957315802574158,
+      "validation_bce": 0.6878302097320557,
+      "train_seconds": 2.6097642999957316,
+      "train_loader_seconds": 0.005386599994380958,
+      "validation_seconds": 0.21134929999243468,
+      "tile_cells": 4096,
+      "tile_inference_seconds": 0.381035400001565,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "checkpoint_reload_verified": true
+    }
+  }
+}
