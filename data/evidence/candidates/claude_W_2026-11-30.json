@@ -1,0 +1,210 @@
+{
+ "workstream": "W",
+ "batch": 1,
+ "proposer": "claude-code",
+ "created": "2026-11-30T12:00:00+05:30",
+ "scope": "Independent browser research batch 1, converted and geocoded by Claude Code. Anand Rao and Okalipuram (6 Nov 2023) are already in claude_H batch 2; Jayadeva (12 Aug 2024) stays with Codex's hold; Ramamurthy Nagar (3 May 2024) is handled through the review of codex_I.",
+ "records": [
+  {
+   "evidence_id": "rr-nagar-arch-mysuru-road-2024-05-09",
+   "site_id": "rr-nagar-arch-mysuru-road",
+   "event_id": "bengaluru-2024-05-09",
+   "event_date_ist": "2024-05-09",
+   "event_window_ist": [
+    "2024-05-09",
+    "2024-05-10"
+   ],
+   "place": "RR Nagar Arch on Mysuru Road",
+   "sources": [
+    {
+     "source_id": "ht-2024-05-10-intense-pour",
+     "url": "https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-rains-intense-pour-leads-to-waterlogging-and-traffic-jams-at-night-101715307660813.html",
+     "publisher": "Hindustan Times",
+     "published": "2024-05-10",
+     "quote": "RR Nagar Arch on Mysuru Road is flooded",
+     "access": "Blocked to Claude Code; read by a team member (human_read_queue row 8) and by an independent browser session; the line quotes a traffic police X post"
+    }
+   ],
+   "longitude": 77.5183096,
+   "latitude": 12.9359565,
+   "positional_uncertainty_m": 50,
+   "geometry_role": "Rajarajeshwari Arch node 248614815 v4 (unchanged 2017-12-07 to present), at the mouth of Kenchenahalli Main Road, 39-51 m from the Mysuru Road carriageways",
+   "location_source": {
+    "type": "osm_node",
+    "id": 248614815,
+    "version": 4,
+    "timestamp": "2017-12-07"
+   },
+   "observed_condition": "police: arch on Mysuru Road flooded; incoming traffic to Nayandahalli stopped and diverted",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 1 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T12:00:00+05:30",
+   "notes": "Official wording (traffic police post quoted by HT). 50 m covers the arch and the Mysuru Road junction. Reviewer: (1) a Rajarajeshwari Nagar Arch flyover was under construction at the junction from 2023 (OSM way 1163891139), so check whether works drove the ponding; (2) the police post itself was not opened. v0.3: centre valid; 32-cell 1023/1024; 64-cell 4082/4096; all 17 cells in the 50 m disk valid. Also on the 3 May 2024 advisory list (Moneycontrol, queue row 5).",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "benniganahalli-railway-bridge-2024-05-08",
+   "site_id": "benniganahalli-railway-bridge",
+   "event_id": "bengaluru-2024-05-08",
+   "event_date_ist": "2024-05-08",
+   "event_window_ist": [
+    "2024-05-08",
+    "2024-05-08"
+   ],
+   "place": "Benniganahalli Railway Bridge",
+   "sources": [
+    {
+     "source_id": "nie-2024-05-09-rain-woes",
+     "url": "https://www.newindianexpress.com/states/karnataka/2024/May/09/rain-woes-waterlogged-roads-traffic-snarls",
+     "publisher": "New Indian Express",
+     "published": "2024-05-09",
+     "quote": "Benniganahalli Railway Bridge and other places due to rain and waterlogging"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 1 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T12:00:00+05:30",
+   "notes": "Also among the worst-hit spots on 2 Jun 2024 (DH, paraphrase). Candidates in structures_osm2022.csv within about 600 m of Benniganahalli station: F C I Main Road tunnel (way 270572419) by the ORR, and the rail crossing of Old Madras Road at Nagavarapalaya (ways 799366214, 799366217, rail 37703193). The report does not say which.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "jayaram-das-junction-2024-10-20",
+   "site_id": "jayaram-das-junction-mysuru-road",
+   "event_id": "bengaluru-2024-10-20",
+   "event_date_ist": "2024-10-20",
+   "event_window_ist": [
+    "2024-10-20",
+    "2024-10-20"
+   ],
+   "place": "Jayaram Das Junction, Mysuru Road",
+   "sources": [
+    {
+     "source_id": "nie-2024-10-21-rain-woes",
+     "url": "https://www.newindianexpress.com/states/karnataka/2024/Oct/21/rain-woes-continue-to-haunt-bengaluru",
+     "publisher": "New Indian Express",
+     "published": "2024-10-21",
+     "quote": "Jayaram Das Junction on Mysuru Road was flooded on both sides"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved: near the 'Jayaram Das Factory' bus stops (nodes 699704112, 2140200900, about 12.9303 N, 77.5058 E)",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 1 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T12:00:00+05:30",
+   "notes": "Both sides of a junction; the extent along Mysuru Road is unknown, so likely over 50 m.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "khoday-underpass-ksr-2024-10-20",
+   "site_id": "khoday-underpass-corridor",
+   "event_id": "bengaluru-2024-10-20",
+   "event_date_ist": "2024-10-20",
+   "event_window_ist": [
+    "2024-10-20",
+    "2024-10-20"
+   ],
+   "place": "Khoday underpass near KSR City Railway Station",
+   "sources": [
+    {
+     "source_id": "nie-2024-10-21-rain-woes",
+     "url": "https://www.newindianexpress.com/states/karnataka/2024/Oct/21/rain-woes-continue-to-haunt-bengaluru",
+     "publisher": "New Indian Express",
+     "published": "2024-10-21",
+     "quote": "Khoday underpass near KSR City Railway Station was flooded"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved: Khodays Circle (ways 150808475, 454483792) and the Okalipuram corridor tunnels (737503001, 737503004) are 200-300 m apart",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 1 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T12:00:00+05:30",
+   "notes": "Already an ambiguous inventory site (khoday-underpass-corridor). A TOI report puts the same evening's water 'on both sides of Khoday Underpass towards Lulu Mall'.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "silk-board-junction-2024-10-20",
+   "site_id": "silk-board-junction",
+   "event_id": "bengaluru-2024-10-20",
+   "event_date_ist": "2024-10-20",
+   "event_window_ist": [
+    "2024-10-20",
+    "2024-10-20"
+   ],
+   "place": "Silk Board Junction",
+   "sources": [
+    {
+     "source_id": "nie-2024-10-21-rain-woes",
+     "url": "https://www.newindianexpress.com/states/karnataka/2024/Oct/21/rain-woes-continue-to-haunt-bengaluru",
+     "publisher": "New Indian Express",
+     "published": "2024-10-21",
+     "quote": "Roopena Agrahara and Silk Board Junction, too, were flooded"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "junction under the double-decker flyover",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 1 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T12:00:00+05:30",
+   "notes": "Junction-scale (70 m) and the report does not separate the at-grade junction from the flyover; corroborates Codex's silk-board records.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  }
+ ]
+}

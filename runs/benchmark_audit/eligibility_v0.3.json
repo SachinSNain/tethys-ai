@@ -47,23 +47,23 @@
     ]
   },
   "counts": {
-    "observations": 34,
+    "observations": 35,
     "provisional_site_ids": 26,
-    "reviewed_positive_observations": 13,
-    "reviewed_positive_sites": 10,
+    "reviewed_positive_observations": 14,
+    "reviewed_positive_sites": 11,
     "covered_dry_comparisons_in_inventory": 0,
     "background_samples_in_inventory": 0,
     "observations_by_inventory_status": {
       "ambiguous_geocode": 13,
       "context_only": 2,
-      "pending_benchmark_freeze": 13,
+      "pending_benchmark_freeze": 14,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     },
     "sites_by_inventory_status": {
       "ambiguous_geocode": 11,
       "context_only": 1,
-      "pending_benchmark_freeze": 10,
+      "pending_benchmark_freeze": 11,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     }
@@ -98,6 +98,13 @@
       "reviewed_positive_site_ids": [
         "lingarajapuram-dr-rajkumar-underpass",
         "shivananda-circle-railway-underpass"
+      ]
+    },
+    {
+      "event_id": "bengaluru-2024-05-03",
+      "provisional_sites": 1,
+      "reviewed_positive_site_ids": [
+        "ramamurthy-nagar-underpass"
       ]
     },
     {
@@ -155,6 +162,9 @@
     ],
     "393:721": [
       "geddalahalli-railway-underbridge"
+    ],
+    "394:720": [
+      "ramamurthy-nagar-underpass"
     ],
     "395:719": [
       "lowry-railway-underpass"
@@ -975,6 +985,51 @@
       "point_cell_valid": true
     },
     {
+      "evidence_id": "ramamurthy-nagar-underpass-2024-05-03",
+      "site_id": "ramamurthy-nagar-underpass",
+      "event_id": "bengaluru-2024-05-03",
+      "confidence": "corroborated",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "394:720",
+      "diagnostic_row_col": [
+        540,
+        788
+      ],
+      "uncertainty_cell_count": 14,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              788400,
+              1439760,
+              789360,
+              1440720
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              787680,
+              1439520,
+              789600,
+              1441440
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
       "evidence_id": "ramamurthy-underpass-2024-10-15",
       "site_id": "ramamurthy-nagar-underpass",
       "event_id": "bengaluru-2024-10-15",
@@ -1238,6 +1293,7 @@
       "lowry-railway-underpass",
       "marathahalli-orr-underpass",
       "panathur-railway-underpass",
+      "ramamurthy-nagar-underpass",
       "shivananda-circle-railway-underpass",
       "thindlu-kodigehalli-railway-underpass"
     ],
@@ -1250,6 +1306,7 @@
         "lowry-railway-underpass",
         "marathahalli-orr-underpass",
         "panathur-railway-underpass",
+        "ramamurthy-nagar-underpass",
         "shivananda-circle-railway-underpass",
         "thindlu-kodigehalli-railway-underpass"
       ],
@@ -1260,12 +1317,13 @@
         "lingarajapuram-dr-rajkumar-underpass",
         "lowry-railway-underpass",
         "marathahalli-orr-underpass",
+        "ramamurthy-nagar-underpass",
         "thindlu-kodigehalli-railway-underpass"
       ]
     }
   },
   "input_sha256": {
-    "inventory": "1845a25fbb16e0cb6bd1342d130bc04cd07eb5ce456ed32c353b62b2cc5404a4",
+    "inventory": "5a8673dd614c4f8d19f5730cf322f5b031e4fc9ebd62958a893385b0fef5f42f",
     "grid": "1cb5d3d87013613e49a7707f70aaff5cf964744708ba525e702cd1f8a88bd19f",
     "masks": {
       "runs\\phase2\\v0.3\\valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"

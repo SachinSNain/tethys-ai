@@ -41,6 +41,8 @@ Devinagar's acceptance matches Codex's verification and needs no change.
 
 ## Second sign-off, 30 November 2026
 
+**Standing authority (Sachin Nain, 30 Nov 2026):** a record accepted by an independent second reviewer (Claude Code, Codex or a separate Claude in Chrome session, never its own proposer) is merged under Sachin's sign-off without a separate request.
+
 After the [human-read queue](human_read_queue.md) was answered, Sachin Nain signed off two more sites.
 
 | Record | Site | Evidence | Status |
@@ -48,8 +50,9 @@ After the [human-read queue](human_read_queue.md) was answered, Sachin Nain sign
 | `geddalahalli-2024-10-15` | Geddalahalli railway underbridge | NIE, 16 Oct 2024: the control-room list names "Geddalahalli Railway Under Bridge" (queue row 3). Proposed by Codex; accepted by Claude Code after the read. 50 m point. | **Merged.** Status upgraded with `python -m scripts.apply_signoff_status_changes --signoff data/evidence/signoffs/signoff_2026-11-30_geddalahalli.json`. The point cell is valid. Its two 32-cell windows have 1,021 and 1,012 of 1,024 valid cells, so it depends on the valid-context rule, like Panathur |
 | `shivananda-circle-railway-underpass-2023-11-06` | Shivananda Circle railway underpass | NIE, 7 Nov 2023 (queue row 1). Proposed by Claude Code; **second review by an independent Claude in Chrome session (accept)**, since Codex was unavailable. | **Merged** (`signoff_2026-11-30_shivananda.json`). Valid point cell, full 32-cell context |
 | `shivananda-circle-railway-underpass-2022-10-20` | same site | TOI, 20 Oct 2022 (queue row 17) | **Reviewer hold:** current OSM shows a flyover nearby and the tunnel tag removed. Claude Code's response, in the review file, is that the way was `tunnel=yes`, `layer=-1` on both event dates, and only in Nov 2025 was the rail re-tagged as a bridge over the road. Needs the reviewer's recheck or a Street View image of the dip |
+| `ramamurthy-nagar-underpass-2024-05-03` | Ramamurthy Nagar underpass, ORR | Oneindia (verified verbatim), ABP (police list, read by Codex), Deccan Herald "worst affected" (team member and browser read). Proposed by Codex; accepted with changes by Claude Code. 45 m at the ORR tunnel portals. | **Merged** (`signoff_2026-11-30_ramamurthy.json`). Full 32- and 64-cell context |
 
-**Count: 10 reviewed sites, 13 observations** ([eligibility audit](../runs/benchmark_audit/eligibility_v0.3.json), [ward v0.3](../runs/ward_analysis/v0.3/manifest.json) rebuilt on this inventory). It drops to 9 if Marathahalli is held.
+**Count: 11 reviewed sites, 14 observations** ([eligibility audit](../runs/benchmark_audit/eligibility_v0.3.json), [ward v0.3](../runs/ward_analysis/v0.3/manifest.json) rebuilt on this inventory). It drops to 10 if Marathahalli is held.
 
 ## Held: needs a person
 

@@ -1,0 +1,26 @@
+{
+  "signoff_id": "cohort-signoff-2026-11-30-ramamurthy",
+  "sheet": "docs/cohort_signoff_2026-11-29.md",
+  "signed_by": "Sachin Nain",
+  "signed_at": "2026-11-30",
+  "scope": "Proposed by Codex (workstream I), accepted with changes by Claude Code; the reviewer's changes are applied through inventory_fields.",
+  "decisions": [
+    {
+      "evidence_id": "ramamurthy-nagar-underpass-2024-05-03",
+      "candidate_file": "data/evidence/candidates/codex_I_2026-11-29_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Ramamurthy Nagar underpass, Outer Ring Road",
+        "event_window_ist": ["2024-05-02", "2024-05-03"],
+        "source_ids": ["abp_may03_police24", "oi_may03_ramamurthy24", "dh-2024-05-03-rain-cripples"],
+        "confidence": "corroborated",
+        "location_source_id": "osm_ramamurthy_underpass24",
+        "location_source_version": 11,
+        "geometry_role": "Mean of the four event-period portals on the Outer Ring Road tunnels (ways 380704969 v11 and 380724486 v13)",
+        "observed_condition": "Waterlogging in the Ramamurthy Nagar underpass on the Outer Ring Road; Deccan Herald names it the worst-affected spot",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed by Codex, accepted with changes by Claude Code (confidence corroborated, window 2-3 May, Deccan Herald added). Signed off by Sachin Nain 2026-11-30."
+      }
+    }
+  ]
+}
