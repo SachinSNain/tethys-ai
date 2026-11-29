@@ -8,9 +8,9 @@ Both agents have reviewed each other's candidate files. The records below are th
 
 | Record | Site | Event | Evidence (verified by the reviewer) | Point and uncertainty | Effect | Your decision |
 | --- | --- | --- | --- | --- | --- | --- |
-| `marathahalli-orr-underpass-2023-06-12` | **New:** HAL-Marathahalli underpass | Night of 12 Jun 2023 | Bengaluru City Police post: "HAL-Marathahalli underpass has been water-logged and two cars are stuck" ([TNM, 13 Jun 2023](https://www.thenewsminute.com/karnataka/bengaluru-experiences-waterlogging-again-after-several-hours-rain-178434)) | Mean of four tunnel portals on OSM way 380704970 v9, 40 m | +1 site || **Accepted**, Aryan Malik, 29 Nov 2026 |
-| `devinagar-underpass-2024-10-16` | **New:** Devinagar railway bridge on the ORR approach | 15–16 Oct 2024 | Traffic police advisory: "Devinagar railway bridge while approaching the Outer Ring Road, where water accumulation has been noted" ([The South First, 16 Oct 2024](https://thesouthfirst.com/karnataka/bengaluru-deluged-heavy-rain-floods-homes-cripples-city/)) | Midpoint of road tunnel OSM way 559092688 v1, 30 m | +1 site || **Accepted**, Aryan Malik, 29 Nov 2026 |
-| `panathur-2023-06-12` | Existing: Panathur railway underpass | Night of 12 Jun 2023 | HAL Airport Traffic Police: "waterlogging happened in Panathur railway bridge" (same TNM article) | Existing reviewed point, 30 m | +1 observation, no new site || **Accepted**, Aryan Malik, 29 Nov 2026 |
+| `marathahalli-orr-underpass-2023-06-12` | **New:** HAL-Marathahalli underpass | Night of 12 Jun 2023 | Bengaluru City Police post: "HAL-Marathahalli underpass has been water-logged and two cars are stuck" ([TNM, 13 Jun 2023](https://www.thenewsminute.com/karnataka/bengaluru-experiences-waterlogging-again-after-several-hours-rain-178434)) | Mean of four tunnel portals on OSM way 380704970 v9, 40 m | +1 site | **Accepted**, Aryan Malik, 29 Nov 2026 |
+| `devinagar-underpass-2024-10-16` | **New:** Devinagar railway bridge on the ORR approach | 15–16 Oct 2024 | Traffic police advisory: "Devinagar railway bridge while approaching the Outer Ring Road, where water accumulation has been noted" ([The South First, 16 Oct 2024](https://thesouthfirst.com/karnataka/bengaluru-deluged-heavy-rain-floods-homes-cripples-city/)) | Midpoint of road tunnel OSM way 559092688 v1, 30 m | +1 site | **Accepted**, Aryan Malik, 29 Nov 2026 |
+| `panathur-2023-06-12` | Existing: Panathur railway underpass | Night of 12 Jun 2023 | HAL Airport Traffic Police: "waterlogging happened in Panathur railway bridge" (same TNM article) | Existing reviewed point, 30 m | +1 observation, no new site | **Accepted**, Aryan Malik, 29 Nov 2026 |
 
 **Before signing:** fix the garbled character in the Marathahalli place name (the reviewer's requested change). Devinagar rests on one readable source; a Hindustan Times page that also names it could not be read automatically.
 
@@ -21,6 +21,23 @@ Both agents have reviewed each other's candidate files. The records below are th
 - Both new points were recomputed from event-period OSM node history, with zero difference.
 - The new sources are registered in `configs/sources.csv`.
 - The September 2022 storm group now carries `event_window_ist` ["2022-09-04", "2022-09-07"], closing audit item C034. Devinagar's 15–16 October window was applied to its storm group.
+
+## Codex desk verification, 29 November 2026 (made before the sign-off, synced after it)
+
+- **Marathahalli — flood confirmed, point held.** The original English and Kannada police posts date the incident to 12 June 2023. Event-period OSM ways 380704970 v9 and 380787521 v9 place the four ORR underpass portals around **12.956930° N, 77.701134° E**, with the farthest portal 21.8 m from their mean. BBMP identifies a separate HAL underpass at the Old Airport Road–Suranjan Das Road junction, about 4.4 km from the ORR candidate. It was open by January 2023. The police posts do not name the junction or give a map pin. Hold the point until the dated report or a geolocatable image distinguishes the structures. [English police post](https://x.com/BlrCityPolice/status/1668301540959076352) · [Kannada police post](https://x.com/BlrCityPolice/status/1668299028428357632) · [BBMP project drawings](https://site.bbmp.gov.in/departmentwebsites/Eng/pdf/roles/SFC%20OAR.pdf) · [HAL opening report](https://www.newindianexpress.com/cities/bengaluru/2023/Jan/26/hal-underpass-in-bengaluru-opened-to-traffic-2541379.html) · [OSM carriageway 1](https://www.openstreetmap.org/way/380704970/history) · [OSM carriageway 2](https://www.openstreetmap.org/way/380787521/history)
+- **Devinagar — flood and crossing verified for the candidate.** Both 16 October reports link the flooding to the ORR-bound railway crossing and trace back to the same police advisory. The event-period tunnel was 13.0 m between portals. Its midpoint is **13.046838° N, 77.571885° E**, about 0.7 m from the mapped track intersection and 73 m from the Devinagara bus stop. The police's flood-prone-site list supports the local name. The 30 m radius is an estimate around the crossing based on the direction in the advisory. The wet extent is unmeasured. [South First](https://thesouthfirst.com/karnataka/bengaluru-deluged-heavy-rain-floods-homes-cripples-city/) · [Published police quotation](https://www.hindustantimes.com/cities/bengaluru-news/bengaluru-rain-five-dangerous-underpasses-to-avoid-during-showers-in-city-full-details-101729060700364.html) · [Police list reporting](https://timesofindia.indiatimes.com/city/bengaluru/bengaluru-traffic-police-identify-180-waterlogging-spots-seek-bbmp-intervention/articleshow/112506737.cms) · [OSM tunnel](https://www.openstreetmap.org/way/559092688/history) · [OSM rail](https://www.openstreetmap.org/way/638957161/history) · [OSM bus stop](https://www.openstreetmap.org/node/2112118319/history)
+
+Both candidate centre cells checked in this review are valid on the v0.3 grid. That check establishes predictor coverage.
+
+## Open question after sign-off
+
+**For Aryan.** Codex's desk verification above was made locally and was not visible when the decisions were signed.
+
+| Record | Signed decision | Codex finding | Please confirm |
+| --- | --- | --- | --- |
+| `marathahalli-orr-underpass-2023-06-12` | Accepted | The flood is confirmed, but the police posts do not say which HAL underpass flooded. The candidate is the ORR junction; the separate HAL–Suranjan Das Road underpass is about 4.4 km away and was open by January 2023. | Keep the acceptance (8 sites), or hold it as `ambiguous_geocode` (7 sites) until a dated report or photo fixes the crossing |
+
+Devinagar's acceptance matches Codex's verification and needs no change.
 
 ## Held: needs a person
 
