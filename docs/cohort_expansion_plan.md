@@ -364,3 +364,12 @@ A team member read all 20 blocked articles. The notes are in [`human_read_queue.
 - Five official @blrcitytraffic posts (21 Sep, 2 Oct, 16 Oct, 20 Oct and 27 Oct 2024) report water stagnating at the Khoday underpass, from different approach directions. They are **one structure**: the earlier KSR-station, Anand Rao Circle and Lulu Mall namings all merge into `khoday-underpass-corridor`. Records are in [`claude_W_2026-11-30_batch07.json`](../data/evidence/candidates/claude_W_2026-11-30_batch07.json).
 - **Still not a point.** Current OSM calls it "Old Mysuru Road Underpass", a corridor about 400 m long with several tunnel sections under the railway. The attached photos should show which section held the water. Next step: a browser pass that inspects the five photos. Alternatively, Codex could judge it as a polygon candidate covering the sunken corridor.
 - Sahakar Nagar: identity is confirmed (on or beside Bellary Road), but there is no new in-window flood evidence. Salem Bridge: no results.
+
+### 30 November 2026 · Claude Code: Khoday merged (browser batch 8)
+
+- A browser session matched the photos in the five Khoday police posts to Street View and found two wet sections. I checked the geometry independently.
+  - **Covered railway tunnel ("KSR Railway Subway Bridge"), merged.** Three dated observations (21 Sep, 2 Oct and 20 Oct 2024). The point is 1.5 m from tunnel way 1190621348, which existed on every date, and has full v0.3 windows.
+  - **Open ramp about 158 m west (16 and 27 Oct 2024), held.** It rests on a Street View pin only and shares windows with the tunnel.
+- **Count: 14 reviewed sites, 19 observations.**
+- **Fold design: two pairs must share a fold.** Khoday shares a 64-cell window and block with Shivananda, as Kadubeesanahalli does with Panathur.
+- **Inventory owner:** mark the ambiguous `khoday-underpass-2024-10-02` and `khoday-underpass-2024-10-20` rows as superseded by `khoday-ksr-railway-subway`.

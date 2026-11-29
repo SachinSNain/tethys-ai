@@ -1,0 +1,154 @@
+{
+ "workstream": "W",
+ "batch": 8,
+ "created": "2026-11-30T20:00:00+05:30",
+ "records": [
+  {
+   "evidence_id": "khoday-ksr-railway-subway-2024-09-21",
+   "site_id": "khoday-ksr-railway-subway",
+   "event_id": "bengaluru-2024-09-21",
+   "event_date_ist": "2024-09-21",
+   "event_window_ist": [
+    "2024-09-21",
+    "2024-09-21"
+   ],
+   "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-09-21-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1837340806941655203",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-09-21",
+     "quote": "water stagnating near Khoday underpass, slow traffic towards Majestic",
+     "quote_language": "English translation of a Kannada post",
+     "media": "daylight photo: vehicles squeezing through the covered blue/white-striped tunnel with wet patches"
+    }
+   ],
+   "longitude": 77.5705841,
+   "latitude": 12.9813469,
+   "positional_uncertainty_m": 30,
+   "geometry_role": "Google Maps 'KSR Railway Subway Bridge' location, 1.5 m from OSM tunnel way 1190621348 (tunnel=yes, layer=-1; v2 on 21 Sep and 2 Oct 2024, v3 from 14 Oct 2024) under the railway",
+   "location_source": {
+    "type": "osm_way",
+    "id": 1190621348,
+    "version": 2,
+    "timestamp": "before 2024-10-14"
+   },
+   "observed_condition": "Official advisory with photo; daylight photo: vehicles squeezing through the covered blue/white-striped tunnel with wet patches",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-in-chrome (batch 8 session: photo-to-Street-View match)",
+   "proposed_at": "2026-11-30T20:00:00+05:30",
+   "review": {
+    "reviewer": "claude-code",
+    "decision": "accept",
+    "reviewed_at": "2026-11-30T20:00:00+05:30",
+    "notes": "Independent check of everything except the photo pixels (which the proposer read): the posts exist and are dated (batch 7 text read); the point lies 1.5 m from tunnel way 1190621348 and 10.4 m from 1190621346, both tunnel=yes, layer=-1 on every post date; v0.3 centre valid with full 32- and 64-cell windows. Three posts with consistent striped-tunnel photos and deep water. 30 m covers the covered tunnel section. Accept."
+   }
+  },
+  {
+   "evidence_id": "khoday-ksr-railway-subway-2024-10-02",
+   "site_id": "khoday-ksr-railway-subway",
+   "event_id": "bengaluru-2024-10-02",
+   "event_date_ist": "2024-10-02",
+   "event_window_ist": [
+    "2024-10-01",
+    "2024-10-02"
+   ],
+   "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-02-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1841519195269574840",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-02",
+     "quote": "water stagnating in Khoday underpass, slow traffic towards Anand Rao Circle",
+     "quote_language": "English translation of a Kannada post",
+     "media": "night photo: a car driving through deep standing water (above wheel height) inside the striped tunnel"
+    }
+   ],
+   "longitude": 77.5705841,
+   "latitude": 12.9813469,
+   "positional_uncertainty_m": 30,
+   "geometry_role": "Google Maps 'KSR Railway Subway Bridge' location, 1.5 m from OSM tunnel way 1190621348 (tunnel=yes, layer=-1; v2 on 21 Sep and 2 Oct 2024, v3 from 14 Oct 2024) under the railway",
+   "location_source": {
+    "type": "osm_way",
+    "id": 1190621348,
+    "version": 2,
+    "timestamp": "before 2024-10-14"
+   },
+   "observed_condition": "Official advisory with photo; night photo: a car driving through deep standing water (above wheel height) inside the striped tunnel",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-in-chrome (batch 8 session: photo-to-Street-View match)",
+   "proposed_at": "2026-11-30T20:00:00+05:30",
+   "review": {
+    "reviewer": "claude-code",
+    "decision": "accept",
+    "reviewed_at": "2026-11-30T20:00:00+05:30",
+    "notes": "Independent check of everything except the photo pixels (which the proposer read): the posts exist and are dated (batch 7 text read); the point lies 1.5 m from tunnel way 1190621348 and 10.4 m from 1190621346, both tunnel=yes, layer=-1 on every post date; v0.3 centre valid with full 32- and 64-cell windows. Three posts with consistent striped-tunnel photos and deep water. 30 m covers the covered tunnel section. Accept."
+   }
+  },
+  {
+   "evidence_id": "khoday-ksr-railway-subway-2024-10-20",
+   "site_id": "khoday-ksr-railway-subway",
+   "event_id": "bengaluru-2024-10-20",
+   "event_date_ist": "2024-10-20",
+   "event_window_ist": [
+    "2024-10-20",
+    "2024-10-20"
+   ],
+   "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-20-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1847992159045079478",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-20",
+     "quote": "water stagnating on both sides, between Khoday Underpass and Lulu Mall",
+     "quote_language": "English translation of a Kannada post",
+     "media": "night photo: deep standing water with a truck and an auto stuck inside the striped tunnel"
+    }
+   ],
+   "longitude": 77.5705841,
+   "latitude": 12.9813469,
+   "positional_uncertainty_m": 30,
+   "geometry_role": "Google Maps 'KSR Railway Subway Bridge' location, 1.5 m from OSM tunnel way 1190621348 (tunnel=yes, layer=-1; v2 on 21 Sep and 2 Oct 2024, v3 from 14 Oct 2024) under the railway",
+   "location_source": {
+    "type": "osm_way",
+    "id": 1190621348,
+    "version": 2,
+    "timestamp": "before 2024-10-14"
+   },
+   "observed_condition": "Official advisory with photo; night photo: deep standing water with a truck and an auto stuck inside the striped tunnel",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-in-chrome (batch 8 session: photo-to-Street-View match)",
+   "proposed_at": "2026-11-30T20:00:00+05:30",
+   "review": {
+    "reviewer": "claude-code",
+    "decision": "accept",
+    "reviewed_at": "2026-11-30T20:00:00+05:30",
+    "notes": "Independent check of everything except the photo pixels (which the proposer read): the posts exist and are dated (batch 7 text read); the point lies 1.5 m from tunnel way 1190621348 and 10.4 m from 1190621346, both tunnel=yes, layer=-1 on every post date; v0.3 centre valid with full 32- and 64-cell windows. Three posts with consistent striped-tunnel photos and deep water. 30 m covers the covered tunnel section. Accept."
+   }
+  }
+ ],
+ "held": [
+  {
+   "site": "khoday-old-mysuru-road-open-ramp",
+   "point": [
+    77.5695,
+    12.9823
+   ],
+   "uncertainty_m": 40,
+   "dates": [
+    "2024-10-16",
+    "2024-10-27"
+   ],
+   "why": "Street View pin only (no named feature), shallower water, 158 m from the tunnel site and sharing its windows; needs an independent photo check. Nearest ways: 737503003 (open, 6.9 m) and tunnel 737503004 (19 m)."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "signoff_id": "cohort-signoff-2026-11-30-khoday",
+  "sheet": "docs/cohort_signoff_2026-11-29.md",
+  "signed_by": "Sachin Nain",
+  "signed_at": "2026-11-30",
+  "scope": "Under Sachin Nain's standing authority: three official posts at the Khoday covered railway tunnel, accepted by an independent second review.",
+  "decisions": [
+    {
+      "evidence_id": "khoday-ksr-railway-subway-2024-09-21",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_batch08_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+        "location_source_id": "osm_khoday_ksr_subway24",
+        "location_source_version": 2,
+        "geometry_role": "Google Maps 'KSR Railway Subway Bridge' location, 1.5 m from OSM tunnel way 1190621348 (tunnel=yes, layer=-1; v2 on 21 Sep and 2 Oct 2024, v3 from 14 Oct 2024) under the railway",
+        "observed_condition": "Official advisory with photo; daylight photo: vehicles squeezing through the covered blue/white-striped tunnel with wet patches",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed from an independent browser session's photo-to-Street-View match; accepted by Claude Code after checking the event-period tunnel geometry and v0.3 coverage. Signed off by Sachin Nain 2026-11-30 under standing authority."
+      }
+    },
+    {
+      "evidence_id": "khoday-ksr-railway-subway-2024-10-02",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_batch08_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+        "location_source_id": "osm_khoday_ksr_subway24",
+        "location_source_version": 2,
+        "geometry_role": "Google Maps 'KSR Railway Subway Bridge' location, 1.5 m from OSM tunnel way 1190621348 (tunnel=yes, layer=-1; v2 on 21 Sep and 2 Oct 2024, v3 from 14 Oct 2024) under the railway",
+        "observed_condition": "Official advisory with photo; night photo: a car driving through deep standing water (above wheel height) inside the striped tunnel",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed from an independent browser session's photo-to-Street-View match; accepted by Claude Code after checking the event-period tunnel geometry and v0.3 coverage. Signed off by Sachin Nain 2026-11-30 under standing authority."
+      }
+    },
+    {
+      "evidence_id": "khoday-ksr-railway-subway-2024-10-20",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_batch08_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+        "location_source_id": "osm_khoday_ksr_subway24",
+        "location_source_version": 3,
+        "geometry_role": "Google Maps 'KSR Railway Subway Bridge' location, 1.5 m from OSM tunnel way 1190621348 (tunnel=yes, layer=-1; v2 on 21 Sep and 2 Oct 2024, v3 from 14 Oct 2024) under the railway",
+        "observed_condition": "Official advisory with photo; night photo: deep standing water with a truck and an auto stuck inside the striped tunnel",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed from an independent browser session's photo-to-Street-View match; accepted by Claude Code after checking the event-period tunnel geometry and v0.3 coverage. Signed off by Sachin Nain 2026-11-30 under standing authority."
+      }
+    }
+  ]
+}
