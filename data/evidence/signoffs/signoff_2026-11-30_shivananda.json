@@ -1,0 +1,39 @@
+{
+  "signoff_id": "cohort-signoff-2026-11-30-shivananda",
+  "sheet": "docs/cohort_signoff_2026-11-29.md",
+  "signed_by": "Sachin Nain",
+  "signed_at": "2026-11-30",
+  "scope": "Second reviewer: an independent Claude in Chrome session (Codex unavailable). The 2023-11-06 observation was accepted and is merged; the 2022-10-20 observation is on reviewer hold and deferred.",
+  "decisions": [
+    {
+      "evidence_id": "shivananda-circle-railway-underpass-2023-11-06",
+      "candidate_file": "data/evidence/candidates/claude_H_2026-11-29_batch02_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Shivananda Circle railway underpass, Hare Krishna Road",
+        "location_source_id": "osm_shivananda_hare_krishna",
+        "location_source_version": 3,
+        "geometry_role": "Midpoint of the Hare Krishna Road tunnel under the railway (way 372083754 v3, current on the event date)",
+        "observed_condition": "New Indian Express: underpass flooded and barricaded by traffic police on 6 Nov 2023",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed by Claude Code from a team member's read of the NIE report; second review by an independent Claude in Chrome session (accept). Signed off by Sachin Nain 2026-11-30."
+      }
+    }
+  ],
+  "deferred_on_review_hold": [
+    {
+      "evidence_id": "shivananda-circle-railway-underpass-2022-10-20",
+      "candidate_file": "data/evidence/candidates/claude_H_2026-11-29_batch02_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Shivananda Circle railway underpass, Hare Krishna Road",
+        "location_source_id": "osm_shivananda_hare_krishna",
+        "location_source_version": 2,
+        "geometry_role": "Midpoint of the Hare Krishna Road tunnel under the railway (way 372083754 v2, current on the event date)",
+        "observed_condition": "Times of India: rainwater stagnating for over four hours at the low-lying underpass area overnight 19-20 Oct 2022",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed by Claude Code from a team member's read of the TOI report. Second review by Codex required before merge. Signed off by Sachin Nain 2026-11-30."
+      }
+    }
+  ]
+}

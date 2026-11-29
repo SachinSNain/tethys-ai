@@ -702,6 +702,28 @@
       "benchmark_status": "pending_benchmark_freeze",
       "review_note": "Proposed by Codex and accepted by Claude Code. Aryan signed off on 2026-11-29. Repeat observation at the existing reviewed site; adds no new site.",
       "pilot_sample": false
+    },
+    {
+      "evidence_id": "shivananda-circle-railway-underpass-2023-11-06",
+      "site_id": "shivananda-circle-railway-underpass",
+      "event_id": "bengaluru-2023-11-06",
+      "event_date_ist": "2023-11-06",
+      "event_window_ist": ["2023-11-06", "2023-11-07"],
+      "place": "Shivananda Circle railway underpass, Hare Krishna Road",
+      "source_ids": ["nie-2023-11-07-heavy-rain"],
+      "draft_evidence_ids": [],
+      "location_source_id": "osm_shivananda_hare_krishna",
+      "location_source_version": 3,
+      "longitude": 77.577831,
+      "latitude": 12.987871,
+      "geometry_role": "Midpoint of the Hare Krishna Road tunnel under the railway (way 372083754 v3, current on the event date)",
+      "positional_uncertainty_m": 50,
+      "observed_condition": "New Indian Express: underpass flooded and barricaded by traffic police on 6 Nov 2023",
+      "mechanism": "Underpass waterlogging, precise pathway unverified",
+      "confidence": "corroborated",
+      "benchmark_status": "pending_benchmark_freeze",
+      "review_note": "Proposed by Claude Code from a team member's read of the NIE report; second review by an independent Claude in Chrome session (accept). Signed off by Sachin Nain 2026-11-30.",
+      "pilot_sample": false
     }
   ]
 }

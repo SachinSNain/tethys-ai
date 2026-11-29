@@ -191,6 +191,24 @@
       "status": "assigned"
     },
     {
+      "site_id": "shivananda-circle-railway-underpass",
+      "ward_key": null,
+      "candidate_ward_keys": [
+        "1:4",
+        "1:59"
+      ],
+      "evidence_ids": [
+        "shivananda-circle-railway-underpass-2023-11-06"
+      ],
+      "event_ids": [
+        "bengaluru-2023-11-06"
+      ],
+      "observation_dates_ist": [
+        "2023-11-06"
+      ],
+      "status": "boundary_or_gap"
+    },
+    {
       "site_id": "thindlu-kodigehalli-railway-underpass",
       "ward_key": null,
       "candidate_ward_keys": [
@@ -215,7 +233,7 @@
     "wards": "53733db2674e9e1283dcc57172945b3b1963d2c25d84e57f571e49d3880af11e",
     "population": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
     "predictor_mask": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
-    "inventory": "1240c775ecad271988c7b726d91895aa0e9e59586bb1cdd123db671f900ce737"
+    "inventory": "1845a25fbb16e0cb6bd1342d130bc04cd07eb5ce456ed32c353b62b2cc5404a4"
   },
   "limitations": [
     "Ward boundaries and names come from the provisional mirror. Use corporation ID and ward ID for joins.",

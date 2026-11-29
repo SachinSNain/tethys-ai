@@ -35,7 +35,7 @@ Both candidate centre cells checked in this review are valid on the v0.3 grid. T
 
 | Record | Signed decision | Codex finding | Please confirm |
 | --- | --- | --- | --- |
-| `marathahalli-orr-underpass-2023-06-12` | Accepted | The flood is confirmed, but the police posts do not say which HAL underpass flooded. The candidate is the ORR junction; the separate HAL–Suranjan Das Road underpass is about 4.4 km away and was open by January 2023. | Keep the acceptance (8 sites), or hold it as `ambiguous_geocode` (7 sites) until a dated report or photo fixes the crossing |
+| `marathahalli-orr-underpass-2023-06-12` | Accepted | **Browser check, 30 Nov: UNCLEAR, low confidence.** Neither police post has a photo or video; the units named point both ways (the JB Nagar inspector to the Suranjan Das underpass, ACP Whitefield to the ORR junction), and a third underpass project sits near the Marathahalli railway overbridge. The flood is confirmed, but the police posts do not say which HAL underpass flooded. The candidate is the ORR junction; the separate HAL–Suranjan Das Road underpass is about 4.4 km away and was open by January 2023. | Keep the acceptance (8 sites), or hold it as `ambiguous_geocode` (7 sites) until a dated report or photo fixes the crossing |
 
 Devinagar's acceptance matches Codex's verification and needs no change.
 
@@ -46,9 +46,10 @@ After the [human-read queue](human_read_queue.md) was answered, Sachin Nain sign
 | Record | Site | Evidence | Status |
 | --- | --- | --- | --- |
 | `geddalahalli-2024-10-15` | Geddalahalli railway underbridge | NIE, 16 Oct 2024: the control-room list names "Geddalahalli Railway Under Bridge" (queue row 3). Proposed by Codex; accepted by Claude Code after the read. 50 m point. | **Merged.** Status upgraded with `python -m scripts.apply_signoff_status_changes --signoff data/evidence/signoffs/signoff_2026-11-30_geddalahalli.json`. The point cell is valid. Its two 32-cell windows have 1,021 and 1,012 of 1,024 valid cells, so it depends on the valid-context rule, like Panathur |
-| `shivananda-circle-railway-underpass-2022-10-20`, `-2023-11-06` | Shivananda Circle railway underpass | TOI, 20 Oct 2022 (queue row 17) and NIE, 7 Nov 2023 (queue row 1), both read by a team member. Proposed by Claude Code. | **Signed off, waiting for Codex's second review.** `python -m scripts.merge_signed_off_candidates --signoff data/evidence/signoffs/signoff_2026-11-30_shivananda_pending_codex.json` refuses to run until `claude_H_2026-11-29_batch02_reviewed.json` records Codex's acceptance |
+| `shivananda-circle-railway-underpass-2023-11-06` | Shivananda Circle railway underpass | NIE, 7 Nov 2023 (queue row 1). Proposed by Claude Code; **second review by an independent Claude in Chrome session (accept)**, since Codex was unavailable. | **Merged** (`signoff_2026-11-30_shivananda.json`). Valid point cell, full 32-cell context |
+| `shivananda-circle-railway-underpass-2022-10-20` | same site | TOI, 20 Oct 2022 (queue row 17) | **Reviewer hold:** current OSM shows a flyover nearby and the tunnel tag removed. Claude Code's response, in the review file, is that the way was `tunnel=yes`, `layer=-1` on both event dates, and only in Nov 2025 was the rail re-tagged as a bridge over the road. Needs the reviewer's recheck or a Street View image of the dip |
 
-**Count: 9 reviewed sites, 12 observations** ([eligibility audit](../runs/benchmark_audit/eligibility_v0.3.json), [ward v0.3](../runs/ward_analysis/v0.3/manifest.json) rebuilt on this inventory). It becomes **10** when Codex accepts Shivananda, and drops by one if Marathahalli is held.
+**Count: 10 reviewed sites, 13 observations** ([eligibility audit](../runs/benchmark_audit/eligibility_v0.3.json), [ward v0.3](../runs/ward_analysis/v0.3/manifest.json) rebuilt on this inventory). It drops to 9 if Marathahalli is held.
 
 ## Held: needs a person
 

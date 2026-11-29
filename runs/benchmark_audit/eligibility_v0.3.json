@@ -47,23 +47,23 @@
     ]
   },
   "counts": {
-    "observations": 33,
-    "provisional_site_ids": 25,
-    "reviewed_positive_observations": 12,
-    "reviewed_positive_sites": 9,
+    "observations": 34,
+    "provisional_site_ids": 26,
+    "reviewed_positive_observations": 13,
+    "reviewed_positive_sites": 10,
     "covered_dry_comparisons_in_inventory": 0,
     "background_samples_in_inventory": 0,
     "observations_by_inventory_status": {
       "ambiguous_geocode": 13,
       "context_only": 2,
-      "pending_benchmark_freeze": 12,
+      "pending_benchmark_freeze": 13,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     },
     "sites_by_inventory_status": {
       "ambiguous_geocode": 11,
       "context_only": 1,
-      "pending_benchmark_freeze": 9,
+      "pending_benchmark_freeze": 10,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     }
@@ -94,9 +94,10 @@
     },
     {
       "event_id": "bengaluru-2023-11-06",
-      "provisional_sites": 1,
+      "provisional_sites": 2,
       "reviewed_positive_site_ids": [
-        "lingarajapuram-dr-rajkumar-underpass"
+        "lingarajapuram-dr-rajkumar-underpass",
+        "shivananda-circle-railway-underpass"
       ]
     },
     {
@@ -134,6 +135,9 @@
     }
   ],
   "reviewed_site_ids_by_diagnostic_block": {
+    "389:718": [
+      "shivananda-circle-railway-underpass"
+    ],
     "389:721": [
       "devinagar-railway-underpass"
     ],
@@ -1081,6 +1085,51 @@
       "point_cell_valid": true
     },
     {
+      "evidence_id": "shivananda-circle-railway-underpass-2023-11-06",
+      "site_id": "shivananda-circle-railway-underpass",
+      "event_id": "bengaluru-2023-11-06",
+      "confidence": "corroborated",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "389:718",
+      "diagnostic_row_col": [
+        637,
+        484
+      ],
+      "uncertainty_cell_count": 16,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              779280,
+              1436880,
+              780240,
+              1437840
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              779040,
+              1436640,
+              780960,
+              1438560
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4087,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
       "evidence_id": "thindlu-underpass-2024-10-21",
       "site_id": "thindlu-kodigehalli-railway-underpass",
       "event_id": "bengaluru-2024-10-21",
@@ -1189,6 +1238,7 @@
       "lowry-railway-underpass",
       "marathahalli-orr-underpass",
       "panathur-railway-underpass",
+      "shivananda-circle-railway-underpass",
       "thindlu-kodigehalli-railway-underpass"
     ],
     "site_ids_with_full_context_for_all_reviewed_observations": {
@@ -1200,6 +1250,7 @@
         "lowry-railway-underpass",
         "marathahalli-orr-underpass",
         "panathur-railway-underpass",
+        "shivananda-circle-railway-underpass",
         "thindlu-kodigehalli-railway-underpass"
       ],
       "64": [
@@ -1214,7 +1265,7 @@
     }
   },
   "input_sha256": {
-    "inventory": "1240c775ecad271988c7b726d91895aa0e9e59586bb1cdd123db671f900ce737",
+    "inventory": "1845a25fbb16e0cb6bd1342d130bc04cd07eb5ce456ed32c353b62b2cc5404a4",
     "grid": "1cb5d3d87013613e49a7707f70aaff5cf964744708ba525e702cd1f8a88bd19f",
     "masks": {
       "runs\\phase2\\v0.3\\valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"
