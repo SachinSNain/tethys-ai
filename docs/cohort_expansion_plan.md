@@ -358,3 +358,9 @@ A team member read all 20 blocked articles. The notes are in [`human_read_queue.
   - **Not found:** Sunny Brooks, DivyaSree 77 Place and Shanthinikethan Colony had no specific report.
   - **Shivananda:** a 2016 Citizen Matters article describes a roofed railway underbridge, which agrees with Codex's confirmation.
 - **Count unchanged: 13 reviewed sites, 16 observations.**
+
+### 30 November 2026 · Claude Code: browser batch 7 (X search), Khoday resolved to one structure
+
+- Five official @blrcitytraffic posts (21 Sep, 2 Oct, 16 Oct, 20 Oct and 27 Oct 2024) report water stagnating at the Khoday underpass, from different approach directions. They are **one structure**: the earlier KSR-station, Anand Rao Circle and Lulu Mall namings all merge into `khoday-underpass-corridor`. Records are in [`claude_W_2026-11-30_batch07.json`](../data/evidence/candidates/claude_W_2026-11-30_batch07.json).
+- **Still not a point.** Current OSM calls it "Old Mysuru Road Underpass", a corridor about 400 m long with several tunnel sections under the railway. The attached photos should show which section held the water. Next step: a browser pass that inspects the five photos. Alternatively, Codex could judge it as a polygon candidate covering the sunken corridor.
+- Sahakar Nagar: identity is confirmed (on or beside Bellary Road), but there is no new in-window flood evidence. Salem Bridge: no results.

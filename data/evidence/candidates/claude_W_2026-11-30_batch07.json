@@ -1,0 +1,219 @@
+{
+ "workstream": "W",
+ "batch": 7,
+ "proposer": "claude-code",
+ "created": "2026-11-30T19:00:00+05:30",
+ "scope": "Browser X search (logged in): Khoday underpass resolved to one structure; Sahakar Nagar identity only",
+ "records": [
+  {
+   "evidence_id": "khoday-underpass-2024-09-21",
+   "site_id": "khoday-underpass-corridor",
+   "event_id": "bengaluru-2024-09-21",
+   "event_date_ist": "2024-09-21",
+   "event_window_ist": [
+    "2024-09-21",
+    "2024-09-21"
+   ],
+   "place": "Khoday underpass (OSM today: 'Old Mysuru Road Underpass'), Khodays Circle",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-09-21-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1837340806941655203",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-09-21",
+     "quote": "water stagnating near Khoday underpass, slow traffic towards Majestic",
+     "quote_language": "English translation of a Kannada post",
+     "access": "read by an independent browser session logged in to X (batch 7); photo attached, not yet inspected"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved within the corridor: 'Old Mysuru Road Underpass' ways run about 100-425 m west and north-west of Khodays Circle node 7105069831, with tunnel sections under the railway (e.g. ways 737503004, 737503001, 1190621346, 1190621348)",
+   "location_source": null,
+   "observed_condition": "official advisory: water stagnating at the underpass, slow traffic",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 7 (X search)",
+   "proposed_at": "2026-11-30T19:00:00+05:30",
+   "notes": "One structure: five official posts name the same underpass from different approach directions (Majestic, Anand Rao Circle, city, Lulu Mall). It merges the earlier Khoday namings (KSR station, towards Anand Rao Circle, towards Lulu Mall) into the existing inventory site khoday-underpass-corridor. To become a point: open the attached photos to find which section held the water (likely the low point under the railway) and check that section's event-period OSM version. Otherwise it is a polygon candidate covering the sunken corridor.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "khoday-underpass-2024-10-02",
+   "site_id": "khoday-underpass-corridor",
+   "event_id": "bengaluru-2024-10-02",
+   "event_date_ist": "2024-10-02",
+   "event_window_ist": [
+    "2024-10-02",
+    "2024-10-02"
+   ],
+   "place": "Khoday underpass (OSM today: 'Old Mysuru Road Underpass'), Khodays Circle",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-02-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1841519195269574840",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-02",
+     "quote": "water stagnating in Khoday underpass, slow traffic towards Anand Rao Circle",
+     "quote_language": "English translation of a Kannada post",
+     "access": "read by an independent browser session logged in to X (batch 7); photo attached, not yet inspected"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved within the corridor: 'Old Mysuru Road Underpass' ways run about 100-425 m west and north-west of Khodays Circle node 7105069831, with tunnel sections under the railway (e.g. ways 737503004, 737503001, 1190621346, 1190621348)",
+   "location_source": null,
+   "observed_condition": "official advisory: water stagnating at the underpass, slow traffic",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 7 (X search)",
+   "proposed_at": "2026-11-30T19:00:00+05:30",
+   "notes": "One structure: five official posts name the same underpass from different approach directions (Majestic, Anand Rao Circle, city, Lulu Mall). It merges the earlier Khoday namings (KSR station, towards Anand Rao Circle, towards Lulu Mall) into the existing inventory site khoday-underpass-corridor. To become a point: open the attached photos to find which section held the water (likely the low point under the railway) and check that section's event-period OSM version. Otherwise it is a polygon candidate covering the sunken corridor.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "khoday-underpass-2024-10-16",
+   "site_id": "khoday-underpass-corridor",
+   "event_id": "bengaluru-2024-10-16",
+   "event_date_ist": "2024-10-16",
+   "event_window_ist": [
+    "2024-10-16",
+    "2024-10-16"
+   ],
+   "place": "Khoday underpass (OSM today: 'Old Mysuru Road Underpass'), Khodays Circle",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-16-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1846465014250545546",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-16",
+     "quote": "water stagnating near Khoday junction underpass, slow traffic towards city",
+     "quote_language": "English translation of a Kannada post",
+     "access": "read by an independent browser session logged in to X (batch 7); photo attached, not yet inspected"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved within the corridor: 'Old Mysuru Road Underpass' ways run about 100-425 m west and north-west of Khodays Circle node 7105069831, with tunnel sections under the railway (e.g. ways 737503004, 737503001, 1190621346, 1190621348)",
+   "location_source": null,
+   "observed_condition": "official advisory: water stagnating at the underpass, slow traffic",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 7 (X search)",
+   "proposed_at": "2026-11-30T19:00:00+05:30",
+   "notes": "One structure: five official posts name the same underpass from different approach directions (Majestic, Anand Rao Circle, city, Lulu Mall). It merges the earlier Khoday namings (KSR station, towards Anand Rao Circle, towards Lulu Mall) into the existing inventory site khoday-underpass-corridor. To become a point: open the attached photos to find which section held the water (likely the low point under the railway) and check that section's event-period OSM version. Otherwise it is a polygon candidate covering the sunken corridor.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "khoday-underpass-2024-10-20",
+   "site_id": "khoday-underpass-corridor",
+   "event_id": "bengaluru-2024-10-20",
+   "event_date_ist": "2024-10-20",
+   "event_window_ist": [
+    "2024-10-20",
+    "2024-10-20"
+   ],
+   "place": "Khoday underpass (OSM today: 'Old Mysuru Road Underpass'), Khodays Circle",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-20-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1847992159045079478",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-20",
+     "quote": "water stagnating on both sides, between Khoday Underpass and Lulu Mall",
+     "quote_language": "English translation of a Kannada post",
+     "access": "read by an independent browser session logged in to X (batch 7); photo attached, not yet inspected"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved within the corridor: 'Old Mysuru Road Underpass' ways run about 100-425 m west and north-west of Khodays Circle node 7105069831, with tunnel sections under the railway (e.g. ways 737503004, 737503001, 1190621346, 1190621348)",
+   "location_source": null,
+   "observed_condition": "official advisory: water stagnating at the underpass, slow traffic",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 7 (X search)",
+   "proposed_at": "2026-11-30T19:00:00+05:30",
+   "notes": "One structure: five official posts name the same underpass from different approach directions (Majestic, Anand Rao Circle, city, Lulu Mall). It merges the earlier Khoday namings (KSR station, towards Anand Rao Circle, towards Lulu Mall) into the existing inventory site khoday-underpass-corridor. To become a point: open the attached photos to find which section held the water (likely the low point under the railway) and check that section's event-period OSM version. Otherwise it is a polygon candidate covering the sunken corridor.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "khoday-underpass-2024-10-27",
+   "site_id": "khoday-underpass-corridor",
+   "event_id": "bengaluru-2024-10-27",
+   "event_date_ist": "2024-10-27",
+   "event_window_ist": [
+    "2024-10-27",
+    "2024-10-27"
+   ],
+   "place": "Khoday underpass (OSM today: 'Old Mysuru Road Underpass'), Khodays Circle",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-27-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1850507505912397965",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-27",
+     "quote": "water stagnating near Khoday underpass, slow-moving traffic towards City",
+     "quote_language": "English translation of a Kannada post",
+     "access": "read by an independent browser session logged in to X (batch 7); photo attached, not yet inspected"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved within the corridor: 'Old Mysuru Road Underpass' ways run about 100-425 m west and north-west of Khodays Circle node 7105069831, with tunnel sections under the railway (e.g. ways 737503004, 737503001, 1190621346, 1190621348)",
+   "location_source": null,
+   "observed_condition": "official advisory: water stagnating at the underpass, slow traffic",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 7 (X search)",
+   "proposed_at": "2026-11-30T19:00:00+05:30",
+   "notes": "One structure: five official posts name the same underpass from different approach directions (Majestic, Anand Rao Circle, city, Lulu Mall). It merges the earlier Khoday namings (KSR station, towards Anand Rao Circle, towards Lulu Mall) into the existing inventory site khoday-underpass-corridor. To become a point: open the attached photos to find which section held the water (likely the low point under the railway) and check that section's event-period OSM version. Otherwise it is a polygon candidate covering the sunken corridor.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  }
+ ],
+ "context": [
+  "Sahakar Nagar railway underpass is on or beside Bellary Road (2023 post). In-window flood evidence is still only the HT 21 Oct 2024 report (human_read_queue row 15). X posts of 18-19 May 2025 were discarded under the hard rule.",
+  "Salem Bridge: no X results.",
+  "18 May 2022: police post 'waterlogging at many places on the airport road' is corridor-level only."
+ ]
+}
