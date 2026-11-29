@@ -205,6 +205,216 @@
     "notes": null,
     "reviewed_at": null
    }
+  },
+  {
+   "evidence_id": "nehru-circle-underpass-2023-05-31",
+   "site_id": "nehru-circle-underpass-unresolved",
+   "event_id": "bengaluru-2023-05-30",
+   "event_date_ist": "2023-05-31",
+   "event_window_ist": [
+    "2023-05-30",
+    "2023-05-31"
+   ],
+   "place": "Nehru Circle underpass",
+   "sources": [
+    {
+     "source_id": "dh-2023-05-31-underpasses-closed",
+     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-flooded-underpasses-closed-1223735.html",
+     "publisher": "Deccan Herald",
+     "published": "2023-05-31",
+     "quote": "certain flooded underpasses in the central part of the city were closed, including those at KR Circle, Nehru Circle and Shivananda Circle",
+     "access": "read by an independent browser session (batch 2)"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 2 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T13:00:00+05:30",
+   "notes": "IDENTITY QUESTION FOR THE SHIVANANDA SITE. The merged Shivananda point (Hare Krishna Road tunnel under the railway, way 372083754) is about 75 m from the Nehru Circle ways (45715647, 458439808/9, 503401199/200) and about 210 m from the Shivananda Circle node 2562423885. This report lists Nehru Circle and Shivananda Circle as separately flooded underpasses. Either both names refer to this one railway underpass, or 'Shivananda Circle underpass' is another structure; the only other rail crossing nearby is the Serpentine Road rail bridge (ways 55130586, 45019389), about 230 m north of the tunnel. Resolve before adding any further Shivananda observation; the same report also lists KR Circle (a repeat date for the reviewed KR Circle site).",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "kr-circle-underpass-2023-05-31",
+   "site_id": "kr-circle-underpass",
+   "event_id": "bengaluru-2023-05-30",
+   "event_date_ist": "2023-05-31",
+   "event_window_ist": [
+    "2023-05-30",
+    "2023-05-31"
+   ],
+   "place": "KR Circle underpass",
+   "sources": [
+    {
+     "source_id": "dh-2023-05-31-underpasses-closed",
+     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-flooded-underpasses-closed-1223735.html",
+     "publisher": "Deccan Herald",
+     "published": "2023-05-31",
+     "quote": "certain flooded underpasses in the central part of the city were closed, including those at KR Circle, Nehru Circle and Shivananda Circle",
+     "access": "read by an independent browser session (batch 2)"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 2 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T13:00:00+05:30",
+   "notes": "Repeat date for the reviewed KR Circle site; add as a second dated report at the next merge (no new site).",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "salem-railway-bridge-orr-2024-10-02-browser",
+   "site_id": "salem-railway-bridge-orr",
+   "event_id": "bengaluru-2024-10-02",
+   "event_date_ist": "2024-10-02",
+   "event_window_ist": [
+    "2024-10-02",
+    "2024-10-02"
+   ],
+   "place": "Salem railway bridge, Outer Ring Road",
+   "sources": [
+    {
+     "source_id": "dh_oct02_waterlogging24",
+     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/waterlogging-after-late-night-showers-3217372",
+     "publisher": "Deccan Herald",
+     "published": "2024-10-02",
+     "quote": "Salem railway bridge on the Outer Ring Road... among the worst-affected due to heavy waterlogging"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 2 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T13:00:00+05:30",
+   "notes": "Same Deccan Herald article as the existing inventory observation salem-orr-2024-10-02 (pending_event_corroboration), so it is not independent corroboration. The inventory point (Doddanekkundi crossing near Rainbow Hospital, 45 m) already exists; the browser could not find 'Salem' in OSM because it is a local name.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "kadubeesanahalli-underpass-2022-10-13",
+   "site_id": "kadubeesanahalli-underpass",
+   "event_id": "bengaluru-2022-10-13",
+   "event_date_ist": "2022-10-13",
+   "event_window_ist": [
+    "2022-10-13",
+    "2022-10-13"
+   ],
+   "place": "Kadubeesanahalli underpass (Ring Road)",
+   "sources": [
+    {
+     "source_id": "inshorts-2022-10-13-kadubeesanahalli",
+     "url": "https://inshorts.com/en/amp_news/waterlogging-in-underpass-at-bengalurus-kadubeesanahalli-due-to-pipeline-damage-1665632217078",
+     "publisher": "Inshorts",
+     "published": "2022-10-13",
+     "quote": "witnessed severe waterlogging on Thursday morning"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "uncertain",
+   "confidence": "likely",
+   "proposed_status": "excluded",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 2 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T13:00:00+05:30",
+   "notes": "Excluded: attributed to a damaged stormwater pipeline (suspected construction damage), not rainfall.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "phoenix-mall-of-asia-2024-10-15",
+   "site_id": "phoenix-mall-of-asia-byatarayanapura",
+   "event_id": "bengaluru-2024-10-15",
+   "event_date_ist": "2024-10-15",
+   "event_window_ist": [
+    "2024-10-15",
+    "2024-10-16"
+   ],
+   "place": "Phoenix Mall of Asia (parking lot and entrance)",
+   "sources": [
+    {
+     "source_id": "oi-2024-10-16-mall-of-asia",
+     "url": "https://oneindia.com/bengaluru/phoenix-mall-of-asia-flooded-after-intense-rain-in-bengalurus-yelahanka-3961527.html",
+     "publisher": "Oneindia",
+     "published": "2024-10-16",
+     "quote": "the entire parking lot and entrance of the mall were flooded"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved",
+   "location_source": null,
+   "observed_condition": "",
+   "mechanism": "pluvial",
+   "confidence": "likely",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 2 (30 Nov 2026)",
+   "proposed_at": "2026-11-30T13:00:00+05:30",
+   "notes": "Private building-scale flooding; does not resolve the Sahakar Nagar railway underpass (21 Oct 2024), which Codex holds over two same-name spans.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
   }
+ ],
+ "searched_no_result_batch2": [
+  "Cauvery Junction underpass",
+  "Cantonment railway bridge (Oct 2024)",
+  "Windsor Manor underbridge",
+  "Bhoopasandra underpass",
+  "Hoodi underpass/junction",
+  "Sultanpet",
+  "Trinity Circle",
+  "Srirampura underpass",
+  "Queens Road junction",
+  "Jakkur underpass (undated only)",
+  "Kasturi Nagar RUB and Banaswadi RUB (undated only)"
  ]
 }
