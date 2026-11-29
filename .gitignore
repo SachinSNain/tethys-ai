@@ -37,3 +37,8 @@ __pycache__/
 /runs/reference_review_ai/*/point_comparison_*.csv
 /runs/reference_review_ai/*/water_outlines/labels.json
 /runs/reference_review_ai/*/water_outlines/*key*
+
+# Local-only geocoding aids and run logs
+/runs/evidence_geocoding/*/osm2021_gazetteer.parquet
+/runs/**/*.log
+/runs/**/*_logs/

@@ -1,0 +1,76 @@
+claimed_by,claimed_at,event_date_ist,place_key,status,file,note
+claude-code,2026-11-29T12:00,2022-*,ALL 2022 storm dates (readable English outlets),researching,,workstream H; Codex skips these unless reviewing
+claude-code,2026-11-29T12:00,2023-*,ALL 2023 storm dates (readable English outlets),researching,,workstream H
+codex,2026-11-29T12:00,2024-*,ALL 2024 storm dates (all outlets),researching,,workstream I
+codex,2026-11-29T12:00,2022-2024,Bengaluru Traffic Police and City Police posts (all years),researching,,workstream I; append specific posts as rows
+codex,2026-11-29T12:00,2022-2024,Kannada outlets (all years),researching,,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-05-03,ramamurthy-nagar-underpass,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-05-03,binny-mill-circle,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-05-03,rajarajeshwari-nagar-arch,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-05-06,maharani-college-underpass,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-05-06,le-meridien-underpass,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-05-06,veerasandra-junction,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-10-15,kasturi-nagar-junction-tin-factory,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-10-15,bellandur-orr-up-ramp,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:03:38.635Z,2024-10-22,thindlu-kodigehalli-railway-underpass,duplicate,,Same overnight storm as inventory thindlu-underpass-2024-10-21
+codex,2026-11-29T04:03:38.635Z,2024-10-22,yelahanka-railway-underpass,awaiting_second_review,codex_I_2026-11-29.json,workstream I
+codex,2026-11-29T04:05:40.475Z,2023-11-06,vidyashilp-underpass-service-road,awaiting_second_review,codex_I_2026-11-29.json,police post and corridor
+codex,2026-11-29T04:05:40.475Z,2024-08-05,white-petals-back-gate-jayamahal-road,awaiting_second_review,codex_I_2026-11-29_batch02.json,Kannada and police
+codex,2026-11-29T04:05:40.475Z,2024-10-21,jj-nagar,awaiting_second_review,codex_I_2026-11-29_batch02.json,Kannada outlet
+codex,2026-11-29T04:05:40.475Z,2024-10-20,silk-board-junction,duplicate,codex_A_2026-11-29.json,Existing same-date candidate. Kannada corroboration: https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rains-cause-disruption-at-many-places-lake-like-silkboard-junction-city-weather-prediction/articleshow/114402132.cms
+codex,2026-11-29T04:05:40.475Z,2022-10-20,sakra-hospital-bellandur-kodi-connector,awaiting_second_review,codex_I_2026-11-29_batch02.json,police post and corridor
+codex,2026-11-29T04:07:09.586Z,2024-10-23,mathikere-bbmp-hospital-road,awaiting_second_review,codex_I_2026-11-29_batch02.json,Kannada report
+codex,2026-11-29T04:07:09.586Z,2024-10-23,richmond-road,awaiting_second_review,codex_I_2026-11-29_batch02.json,Kannada report
+codex,2026-11-29T04:07:09.586Z,2024-10-23,royal-school-street-kadugodi,awaiting_second_review,codex_I_2026-11-29_batch02.json,Kannada report
+codex,2026-11-29T04:07:09.586Z,2024-12-02,rayasandra-anekal-road,awaiting_second_review,codex_I_2026-11-29_batch02.json,police advisory
+codex,2026-11-29T04:07:09.586Z,2024-09-21,sirsi-circle,awaiting_second_review,codex_I_2026-11-29_batch02.json,Kannada report
+codex,2026-11-29T04:07:09.586Z,2024-10-22,babusapalya-collapse,awaiting_second_review,codex_I_2026-11-29_batch02.json,excluded mechanism
+codex,2026-11-29T04:07:41.485Z,2024-08-05,cbi-flyover-airport-direction,researching,codex_I_2026-11-29_batch03.json,police advisory
+codex,2026-11-29T04:07:41.485Z,2024-08-05,windsor-manor-down-ramp,researching,codex_I_2026-11-29_batch03.json,police advisory
+codex,2026-11-29T04:07:58.757Z,2024-12-02,salem-bridge-rainbow-junction,awaiting_second_review,codex_I_2026-11-29_batch02.json,police advisory
+codex,2026-11-29T04:07:58.757Z,2024-12-02,jaipuria-junction-sony-world,researching,codex_I_2026-11-29_batch03.json,police advisory
+codex,2026-11-29T04:07:58.757Z,2024-12-02,ramamurthy-nagar-main-road-signal,researching,codex_I_2026-11-29_batch03.json,police advisory
+codex,2026-11-29T04:07:58.757Z,2024-10-20,jayaramdas-junction,researching,codex_I_2026-11-29_batch03.json,Kannada report
+claude-code,2026-11-29T10:30,2022-10-19,seshadripuram railway underpass,researching,claude_H_2026-11-29.json,resolving structure with structures_osm2022
+claude-code,2026-11-29T10:30,2023-06-20,kr market flyover down ramp sjp road,researching,claude_H_2026-11-29.json,
+codex,2026-11-29T04:15:56.089Z,2024-10-21,sahakar-nagar-underpass,researching,codex_I_2026-11-29_batch03.json,new localisation for existing lead
+codex,2026-11-29T04:15:56.089Z,2024-10-21,bhoopasandra-underpass,researching,codex_I_2026-11-29_batch03.json,new localisation for existing lead
+codex,2026-11-29T04:15:56.089Z,2024-05-06,vaddarapalya-hennur-bagalur-junction,researching,codex_I_2026-11-29_batch03.json,police and newspaper report
+codex,2026-11-29T04:15:56.089Z,2024-10-05,hosur-road-chandapura-bommasandra,researching,codex_I_2026-11-29_batch03.json,road corridor
+codex,2026-11-29T04:15:56.089Z,2024-10-05,electronic-city-flyover,researching,codex_I_2026-11-29_batch03.json,possible carriageway flooding
+codex,2026-11-29T04:16:15.307Z,2024-10-21,okalipuram-underpass,researching,codex_I_2026-11-29_batch03.json,compare with Khoday alias and photographs
+codex,2026-11-29T04:16:15.307Z,2024-10-21,vs-garden-houses,researching,codex_I_2026-11-29_batch03.json,Kannada outlets
+codex,2026-11-29T04:16:15.307Z,2024-12-03,hosur-highway-fengal,researching,codex_I_2026-11-29_batch03.json,Public TV Kannada
+codex,2026-11-29T04:16:43.500Z,2024-07-08,kodigehalli-ballari-elevated-airport-corridor,researching,codex_I_2026-11-29_batch03.json,July rain
+codex,2026-11-29T04:16:43.500Z,2024-10-05,sandal-soap-factory-junction,researching,codex_I_2026-11-29_batch04.json,flood report
+codex,2026-11-29T04:16:43.500Z,2024-10-05,cmti-junction,researching,codex_I_2026-11-29_batch04.json,flood report
+codex,2026-11-29T04:16:43.500Z,2024-10-05,goraguntepalya-junction,researching,codex_I_2026-11-29_batch04.json,flood report
+codex,2026-11-29T04:16:43.500Z,2024-10-05,yeshwanthpur-junction,researching,codex_I_2026-11-29_batch04.json,flood report
+codex,2026-11-29T04:16:43.500Z,2024-10-05,jayamahal-main-road-cantonment-mekhri,researching,codex_I_2026-11-29_batch04.json,sewage-only exclusion
+codex,2026-11-29T04:16:43.500Z,2024-10-05,kalyan-nagar-orr-service-road,researching,codex_I_2026-11-29_batch04.json,road flood report
+codex,2026-11-29T04:17:17.972Z,2024-10-21,rgb-tech-park-sarjapur-frontage,researching,codex_I_2026-11-29_batch04.json,quoted flooded road
+codex,2026-11-29T04:21:26.051Z,2024-07-31,nagawara-junction-tannery-road,researching,codex_I_2026-11-29_batch04.json,Asianet and police lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,kasturi-nagar-orr-down-ramp,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,kasturi-nagar-orr-service-road,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,steins-junction,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,veerannapalya,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,jayamahal-main-road-cantonment-mekhri,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,sanjaynagar-cross,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-07-31,hebbal-police-station-road,researching,codex_I_2026-11-29_batch04.json,Asianet lead
+codex,2026-11-29T04:21:26.051Z,2024-05-18,nandini-layout-roads,researching,codex_I_2026-11-29_batch04.json,Kannada report
+codex,2026-11-29T04:21:26.051Z,2024-05-18,vidyaranyapura-roads,researching,codex_I_2026-11-29_batch04.json,Kannada report
+codex,2026-11-29T04:24:54.174Z,2023-10-10,sakra-hospital-bellandur-kodi-connector,researching,codex_I_2026-11-29_batch06.json,police repeat
+codex,2026-11-29T04:24:54.174Z,2023-10-10,bellandur-kodi-rescue,researching,codex_I_2026-11-29_batch06.json,police rescue post
+codex,2026-11-29T04:24:54.174Z,2023-10-11,panathur-railway-underpass,researching,codex_I_2026-11-29_batch06.json,police repeat
+codex,2026-11-29T04:24:54.174Z,2023-11-22,kalyan-nagar-flyover-kr-puram,researching,codex_I_2026-11-29_batch06.json,Kannada outlet
+codex,2026-11-29T04:24:54.174Z,2023-11-22,ibbalur,researching,codex_I_2026-11-29_batch06.json,Kannada outlet
+codex,2026-11-29T04:24:54.174Z,2023-11-22,nagawara-junction-tannery-road,researching,codex_I_2026-11-29_batch06.json,Kannada outlet possible repeat
+codex,2026-11-29T04:24:54.174Z,2023-11-22,veerannapalya,researching,codex_I_2026-11-29_batch06.json,Kannada outlet
+codex,2026-11-29T04:24:54.174Z,2023-11-22,hennur-bagalur-road,researching,codex_I_2026-11-29_batch06.json,Kannada outlet
+codex,2026-11-29T04:24:54.174Z,2023-11-22,vaddarapalya-hennur-bagalur-junction,researching,codex_I_2026-11-29_batch06.json,Kannada outlet
+codex,2026-11-29T04:24:54.174Z,2023-11-22,hebbal-flyover,researching,codex_I_2026-11-29_batch06.json,Kannada outlet
+codex,2026-11-29T04:25:12.052Z,2023-10-10,jeevika-hospital-frontage,researching,codex_I_2026-11-29_batch07.json,HAL Airport Traffic Police post
+codex,2026-11-29T04:25:12.052Z,2023-10-10,devarabisanahalli-kadubeesanahalli-corridor,researching,codex_I_2026-11-29_batch07.json,Bellandur Traffic Police post
+codex,2026-11-29T04:25:12.052Z,2023-10-11,ecospace-ibbalur-orr,researching,codex_I_2026-11-29_batch07.json,Bengaluru Traffic Police post
+codex,2026-11-29T04:25:12.052Z,2023-10-11,croma-service-road,researching,codex_I_2026-11-29_batch07.json,HAL Airport Traffic Police post
+codex,2026-11-29T04:25:12.052Z,2023-10-11,gunjur-road-conditions,researching,codex_I_2026-11-29_batch07.json,road-conditions exclusion

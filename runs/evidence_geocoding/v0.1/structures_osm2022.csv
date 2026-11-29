@@ -1,0 +1,250 @@
+kind,osm_way,version_2022_01_01,way_timestamp,name,highway,length_m,lon,lat,x,y,roads_within_60m,inside_v03,centre_valid,row,col,valid_32,window32_inside,valid_64,window64_inside
+rail_bridge,55335023,8,2021-05-15T12:15:35+00:00,Bangalore-Salem,,99.9,77.709231,12.802028,794123.4,1416784.6,Chandapura-Dommasandra Main Road; Hosur Road,False,False,1317,966,0,False,0,False
+rail_bridge,646871618,2,2020-06-21T18:39:41+00:00,,,23.7,77.477917,12.910827,768880.2,1428574.1,Bangalore-Mysore Road; Kengeri Main Road,True,True,924,125,1024,True,4092,True
+rail_bridge,646871619,1,2018-11-20T14:12:39+00:00,,,23.1,77.477914,12.910871,768879.9,1428579.0,Bangalore-Mysore Road; Kengeri Main Road,True,True,924,125,1024,True,4092,True
+rail_bridge,55684011,7,2020-06-21T18:39:41+00:00,,,27.0,77.512518,12.936337,772609.3,1431434.2,Bangalore-Mysore Road; University Road,True,True,829,249,1023,True,4086,True
+rail_bridge,135481894,4,2017-08-31T08:36:06+00:00,,,24.7,77.512485,12.936366,772605.7,1431437.4,University Road,True,True,829,249,1023,True,4086,True
+rail_bridge,607860786,2,2020-06-21T18:39:41+00:00,,,29.3,77.51324,12.936886,772687.1,1431495.7,,True,True,827,252,1023,True,4086,True
+rail_bridge,607860787,2,2018-11-20T11:24:43+00:00,,,30.7,77.513206,12.936916,772683.3,1431499.1,University Road,True,True,827,252,1023,True,4086,True
+rail_bridge,611413685,2,2020-06-21T18:39:41+00:00,,,28.5,77.544629,12.964314,776064.6,1434565.3,Pipeline Road; Sha Shi Marulayya Road,True,True,725,364,1024,True,4096,True
+rail_bridge,611413682,1,2018-07-27T05:09:34+00:00,,,22.0,77.544608,12.964372,776062.3,1434571.7,Pipeline Road; Sha Shi Marulayya Road,True,True,724,364,1024,True,4096,True
+rail_bridge,431219845,2,2017-09-01T16:56:40+00:00,,,23.9,77.566865,12.971769,778470.1,1435414.6,Tank Bund Road,True,True,696,445,1024,True,4096,True
+rail_bridge,45019382,4,2017-09-01T16:56:39+00:00,,,24.8,77.56681,12.971819,778464.1,1435420.2,Tank Bund Road,True,True,696,444,1024,True,4096,True
+rail_bridge,23515902,7,2021-05-15T12:15:35+00:00,,,63.3,77.698725,12.972969,792783.1,1435695.3,Outer Ring Road,True,True,687,922,1024,True,4095,True
+rail_bridge,677326100,3,2021-05-15T12:15:35+00:00,,,19.4,77.693238,12.976081,792183.8,1436033.4,,True,True,676,902,1024,True,4095,True
+rail_bridge,372083764,3,2020-07-13T21:57:54+00:00,,,26.5,77.570374,12.981136,778840.5,1436455.3,Platform Road,True,True,662,457,1024,True,4096,True
+rail_bridge,45019384,7,2020-07-13T21:57:54+00:00,,,24.8,77.570316,12.981186,778834.2,1436460.7,Platform Road,True,True,661,457,1024,True,4096,True
+rail_bridge,372090006,3,2020-07-13T21:57:54+00:00,,,22.3,77.570276,12.981215,778829.8,1436463.9,Platform Road,True,True,661,456,1024,True,4096,True
+rail_bridge,45019385,5,2017-08-31T08:39:33+00:00,,,22.0,77.570246,12.981245,778826.6,1436467.2,Platform Road,True,True,661,456,1024,True,4096,True
+rail_bridge,372083765,2,2020-06-21T17:47:11+00:00,,,23.0,77.569159,12.982651,778707.0,1436621.7,,True,True,656,452,1024,True,4096,True
+rail_bridge,45019387,4,2016-04-08T20:15:31+00:00,,,22.1,77.569118,12.982663,778702.5,1436622.9,,True,True,656,452,1024,True,4096,True
+rail_bridge,55135371,5,2019-06-24T17:33:37+00:00,,,22.8,77.569082,12.98268,778698.6,1436624.7,,True,True,656,452,1024,True,4096,True
+rail_bridge,372083763,2,2018-11-17T14:44:26+00:00,,,38.9,77.572713,12.98337,779091.9,1436705.1,Dhanvanthari Road,True,True,653,465,1024,True,4096,True
+rail_bridge,44821471,7,2020-06-21T18:39:41+00:00,,,40.5,77.572702,12.983428,779090.7,1436711.5,Dhanvanthari Road,True,True,653,465,1024,True,4096,True
+rail_bridge,55131983,6,2020-06-21T18:39:41+00:00,,,37.9,77.572674,12.983485,779087.6,1436717.8,Dhanvanthari Road,True,True,653,465,1024,True,4096,True
+rail_bridge,372083768,2,2018-11-17T14:44:26+00:00,,,21.2,77.574791,12.984234,779316.5,1436803.1,Railway Parallel Road; Subedar Chatram Road,True,True,650,473,1024,True,4096,True
+rail_bridge,44821467,7,2020-06-21T18:39:41+00:00,,,19.8,77.574779,12.984284,779315.2,1436808.6,Railway Parallel Road; Subedar Chatram Road,True,True,650,473,1024,True,4096,True
+rail_bridge,55131981,6,2020-06-21T18:39:41+00:00,,,21.0,77.574769,12.984335,779314.1,1436814.2,Railway Parallel Road; Subedar Chatram Road,True,True,650,473,1024,True,4096,True
+rail_bridge,55135357,6,2019-06-24T17:33:37+00:00,,,45.2,77.570159,12.985711,778812.1,1436961.5,Platform Road,True,True,645,456,1024,True,4096,True
+rail_bridge,55135352,5,2017-09-01T15:43:33+00:00,,,43.8,77.570116,12.985723,778807.5,1436962.8,Platform Road,True,True,645,456,1024,True,4096,True
+rail_bridge,55135388,7,2019-06-24T17:33:37+00:00,,,45.2,77.570068,12.985732,778802.2,1436963.7,Platform Road,True,True,645,456,1024,True,4096,True
+rail_bridge,45019389,7,2020-06-21T18:39:41+00:00,,,28.7,77.57906,12.989535,779774.0,1437394.5,Badaganadu Sangha Road; Railway Parallel Road; Serpentine Road,True,True,630,488,1024,True,4087,True
+rail_bridge,55130586,7,2020-06-21T18:39:41+00:00,,,23.2,77.57899,12.989581,779766.3,1437399.5,Badaganadu Sangha Road; Railway Parallel Road; Serpentine Road,True,True,630,488,1024,True,4087,True
+rail_bridge,55135368,6,2019-06-24T17:33:37+00:00,,,38.1,77.568607,12.993347,778635.1,1437805.0,11th Main Road; 1st Main Road; 4th Cross Road; 4th Main Road; 7th Main Road; Mill Corner Road,True,True,617,450,1024,True,4096,True
+rail_bridge,55135351,5,2017-09-01T15:43:33+00:00,,,36.0,77.568543,12.99335,778628.2,1437805.2,11th Main Road; 1st Main Road; 4th Cross Road; 4th Main Road; 7th Main Road; Mill Corner Road,True,True,617,450,1024,True,4096,True
+rail_bridge,101834070,6,2020-06-21T18:39:41+00:00,,,26.4,77.605577,12.994221,782647.1,1437942.5,Bore Bank Road; Dr. Ambedkar Road; Millers Road; Netaji Road,True,True,612,584,1024,True,4096,True
+rail_bridge,101834066,4,2020-06-21T18:39:41+00:00,,,27.8,77.605537,12.994243,782642.7,1437944.8,Bore Bank Road; Dr. Ambedkar Road; Millers Road; Netaji Road,True,True,612,584,1024,True,4096,True
+rail_bridge,385070471,3,2020-06-21T18:39:41+00:00,,,10.3,77.629719,12.994365,785267.4,1437985.3,Kalpalli Road,True,True,611,671,1024,True,4089,True
+rail_bridge,55130592,7,2020-06-21T18:39:41+00:00,,,31.8,77.59644,12.994464,781654.9,1437959.2,Cantonment Station Road; Jayamahal Road; Millers Road; Thimmaiah Road,True,True,612,551,1024,True,4096,True
+rail_bridge,375882044,4,2020-06-21T18:39:41+00:00,,,15.3,77.629128,12.994481,785203.1,1437997.6,Charles Campbell Road; Jeevanahalli Main Road; Kalpalli Road; Ramakrishna Road,True,True,610,669,1024,True,4089,True
+rail_bridge,55130593,7,2020-06-21T18:39:41+00:00,,,33.5,77.596466,12.994509,781657.8,1437964.3,Cantonment Station Road; Jayamahal Road; Millers Road; Thimmaiah Road,True,True,611,551,1024,True,4096,True
+rail_bridge,37703193,5,2021-05-15T12:15:35+00:00,,,14.6,77.664155,12.994527,789005.1,1438042.2,8th Cross Road; Nagavarapalaya Main Road; Outer ring road; Swamy Vivekananda Road (Old Madras Road),True,True,609,796,1024,True,4096,True
+rail_bridge,55130583,6,2020-06-21T18:39:41+00:00,,,26.6,77.589684,12.995317,780920.7,1438046.2,Jayamahal Road; M V Jayaram Road; MV Jayaram Road; Palace Cross Road; Palace Loop Road; Palace Road,True,True,609,526,1016,True,4087,True
+rail_bridge,55130594,6,2020-06-21T18:39:41+00:00,,,27.1,77.589659,12.995372,780918.0,1438052.2,Jayamahal Road; M V Jayaram Road; MV Jayaram Road; Palace Cross Road; Palace Loop Road; Palace Road,True,True,608,526,1016,True,4087,True
+rail_bridge,44821433,9,2020-06-21T18:39:41+00:00,,,32.1,77.5848,12.995894,780389.9,1438104.7,1st Main Road; Jayamahal Road; Palace Cross Road; Railway Parallel Road; T Chowdiah Road,True,True,607,508,1013,True,4069,True
+rail_bridge,55130582,9,2020-06-21T18:39:41+00:00,,,26.3,77.584805,12.995943,780390.4,1438110.1,1st Main Road; Jayamahal Road; Palace Cross Road; Railway Parallel Road; T Chowdiah Road,True,True,606,509,1013,True,4069,True
+rail_bridge,37703202,4,2021-05-15T12:15:35+00:00,,,62.6,77.66273,12.996924,788847.8,1438305.8,1st Main Road; Kasturi Nagar Main Road; Railway Line Road,True,True,600,790,1024,True,4096,True
+rail_bridge,396678911,3,2020-06-21T18:39:41+00:00,,,20.6,77.610989,13.001052,783226.7,1438704.6,Haines Road; Moore Road; Netaji Road; Pottery Road,True,True,587,603,1024,True,4096,True
+rail_bridge,172952782,6,2020-06-21T18:39:41+00:00,,,22.2,77.612122,13.001608,783349.0,1438767.4,Achutharaya Mudaliar Road; Haines Road; Pottery Road; Tannery Road,True,True,585,607,1024,True,4096,True
+rail_bridge,645713796,1,2018-11-17T18:25:03+00:00,,,16.4,77.66393,13.003414,788970.4,1439025.6,3rd Main Road; 4th Main Road; Outer Ring Road,True,True,576,795,1024,True,4096,True
+rail_bridge,645713795,1,2018-11-17T18:25:03+00:00,,,16.4,77.663871,13.003416,788964.0,1439025.8,3rd Main Road; 4th Main Road; Outer Ring Road,True,True,576,794,1024,True,4096,True
+rail_bridge,675496487,2,2020-06-21T18:18:03+00:00,,,21.4,77.618901,13.026668,784056.3,1441548.9,,True,True,492,631,1024,True,4096,True
+rail_bridge,675496489,2,2020-06-21T18:18:03+00:00,,,29.0,77.600335,13.041113,782024.9,1443127.0,Vishwantha Nagenhalli Main Road,True,True,439,563,1024,True,4078,True
+rail_bridge,30288224,4,2017-09-01T15:33:40+00:00,,,33.1,77.643538,13.044732,786709.4,1443576.1,Hennur Bagalur Road,True,True,424,719,1021,True,4084,True
+rail_bridge,520581576,2,2020-04-28T10:51:10+00:00,,,31.5,77.643578,13.044786,786713.7,1443582.1,Hennur Bagalur Road,True,True,424,719,1021,True,4084,True
+rail_bridge,520584634,2,2020-06-21T18:18:03+00:00,,,87.6,77.564276,13.045678,778106.6,1443592.5,1st Cross Road; 3rd Cross Road; 3rd Main Road; 4th Main Road; Outer Ring Road,True,True,424,432,1024,True,4091,True
+rail_bridge,42377066,5,2017-09-01T15:43:33+00:00,,,85.3,77.564228,13.04569,778101.4,1443593.8,1st Cross Road; 3rd Cross Road; 3rd Main Road; 4th Main Road; Outer Ring Road,True,True,424,432,1024,True,4091,True
+rail_bridge,611279643,2,2018-11-17T18:25:06+00:00,,,35.1,77.632854,13.059502,785533.0,1445199.0,Thanisandra Main Road,True,True,370,680,1024,True,4096,True
+rail_bridge,611279645,2,2018-11-17T18:25:07+00:00,,,34.9,77.632879,13.059567,785535.6,1445206.2,Thanisandra Main Road,True,True,370,680,1024,True,4096,True
+rail_bridge,520530525,3,2020-06-21T18:18:03+00:00,,,32.8,77.587017,13.070524,780546.3,1446367.8,Sahakaranagar Railway Parallel Road,True,True,331,514,1010,True,4082,True
+rail_bridge,278603895,4,2017-09-01T15:43:34+00:00,,,34.2,77.586976,13.070566,780541.9,1446372.4,Sahakaranagar Railway Parallel Road,True,True,331,514,1010,True,4082,True
+rail_bridge,42655633,5,2020-07-14T10:54:46+00:00,,,72.2,77.597112,13.092684,781616.6,1448831.9,Bellary Road,True,True,249,549,1011,True,4081,True
+rail_bridge,520530515,2,2019-12-19T19:28:46+00:00,,,76.6,77.597121,13.092795,781617.5,1448844.1,Bellary Road,True,True,249,549,1011,True,4081,True
+rail_bridge,520530501,1,2017-09-01T12:53:15+00:00,,,40.5,77.595318,13.096353,781417.8,1449236.0,Bhagyada Bagilu Road,True,True,236,543,1023,True,4065,True
+rail_bridge,440327203,3,2020-06-21T18:18:03+00:00,,,35.1,77.595346,13.096405,781420.8,1449241.7,Bhagyada Bagilu Road,True,True,235,543,1023,True,4065,True
+rail_bridge,520530498,2,2020-07-14T10:54:46+00:00,,,35.0,77.59539,13.096436,781425.5,1449245.3,Bhagyada Bagilu Road,True,True,235,543,1023,True,4065,True
+rail_bridge,520530521,1,2017-09-01T12:53:15+00:00,,,36.9,77.59543,13.096463,781429.8,1449248.3,Bhagyada Bagilu Road,True,True,235,543,1023,True,4065,True
+rail_bridge,699466325,3,2021-05-30T09:55:27+00:00,,,41.8,77.475101,13.105743,768364.6,1450144.4,,True,True,205,108,1024,True,4096,True
+rail_bridge,179088589,5,2021-05-30T09:55:27+00:00,,,41.6,77.475155,13.105781,768370.5,1450148.7,,True,True,205,108,1024,True,4096,True
+rail_bridge,699466323,3,2021-05-30T09:55:27+00:00,,,13.7,77.461939,13.117635,766923.9,1451446.6,,True,True,162,60,1024,True,4096,True
+rail_bridge,179088627,5,2021-05-30T09:55:27+00:00,,,12.6,77.46196,13.11768,766926.1,1451451.6,,True,True,162,60,1024,True,4096,True
+road_tunnel,26676534,14,2020-01-04T12:21:44+00:00,Anekal Main Road,secondary,36.3,77.704811,12.802338,793642.8,1416813.9,Chandapura-Dommasandra Main Road; Hosur Road,False,False,1316,950,0,False,0,False
+road_tunnel,179084445,1,2012-09-02T07:42:05+00:00,Chandapura-Dommasandra Main Road,tertiary,69.4,77.710705,12.809678,794274.6,1417633.1,,False,False,1289,971,0,False,0,False
+road_tunnel,171776359,2,2016-09-23T14:44:00+00:00,,unclassified,30.6,77.712416,12.824458,794443.3,1419271.2,Chandapura-Dommasandra Main Road,True,True,1234,977,1024,True,4096,True
+road_tunnel,253771266,1,2013-12-27T10:45:16+00:00,,tertiary,39.4,77.4178,12.846901,762420.0,1421436.8,Bengaluru - Mysuru Road,False,False,1162,-90,0,False,0,False
+road_tunnel,183869123,2,2020-04-30T12:06:40+00:00,,residential,40.1,77.566495,12.848091,778567.0,1421724.8,NICE Peripheral Ring Road,True,True,1153,448,1021,True,4084,True
+road_tunnel,183869111,1,2012-10-02T16:24:25+00:00,,tertiary,36.3,77.558461,12.849411,777693.0,1421862.2,NICE Peripheral Ring Road,True,True,1148,419,1012,True,4076,True
+road_tunnel,797930427,1,2020-04-29T12:18:21+00:00,,track,39.6,77.5905,12.850332,781171.6,1421999.0,Bannerghatta Road; NICE Peripheral Ring Road,True,True,1144,535,1024,True,4094,True
+road_tunnel,160015320,2,2015-05-31T12:27:46+00:00,,unclassified,75.6,77.597023,12.853477,781876.6,1422354.2,NICE Peripheral Ring Road,True,True,1132,558,1024,True,4080,True
+road_tunnel,231297625,2,2017-03-07T17:06:28+00:00,,unclassified,38.3,77.605959,12.854117,782846.3,1422434.9,NICE Peripheral Ring Road,True,True,1129,590,1017,True,4071,True
+road_tunnel,231292819,1,2013-07-26T04:37:12+00:00,,tertiary,51.1,77.530423,12.856924,774639.9,1422663.7,Kanakapura Road; NICE Peripheral Ring Road,True,True,1121,317,1024,True,4082,True
+road_tunnel,718413676,2,2019-08-27T05:34:54+00:00,,residential,15.2,77.709915,12.865012,794124.3,1423757.5,,True,True,1085,966,1024,True,4094,True
+road_tunnel,690494554,2,2020-03-06T08:18:01+00:00,,tertiary,45.8,77.483535,12.865458,769538.8,1423558.7,NICE Peripheral Ring Road,True,True,1092,147,1024,True,4096,True
+road_tunnel,183866253,3,2017-03-07T17:19:45+00:00,,unclassified,47.2,77.629115,12.865987,785347.8,1423774.4,Bangalore Elevated Tollways Limited; NICE Peripheral Ring Road,True,True,1084,674,1024,True,4096,True
+road_tunnel,144267540,3,2017-03-07T17:19:41+00:00,,residential,41.5,77.638288,12.866526,786343.4,1423844.2,Bangalore Elevated Tollways Limited; NICE Peripheral Ring Road,True,True,1082,707,1014,True,4085,True
+road_tunnel,183866252,4,2020-05-03T12:13:03+00:00,,unclassified,44.5,77.634183,12.866928,785897.2,1423884.2,Bangalore Elevated Tollways Limited; NICE Peripheral Ring Road,True,True,1081,692,1024,True,4096,True
+road_tunnel,792402170,2,2020-04-16T11:33:35+00:00,,unclassified,22.4,77.428376,12.868599,763545.8,1423849.0,Bengaluru - Mysuru Road,False,False,1082,-53,0,False,0,False
+road_tunnel,134233380,1,2011-10-22T17:07:29+00:00,,tertiary,43.3,77.496632,12.87502,770950.8,1424630.7,NICE Peripheral Ring Road,True,True,1056,194,1022,True,4093,True
+road_tunnel,134233982,1,2011-10-22T17:08:41+00:00,,tertiary,50.5,77.492916,12.876535,770545.6,1424794.5,NICE Expressway; NICE Peripheral Ring Road,True,True,1050,180,1005,True,4038,True
+road_tunnel,148216672,3,2020-03-18T08:20:12+00:00,,tertiary,26.6,77.708451,12.880097,793947.7,1425425.7,,True,True,1029,960,1024,True,4096,True
+road_tunnel,798119557,1,2020-04-29T19:41:32+00:00,,residential,13.5,77.440056,12.881441,764800.7,1425282.3,Bengaluru - Mysuru Road,False,False,1034,-11,0,False,0,False
+road_tunnel,134232926,3,2020-04-06T13:24:45+00:00,,tertiary,39.9,77.501629,12.884112,771483.6,1425642.3,Hemmigepura Main Road; NICE Expressway; NICE Peripheral Ring Road,True,True,1022,212,1024,True,4087,True
+road_tunnel,788541155,2,2020-04-13T04:44:07+00:00,,tertiary,39.4,77.501712,12.884165,771492.5,1425648.3,Hemmigepura Main Road; NICE Expressway; NICE Peripheral Ring Road,True,True,1022,212,1024,True,4087,True
+road_tunnel,127871245,3,2020-03-06T08:18:01+00:00,,tertiary,59.7,77.485408,12.887603,769718.5,1426011.6,NICE Peripheral Ring Road,True,True,1010,153,1024,True,4059,True
+road_tunnel,787461864,1,2020-04-03T09:51:36+00:00,,service,32.6,77.484309,12.888711,769597.9,1426133.1,NICE Peripheral Ring Road,True,True,1006,149,997,True,4059,True
+road_tunnel,779553063,1,2020-03-09T11:37:21+00:00,,service,37.9,77.510919,12.889999,772486.0,1426303.8,NICE Expressway; NICE Peripheral Ring Road,True,True,1000,245,1024,True,4096,True
+road_tunnel,134232468,3,2016-03-05T19:57:32+00:00,,secondary,43.2,77.513521,12.893372,772764.9,1426679.8,NICE Expressway; NICE Peripheral Ring Road,True,True,988,254,1024,True,4096,True
+road_tunnel,678063894,2,2019-03-20T05:33:33+00:00,,residential,24.5,77.63247,12.898338,785675.5,1427359.1,AMR Tech Park Road; Bangalore Elevated Tollways Limited; Hosur Road; Service Road,True,True,965,685,1024,True,4083,True
+road_tunnel,788840740,3,2020-04-29T07:54:35+00:00,,residential,20.5,77.462246,12.902863,767187.3,1427676.3,,True,True,954,68,1023,True,4090,True
+road_tunnel,92194649,11,2021-12-13T03:40:54+00:00,G R Vishwanath Underpass,trunk,58.0,77.585693,12.90629,780587.2,1428187.6,17th Cross Road; Aurobindo Marg (24th Main); Outer Ring Road,True,True,937,515,1024,True,4096,True
+road_tunnel,92194644,7,2021-03-21T17:12:06+00:00,G R Vishwanath Underpass,trunk,56.9,77.585691,12.906373,780586.9,1428196.8,14th Cross Road; Aurobindo Marg (24th Main); Outer Ring Road,True,True,937,515,1024,True,4096,True
+road_tunnel,497118528,1,2017-05-31T08:16:01+00:00,,service,51.3,77.487479,12.913662,769915.4,1428898.0,Bangalore-Mysore Road; Kengeri Main Road; Railway Parallel Road,True,True,914,159,1004,True,4060,True
+road_tunnel,798360757,1,2020-04-30T12:31:29+00:00,,residential,32.0,77.482268,12.913696,769349.5,1428896.3,Bangalore-Mysore Road; Kengeri Main Road; Railway Parallel Road,True,True,914,140,1023,True,4060,True
+road_tunnel,497118527,1,2017-05-31T08:16:01+00:00,,service,51.5,77.487351,12.9137,769901.4,1428902.1,Bangalore-Mysore Road; Kengeri Main Road; Railway Parallel Road,True,True,913,159,1004,True,4060,True
+road_tunnel,437563241,2,2017-05-31T08:16:01+00:00,,service,51.7,77.487243,12.913732,769889.8,1428905.5,Bangalore-Mysore Road; Kengeri Main Road; Railway Parallel Road,True,True,913,158,1004,True,4060,True
+road_tunnel,249195015,4,2017-03-07T15:03:26+00:00,Outer Ring Road,trunk,105.1,77.565899,12.914071,778429.3,1429027.2,7th Cross Road; 8th Cross Road; Subramaniapura Road,True,True,909,443,1024,True,4096,True
+road_tunnel,249194990,3,2014-02-07T12:17:47+00:00,Outer Ring Road,trunk,105.9,77.565972,12.914115,778437.2,1429032.2,7th Cross Road; 8th Cross Road; Subramaniapura Road,True,True,909,443,1024,True,4096,True
+road_tunnel,183869119,2,2015-03-25T08:52:12+00:00,,unclassified,38.4,77.531259,12.914142,774668.2,1428997.7,NICE Expressway,True,True,910,318,1024,True,4096,True
+road_tunnel,40692574,5,2015-03-17T17:56:47+00:00,Bannerghatta Road,primary,120.9,77.599947,12.916675,782123.3,1429352.7,1st Cross Road; 1st Main Road; 2nd Main Road; Marenahalli Road; Marenahalli Road (South End); Outer Ring Road,True,True,898,566,1024,True,4096,True
+road_tunnel,40692577,5,2015-03-17T17:56:47+00:00,Bannerghatta Road,primary,121.3,77.600028,12.916679,782132.1,1429353.2,1st Cross Road; 1st Main Road; 2nd Main Road; Marenahalli Road; Marenahalli Road (South End); Outer Ring Road,True,True,898,567,1024,True,4096,True
+road_tunnel,476635586,3,2017-05-31T07:41:13+00:00,,service,54.2,77.573026,12.917271,779199.6,1429389.2,Kanakapura Road; Marenahalli Road; Platform 1; Platform 2; Platform 3; Subramaniapura Road,True,True,897,469,1024,True,4096,True
+road_tunnel,497108296,2,2018-03-12T20:10:39+00:00,Platform 3,service,67.2,77.572779,12.917571,779172.5,1429422.1,Kanakapura Road; Platform 1; Platform 2; Subramaniapura Road,True,True,896,468,1024,True,4096,True
+road_tunnel,497108251,2,2018-03-12T20:10:39+00:00,Platform 2,service,67.1,77.572906,12.917572,779186.2,1429422.4,Kanakapura Road; Marenahalli Road; Platform 1; Platform 3; Subramaniapura Road,True,True,896,468,1024,True,4096,True
+road_tunnel,476635585,3,2018-03-12T20:10:38+00:00,Platform 1,service,67.0,77.573038,12.917574,779200.6,1429422.7,Kanakapura Road; Marenahalli Road; Platform 2; Platform 3; Subramaniapura Road,True,True,896,469,1024,True,4096,True
+road_tunnel,253595912,2,2016-03-05T19:27:43+00:00,,tertiary,51.6,77.468733,12.919409,767874.0,1429514.4,NICE Peripheral Ring Road,True,True,893,91,1024,True,4079,True
+road_tunnel,239438609,9,2019-02-23T19:17:58+00:00,Hosur Road,primary,40.8,77.618087,12.924551,784084.0,1430244.6,2nd Main Road; 3rd Cross Road; 80 Feet Road; Mahayogi Vemana Road; Sarjapura Road,True,True,869,632,1024,True,4096,True
+road_tunnel,148210030,15,2021-12-21T08:57:57+00:00,Hosur Road,primary,40.5,77.618136,12.924618,784089.3,1430252.0,2nd Main Road; 3rd Cross Road; 80 Feet Road; Mahayogi Vemana Road; Sarjapura Road,True,True,868,632,1024,True,4096,True
+road_tunnel,367605341,1,2015-08-26T11:54:18+00:00,,service,102.2,77.667971,12.924941,789499.9,1430343.7,Genesis Parking Road; Outer Ring Road,True,True,865,812,1019,True,4069,True
+road_tunnel,737441033,1,2019-10-22T01:06:22+00:00,Outer Ring Road,trunk,51.6,77.543435,12.930454,775972.3,1430816.2,1st Cross Road; 1st Main Road; 80 Feet Road,True,True,850,361,1024,True,4096,True
+road_tunnel,737441034,1,2019-10-22T01:06:22+00:00,Outer Ring Road,trunk,52.8,77.543508,12.930525,775980.1,1430824.2,1st Cross Road; 1st Main Road; 80 Feet Road,True,True,849,362,1024,True,4096,True
+road_tunnel,792114290,2,2020-04-16T07:59:02+00:00,,unclassified,39.4,77.469543,12.934916,767945.4,1431231.5,NICE Peripheral Ring Road,True,True,836,94,1005,True,4061,True
+road_tunnel,137321743,5,2016-06-24T17:25:18+00:00,Panathur Main Road,tertiary,17.6,77.707482,12.93591,793777.2,1431603.0,,True,True,823,955,1024,True,4088,True
+road_tunnel,27932353,15,2019-06-28T19:15:26+00:00,,secondary,244.8,77.601817,12.937416,782303.0,1431650.6,Bannerghatta Road; Dairy Circle Flyover,True,True,822,572,1024,True,4096,True
+road_tunnel,191190625,3,2016-06-25T09:29:39+00:00,Bannerghatta Road,secondary,247.4,77.601746,12.937429,782295.3,1431651.9,Dairy Circle Flyover,True,True,822,572,1024,True,4096,True
+road_tunnel,146767860,9,2020-04-15T14:04:48+00:00,,tertiary,39.2,77.469488,12.93787,767936.3,1431558.4,NICE Peripheral Ring Road,True,True,825,93,1024,True,4078,True
+road_tunnel,328314973,2,2016-04-19T22:40:30+00:00,,residential,39.4,77.531929,12.938353,774714.4,1431678.1,NICE Expressway,True,True,821,319,1023,True,4088,True
+road_tunnel,377096333,11,2021-02-25T09:41:30+00:00,Outer Ring Road,trunk,70.5,77.69507,12.939389,792425.5,1431973.8,Panathur Main Road; Service Road; Sevice Road,True,True,811,910,1019,True,4088,True
+road_tunnel,380929049,8,2021-02-25T09:41:30+00:00,Outer Ring Road,trunk,73.7,77.695369,12.939465,792457.9,1431982.6,Panathur Main Road; Service Road; Sevice Road,True,True,811,911,1019,True,4088,True
+road_tunnel,792139726,1,2020-04-15T12:22:28+00:00,,residential,38.5,77.469604,12.941029,767945.4,1431908.1,NICE Peripheral Ring Road,True,True,813,94,1024,True,4078,True
+road_tunnel,239738418,2,2018-02-07T17:53:57+00:00,NIMHANS Underpass,service,37.0,77.597508,12.941201,781830.9,1432064.8,Dr. M H Marigowda Road,True,True,808,557,1024,True,4096,True
+road_tunnel,328774396,2,2016-03-31T20:05:31+00:00,Krishna Rajendra Road,primary,80.3,77.573767,12.94392,779250.4,1432339.7,B P Wadia Road; Krishnarajendra Road; Tagore Circle; Tagore Circle Underpass,True,True,799,471,1024,True,4096,True
+road_tunnel,328774400,2,2019-11-20T05:15:14+00:00,Tagore Circle Underpass,primary,80.2,77.573828,12.943923,779257.1,1432340.0,B P Wadia Road; Krishna Rajendra Road; Krishnarajendra Road; Tagore Circle,True,True,799,471,1024,True,4096,True
+road_tunnel,112465386,3,2016-04-26T16:43:39+00:00,,unclassified,48.1,77.639957,12.945823,786434.3,1432623.6,Inner Ring Road,True,True,789,710,1020,True,4074,True
+road_tunnel,146447623,1,2012-01-19T08:12:44+00:00,,tertiary,49.4,77.46999,12.945965,767982.1,1432454.8,NICE Peripheral Ring Road,True,True,795,95,1024,True,4088,True
+road_tunnel,244294114,8,2017-03-07T12:36:26+00:00,Outer Ring Road,trunk,202.7,77.525813,12.946332,774041.8,1432554.7,Nayandahalli Flyover,True,True,792,297,1024,True,4095,True
+road_tunnel,90842820,12,2016-01-15T12:06:06+00:00,Outer Ring Road,trunk,204.9,77.525854,12.94651,774046.0,1432574.4,Nayandahalli Flyover,True,True,791,297,1024,True,4095,True
+road_tunnel,654390686,1,2018-12-12T04:51:29+00:00,,unclassified,51.4,77.470594,12.949292,768044.1,1432823.8,NICE Peripheral Ring Road,True,True,783,97,1024,True,4096,True
+road_tunnel,461209415,1,2016-12-22T20:23:33+00:00,Krishna Rajendra Road,primary,141.4,77.573763,12.950516,779242.6,1433069.8,Kavi Lakshmisha Road; Krishnarajendra Road; New High School Road,True,True,775,470,1024,True,4096,True
+road_tunnel,431601679,1,2016-07-18T06:02:27+00:00,,service,30.1,77.643547,12.951025,786818.1,1433203.5,Embassy Golf Links Road,True,True,770,723,1004,True,4074,True
+road_tunnel,146447558,1,2012-01-19T08:12:37+00:00,,tertiary,45.8,77.470924,12.951912,768077.2,1433114.1,NICE Peripheral Ring Road,True,True,773,98,1024,True,4096,True
+road_tunnel,146447609,1,2012-01-19T08:12:42+00:00,,unclassified,43.2,77.470953,12.952257,768079.9,1433152.3,NICE Peripheral Ring Road,True,True,772,98,1024,True,4096,True
+road_tunnel,502069022,1,2017-06-20T11:48:21+00:00,,service,65.7,77.54377,12.953364,775983.4,1433352.4,Mysore Road,True,True,765,362,1024,True,4096,True
+road_tunnel,502069018,1,2017-06-20T11:48:20+00:00,,service,65.3,77.543771,12.95348,775983.4,1433365.2,Mysore Road,True,True,765,362,1024,True,4096,True
+road_tunnel,502069019,1,2017-06-20T11:48:20+00:00,,service,65.8,77.543771,12.953582,775983.3,1433376.5,Mysore Road,True,True,764,362,1024,True,4096,True
+road_tunnel,960937366,1,2021-07-03T04:25:10+00:00,,trunk_link,45.2,77.535785,12.954167,775115.6,1433432.6,Chord Road; Chord Road Flyover; Railway Parallel Road; Sha Shi Marulayya Road,True,True,762,333,1024,True,4096,True
+road_tunnel,661656755,1,2019-01-09T06:58:38+00:00,,residential,26.9,77.538602,12.957209,775418.1,1433772.4,9th Main Road; Railway Parallel Road; Sha Shi Marulayya Road,True,True,751,343,1024,True,4096,True
+road_tunnel,146752435,1,2012-01-21T14:37:35+00:00,,unclassified,60.8,77.471405,12.957781,768123.1,1433764.2,NICE Peripheral Ring Road,True,True,751,100,1024,True,4096,True
+road_tunnel,90842822,8,2016-01-15T12:06:05+00:00,Outer Ring Road,trunk,48.1,77.518773,12.958095,773264.7,1433849.1,Gandhi Marg,True,True,749,271,1024,True,4096,True
+road_tunnel,90842812,8,2016-01-15T12:06:05+00:00,Outer Ring Road,trunk,52.7,77.518846,12.958188,773272.4,1433859.6,Gandhi Marg,True,True,748,271,1024,True,4096,True
+road_tunnel,382226013,2,2016-02-07T10:21:48+00:00,,service,134.0,77.656876,12.958578,788256.6,1434054.6,1st Cross Road; 2nd Cross Road; 3rd Cross Road; HAL Old Airport Road,True,True,742,771,1024,True,4071,True
+road_tunnel,461091669,2,2020-12-23T03:39:39+00:00,,service,52.2,77.648157,12.960419,787307.8,1434248.5,HAL Old Airport Road,True,True,735,739,1024,True,4096,True
+road_tunnel,461091668,2,2020-12-23T03:39:39+00:00,,service,52.2,77.648094,12.960426,787301.0,1434249.2,HAL Old Airport Road,True,True,735,739,1024,True,4096,True
+road_tunnel,346541677,2,2017-05-31T07:45:07+00:00,,service,55.3,77.638721,12.961688,786282.0,1434378.4,5th Main Road; Domlur Water Tank Road; HAL Old Airport Road; Madiwala Machideva Road,True,True,731,705,1024,True,4096,True
+road_tunnel,497109247,1,2017-05-31T07:45:07+00:00,,service,53.9,77.638646,12.961754,786273.7,1434385.6,5th Main Road; Domlur Water Tank Road; HAL Old Airport Road; Madiwala Machideva Road,True,True,731,705,1024,True,4096,True
+road_tunnel,497109249,1,2017-05-31T07:45:07+00:00,,service,54.1,77.638593,12.961812,786267.9,1434391.9,4th Main Road; 5th Main Road; Domlur Double Road; Domlur Water Tank Road; HAL Old Airport Road; Madiwala Machideva Road,True,True,730,704,1024,True,4096,True
+road_tunnel,346541673,2,2017-05-31T07:45:07+00:00,,service,36.2,77.638758,12.961997,786285.6,1434412.6,4th Main Road; 5th Main Road; Domlur Water Tank Road,True,True,730,705,1024,True,4096,True
+road_tunnel,790650988,1,2020-04-11T07:40:38+00:00,Pipeline Road,tertiary,36.0,77.543791,12.964064,775973.9,1434536.8,5th Main Road; Sha Shi Marulayya Road,True,True,726,361,1024,True,4096,True
+road_tunnel,497119337,1,2017-05-31T08:19:53+00:00,,service,115.1,77.534869,12.965517,775003.8,1434688.0,10th Main Road; 11th Main Road; 5th Main Road; Chord Road; Sha Shi Marulayya Road,True,True,721,329,1024,True,4096,True
+road_tunnel,497119334,1,2017-05-31T08:19:53+00:00,,service,116.9,77.534809,12.965531,774997.3,1434689.4,10th Main Road; 11th Main Road; Chord Road; Sha Shi Marulayya Road,True,True,721,329,1024,True,4096,True
+road_tunnel,497119335,2,2019-03-20T16:13:41+00:00,,service,108.3,77.534763,12.965591,774992.2,1434696.0,10th Main Road; 11th Main Road; Chord Road; Sha Shi Marulayya Road,True,True,720,329,1024,True,4096,True
+road_tunnel,780991643,1,2020-03-13T16:12:05+00:00,Belli Mutt Road,tertiary,34.9,77.567315,12.96903,778522.0,1435112.0,,True,True,706,446,1024,True,4096,True
+road_tunnel,759364441,1,2019-12-29T12:06:00+00:00,,tertiary,23.1,77.56536,12.969861,778308.8,1435201.8,Tank Bund Road,True,True,703,439,1024,True,4096,True
+road_tunnel,172895631,3,2016-03-28T08:00:53+00:00,Chord Road,primary,176.6,77.548102,12.974683,776430.1,1435716.8,8th Cross Road; Magadi Road,True,True,686,377,1024,True,4096,True
+road_tunnel,172895632,3,2016-06-25T09:29:40+00:00,Chord Road,primary,166.2,77.548071,12.974748,776426.6,1435723.9,8th Cross Road; Magadi Road,True,True,686,376,1024,True,4096,True
+road_tunnel,677326097,1,2019-03-16T23:47:47+00:00,Doddanekkundi Main Road,tertiary,21.7,77.694027,12.975624,792269.9,1435983.7,21 B Cross; Outer Ring Road,True,True,677,904,1024,True,4095,True
+road_tunnel,52032737,5,2015-08-18T05:17:03+00:00,K R Subway,primary_link,22.3,77.587603,12.975703,780716.9,1435872.8,Doctor B R Ambedkar Veedhi; Krishna Rajendra Circle; Nrupathunga Road; Post Office Road; Sheshadri Road,True,True,681,519,1024,True,4096,True
+road_tunnel,250717622,4,2015-12-26T10:52:17+00:00,Devaraj Urs Road,unclassified,11.0,77.58854,12.976869,780817.2,1436002.9,D. Devaraj Urs Road; Doctor B R Ambedkar Veedhi,True,True,677,523,1024,True,4096,True
+road_tunnel,150595087,2,2012-02-17T02:09:39+00:00,,service,87.7,77.726889,12.977082,795835.7,1436183.1,2nd Road; 8th Road,True,True,671,1023,1024,True,4085,True
+road_tunnel,150595082,2,2012-02-17T02:09:39+00:00,,service,94.3,77.72681,12.977118,795827.2,1436186.9,2nd Road; 8th Road,True,True,671,1023,1024,True,4085,True
+road_tunnel,208827395,3,2016-06-23T15:53:47+00:00,Palace Road,secondary,34.3,77.584414,12.977916,780368.2,1436114.3,Sheshadri Road,True,True,673,508,1024,True,4096,True
+road_tunnel,46704053,9,2016-06-23T15:53:47+00:00,Palace Road,secondary,34.5,77.584349,12.977934,780361.1,1436116.2,Sheshadri Road,True,True,673,508,1024,True,4096,True
+road_tunnel,364604037,1,2015-08-08T05:55:59+00:00,,service,18.5,77.592338,12.978162,781228.1,1436150.2,Doctor B R Ambedkar Veedhi,True,True,672,536,1024,True,4096,True
+road_tunnel,380363702,1,2015-11-15T09:58:13+00:00,,service,46.2,77.636359,12.978618,786006.2,1436249.8,13th Cross Road; 15th Cross Road; 7th Main Road; Chinmaya Mission Hospital Road; Indiranagar Double Road (Paramahansa Yogananda road),True,True,669,696,1024,True,4096,True
+road_tunnel,363475448,1,2015-08-01T14:37:20+00:00,,service,25.1,77.591071,12.979324,781089.3,1436277.5,Doctor B R Ambedkar Veedhi,True,True,668,532,1024,True,4091,True
+road_tunnel,510971720,1,2017-07-28T08:26:20+00:00,Magadi Road,primary_link,59.0,77.536727,12.98065,775188.8,1436365.0,Siddhaiah Puranik Road,True,True,665,335,1024,True,4096,True
+road_tunnel,510971721,1,2017-07-28T08:26:20+00:00,Magadi Road,primary_link,56.0,77.536772,12.980739,775193.6,1436374.8,Siddhaiah Puranik Road,True,True,664,335,1024,True,4096,True
+road_tunnel,395297589,2,2018-02-22T10:07:31+00:00,Malagala Main Road,residential,37.9,77.517272,12.981742,773075.9,1436464.9,Outer Ring Road,True,False,661,265,1005,True,4073,True
+road_tunnel,737503004,1,2019-10-22T08:02:22+00:00,,primary,78.0,77.569958,12.982154,778794.2,1436567.5,Platform Road,True,True,658,455,1024,True,4096,True
+road_tunnel,737503001,1,2019-10-22T08:02:22+00:00,,primary,41.2,77.568934,12.982307,778682.9,1436583.3,,True,True,657,452,1024,True,4096,True
+road_tunnel,95935341,2,2015-03-24T18:33:49+00:00,,secondary,56.8,77.56032,12.983284,777746.8,1436682.1,Dr. Rajkumar Road; Link Road; Vatal Nagaraj Road,True,True,654,420,1024,True,4096,True
+road_tunnel,95933749,4,2017-04-29T09:53:27+00:00,Link Road,secondary,61.2,77.560356,12.983343,777750.7,1436688.6,Dr. Rajkumar Road; Vatal Nagaraj Road,True,True,654,421,1024,True,4096,True
+road_tunnel,372083757,1,2015-09-23T18:34:29+00:00,,secondary,20.4,77.577807,12.987806,779639.9,1437201.7,Hare Krishna Road; Railway Parallel Road; Serpentine Road; Yadhava College Road; Yamuna Bai Road,True,True,637,483,1024,True,4087,True
+road_tunnel,372083754,2,2016-06-23T15:53:44+00:00,Hare Krishna Road,secondary,24.9,77.577831,12.987871,779642.5,1437209.0,Railway Parallel Road; Serpentine Road; West Park Road; Yadhava College Road,True,True,637,484,1024,True,4087,True
+road_tunnel,752960709,1,2019-12-05T11:08:13+00:00,7th Main Road,secondary,45.3,77.568563,12.993401,778630.3,1437810.9,11th Main Road; 1st Main Road; 4th Main Road; Mill Corner Road,True,True,616,450,1024,True,4096,True
+road_tunnel,37111697,5,2020-04-22T19:28:24+00:00,,tertiary,10.1,77.629107,12.994514,785200.8,1438001.1,5th Cross Road; Charles Campbell Road; Jeevanahalli Main Road; Kalpalli Road; Ramakrishna Road,True,True,610,669,1024,True,4089,True
+road_tunnel,158623466,2,2015-08-01T10:40:30+00:00,,tertiary,31.5,77.596208,12.994584,781629.6,1437972.3,Cantonment Station Road; Jayamahal Road; Millers Road; Thimmaiah Road,True,True,611,550,1024,True,4096,True
+road_tunnel,158623456,2,2015-08-01T10:40:30+00:00,,tertiary,31.2,77.596163,12.994607,781624.8,1437974.8,Cantonment Station Road; Jayamahal Road; Millers Road; Thimmaiah Road,True,True,611,550,1024,True,4096,True
+road_tunnel,158623465,2,2016-02-27T15:41:25+00:00,,secondary,28.3,77.596041,12.994665,781611.4,1437981.0,Jayamahal Road; Millers Road,True,True,611,549,1024,True,4096,True
+road_tunnel,143364234,2,2016-02-27T15:41:26+00:00,,secondary,27.8,77.595995,12.994693,781606.4,1437984.1,Jayamahal Road; Millers Road,True,True,611,549,1024,True,4096,True
+road_tunnel,737463452,1,2019-10-22T03:50:12+00:00,,tertiary,83.2,77.766857,12.995189,800153.1,1438234.3,,True,True,602,1167,1024,True,4096,True
+road_tunnel,469658781,2,2018-04-11T04:50:21+00:00,,tertiary,25.0,77.718122,12.996351,794861.3,1438306.0,Hoodi Railway Over Bridge; Kumbena Agrahara Main Road,True,True,600,991,1024,True,4096,True
+road_tunnel,335170910,3,2017-02-14T19:56:53+00:00,Palace Cross Road,tertiary,17.4,77.584396,12.997749,780344.0,1438309.5,Gutahalli Palace Main Road; Jayamahal Road; T Chowdiah Road; Venkataswamy Raju Road,True,True,600,507,1013,True,4069,True
+road_tunnel,257625427,4,2017-02-14T19:56:52+00:00,Palace Cross Road,tertiary,16.2,77.584389,12.997801,780343.1,1438315.2,Gutahalli Palace Main Road; Jayamahal Road; T Chowdiah Road; Venkataswamy Raju Road,True,True,600,507,1013,True,4069,True
+road_tunnel,159033877,1,2012-04-11T12:38:54+00:00,,track,38.6,77.748104,12.998068,798113.8,1438531.0,Junior College Road; Kumbena Agrahara Main Road,True,True,592,1099,1024,True,4075,True
+road_tunnel,769059347,1,2020-02-02T14:18:05+00:00,,unclassified,18.5,77.758044,12.998836,799192.0,1438627.7,Junior College Road; Kadugodi Railway Bridge,True,True,589,1135,1022,True,4094,True
+road_tunnel,145516090,1,2012-01-14T09:45:03+00:00,,tertiary,34.4,77.474035,12.998872,768364.5,1438314.8,NICE Peripheral Ring Road,True,True,600,108,1024,True,4095,True
+road_tunnel,270572419,1,2014-03-31T11:47:19+00:00,F C I Main Road,tertiary,32.6,77.667171,12.999171,789327.2,1438559.6,4th Main Road; Outer Ring Road,True,True,592,806,1024,True,4096,True
+road_tunnel,283808743,1,2014-05-23T16:10:28+00:00,,track,19.0,77.702021,12.9997,793109.5,1438658.1,4th Main Road,True,True,588,932,1017,True,4089,True
+road_tunnel,172952778,4,2021-04-13T13:47:44+00:00,,primary,34.4,77.620364,12.999799,784245.8,1438576.4,Hutchins Main Road; Lazar Road; Pottery Road,True,True,591,637,1024,True,4093,True
+road_tunnel,30842912,10,2021-04-13T16:27:49+00:00,Lazar Road,primary,17.8,77.620149,12.999969,784222.2,1438594.9,Buddha Vihar Road; Madhavaraya Mudaliar Road; Pottery Road,True,True,590,636,1024,True,4093,True
+road_tunnel,173564837,5,2021-04-13T13:47:44+00:00,,primary,37.4,77.620028,13.000073,784209.0,1438606.3,Buddha Vihar Road; Lazar Road; Madhavaraya Mudaliar Road; Pottery Road,True,True,590,636,1024,True,4093,True
+road_tunnel,395512006,2,2018-01-22T04:01:08+00:00,,unclassified,20.7,77.68133,13.000672,790862.4,1438741.9,Krishnarajapuram Hanging Bridge; Outer Ring Road; Whitefield Road,True,True,585,858,1024,True,4096,True
+road_tunnel,232875114,3,2015-07-25T18:52:07+00:00,,tertiary,28.4,77.663896,13.003434,788966.7,1439027.7,3rd Main Road; 4th Main Road; Outer Ring Road,True,True,576,794,1024,True,4096,True
+road_tunnel,163101103,5,2016-03-06T18:32:51+00:00,Sankey Tank Road Underpass,secondary,20.8,77.583215,13.003853,780209.0,1438983.9,18th Cross Road; Mahalakshmi Temple Road; Ramana Maharshi Road; Sankey Tank Road,True,True,577,502,1007,True,4069,True
+road_tunnel,73559176,4,2015-02-18T02:53:03+00:00,,tertiary,31.6,77.6275,13.006343,785012.8,1439308.7,Hutchins 6th Cross,True,True,567,663,1024,True,4096,True
+road_tunnel,500116836,5,2019-10-06T05:02:44+00:00,Dr. Rajkumar Road,secondary,205.1,77.554416,13.008447,777078.0,1439460.8,17th Cross Road; 3rd Main Road; 7th Cross Road,True,True,561,398,1024,True,4096,True
+road_tunnel,175068175,3,2015-01-02T20:06:04+00:00,,tertiary,20.3,77.624235,13.010411,784653.8,1439755.4,Hennur Main Road,True,True,552,651,1024,True,4096,True
+road_tunnel,378597859,6,2020-03-02T11:45:44+00:00,CNR Rao Underpass,trunk,59.7,77.565662,13.014061,778292.4,1440094.5,Dr. C V Raman Road; Gulmohar Marg; Sadashivanagar Exit; Tumkur Road,True,True,540,439,1024,True,4096,True
+road_tunnel,378597858,4,2020-03-02T11:45:44+00:00,CNR Rao Underpass,trunk,59.3,77.565703,13.014127,778296.7,1440101.8,Dr. C V Raman Road; Gulmohar Marg; Sadashivanagar Exit; Tumkur Road,True,True,540,439,1024,True,4096,True
+road_tunnel,378597861,4,2020-03-02T11:45:44+00:00,CNR Rao Underpass,secondary,75.8,77.565802,13.014161,778307.4,1440105.7,Dr. C V Raman Road; Gulmohar Marg; Malleswaram Exit; Sadashivanagar Exit; Tumkur Road,True,True,540,439,1024,True,4096,True
+road_tunnel,37931350,2,2019-11-25T04:37:52+00:00,,service,59.5,77.56897,13.014418,778651.0,1440137.7,Badam Marg; Dr. C V Raman Road; Javanica Marg,True,True,539,451,1014,True,4073,True
+road_tunnel,71523620,12,2017-06-20T02:58:36+00:00,Ramana Maharshi Road,trunk,59.7,77.584009,13.014521,780283.1,1440165.6,Bellary Road; Dr. C V Raman Road; Jayamahal Road,True,True,538,505,1024,True,4073,True
+road_tunnel,71523618,15,2017-06-20T02:58:36+00:00,Ramana Maharshi Road,trunk,60.2,77.583881,13.014526,780269.3,1440166.0,Bellary Road; Dr. C V Raman Road; Jayamahal Road,True,True,538,504,1024,True,4073,True
+road_tunnel,833133159,1,2020-08-02T09:43:21+00:00,Yeshwanthpura TTMC Bus Stand Road,residential,35.4,77.557139,13.017777,777363.2,1440496.5,Tumkur Road,True,True,527,408,1024,True,4096,True
+road_tunnel,700366980,2,2019-11-25T04:37:52+00:00,,service,8.3,77.56127,13.017869,777811.4,1440511.2,8th Main Road; MS Ramaiah Road; Tumkur Road,True,True,526,423,1024,True,4096,True
+road_tunnel,376656221,12,2020-08-30T09:52:03+00:00,Outer Ring Road,trunk,47.4,77.655562,13.019009,788044.1,1440742.4,100 Feet Road; Hormavu Main Road,True,True,519,764,1024,True,4096,True
+road_tunnel,380724492,10,2020-08-30T09:52:03+00:00,Outer Ring Road,trunk,46.6,77.655608,13.019091,788049.0,1440751.6,100 Feet Road; Hormavu Main Road,True,True,518,764,1024,True,4096,True
+road_tunnel,675387092,1,2019-03-08T10:29:34+00:00,Horamavu Underpass,secondary,36.3,77.659605,13.02489,788476.1,1441397.9,3rd Main Road,True,True,497,778,1024,True,4096,True
+road_tunnel,675387094,1,2019-03-08T10:29:34+00:00,Horamavu Underpass,secondary,36.5,77.659535,13.024961,788468.5,1441405.7,3rd Main Road,True,True,497,778,1024,True,4096,True
+road_tunnel,376652884,17,2020-08-30T09:52:03+00:00,Outer Ring Road,trunk,79.3,77.632822,13.027641,785566.1,1441672.2,1st D Main; 80 Feet Main Road; Hennur Flyover; Hennur Main Road; Hennuru - Bagaluru Road,True,True,488,681,1024,True,4096,True
+road_tunnel,380721044,13,2020-08-30T09:52:03+00:00,Outer Ring Road,trunk,79.5,77.632619,13.027931,785543.7,1441704.1,80 Feet Main Road; Hennur Flyover; Hennur Main Road; Hennuru - Bagaluru Road,True,True,487,680,1024,True,4096,True
+road_tunnel,351330308,3,2015-06-12T08:42:10+00:00,,service,8.2,77.56407,13.029183,778102.7,1441766.5,MSRIT Road,True,True,485,432,1024,True,4096,True
+road_tunnel,559092688,1,2018-02-06T12:18:50+00:00,,tertiary,13.0,77.571885,13.046838,778931.1,1443729.3,1st Main Road; 4th Main Road; Outer Ring Road,True,True,419,460,1024,True,4096,True
+road_tunnel,79526872,1,2010-09-27T16:35:10+00:00,,service,54.9,77.618934,13.046905,784036.8,1443789.0,,True,True,417,630,1024,True,4084,True
+road_tunnel,146306415,1,2012-01-18T03:05:08+00:00,,unclassified,51.1,77.476514,13.052112,768576.0,1444210.0,NICE Peripheral Ring Road,True,True,403,115,1014,True,4049,True
+road_tunnel,507886807,3,2018-12-13T09:07:05+00:00,Thanisandra Main Road,primary,26.7,77.632908,13.059526,785538.7,1445201.7,,True,True,370,680,1024,True,4096,True
+road_tunnel,507886804,1,2017-07-16T06:18:02+00:00,Thanisandra Main Road,primary,33.8,77.632828,13.059566,785530.0,1445206.1,,True,True,370,680,1024,True,4096,True
+road_tunnel,674699434,2,2019-10-21T07:17:06+00:00,Kodigehalli Road,tertiary,49.3,77.574113,13.061847,779156.0,1445393.0,,True,True,364,467,1024,True,4096,True
+road_tunnel,778762689,1,2020-03-06T06:23:10+00:00,,residential,26.8,77.627154,13.064479,784908.7,1445743.5,,True,True,352,659,1022,True,4092,True
+road_tunnel,234310587,2,2015-07-30T14:07:50+00:00,,tertiary,36.0,77.447704,13.068927,765431.9,1446040.7,Bangalore - Nelamangala Expressway; Huskur Road,True,False,342,10,754,False,3045,False
+road_tunnel,383568898,1,2015-11-30T04:47:23+00:00,,service,22.6,77.510453,13.070161,772239.0,1446243.9,Abbigere Pipeline Road,True,True,335,237,1024,True,4096,True
+road_tunnel,278603894,4,2019-10-23T04:24:07+00:00,,unclassified,37.9,77.587003,13.070493,780544.8,1446364.3,Sahakaranagar Railway Parallel Road,True,True,331,514,1010,True,4082,True
+road_tunnel,807687397,1,2020-05-24T05:04:23+00:00,"Judicial Layout, 80 feet road",residential,72.8,77.59051,13.077605,780917.4,1447155.4,1st Cross Road; 1st Main Road; 2nd Cross Road; 4th Cross Road; 80 Feet Road; Judicial Layout Railway Parallel Road,True,True,305,526,1010,True,4067,True
+road_tunnel,155817453,2,2014-06-01T10:50:11+00:00,,primary,30.3,77.501637,13.079327,771272.4,1447249.0,Hesaraghatta Main Road; Hesaraghatta Road,True,True,302,205,1024,True,4089,True
+road_tunnel,807687394,1,2020-05-24T05:04:23+00:00,Judicial Layout Railway Parallel Road,unclassified,19.8,77.593801,13.086905,781263.9,1448188.6,Allasandra Main Road; Bellary Road; SH9,True,True,271,538,1001,True,4050,True
+road_tunnel,155818700,2,2019-03-05T19:29:32+00:00,,unclassified,23.9,77.493977,13.087374,770432.5,1448131.5,Hesaraghatta Road,True,True,272,177,1024,True,4096,True
+road_tunnel,491671670,3,2021-08-24T16:24:54+00:00,Bangalore - Nelamangala Expressway,motorway,17.3,77.400038,13.09081,760237.2,1448413.1,Nelamangala Main Road,False,False,263,-163,0,False,0,False
+road_tunnel,967445605,1,2021-07-26T05:13:10+00:00,,secondary,10.6,77.597269,13.092334,781634.1,1448793.3,Bellary Road,True,True,250,550,1011,True,4081,True
+road_tunnel,967445604,1,2021-07-26T05:13:10+00:00,,secondary,12.6,77.59729,13.092437,781636.2,1448804.7,Bellary Road,True,True,250,550,1011,True,4081,True
+road_tunnel,967445602,1,2021-07-26T05:13:10+00:00,,secondary,8.9,77.596866,13.093189,781589.4,1448887.5,Bellary Road,True,True,247,548,1011,True,4081,True
+road_tunnel,967445600,1,2021-07-26T05:13:10+00:00,,secondary,12.2,77.59689,13.093286,781591.8,1448898.3,Bellary Road,True,True,247,549,1011,True,4081,True
+road_tunnel,237188321,3,2019-07-02T17:26:52+00:00,,secondary,32.3,77.634859,13.10166,785701.9,1449867.8,Kogilu Main Road; Thanisandra Main Road,True,True,215,686,1024,True,4094,True
+road_tunnel,177971562,4,2018-03-18T13:44:59+00:00,Kogilu Main Road,secondary,32.3,77.634877,13.101721,785703.8,1449874.6,Thanisandra Main Road,True,True,214,686,1024,True,4094,True
+road_tunnel,372299930,1,2015-09-25T06:23:26+00:00,,residential,48.0,77.575426,13.123088,779229.3,1452173.1,SH-9,True,True,138,470,1009,True,4080,True
+road_tunnel,161161534,3,2019-03-20T22:17:47+00:00,,tertiary,44.4,77.615376,13.131645,783553.6,1453165.0,Bellary Road,True,True,105,614,1017,True,4078,True
+road_tunnel,971335109,1,2021-08-08T12:15:48+00:00,,tertiary,11.2,77.589114,13.136363,780699.2,1453657.8,,True,True,88,519,1024,True,4087,True
+road_tunnel,718768619,1,2019-08-27T05:26:35+00:00,,unclassified,15.2,77.65328,13.188758,787599.0,1459530.0,,False,False,-108,749,0,False,0,False
+road_under_rail,799366214,1,2020-05-03T13:43:34+00:00,,primary,25.6,77.664228,12.994384,789013.3,1438026.3,8th Cross Road; Nagavarapalaya Main Road; Outer ring road; Swamy Vivekananda Road (Old Madras Road),True,True,609,796,1024,True,4096,True
+road_under_rail,799366217,1,2020-05-03T13:43:34+00:00,,primary,25.8,77.664056,12.994677,788994.3,1438058.6,1st Main Road; 8th Cross Road; Nagavarapalaya Main Road; Outer ring road; Swamy Vivekananda Road (Old Madras Road),True,True,608,795,1024,True,4096,True
+road_under_rail,134017469,5,2020-05-03T13:43:34+00:00,,unclassified,26.3,77.663609,12.997333,788942.7,1438352.1,Outer Ring Road; Railway Line Road,True,True,598,794,1024,True,4096,True
+road_under_rail,536545631,1,2017-10-29T05:12:12+00:00,Sahakarnagar underpass,tertiary,41.2,77.58573,13.069628,780407.7,1446267.2,Canara Bank layout underpass; Sahakaranagar Railway Parallel Road,True,True,335,509,1024,True,4096,True
