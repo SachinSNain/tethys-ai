@@ -6,7 +6,8 @@ import numpy as np
 from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 
-from scripts.audit_benchmark import mask_coverage
+from scripts.audit_benchmark import mask_coverage, passes_valid_context
+from scripts.benchmark_splits import fold_groups
 from scripts.window_lattice import WindowLattice
 
 
@@ -46,7 +47,19 @@ def test_mask_union():
         assert mask_coverage(masks, (30, 0, 60, 30), 30) == {"valid_pixels": 0, "total_pixels": 1}
 
 
+def test_valid_context_and_groups():
+    good = {"predictor_validity": {"valid_pixels": 1004, "total_pixels": 1024}}
+    bad = {"predictor_validity": {"valid_pixels": 1003, "total_pixels": 1024}}
+    assert passes_valid_context([good])
+    assert not passes_valid_context([good, bad])
+    assert not passes_valid_context([])
+    assert fold_groups(["a", "b", "c", "d", "e"], [("b", "c"), ("e", "c")]) == [
+        ("a",), ("b", "c", "e"), ("d",)
+    ]
+
+
 if __name__ == "__main__":
     test_uncertainty_footprints()
     test_mask_union()
+    test_valid_context_and_groups()
     print("Window lattice and predictor mask checks passed.")

@@ -15,7 +15,7 @@ from pyproj import CRS, Transformer
 import rasterio
 from rasterio.windows import from_bounds
 
-from scripts.benchmark_splits import SiteSupport, split_violations, windows_overlap
+from scripts.benchmark_splits import SiteSupport, fold_groups, split_violations, windows_overlap
 from scripts import site_geometry
 from scripts.window_lattice import WindowLattice
 
@@ -28,6 +28,7 @@ BLOCK_SIZE_M = 2000
 WINDOW_SIZES = (32, 64)
 REVIEWED_STATUS = "pending_benchmark_freeze"
 BENCHMARK_CONFIDENCE = {"official", "corroborated"}
+MIN_VALID_CONTEXT_PERCENT = 98
 
 
 def validate_observations(observations):
@@ -181,7 +182,15 @@ def validate_masks(masks, grid_description, cell):
             raise ValueError(f"Mask must have one band on the audit grid: {mask.name}")
 
 
-def audit(inventory, grid_description, masks=()):
+def passes_valid_context(windows):
+    return bool(windows) and all(
+        100 * window["predictor_validity"]["valid_pixels"]
+        >= MIN_VALID_CONTEXT_PERCENT * window["predictor_validity"]["total_pixels"]
+        for window in windows
+    )
+
+
+def audit(inventory, grid_description, masks=(), *, report_fold_groups=False, valid_context=False):
     observations = inventory["observations"]
     validate_observations(observations)
     transformer, west, north, cell = spatial_grid(grid_description)
@@ -189,6 +198,8 @@ def audit(inventory, grid_description, masks=()):
         raise ValueError("Expected a zero-anchored inference lattice")
     lattice = WindowLattice(west, north, cell)
     validate_masks(masks, grid_description, cell)
+    if valid_context and not masks:
+        raise ValueError("The valid-context rule requires a predictor mask")
     coverage_cache = {}
     site_statuses = defaultdict(set)
     event_sites = defaultdict(set)
@@ -328,6 +339,28 @@ def audit(inventory, grid_description, masks=()):
                 }) for size in WINDOW_SIZES
             },
         }
+    if report_fold_groups:
+        links = [sites for sites in reviewed_blocks.values()]
+        links.extend(conflict["site_ids"] for conflict in report["point_conflicts"]
+                     if conflict["checks_using_two_reviewed_observations"])
+        report["reviewed_fold_groups"] = fold_groups(site_statuses[REVIEWED_STATUS], links)
+    if valid_context:
+        report["parameters"]["valid_context_rule"] = {
+            "min_valid_window_percent": MIN_VALID_CONTEXT_PERCENT,
+            "point_requires_valid_centre": True,
+            "polygon_requires_valid_evaluation_cells": True,
+        }
+        for row in reviewed:
+            valid_target = row.get("evaluation_cells_valid", 0) > 0 if row.get("support_type") == "polygon" else row["point_cell_valid"]
+            row["passes_valid_context"] = {
+                str(size): valid_target and passes_valid_context(row["inference_windows"][str(size)])
+                for size in WINDOW_SIZES
+            }
+        report["reviewed_coverage"]["site_ids_passing_valid_context_for_all_reviewed_observations"] = {
+            str(size): sorted(set(site_statuses[REVIEWED_STATUS]) - {
+                row["site_id"] for row in reviewed if not row["passes_valid_context"][str(size)]
+            }) for size in WINDOW_SIZES
+        }
     return report
 
 
@@ -338,6 +371,10 @@ def main():
     parser.add_argument("--mask", type=Path, action="append", default=[],
                         help="Aligned 0/1 predictor validity GeoTIFF. Repeat for multiple tiles.")
     parser.add_argument("--output", type=Path, default=Path("runs/benchmark_audit/eligibility.json"))
+    parser.add_argument("--report-fold-groups", action="store_true",
+                        help="Report indivisible groups of reviewed sites for fold assignment.")
+    parser.add_argument("--valid-context", action="store_true",
+                        help="Report eligibility allowing up to 2%% masked context per owning window.")
     args = parser.parse_args()
     inventory_raw, grid_raw = args.inventory.read_bytes(), args.grid.read_bytes()
     grid = json.loads(grid_raw)
@@ -348,7 +385,8 @@ def main():
                 mask_hashes[str(path)] = file_digest(handle, "sha256").hexdigest()
         with ExitStack() as files:
             masks = [files.enter_context(rasterio.open(path)) for path in args.mask]
-            report = audit(json.loads(inventory_raw), grid.get("grid", grid), masks)
+            report = audit(json.loads(inventory_raw), grid.get("grid", grid), masks,
+                           report_fold_groups=args.report_fold_groups, valid_context=args.valid_context)
     except (ValueError, OSError, rasterio.errors.RasterioError) as error:
         parser.error(str(error))
     report["input_sha256"] = {

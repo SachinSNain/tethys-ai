@@ -34,7 +34,11 @@ The sampler takes the same outline projected to EPSG:32643 as `"polygon": [[x, y
 | Distances | Edge to edge, minus both uncertainties | Embargo (200 m) and background exclusion (100 m) use the outline, not the centre |
 | Blocks and folds | Block of the representative point. Every 2 km block the grown outline reaches must be unassigned or in the same fold | The sampler stops with a "crosses folds" error so the fold designer merges blocks or reserves the site (s5.1) |
 
-Weights for training cells, and the minimum valid coverage applied to evaluation cells, belong to the benchmark freeze. The audit reports the counts so the rule can be chosen with the data in view.
+## Provisional fold and mask checks
+
+Run the audit with `--report-fold-groups --valid-context` and the aligned v0.3 mask to see the proposed spatial groups and coverage eligibility. Groups connect sites through shared 2 km blocks, positive support conflicts or overlapping 32- or 64-cell inputs. Keep every connected group in the same fold in both levels of evaluation. Use `--enforce-positive-fold-groups` on the sampler to reject an outer or inner fold design that separates conflicting positive supports. The sampler still checks polygon block assignments.
+
+The coverage rule requires valid predictor data at a point centre, or at one or more evaluation cells of a polygon. Every full owning window for the selected patch size must have at least 98% valid cells, including the halo. Calculate eligibility from the predictor mask before fitting or scoring. The central-crop runner imputes missing context using the training transform and keeps masked cells out of the scores. Use the same site eligibility for the models being compared. The audit still reports full-window coverage as well. Review this proposal at benchmark freeze.
 
 ## Checks
 

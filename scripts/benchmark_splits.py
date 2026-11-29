@@ -55,6 +55,16 @@ def windows_overlap(a, b):
     return max(a[0], b[0]) < min(a[2], b[2]) and max(a[1], b[1]) < min(a[3], b[3])
 
 
+def fold_groups(site_ids, linked_groups):
+    """Return connected components of sites that must share a fold."""
+    groups = {site: {site} for site in site_ids}
+    for link in linked_groups:
+        members = set().union(*(groups[site] for site in link))
+        for site in members:
+            groups[site] = members
+    return sorted({tuple(sorted(group)) for group in groups.values()})
+
+
 def split_violations(train, evaluation, embargo_m=200):
     """Return cross-partition violations for point or polygon supports and full windows.
 

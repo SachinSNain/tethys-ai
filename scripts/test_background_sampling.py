@@ -106,6 +106,27 @@ def check_evaluation_background_separation(data):
                 (r["partition"] == "train" or r["inner_fold"] is not None)]
 
 
+def check_positive_fold_groups(data):
+    conflict = deepcopy(data)
+    try:
+        sampling_plan(conflict, enforce_positive_fold_groups=True)
+    except ValueError as error:
+        assert "Outer design" in str(error) and "window_pairs" in str(error)
+    else:
+        raise AssertionError("Outer fold split two positive sites with overlapping windows")
+
+    conflict["outer_folds"] = {"near": ["390:715", "391:715"], "far": ["394:715"]}
+    conflict["inner_folds"] = {"far": {"west": ["390:715"], "east": ["391:715"]}}
+    try:
+        sampling_plan(conflict, enforce_positive_fold_groups=True)
+    except ValueError as error:
+        assert "Inner design for far" in str(error) and "window_pairs" in str(error)
+    else:
+        raise AssertionError("Inner fold split two positive sites with overlapping windows")
+    conflict["inner_folds"] = {}
+    sampling_plan(conflict, enforce_positive_fold_groups=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("runs/benchmark_fixture/background_sampling"))
@@ -113,6 +134,7 @@ def main():
     data = fixture()
     check_sampling(data)
     check_evaluation_background_separation(data)
+    check_positive_fold_groups(data)
 
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)

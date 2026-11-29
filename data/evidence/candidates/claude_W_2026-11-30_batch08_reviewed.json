@@ -134,6 +134,57 @@
     "reviewed_at": "2026-11-30T20:00:00+05:30",
     "notes": "Independent check of everything except the photo pixels (which the proposer read): the posts exist and are dated (batch 7 text read); the point lies 1.5 m from tunnel way 1190621348 and 10.4 m from 1190621346, both tunnel=yes, layer=-1 on every post date; v0.3 centre valid with full 32- and 64-cell windows. Three posts with consistent striped-tunnel photos and deep water. 30 m covers the covered tunnel section. Accept."
    }
+  },
+  {
+   "evidence_id": "khoday-ksr-railway-subway-2024-10-16",
+   "site_id": "khoday-ksr-railway-subway",
+   "event_id": "bengaluru-2024-10-15",
+   "event_date_ist": "2024-10-16",
+   "event_window_ist": [
+    "2024-10-15",
+    "2024-10-16"
+   ],
+   "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+   "sources": [
+    {
+     "source_id": "blrcitytraffic-2024-10-16-khoday",
+     "url": "https://x.com/blrcitytraffic/status/1846465014250545546",
+     "publisher": "Bengaluru Traffic Police (@blrcitytraffic)",
+     "published": "2024-10-16",
+     "quote": "Slow-moving traffic Due to Water Logging near Khoday junction underpass towards city",
+     "media": "Photo shows standing water beneath the roof and into the portal."
+    }
+   ],
+   "longitude": 77.5705841,
+   "latitude": 12.9813469,
+   "positional_uncertainty_m": 30,
+   "geometry_role": "Existing covered tunnel point, 1.5 m from way 1190621348. The portal, gutter and pavement joints match the 21 September police photo.",
+   "location_source": {
+    "type": "osm_way",
+    "id": 1190621348,
+    "version": 3,
+    "timestamp": "2024-10-14T06:50:14Z"
+   },
+   "observed_condition": "Standing water beneath the roof at the covered railway tunnel portal; police report slow citybound traffic.",
+   "mechanism": "pluvial",
+   "confidence": "official",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-in-chrome (batch 8 session: photo-to-Street-View match)",
+   "proposed_at": "2026-11-30T20:00:00+05:30",
+   "review": {
+    "reviewer": "codex",
+    "decision": "accept_with_changes",
+    "reviewed_at": "2026-11-30T02:39:21+05:30",
+    "changes": [
+     "Reassign the independent browser proposal from the western open ramp to the existing covered-tunnel site. Use its reviewed 30 m geometry."
+    ],
+    "notes": "Compared the 16 October original photo with the 21 September original photo. The visible roof and far opening, right concrete walkway and open gutter, wall striping and transverse joints match. Event-period tunnel way 1190621348 v3 and the existing point remain valid. Full v0.3 32- and 64-cell windows. Links and assessment of the alternative pin are in the held block.",
+    "links": [
+     "https://x.com/blrcitytraffic/status/1846465014250545546",
+     "https://x.com/blrcitytraffic/status/1837340806941655203",
+     "https://www.openstreetmap.org/way/1190621348/history"
+    ]
+   }
   }
  ],
  "held": [
@@ -148,7 +199,24 @@
     "2024-10-16",
     "2024-10-27"
    ],
-   "why": "Street View pin only (no named feature), shallower water, 158 m from the tunnel site and sharing its windows; needs an independent photo check. Nearest ways: 737503003 (open, 6.9 m) and tunnel 737503004 (19 m)."
+   "why": "Street View pin only (no named feature), shallower water, 158 m from the tunnel site and sharing its windows; needs an independent photo check. Nearest ways: 737503003 (open, 6.9 m) and tunnel 737503004 (19 m).",
+   "review": {
+    "reviewer": "codex",
+    "decision": "hold",
+    "reviewed_at": "2026-11-30T02:39:21+05:30",
+    "notes": "The two original police photos were opened. On 16 October standing water extends beneath a roof. The far exit, right concrete walkway and open gutter, striped portal, and pavement joints match the 21 September photo at the already reviewed covered site. Accept 16 October only as a repeat at that site. The cropped 27 October view shows water against a striped wall in front of vehicles, without the identifiable far exit or a fixed marker tying the scene uniquely to a portal. Hold 27 October for location. At the proposed open-ramp pin, event-period way 737503003 v6 is 6.88 m away; the portal of 737503004 v7 (tunnel=yes) is 18.96 m away. Both versions were current on both dates. The pin has a valid v0.3 centre (657,454) and full windows at both sizes (1024/1024 and 4096/4096), shared with the covered site 158.05 m away. The mask and shared windows do not locate the source photos.",
+    "sources": [
+     "https://x.com/blrcitytraffic/status/1846465014250545546",
+     "https://x.com/blrcitytraffic/status/1850507505912397965",
+     "https://x.com/blrcitytraffic/status/1837340806941655203",
+     "https://www.openstreetmap.org/way/737503003/history",
+     "https://www.openstreetmap.org/way/737503004/history"
+    ],
+    "event_disposition": {
+     "2024-10-16": "accept_with_changes as a repeat at khoday-ksr-railway-subway",
+     "2024-10-27": "hold exact portal"
+    }
+   }
   }
  ]
 }

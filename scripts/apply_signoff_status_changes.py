@@ -1,4 +1,4 @@
-"""Apply signed-off status upgrades to observations already in the flood inventory (workstream F).
+"""Apply signed-off status changes to observations already in the flood inventory (workstream F).
 
 python -m scripts.apply_signoff_status_changes --signoff data/evidence/signoffs/<file>.json
 
@@ -6,8 +6,9 @@ scripts.merge_signed_off_candidates only appends new observations. Some signed-o
 already in the inventory with a holding status (for example pending_geocode_review). This script
 changes only their `benchmark_status` and appends to their `review_note`, under the same gates as
 the merge: an accepted review by an agent other than the proposer, a point of 50 m or less,
-benchmark confidence, a 2022-2024 date and registered sources. It edits the file text in place so
-every other line keeps its layout, then checks that nothing else changed.
+benchmark confidence, a 2022-2024 date and registered sources. An unreviewed duplicate can also
+be superseded by an independently reviewed replacement already in the inventory for the same
+event and date. Every other line keeps its layout.
 """
 
 import argparse
@@ -27,15 +28,27 @@ def load_candidate(path, evidence_id):
     return next(r for r in rows if r["evidence_id"] == evidence_id)
 
 
-def check(row, change, candidate, sources):
-    eid = row["evidence_id"]
+def check_review(candidate, eid):
     review = candidate.get("review") or {}
     if review.get("decision") not in REVIEW_ACCEPTED or review.get("reviewer") in (None, candidate.get("proposer")):
         raise ValueError(f"{eid}: needs an accepted review by an agent other than the proposer")
+
+
+def check(row, change, sources, observations):
+    eid = row["evidence_id"]
     if row["benchmark_status"] != change["from_status"]:
         raise ValueError(f"{eid}: inventory status is {row['benchmark_status']}, not {change['from_status']}")
+    if change["to_status"] == "superseded":
+        replacement = observations.get(change["replacement_evidence_id"])
+        if (row["benchmark_status"] in {REVIEWED_STATUS, "superseded"}
+                or not replacement or replacement["benchmark_status"] != REVIEWED_STATUS
+                or any(row[key] != replacement[key] for key in ("event_id", "event_date_ist"))):
+            raise ValueError(f"{eid}: superseding requires an unreviewed row and a reviewed replacement for the same event and date")
+        check_review(load_candidate(change["candidate_file"], replacement["evidence_id"]), eid)
+        return
     if change["to_status"] != REVIEWED_STATUS:
-        raise ValueError(f"{eid}: only upgrades to {REVIEWED_STATUS} are supported")
+        raise ValueError(f"{eid}: unsupported status transition to {change['to_status']}")
+    check_review(load_candidate(change["candidate_file"], eid), eid)
     if row["confidence"] not in BENCHMARK_CONFIDENCE:
         raise ValueError(f"{eid}: confidence {row['confidence']} is not benchmark-eligible")
     if not 0 <= float(row["positional_uncertainty_m"]) <= POINT_LIMIT_M:
@@ -59,14 +72,17 @@ def main():
     with args.sources.open(encoding="utf-8", newline="") as handle:
         sources = {r["source_id"] for r in csv.DictReader(handle)}
     expected = json.loads(raw)
+    observations = {row["evidence_id"]: row for row in expected["observations"]}
     lines = raw.split("\n")
     for change in signoff["status_changes"]:
         eid = change["evidence_id"]
-        index = next(i for i, r in enumerate(expected["observations"]) if r["evidence_id"] == eid)
-        row = expected["observations"][index]
-        check(row, change, load_candidate(change["candidate_file"], eid), sources)
+        row = observations[eid]
+        check(row, change, sources, observations)
         row["benchmark_status"] = change["to_status"]
         row["review_note"] = f"{row['review_note']} {change['review_note_append']}".strip()
+        if row["benchmark_status"] == "superseded":
+            replacement = observations[change["replacement_evidence_id"]]
+            row["review_note"] += f" Superseded by {replacement['evidence_id']} (site {replacement['site_id']})."
         start = next(i for i, line in enumerate(lines) if line.strip() == f'"evidence_id": {json.dumps(eid, ensure_ascii=False)},')
         end = next(i for i in range(start, len(lines)) if lines[i].strip().startswith("}"))
         for i in range(start, end):
@@ -82,7 +98,7 @@ def main():
         raise ValueError("Text edit does not reproduce the expected inventory")
     changed = [b["evidence_id"] for a, b in zip(before["observations"], expected["observations"]) if a != b]
     args.inventory.write_text(text, encoding="utf-8")
-    print("upgraded:", changed)
+    print("changed:", changed)
 
 
 if __name__ == "__main__":

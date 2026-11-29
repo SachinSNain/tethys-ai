@@ -1,0 +1,23 @@
+{
+  "signed_off_by": "Sachin Nain (inventory owner standing authority)",
+  "signed_off_date_ist": "2026-11-30",
+  "scope": "Mark two ambiguous Khoday corridor observations as superseded by the already signed-off covered-tunnel observations on the same dates.",
+  "status_changes": [
+    {
+      "evidence_id": "khoday-underpass-2024-10-02",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_batch08_reviewed.json",
+      "from_status": "ambiguous_geocode",
+      "to_status": "superseded",
+      "replacement_evidence_id": "khoday-ksr-railway-subway-2024-10-02",
+      "review_note_append": "Original reporting retained for provenance. The same-date police photo identifies the covered section."
+    },
+    {
+      "evidence_id": "khoday-underpass-2024-10-20",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_batch08_reviewed.json",
+      "from_status": "ambiguous_geocode",
+      "to_status": "superseded",
+      "replacement_evidence_id": "khoday-ksr-railway-subway-2024-10-20",
+      "review_note_append": "Original reporting retained for provenance. The same-date police photo identifies the covered section."
+    }
+  ]
+}

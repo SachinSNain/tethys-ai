@@ -381,8 +381,8 @@
       "observed_condition": "Dated reporting lists waterlogging at the named underpass approach",
       "mechanism": "Rain-associated road waterlogging, precise pathway unverified",
       "confidence": "single",
-      "benchmark_status": "ambiguous_geocode",
-      "review_note": "Follow-up lead NL-11. One mapped tunnel pair is a search reference. The Okalipuram corridor includes multiple crossings. Keep the two dated Khoday Underpass reports grouped provisionally and resolve the affected spans before admitting point labels. The 15 October Khoday Circle entry refers to the junction.",
+      "benchmark_status": "superseded",
+      "review_note": "Follow-up lead NL-11. One mapped tunnel pair is a search reference. The Okalipuram corridor includes multiple crossings. Keep the two dated Khoday Underpass reports grouped provisionally and resolve the affected spans before admitting point labels. The 15 October Khoday Circle entry refers to the junction. Original reporting retained for provenance. The same-date police photo identifies the covered section. Superseded by khoday-ksr-railway-subway-2024-10-02 (site khoday-ksr-railway-subway).",
       "geocode_candidates": [
         {"location_source_id": "osm_khoday_corridor24", "longitude": 77.570497875, "latitude": 12.9814124, "role": "Mean of the end-node midpoints of two Old Mysuru Road tunnel ways close to Khoday Circle"}
       ],
@@ -403,8 +403,8 @@
       "observed_condition": "Two reports describe Sunday waterlogging at the underpass",
       "mechanism": "Rain-associated road waterlogging, precise pathway unverified",
       "confidence": "corroborated",
-      "benchmark_status": "ambiguous_geocode",
-      "review_note": "Follow-up lead NL-11. Both sources describe the 20 October event. The reports name KSR station or Lulu Mall as landmarks. The affected span and extent remain unresolved.",
+      "benchmark_status": "superseded",
+      "review_note": "Follow-up lead NL-11. Both sources describe the 20 October event. The reports name KSR station or Lulu Mall as landmarks. The affected span and extent remain unresolved. Original reporting retained for provenance. The same-date police photo identifies the covered section. Superseded by khoday-ksr-railway-subway-2024-10-20 (site khoday-ksr-railway-subway).",
       "geocode_candidates": [
         {"location_source_id": "osm_khoday_corridor24", "longitude": 77.570497875, "latitude": 12.9814124, "role": "Mean of the end-node midpoints of two Old Mysuru Road tunnel ways close to Khoday Circle"}
       ],
@@ -860,6 +860,28 @@
       "confidence": "official",
       "benchmark_status": "pending_benchmark_freeze",
       "review_note": "Proposed from an independent browser session's photo-to-Street-View match; accepted by Claude Code after checking the event-period tunnel geometry and v0.3 coverage. Signed off by Sachin Nain 2026-11-30 under standing authority.",
+      "pilot_sample": false
+    },
+    {
+      "evidence_id": "khoday-ksr-railway-subway-2024-10-16",
+      "site_id": "khoday-ksr-railway-subway",
+      "event_id": "bengaluru-2024-10-15",
+      "event_date_ist": "2024-10-16",
+      "event_window_ist": ["2024-10-15", "2024-10-16"],
+      "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+      "source_ids": ["blrcitytraffic-2024-10-16-khoday"],
+      "draft_evidence_ids": [],
+      "location_source_id": "osm_khoday_ksr_subway24",
+      "location_source_version": 3,
+      "longitude": 77.5705841,
+      "latitude": 12.9813469,
+      "geometry_role": "Existing covered tunnel point, 1.5 m from way 1190621348. The portal, gutter and pavement joints match the 21 September police photo.",
+      "positional_uncertainty_m": 30,
+      "observed_condition": "Standing water beneath the roof at the covered railway tunnel portal; police report slow citybound traffic.",
+      "mechanism": "Underpass waterlogging, precise pathway unverified",
+      "confidence": "official",
+      "benchmark_status": "pending_benchmark_freeze",
+      "review_note": "Independent browser proposal for Khoday ramp reassigned by Codex to the covered railway tunnel by matching fixed features to the 21 September police photo. Signed off under standing authority.",
       "pilot_sample": false
     }
   ]

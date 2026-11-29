@@ -1,0 +1,21 @@
+{
+  "signed_off_by": "Sachin Nain (standing authority)",
+  "signed_off_date_ist": "2026-11-30",
+  "scope": "16 October Khoday observation independently reassigned to the covered tunnel.",
+  "decisions": [
+    {
+      "evidence_id": "khoday-ksr-railway-subway-2024-10-16",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_batch08_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Khoday underpass: covered railway tunnel section ('KSR Railway Subway Bridge'), Old Mysuru Road Underpass",
+        "geometry_role": "Existing covered tunnel point, 1.5 m from way 1190621348. The portal, gutter and pavement joints match the 21 September police photo.",
+        "observed_condition": "Standing water beneath the roof at the covered railway tunnel portal; police report slow citybound traffic.",
+        "location_source_id": "osm_khoday_ksr_subway24",
+        "location_source_version": 3,
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Independent browser proposal for Khoday ramp reassigned by Codex to the covered railway tunnel by matching fixed features to the 21 September police photo. Signed off under standing authority."
+      }
+    }
+  ]
+}

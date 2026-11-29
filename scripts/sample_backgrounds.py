@@ -2,10 +2,11 @@
 
 import argparse
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from functools import cache
 from hashlib import sha256
+from itertools import combinations
 import json
 from math import floor, isfinite
 from pathlib import Path
@@ -124,6 +125,22 @@ def check_polygon_folds(sites, folds, label):
                              "merge its blocks into one fold or reserve the site")
 
 
+def check_positive_folds(sites, folds, full_windows, label):
+    fold_of = {block: name for name, blocks in folds.items() for block in blocks}
+    positives = defaultdict(list)
+    for site in sites:
+        if site.label_type == "positive":
+            positives[fold_of[site.block]].extend(
+                replace(support, windows=tuple(bounds for size in WINDOW_SIZES
+                                               for bounds in full_windows(support, size)))
+                for support in site.supports
+            )
+    for left, right in combinations(sorted(positives), 2):
+        violations = split_violations(positives[left], positives[right], embargo_m=EMBARGO_M)
+        if violations:
+            raise ValueError(f"{label}: positive supports in {left}/{right} must share a fold: {violations}")
+
+
 def fold_blocks(mapping, expected_blocks, label):
     if len(mapping) < 2:
         raise ValueError(f"{label} needs at least two folds")
@@ -198,7 +215,8 @@ def partition_rows(sites, reference_sites, partition, outer, inner, settings, ev
     return list(records.values()), shortfalls
 
 
-def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_backgrounds=False):
+def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_backgrounds=False,
+                  enforce_positive_fold_groups=False):
     if isinstance(ratio, bool) or not isinstance(ratio, int) or ratio < 1 or not isfinite(exclusion) or exclusion <= 0:
         raise ValueError("Sampling ratio and exclusion distance must be positive")
     if data["data_status"] not in {"fixture", "real"} or data["crs"] != "EPSG:32643":
@@ -223,6 +241,8 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_
     if separate_evaluation_backgrounds:
         settings["policy_version"] = "matched-background-v2"
         settings["evaluation_background_rule"] = "exclude_conflicts_with_selected_training_supports"
+    if enforce_positive_fold_groups:
+        settings["positive_fold_rule"] = "keep spatially linked positive supports together"
     if has_polygons:
         settings["polygon_rules"] = {
             "design_note": "docs/polygon_site_design.md",
@@ -243,6 +263,9 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_
         else:
             cells = lattice.uncertainty_cells(support.x, support.y, support.uncertainty_m)
         return lattice.bounds_for_cells(cells, size)
+
+    if enforce_positive_fold_groups:
+        check_positive_folds(sites, outer, windows, "Outer design")
 
     def conflicts_with_training(candidate, training):
         return any(separation(candidate, support) < EMBARGO_M
@@ -294,6 +317,8 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_
             inner = fold_blocks(inner_designs[outer_name], {s.block for s in train},
                                 f"Inner design for {outer_name}")
             check_polygon_folds(train, inner, f"Inner design for {outer_name}")
+            if enforce_positive_fold_groups:
+                check_positive_folds(train, inner, windows, f"Inner design for {outer_name}")
             for inner_name, inner_blocks in inner.items():
                 if not inner_blocks <= parent_blocks:
                     raise ValueError(f"Inner fold {outer_name}/{inner_name} includes a held-out block")
@@ -311,13 +336,15 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_
     }
 
 
-def write_manifest(data_path, output_dir, seed=42, ratio=1, exclusion=100, *, separate_evaluation_backgrounds=False):
+def write_manifest(data_path, output_dir, seed=42, ratio=1, exclusion=100, *,
+                   separate_evaluation_backgrounds=False, enforce_positive_fold_groups=False):
     import pyarrow as pa
     import pyarrow.parquet as pq
 
     raw = data_path.read_bytes()
     rows, report = sampling_plan(json.loads(raw), seed, ratio, exclusion,
-                                 separate_evaluation_backgrounds=separate_evaluation_backgrounds)
+                                 separate_evaluation_backgrounds=separate_evaluation_backgrounds,
+                                 enforce_positive_fold_groups=enforce_positive_fold_groups)
     schema = pa.schema([
         ("site_id", pa.string()), ("block_id", pa.string()), ("label_type", pa.string()),
         ("partition", pa.string()), ("outer_fold", pa.string()), ("inner_fold", pa.string()),
@@ -351,10 +378,13 @@ def main():
     parser.add_argument("--exclusion-m", type=float, default=100)
     parser.add_argument("--separate-evaluation-backgrounds", action="store_true",
                         help="Apply the embargo and full window checks before ranking evaluation backgrounds.")
+    parser.add_argument("--enforce-positive-fold-groups", action="store_true",
+                        help="Reject outer or inner folds that split spatially linked positive sites.")
     args = parser.parse_args()
     try:
         path = write_manifest(args.input, args.output_dir, args.seed, args.ratio, args.exclusion_m,
-                              separate_evaluation_backgrounds=args.separate_evaluation_backgrounds)
+                              separate_evaluation_backgrounds=args.separate_evaluation_backgrounds,
+                              enforce_positive_fold_groups=args.enforce_positive_fold_groups)
     except (KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
     print(path)
