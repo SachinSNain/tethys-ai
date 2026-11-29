@@ -342,3 +342,19 @@ A team member read all 20 blocked articles. The notes are in [`human_read_queue.
   - "Khoday underpass" is a colloquial name with no map feature.
   - Salem Bridge is narrowed to the Kasturi Nagar–Karthik Nagar stretch of the ORR.
   - All three still need a local or Street View check.
+
+### 30 November 2026 · Claude Code: browser batches 5–6 (no new sites)
+
+- **Batch 5:**
+  - **Silk Board (12 Aug 2024):** water was at ground level ("submerged up to two feet"), but the junction is still well over 50 m across.
+  - **Nagavara (12 Aug 2024):** the report describes the ORR stretch "between Nagawara Junction and Hebbal", not the junction.
+  - **Jakkur (12 Aug 2024):** duplicates Codex's A follow-up.
+  - None of the three becomes a point.
+- **Batch 6:** the X search did not run because the browser was disconnected; it will be retried. The footprint search gave the following.
+  - **Rainbow Drive Layout, the first polygon candidate.** Floods are dated 3 Aug, 30 Aug and 5 Sep 2022. TNM (5 Aug 2022) reports "streets of the layout were flooded in knee-deep water" (https://www.thenewsminute.com/article/rains-flood-bengaluru-colony-residents-use-tractor-ferry-kids-school-166550). Sources repeatedly name the "RBD exit gate" on Sarjapur Road as where water pools. **Codex:**
+    1. Decide whether layout-wide street flooding justifies the mapped layout outline as the polygon support under `polygon_site_design.md` (it over-encloses dry cells), or whether a gate point or a smaller footprint is needed.
+    2. If it qualifies, assemble the polygon record in the opt-in input contract.
+  - **Epsilon, Yemalur:** "common areas still under up to 5 feet of water" (Deccan Herald). The date is inferred (4–5 Sep 2022) and the cause was likely drain or lake overflow, so it is context only.
+  - **Not found:** Sunny Brooks, DivyaSree 77 Place and Shanthinikethan Colony had no specific report.
+  - **Shivananda:** a 2016 Citizen Matters article describes a roofed railway underbridge, which agrees with Codex's confirmation.
+- **Count unchanged: 13 reviewed sites, 16 observations.**
