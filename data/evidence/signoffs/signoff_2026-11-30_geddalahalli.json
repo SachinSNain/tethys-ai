@@ -1,7 +1,7 @@
 {
   "signoff_id": "cohort-signoff-2026-11-30-geddalahalli",
   "sheet": "docs/cohort_signoff_2026-11-29.md",
-  "signed_by": "Project user (team member), via the Claude Code session; name to be confirmed",
+  "signed_by": "Sachin Nain",
   "signed_at": "2026-11-30",
   "scope": "Status upgrade of an observation already in the inventory, after both agents agreed and a team member read the source (docs/human_read_queue.md row 3).",
   "status_changes": [
@@ -10,7 +10,7 @@
       "candidate_file": "data/evidence/candidates/codex_D_2026-11-29_reviewed.json",
       "from_status": "pending_geocode_review",
       "to_status": "pending_benchmark_freeze",
-      "review_note_append": "Proposed by Codex (workstream D), held then accepted by Claude Code after a team member read the NIE report (control-room list names 'Geddalahalli Railway Under Bridge'; wet extent not separated from the approaches). Signed off 2026-11-30."
+      "review_note_append": "Proposed by Codex (workstream D), held then accepted by Claude Code after a team member read the NIE report (control-room list names 'Geddalahalli Railway Under Bridge'; wet extent not separated from the approaches). Signed off by Sachin Nain 2026-11-30."
     }
   ]
 }

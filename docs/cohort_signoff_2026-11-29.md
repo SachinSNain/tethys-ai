@@ -41,7 +41,7 @@ Devinagar's acceptance matches Codex's verification and needs no change.
 
 ## Second sign-off, 30 November 2026
 
-After the [human-read queue](human_read_queue.md) was answered, a team member signed off two more sites. The signer's name is still to be added to both sign-off files.
+After the [human-read queue](human_read_queue.md) was answered, Sachin Nain signed off two more sites.
 
 | Record | Site | Evidence | Status |
 | --- | --- | --- | --- |
