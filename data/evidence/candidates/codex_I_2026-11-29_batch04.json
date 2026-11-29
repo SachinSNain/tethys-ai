@@ -1,0 +1,508 @@
+[
+  {
+    "evidence_id": "nagawara-junction-tannery-road-2024-07-31",
+    "site_id": "nagawara-junction-tannery-road",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Nagwara Junction, Tannery Road",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "heavy standing water at Nagwara Junction"
+      }
+    ],
+    "longitude": 77.624338075,
+    "latitude": 13.040260475,
+    "positional_uncertainty_m": 50,
+    "geometry_role": "Mean of four event-period at-grade signal nodes 308238310 v12, 9507354636 v7, 10698644147 v3 and 10698644148 v4. Farthest checked map node is 34.9 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 308238310,
+      "version": 12,
+      "timestamp": "2024-07-18T17:45:45Z"
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. Tannery Road wording anchors the ground-level approaches. The proposed 50 m covers the mapped junction plus a short margin. Seek a dated independent source or police photo to confirm the extent and rule out a flyover-only report.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        442,
+        650
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024
+        ],
+        "64": [
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "kasturi-nagar-orr-down-ramp-2024-07-31",
+    "site_id": "kasturi-nagar-orr-down-ramp",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Kasthurinagar down ramp",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "Kasthurinagar Down Ramp … blocked roads due to standing water"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved down-ramp carriageway.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. The publisher lists down ramp and service lane separately. Their supports could overlap. Compare the directional October Kasturi Nagar lead.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kasturi-nagar-orr-service-road-2024-07-31",
+    "site_id": "kasturi-nagar-orr-service-road",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Kasthurinagar ring-road service lane towards Hebbal",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "On the Kasthurinagar ring road's service lane, rainwater accumulated"
+      }
+    ],
+    "longitude": 77.663299,
+    "latitude": 13.0041314,
+    "positional_uncertainty_m": 180,
+    "geometry_role": "Event-period Kasturi Nagara stop as search reference. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 3799455215,
+      "version": 9,
+      "timestamp": "2024-07-05T04:28:59Z"
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. The water was on a directional service lane. The mapped stop need not be part of the wet span.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        573,
+        792
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4096,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "steins-junction-2024-07-31",
+    "site_id": "steins-junction",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Steins Junction",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "Steins Junction … blocked roads due to standing water"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved local junction name.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. Confirm the local name or spelling and the flooded approach.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "veerannapalya-2024-07-31",
+    "site_id": "veerannapalya",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Veerannapalya",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "Veerannapalya … blocked roads due to standing water"
+      }
+    ],
+    "longitude": 77.6135614,
+    "latitude": 13.0421646,
+    "positional_uncertainty_m": 150,
+    "geometry_role": "Event-period mapped flyover landmark as search reference. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 1601910122,
+      "version": 5,
+      "timestamp": "2020-11-09T10:25:56Z"
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. The source leaves the road level or ramp unspecified.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        435,
+        611
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1011,
+          1018,
+          1022,
+          1022
+        ],
+        "64": [
+          4082,
+          4084
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "jayamahal-main-road-cantonment-mekhri-2024-07-31",
+    "site_id": "jayamahal-main-road-cantonment-mekhri",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Jayamahal Road",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "Jayamahal Road … blocked roads due to standing water"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved corridor and road length.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. Compare the separate 5 August directional advisory at White Petals. Mechanism and shared support are unverified.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "sanjaynagar-cross-2024-07-31",
+    "site_id": "sanjaynagar-cross",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Sanjaynagar Cross",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "Sanjaynagar Cross … blocked roads due to standing water"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved crossing name and location.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. Confirm the junction and flooded approach.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "hebbal-police-station-road-2024-07-31",
+    "site_id": "hebbal-police-station-road",
+    "event_id": "bengaluru-2024-07-31",
+    "event_date_ist": "2024-07-31",
+    "event_window_ist": [
+      "2024-07-31",
+      "2024-07-31"
+    ],
+    "place": "Hebbala Police Station vicinity",
+    "sources": [
+      {
+        "source_id": "an_jul31_roads24",
+        "url": "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rains-roads-flooded-vehicles-damaged-after-heavy-downpour-vkp-shiwxc",
+        "publisher": "Asianet Newsable",
+        "published": "2024-08-01",
+        "quote": "Hebbala Police Station … blocked roads due to standing water"
+      }
+    ],
+    "longitude": 77.5896244,
+    "latitude": 13.0386192,
+    "positional_uncertainty_m": 120,
+    "geometry_role": "Event-period police station node used as a landmark. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 1299725537,
+      "version": 4,
+      "timestamp": "2015-12-18T07:44:15Z"
+    },
+    "observed_condition": "The Thursday report dates the rainfall and road inundation to Wednesday evening. The article does not specify whether flooding affected the service road, main road or an approach.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        449,
+        524
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1003,
+          1017,
+          1024,
+          1024
+        ],
+        "64": [
+          4061,
+          4084
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "nandini-layout-roads-2024-05-18",
+    "site_id": "nandini-layout-roads",
+    "event_id": "bengaluru-2024-05-18",
+    "event_date_ist": "2024-05-18",
+    "event_window_ist": [
+      "2024-05-18",
+      "2024-05-19"
+    ],
+    "place": "Nandini Layout roads",
+    "sources": [
+      {
+        "source_id": "ko_may18_roads24",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rain-many-parts-of-city-faced-spell-heavy-rain-with-cloudy-sky-357375.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2024-05-19",
+        "quote": "ನಂದಿನಿ ಬಡಾವಣೆ, ವಿದ್ಯಾರಣ್ಯಪುರದಲ್ಲಿ ಭರ್ಜರಿ ಮಳೆ ಆಗಿದೆ. ರಸ್ತೆಗಳು ಜಲಾವೃತಗೊಂಡಿವೆ."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Neighbourhood-level road flooding.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 19 May account describes the preceding Saturday evening storm and lists both neighbourhoods. No named flooded road is supplied.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vidyaranyapura-roads-2024-05-18",
+    "site_id": "vidyaranyapura-roads",
+    "event_id": "bengaluru-2024-05-18",
+    "event_date_ist": "2024-05-18",
+    "event_window_ist": [
+      "2024-05-18",
+      "2024-05-19"
+    ],
+    "place": "Vidyaranyapura roads",
+    "sources": [
+      {
+        "source_id": "ko_may18_roads24",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rain-many-parts-of-city-faced-spell-heavy-rain-with-cloudy-sky-357375.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2024-05-19",
+        "quote": "ನಂದಿನಿ ಬಡಾವಣೆ, ವಿದ್ಯಾರಣ್ಯಪುರದಲ್ಲಿ ಭರ್ಜರಿ ಮಳೆ ಆಗಿದೆ. ರಸ್ತೆಗಳು ಜಲಾವೃತಗೊಂಡಿವೆ."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Neighbourhood-level road flooding.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 19 May account describes the preceding Saturday evening storm and lists both neighbourhoods. No named flooded road is supplied.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:53:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

@@ -1,0 +1,540 @@
+[
+  {
+    "evidence_id": "cbi-flyover-airport-direction-2024-08-05",
+    "site_id": "cbi-flyover-airport-direction",
+    "event_id": "bengaluru-2024-08-05",
+    "event_date_ist": "2024-08-05",
+    "event_window_ist": [
+      "2024-08-05",
+      "2024-08-05"
+    ],
+    "place": "CBI Flyover towards the airport",
+    "sources": [
+      {
+        "source_id": "rtnagar_btp_aug05_2024",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-rain-torrential-rain-leads-to-flooded-roads-waterlogging-reported-in-multiple-areas-011-3899241.html",
+        "publisher": "RT Nagar Traffic Police via Oneindia",
+        "published": "2024-08-05",
+        "quote": "water logging On CBI Flyover towards Airport road"
+      }
+    ],
+    "longitude": 77.58568105,
+    "latitude": 13.0273848,
+    "positional_uncertainty_m": 160,
+    "geometry_role": "Midpoint of the airport-bound Ganga Nagar Flyover deck on Bellary Road, a search reference. Farthest checked map node is 146.4 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 377857858,
+      "version": 6,
+      "timestamp": "2023-12-28T07:39:08Z"
+    },
+    "observed_condition": "The police-attributed 5 August advisory names the flyover and airport direction. The way is about 290 m long and the affected section is unresolved. BDA identifies CBI Junction on this route.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        490,
+        511
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "64": [
+          4096,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "windsor-manor-underbridge-2024-08-05",
+    "site_id": "windsor-manor-underbridge",
+    "event_id": "bengaluru-2024-08-05",
+    "event_date_ist": "2024-08-05",
+    "event_window_ist": [
+      "2024-08-05",
+      "2024-08-05"
+    ],
+    "place": "Windsor Manor down ramp towards Palace Guttahalli",
+    "sources": [
+      {
+        "source_id": "oi_aug05_btp24",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-rain-torrential-rain-leads-to-flooded-roads-waterlogging-reported-in-multiple-areas-011-3899241.html",
+        "publisher": "Oneindia",
+        "published": "2024-08-05",
+        "quote": "Windsor Manor Down Ramp towards Palace Guttahalli"
+      }
+    ],
+    "longitude": 77.584865,
+    "latitude": 12.99560295,
+    "positional_uncertainty_m": 120,
+    "geometry_role": "Midpoint between the road and railway bridge references. Actual ramp position and layer are unresolved. Farthest checked map node is 40.8 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 188340332,
+      "version": 6,
+      "timestamp": "2024-07-19T10:56:26Z"
+    },
+    "observed_condition": "The August 5 police advisory summary lists this directional ramp with other storm-affected locations. Confirm the original water-specific wording and the wet span. Compare with the 15 October observation before counting a separate site.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        608,
+        509
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1013,
+          1013,
+          1016,
+          1016
+        ],
+        "64": [
+          4069,
+          4075,
+          4087,
+          4087
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "jaipuria-junction-sony-world-2024-12-02",
+    "site_id": "jaipuria-junction-sony-world",
+    "event_id": "bengaluru-2024-12-02",
+    "event_date_ist": "2024-12-02",
+    "event_window_ist": [
+      "2024-12-02",
+      "2024-12-02"
+    ],
+    "place": "Jaipuria Junction towards Sony World signal",
+    "sources": [
+      {
+        "source_id": "oi_dec02_fengal24",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-traffic-alert-several-routes-affected-due-to-cyclone-induced-flooding-alternate-routes-a-4003757.html",
+        "publisher": "Oneindia",
+        "published": "2024-12-02",
+        "quote": "Jaipuria Junction towards the Sony World signal … affected by waterlogging"
+      }
+    ],
+    "longitude": 77.6270752,
+    "latitude": 12.9373044,
+    "positional_uncertainty_m": 300,
+    "geometry_role": "Event-period Sony World signal node identifies the direction of travel. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 260729391,
+      "version": 39,
+      "timestamp": "2024-01-06T04:23:25Z"
+    },
+    "observed_condition": "The 2 December traffic advisory report links disruption along a route. The signal is the directional destination. Confirm the start, wet span and correct arm before considering a point.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        821,
+        664
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "64": [
+          4096,
+          4095
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "ramamurthy-nagar-main-road-signal-2024-12-02",
+    "site_id": "ramamurthy-nagar-main-road-signal",
+    "event_id": "bengaluru-2024-12-02",
+    "event_date_ist": "2024-12-02",
+    "event_window_ist": [
+      "2024-12-02",
+      "2024-12-02"
+    ],
+    "place": "Ramamurthy Nagar main road towards Ramamurthy Nagar signal",
+    "sources": [
+      {
+        "source_id": "btp_dec02_mainroad24",
+        "url": "https://x.com/blrcitytraffic/status/1863426955775004909",
+        "publisher": "Bengaluru Traffic Police",
+        "published": "2024-12-02",
+        "quote": "water logging on Ramamurthy Nagar main road towards Ramamurthy Nagar signal"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Reported directional road stretch.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The direct post is timestamped 09:06 IST. The main-road approach and the ORR underpass are separate provisional leads pending confirmation of the wet span.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "jayaramdas-junction-2024-10-20",
+    "site_id": "jayaramdas-junction",
+    "event_id": "bengaluru-2024-10-19",
+    "event_date_ist": "2024-10-20",
+    "event_window_ist": [
+      "2024-10-19",
+      "2024-10-20"
+    ],
+    "place": "Jayaramdas Junction, Mysuru Road",
+    "sources": [
+      {
+        "source_id": "vk_oct20_jayaramdas24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rains-cause-disruption-at-many-places-lake-like-silkboard-junction-city-weather-prediction/articleshow/114402132.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-10-20",
+        "quote": "ಮೈಸೂರು ರಸ್ತೆಯ ಜಯರಾಮದಾಸ್‌ ಜಂಕ್ಷನ್‌ ಹತ್ತಿರ ಭಾರಿ ಪ್ರಮಾಣದಲ್ಲಿನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved junction and approaches.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The late Sunday report describes substantial standing water near Jayaramdas Junction on Mysuru Road during the weekend storm. Use 19–20 October as the publication-supported window and 20 October provisionally. Obtain an advisory or event-period mapped junction alias.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vaddarapalya-hennur-bagalur-junction-2024-05-06",
+    "site_id": "vaddarapalya-hennur-bagalur-junction",
+    "event_id": "bengaluru-2024-05-06",
+    "event_date_ist": "2024-05-06",
+    "event_window_ist": [
+      "2024-05-06",
+      "2024-05-06"
+    ],
+    "place": "Vaddarapalya signal, Hennur–Bagalur Road",
+    "sources": [
+      {
+        "source_id": "mint_may06_vaddarapalya24",
+        "url": "https://www.livemint.com/news/india/bengaluru-rains-waterlogged-roads-fallen-trees-hailstorm-grip-city-days-after-severe-water-crisis/amp-11715006817058.html",
+        "publisher": "Mint",
+        "published": "2024-05-06",
+        "quote": "Waterlogging was reported at various locations in Bengaluru … Vaddarapalya signal"
+      }
+    ],
+    "longitude": 77.6416555,
+    "latitude": 13.0395254,
+    "positional_uncertainty_m": 75,
+    "geometry_role": "Historical signal node at the Hennur–Bagalur Road and Horamavu Agara Road junction. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 2125916087,
+      "version": 4,
+      "timestamp": "2023-04-12T19:03:30Z"
+    },
+    "observed_condition": "The 6 May report lists the signal. Wet arms and extent are unresolved. Reuse the existing site ID for the 2022 Vaddara Palya observation.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        444,
+        713
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1021
+        ],
+        "64": [
+          4084
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "hosur-road-chandapura-bommasandra-2024-10-05",
+    "site_id": "hosur-road-chandapura-bommasandra",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Hosur Road between Chandapura Circle and Bommasandra near Hebbagodi",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_hosur24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "Water stagnation was reported … Hosur Road between Chandapura Circle and Bommasandra near Hebbagodi"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Multi-kilometre corridor.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The account dates water stagnation to Saturday, October 5. The flooded road segment and level are unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "electronic-city-flyover-2024-10-05",
+    "site_id": "electronic-city-flyover",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Electronic City flyover",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_flyover24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "the Electronic City flyover was flooded within 30 minutes of rain"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unnamed span and carriageway on a long elevated road.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "An eyewitness post reported in the 6 October article during the 5 October storm. The deck, location and possible road-level flood are unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "okalipuram-railway-underbridge-2024-10-21",
+    "site_id": "okalipuram-railway-underbridge",
+    "event_id": "bengaluru-2024-10-20",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-20",
+      "2024-10-21"
+    ],
+    "place": "Okalipuram underpass, eight-lane corridor",
+    "sources": [
+      {
+        "source_id": "ptv_oct21_okali24",
+        "url": "https://english.publictv.in/bengaluru-other-parts-of-karnataka-can-expect-more-rain-till-october-23/",
+        "publisher": "Public TV English",
+        "published": "2024-10-21",
+        "quote": "On Monday morning, the Okalipuram underpass witnessed about 2 feet of water"
+      },
+      {
+        "source_id": "vk_oct21_okali24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rains-rains-in-the-capital-bengaluru-culvert-water-entered-the-houses-okalipuram-underpass-overflowed/articleshow/114410660.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-10-21",
+        "quote": "ಓಕಳೀಪುರಂ ಅಷ್ಟಪಥದ ಕಾಮಗಾರಿ … ಕೆರೆಯಂತೆ ನೀರು ನಿಂತುಕೊಳ್ಳುತ್ತಿದೆ"
+      }
+    ],
+    "longitude": 77.570497875,
+    "latitude": 12.9814124,
+    "positional_uncertainty_m": 180,
+    "geometry_role": "Midpoint of the Old Mysuru Road tunnel pair, ways 1190621346 and 1190621348, both v3. Farthest checked map node is 24.0 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 1190621346,
+      "version": 3,
+      "timestamp": "2024-10-14T06:50:14Z"
+    },
+    "observed_condition": "The Monday morning photo caption and the Kannada account identify flooding in the corridor. The historical mapped pair is only one possible span. Compare the Khoday alias before freezing a site.",
+    "mechanism": "uncertain",
+    "confidence": "corroborated",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        661,
+        457
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "kodigehalli-ballari-elevated-airport-corridor-2024-07-08",
+    "site_id": "kodigehalli-ballari-elevated-airport-corridor",
+    "event_id": "bengaluru-2024-07-08",
+    "event_date_ist": "2024-07-08",
+    "event_window_ist": [
+      "2024-07-08",
+      "2024-07-08"
+    ],
+    "place": "KIA elevated corridor at Kodigehalli, inbound towards Hebbal",
+    "sources": [
+      {
+        "source_id": "btp_jul08_kia24",
+        "url": "https://x.com/blrcitytraffic/status/1810281539000779050",
+        "publisher": "Bengaluru Traffic Police",
+        "published": "2024-07-08",
+        "quote": "Water logging atop the KIA elevated corridor at Kodigehalli. Incoming traffic towards city (Hebbal junction) is affected."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Elevated citybound carriageway. Exact deck segment unresolved.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 17:25 IST post contains three photos of standing water on the deck. It names the railway bridge as the diversion point. Distinguish the wet deck from the diversion and the Thindlu railway underpass. No ground-level flooding is shown.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:50:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

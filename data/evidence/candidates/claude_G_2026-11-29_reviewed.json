@@ -1,0 +1,336 @@
+{
+  "workstream": "G (geocode research, Claude Code task 3)",
+  "proposer": "claude-code",
+  "created": "2026-11-28T22:19:45+00:00",
+  "inventory_unchanged": true,
+  "summary": {
+    "records": 7,
+    "candidate_new_sites_after_review": [
+      "sankey-road-underpass-le-meridien"
+    ],
+    "repeat_observation_candidates": [
+      "devinagar-underpass-2024-08-05"
+    ],
+    "new_events_found": [
+      "2023-06-20",
+      "2024-08-05",
+      "2024-08-12"
+    ]
+  },
+  "records": [
+    {
+      "evidence_id": "sankey-road-underpass-2023-06-20",
+      "site_id": "sankey-road-underpass-le-meridien",
+      "event_id": "bengaluru-2023-06-20",
+      "event_date_ist": "2023-06-20",
+      "event_window_ist": [
+        "2023-06-20",
+        "2023-06-20"
+      ],
+      "place": "Le Meridien underpass (Sankey Road Underpass)",
+      "sources": [
+        {
+          "source_id": "businesstoday_jun23_rain",
+          "publisher": "Business Today",
+          "published": "2023-06-20",
+          "url": "https://www.businesstoday.in/latest/trends/story/bengaluru-heavy-rain-throws-normal-life-out-of-gear-traffic-cops-struggle-to-clear-waterlogging-386330-2023-06-20",
+          "quote": "Traffic advisory : Lee Meridian underpass has been closed now due to Waterlogging."
+        }
+      ],
+      "longitude": 77.58563,
+      "latitude": 12.9911,
+      "positional_uncertainty_m": 40,
+      "geometry_role": "Mean of the event-period nodes of OSM way 1039668762 v3 (2023-04-29), named 'Sankey Road Underpass', ~120 m from the Le Meridien hotel on Sankey Road",
+      "location_source": {
+        "type": "osm_way",
+        "id": 1039668762,
+        "version": 3,
+        "timestamp": "2023-04-29"
+      },
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "official",
+      "proposed_status": "pending_geocode_review",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "Bengaluru Traffic Police tweet (@blrcitytraffic, 20 Jun 2023) embedded in Business Today. Identity of the local name 'Le Meridian underpass' with OSM 'Sankey Road Underpass' needs reviewer confirmation; then a candidate new site.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Merge the Business Today citation into the evidence for codex A follow-up le-meridien-underpass-2023-06-20, using site ID le-meridien-sankey-road-underpass. Both articles quote one police advisory. OSM way 1039668762 v3 connects to Cunningham Road and the candidate maps into the same masked v0.3 30 m cell as the Codex point (row 624, column 512). Set context_only. Do not add a second observation or count a new benchmark site.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    },
+    {
+      "evidence_id": "devinagar-underpass-2024-08-05",
+      "site_id": "devinagar-railway-underpass",
+      "event_id": "bengaluru-2024-08-05",
+      "event_date_ist": "2024-08-05",
+      "event_window_ist": [
+        "2024-08-05",
+        "2024-08-05"
+      ],
+      "place": "Devanagari underpass",
+      "sources": [
+        {
+          "source_id": "oneindia_aug24_rain",
+          "publisher": "Oneindia",
+          "published": "2024-08-05",
+          "url": "https://www.oneindia.com/bengaluru/bengaluru-rain-torrential-rain-leads-to-flooded-roads-waterlogging-reported-in-multiple-areas-011-3899241.html",
+          "quote": "The Devanagari underpass has been closed for vehicular movement due to severe waterlogging."
+        }
+      ],
+      "longitude": 77.57188535,
+      "latitude": 13.0468379,
+      "positional_uncertainty_m": 30,
+      "geometry_role": "Same point as Codex's Devinagar record (OSM way 559092688 v1); the Devinagara bus stop is ~70 m away",
+      "location_source": {
+        "type": "osm_way",
+        "id": 559092688,
+        "version": 1,
+        "timestamp": "2018-02-06"
+      },
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "pending_geocode_review",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "Article prose, not attributed to police. 'Devanagari' is probably Devinagar; if confirmed, a second dated observation at that site.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "hold",
+        "notes": "The dated Oneindia text confirms that the place called Devanagari underpass was closed for flooding. The nearby Devinagara landmark and the traffic police inventory of flood-prone locations support a plausible alias. Neither provides independent same-date confirmation. Downgrade to likely and use pending_event_corroboration. Keep any later approval on the existing devinagar-railway-underpass site ID as a repeat.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    },
+    {
+      "evidence_id": "queens-junction-2023-06-20",
+      "site_id": "queens-road-junction",
+      "event_id": "bengaluru-2023-06-20",
+      "event_date_ist": "2023-06-20",
+      "event_window_ist": [
+        "2023-06-20",
+        "2023-06-20"
+      ],
+      "place": "Queens junction",
+      "sources": [
+        {
+          "source_id": "businesstoday_jun23_rain",
+          "publisher": "Business Today",
+          "published": "2023-06-20",
+          "url": "https://www.businesstoday.in/latest/trends/story/bengaluru-heavy-rain-throws-normal-life-out-of-gear-traffic-cops-struggle-to-clear-waterlogging-386330-2023-06-20",
+          "quote": "Rain & traffic update: Water logging at queens junction has been cleared now."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": null,
+      "location_source": null,
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "official",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "DCP Traffic West tweet; waterlogging occurred and was cleared. The junction is not resolved to 50 m.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "hold",
+        "notes": "The dated DCP post confirms clearance. The report names Queens junction without resolving a particular intersection or the affected approach. Hold the point and confirm the relationship to Queens Statue and the separate Anil Kumble Circle record. Use the null-field location_source object from the shared schema if this record is revised.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    },
+    {
+      "evidence_id": "hebbal-flyover-2023-06-20",
+      "site_id": "hebbal-flyover",
+      "event_id": "bengaluru-2023-06-20",
+      "event_date_ist": "2023-06-20",
+      "event_window_ist": [
+        "2023-06-20",
+        "2023-06-20"
+      ],
+      "place": "Hebbal Flyover towards International Airport",
+      "sources": [
+        {
+          "source_id": "businesstoday_jun23_rain",
+          "publisher": "Business Today",
+          "published": "2023-06-20",
+          "url": "https://www.businesstoday.in/latest/trends/story/bengaluru-heavy-rain-throws-normal-life-out-of-gear-traffic-cops-struggle-to-clear-waterlogging-386330-2023-06-20",
+          "quote": "Traffic advisory: Slow moving traffic on Hebbal Flyover towards International Airport due to waterlogging."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": null,
+      "location_source": null,
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "official",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "Flyover-scale location.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "The dated Bengaluru Traffic Police advisory confirms waterlogging in the airport direction. Keep context_only and use the existing complex ID hebbal-flyover-complex. The directional reference does not confine water to one 50 m support.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    },
+    {
+      "evidence_id": "hebbal-flyover-ramps-2024-08-12",
+      "site_id": "hebbal-flyover",
+      "event_id": "bengaluru-2024-08-12",
+      "event_date_ist": "2024-08-12",
+      "event_window_ist": [
+        "2024-08-11",
+        "2024-08-12"
+      ],
+      "place": "Hebbala Flyover upper ramp towards city and down ramp towards airport",
+      "sources": [
+        {
+          "source_id": "thesouthfirst_aug24_overnight",
+          "publisher": "The South First",
+          "published": "2024-08-12",
+          "url": "https://thesouthfirst.com/karnataka/overnight-rains-cause-widespread-waterlogging-in-bengaluru-traffic-advisory-issued/",
+          "quote": "Slow-moving traffic due to Water logging at Hebbala Flyover Upper ramp towards City And Hebbala Flyover Down ramp towards Airport"
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": null,
+      "location_source": null,
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "official",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "Bengaluru Traffic Police advisory; two ramps, ramp-scale.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "The two directions are specified in The South First, with no wet extent. Keep context_only under the existing hebbal-flyover-complex ID. Retain both descriptions in the same site-date observation.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    },
+    {
+      "evidence_id": "jakkur-underpass-2024-08-12",
+      "site_id": "jakkur-underpass",
+      "event_id": "bengaluru-2024-08-12",
+      "event_date_ist": "2024-08-12",
+      "event_window_ist": [
+        "2024-08-11",
+        "2024-08-12"
+      ],
+      "place": "Underpass near Jakkur, Yelahanka",
+      "sources": [
+        {
+          "source_id": "thesouthfirst_aug24_overnight",
+          "publisher": "The South First",
+          "published": "2024-08-12",
+          "url": "https://thesouthfirst.com/karnataka/overnight-rains-cause-widespread-waterlogging-in-bengaluru-traffic-advisory-issued/",
+          "quote": "an underpass near Jakkur in Yelahanka, where motorists struggled due to waterlogging."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": null,
+      "location_source": null,
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "Article prose; which underpass near Jakkur is not stated.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "hold",
+        "notes": "The South First confirms waterlogging near an underpass. The article does not name the road or crossing. Keep ambiguous_geocode and downgrade to likely for the currently cited source. The later reports about flood-prone sites only support search leads.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    },
+    {
+      "evidence_id": "silk-board-2024-08-12",
+      "site_id": "silk-board-junction",
+      "event_id": "bengaluru-2024-08-12",
+      "event_date_ist": "2024-08-12",
+      "event_window_ist": [
+        "2024-08-11",
+        "2024-08-12"
+      ],
+      "place": "Silk Board Junction",
+      "sources": [
+        {
+          "source_id": "thesouthfirst_aug24_overnight",
+          "publisher": "The South First",
+          "published": "2024-08-12",
+          "url": "https://thesouthfirst.com/karnataka/overnight-rains-cause-widespread-waterlogging-in-bengaluru-traffic-advisory-issued/",
+          "quote": "roads were submerged up to two feet."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": null,
+      "location_source": null,
+      "observed_condition": "waterlogging reported",
+      "mechanism": "pluvial",
+      "confidence": "likely",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-28T22:19:45+00:00",
+      "notes": "From an embedded South First tweet; junction-scale.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep junction-scale context under silk-board-junction. Add a place-specific flood citation from the same day, such as the Moneycontrol article (https://www.moneycontrol.com/news/india/bengaluru-rains-add-to-monday-blues-roads-flooded-traffic-police-issue-advisory-12793211.html), which says there was a traffic jam due to waterlogging at Silk Board Junction and Hosur Road. The supplied short quote has neither location nor date.",
+        "reviewed_at": "2026-11-29T04:05:15+05:30"
+      }
+    }
+  ],
+  "verification_of_codex_D": [
+    {
+      "record": "codex D ramamurthy-underpass-2024-10-15",
+      "result": "Moneycontrol source blocks automated reads; Deccan Herald reports Tuesday (15 Oct) congestion from waterlogging at the underpass but is unreadable. Not upgraded; needs a human read."
+    },
+    {
+      "record": "codex D salem-orr-2024-10-02",
+      "result": "Only Deccan Herald (2 Oct 2024, 23:36 IST) found; unreadable. Citizen Matters confirms 'Selam bridge' identity as a recurrent spot (2016). Not upgraded."
+    },
+    {
+      "record": "codex D kr-circle-2024-10-21",
+      "result": "No independent dated report found for 21 Oct 2024. Stays pending corroboration."
+    },
+    {
+      "record": "codex D devinagar-underpass-2024-10-16",
+      "result": "A second date found: 5 Aug 2024 (Oneindia, record above), if 'Devanagari' is confirmed as Devinagar."
+    }
+  ],
+  "bbmp_search_log": [
+    {
+      "entries": "NGEF junction, Mayo Hall junction, Anil Kumble junction, BHEL circle, Vidyapeeta circle",
+      "result": "No dated 2022-2024 readable report found (searches excluding blocked publishers)."
+    },
+    {
+      "entries": "Mekhri circle",
+      "result": "Aug 2024 report: Jayamahal Road towards Mekhri Circle waterlogged (corridor-scale); a 2026 report excluded."
+    },
+    {
+      "entries": "Silk Board junction",
+      "result": "12 Aug 2024 South First tweet (record above); junction-scale context."
+    }
+  ],
+  "blocked_publishers_need_human_read": [
+    "deccanherald.com",
+    "hindustantimes.com",
+    "newindianexpress.com",
+    "moneycontrol.com"
+  ]
+}

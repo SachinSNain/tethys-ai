@@ -1,0 +1,362 @@
+{
+  "workstream": "H",
+  "proposer": "claude-code",
+  "created": "2026-11-29T10:00:00+05:30",
+  "scope": "2022 and 2023 storm dates, openly readable outlets",
+  "discarded_out_of_window": [
+    "1 TNM article dated 20 May 2025 (May 2025 event): discarded, content not used",
+    "1 TNM article dated 9 May 2019 (Kodigehalli): out of window"
+  ],
+  "unreadable_publishers": [
+    "thehindu.com",
+    "indianexpress.com",
+    "bangaloremirror.indiatimes.com",
+    "ndtv.com",
+    "indiatoday.in",
+    "news18.com"
+  ],
+  "records": [
+    {
+      "evidence_id": "seshadripuram-railway-underpass-2022-10-19",
+      "site_id": "seshadripuram-railway-underpass-unresolved",
+      "event_id": "bengaluru-2022-10-19",
+      "event_date_ist": "2022-10-19",
+      "event_window_ist": [
+        "2022-10-19",
+        "2022-10-20"
+      ],
+      "place": "Railway underpass near Seshadripuram",
+      "sources": [
+        {
+          "source_id": "tnm-2022-10-20-waterlogging",
+          "url": "https://www.thenewsminute.com/article/heavy-rainfall-bengaluru-causes-waterlogging-many-areas-169062",
+          "publisher": "The News Minute",
+          "published": "2022-10-20",
+          "quote": "the BBMP control room received complaints of waterlogging from the railway underpass near Seshadripuram, Freedom Park and Banaswadi"
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "unresolved: which railway underpass",
+      "location_source": null,
+      "observed_condition": "waterlogging complaint to BBMP control room",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "Third dated observation for the unresolved Seshadripuram underpass site (also 2023-10-09 and 2023-11-06 in Codex A). TNM attributes it to Deccan Herald. Resolving the structure would add one site with three observations; see structures_osm2022.csv.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep ambiguous. Use the canonical TNM path /karnataka/heavy-rainfall-bengaluru-causes-waterlogging-many-areas-169062 and likely confidence. The article dates the storm to Wednesday night and attributes the control-room account to Deccan Herald. A directional report or image must distinguish the spans.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "cunningham-sankey-underpass-2023-05-22",
+      "site_id": "le-meridien-sankey-road-underpass",
+      "event_id": "bengaluru-2023-05-21",
+      "event_date_ist": "2023-05-22",
+      "event_window_ist": [
+        "2023-05-21",
+        "2023-05-22"
+      ],
+      "place": "Cunningham Road-Sankey Road underpass",
+      "sources": [
+        {
+          "source_id": "citizenmatters-2023-05-27-buzz",
+          "url": "https://citizenmatters.in/bengaluru-buzz-leaves-wind-caused-underpass-floods-reduce-recycle-reuse-centres-118354",
+          "publisher": "Citizen Matters",
+          "published": "2023-05-27",
+          "quote": "was pumped by workers all night. They said that despite the water and barricades, many two-wheelers still traversed the underpass."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "same structure as the Le Meridien / Sankey Road underpass",
+      "location_source": null,
+      "observed_condition": "underpass under water on 22 May after the 21 May storm; BBMP report blames wind, leaves and heavy rain",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "Second dated observation for le-meridien-sankey-road-underpass. Its centre falls on masked v0.3 cell (row 624, col 512) per the G review, so it stays context-only unless the team adopts a valid-context rule for masked centres.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "hold",
+        "notes": "The cited article could not be retrieved. The excerpt gives neither the crossing name nor the event date. Confirm both and compare the existing sankey-road-underpass-le-meridien site ID before checking the mask.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "majestic-underpass-2023-05-21",
+      "site_id": "majestic-underpass-unresolved",
+      "event_id": "bengaluru-2023-05-21",
+      "event_date_ist": "2023-05-21",
+      "event_window_ist": [
+        "2023-05-21",
+        "2023-05-21"
+      ],
+      "place": "Underpass near Majestic",
+      "sources": [
+        {
+          "source_id": "federal-2023-05-22-kr-circle",
+          "url": "https://thefederal.com/states/south/karnataka/bengaluru-woman-an-infosys-employee-dies-after-car-gets-caught-in-flooded-underpass",
+          "publisher": "The Federal",
+          "published": "2023-05-22",
+          "quote": "another waterlogged underpass near Majestic, also in the centre of the city"
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "unresolved: several underpasses near Majestic",
+      "location_source": null,
+      "observed_condition": "several vehicles trapped",
+      "mechanism": "pluvial",
+      "confidence": "likely",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "Needs a second source naming the structure.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept",
+        "notes": "The Federal lists this underpass separately from KR Circle in its Sunday storm account. Multiple station-area crossings remain plausible. Keep ambiguous with likely confidence.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "rainbow-drive-layout-2022-08-30",
+      "site_id": "rainbow-drive-layout",
+      "event_id": "bengaluru-2022-08-29",
+      "event_date_ist": "2022-08-30",
+      "event_window_ist": [
+        "2022-08-29",
+        "2022-08-30"
+      ],
+      "place": "Rainbow Drive Layout and Sunny Brooks, Sarjapur Road",
+      "sources": [
+        {
+          "source_id": "tnm-2022-08-30-nightmarish-traffic",
+          "url": "https://www.thenewsminute.com/article/nightmarish-traffic-flooded-roads-life-bengaluru-thrown-out-gear-after-rains-167351",
+          "publisher": "The News Minute",
+          "published": "2022-08-30",
+          "quote": "Rainbow Drive Layout and Sunny Brooks on Sarjapur Road were flooded after a stormwater drain overflowed."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "complex-scale (polygon lead)",
+      "location_source": null,
+      "observed_condition": "layouts flooded",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "New dated observation (29-30 Aug 2022) for the existing B polygon leads rainbow-drive-layout and sunny-brooks-layout, a week before the 5 Sep storm. Supports their polygon case (workstream J).",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep context and use likely on the single cited source. The News Minute dates the stormwater overflow to 29-30 August. Retain separate Rainbow Drive and Sunny Brooks IDs. Obtain dated flood-footprint evidence before mapping a polygon.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "shanthinikethan-colony-munekolala-2022-08-30",
+      "site_id": "shanthinikethan-colony-munekolala",
+      "event_id": "bengaluru-2022-08-29",
+      "event_date_ist": "2022-08-30",
+      "event_window_ist": [
+        "2022-08-29",
+        "2022-08-30"
+      ],
+      "place": "Shanthinikethan Colony, Munekolala",
+      "sources": [
+        {
+          "source_id": "tnm-2022-08-30-nightmarish-traffic",
+          "url": "https://www.thenewsminute.com/article/nightmarish-traffic-flooded-roads-life-bengaluru-thrown-out-gear-after-rains-167351",
+          "publisher": "The News Minute",
+          "published": "2022-08-30",
+          "quote": "multiple houses were inundated with around 2-3 feet of water."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "colony-scale (polygon lead)",
+      "location_source": null,
+      "observed_condition": "houses inundated 2-3 ft; officials cite drain encroachment",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "Polygon lead for J.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep context and use likely. Expand the quote to name Shanthinikethan Colony in Munekolala. The August 30 report describes overnight flooding. The affected houses need a dated footprint.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "thubrahalli-palaya-2022-08-30",
+      "site_id": "thubrahalli-palaya-beml",
+      "event_id": "bengaluru-2022-08-29",
+      "event_date_ist": "2022-08-30",
+      "event_window_ist": [
+        "2022-08-29",
+        "2022-08-30"
+      ],
+      "place": "Thubrahalli Palaya, near BEML Layout",
+      "sources": [
+        {
+          "source_id": "tnm-2022-08-30-nightmarish-traffic",
+          "url": "https://www.thenewsminute.com/article/nightmarish-traffic-flooded-roads-life-bengaluru-thrown-out-gear-after-rains-167351",
+          "publisher": "The News Minute",
+          "published": "2022-08-30",
+          "quote": "multiple tin shed houses were submerged in around 3 feet of rainwater."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "settlement-scale (polygon lead)",
+      "location_source": null,
+      "observed_condition": "tin-shed houses submerged ~3 ft; road near lake blocks drain flow",
+      "mechanism": "uncertain",
+      "confidence": "corroborated",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "Mechanism uncertain: stormwater blocked near a lake.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep context, use likely, and include Thubrahalli Palaya in the quote. The August 30 reporting describes blocked stormwater drainage by a road near a lake. Direct lake contribution and the flooded sheds remain unresolved.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "anugraha-layout-bommanahalli-2022-10-19",
+      "site_id": "anugraha-layout-bommanahalli",
+      "event_id": "bengaluru-2022-10-19",
+      "event_date_ist": "2022-10-19",
+      "event_window_ist": [
+        "2022-10-19",
+        "2022-10-20"
+      ],
+      "place": "Anugaha (Anugraha) Layout, Bommanahalli",
+      "sources": [
+        {
+          "source_id": "quint-2022-10-20-rain-batters",
+          "url": "https://www.thequint.com/south-india/rain-bengaluru-floods-wall-collapse-vehicle-damage",
+          "publisher": "The Quint",
+          "published": "2022-10-20",
+          "quote": "More than 50 houses have been affected by knee-deep water."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "layout-scale (polygon lead)",
+      "location_source": null,
+      "observed_condition": "50+ houses knee-deep",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:00:00+05:30",
+      "notes": "Polygon lead for J; check spelling Anugraha.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep context and use likely. Quote the place and 19 October clause from The Quint. It spells the place Anugaha Layout. Check the alias and dated flood footprint.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "kr-market-flyover-down-ramp-sjp-road-2023-06-20",
+      "site_id": "kr-market-flyover-down-ramp-sjp-road",
+      "event_id": "bengaluru-2023-06-20",
+      "event_date_ist": "2023-06-20",
+      "event_window_ist": [
+        "2023-06-20",
+        "2023-06-20"
+      ],
+      "place": "Market (KR Market flyover) down ramp on SJP Road",
+      "sources": [
+        {
+          "source_id": "tnm-2023-06-20-diversions",
+          "url": "https://www.thenewsminute.com/article/bengaluru-rains-traffic-police-announces-road-diversions-safety-advisory-178716",
+          "publisher": "The News Minute",
+          "published": "2023-06-20",
+          "quote": "Other areas experiencing traffic congestion include the Market down ramp on SJP road, Kogilu Cross, and Bhadrappa Layout towards Hebbal, all due to waterlogging."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "down ramp of the KR Market flyover onto SJP Road",
+      "location_source": null,
+      "observed_condition": "waterlogging slowing traffic (Bengaluru Traffic Police advisory as reported)",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:30:00+05:30",
+      "notes": "Needs the event-period ramp geometry and where on the ramp the water sat; a ramp foot is a plausible low point. Single source; the advisory is general BTP, no unit named.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "hold",
+        "notes": "The TNM URL could not be retrieved. The readable News9 account mentions KR Market rain but does not verify a flooded down ramp. Recover the dated advisory and distinguish the ramp from the general market area.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    },
+    {
+      "evidence_id": "kogilu-cross-2023-06-20",
+      "site_id": "kogilu-cross-service-road",
+      "event_id": "bengaluru-2023-06-20",
+      "event_date_ist": "2023-06-20",
+      "event_window_ist": [
+        "2023-06-20",
+        "2023-06-20"
+      ],
+      "place": "Kogilu Cross",
+      "sources": [
+        {
+          "source_id": "tnm-2023-06-20-diversions",
+          "url": "https://www.thenewsminute.com/article/bengaluru-rains-traffic-police-announces-road-diversions-safety-advisory-178716",
+          "publisher": "The News Minute",
+          "published": "2023-06-20",
+          "quote": "Other areas experiencing traffic congestion include the Market down ramp on SJP road, Kogilu Cross, and Bhadrappa Layout towards Hebbal, all due to waterlogging."
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "junction",
+      "location_source": null,
+      "observed_condition": "waterlogging slowing traffic (Bengaluru Traffic Police advisory as reported)",
+      "mechanism": "pluvial",
+      "confidence": "corroborated",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T10:30:00+05:30",
+      "notes": "Earlier observation for Codex's 2024-10-22 kogilu-cross-service-road site; junction-scale, needs which carriageway.",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "The TNM URL could not be retrieved. Mint https://www.livemint.com/news/bengaluru-rains-day-after-waterlogging-traffic-jams-imd-predicts-thundershowers-in-the-city-till-24-june/amp-11687314946991.html attributes waterlogging at Kogilu Cross to police during Tuesday rainfall. Use that direct publisher URL, keep ambiguous, and compare the existing Kogilu Cross site and service-road approaches.",
+        "reviewed_at": "2026-11-29T09:40:42+05:30"
+      }
+    }
+  ]
+}

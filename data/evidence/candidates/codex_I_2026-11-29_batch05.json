@@ -1,0 +1,442 @@
+[
+  {
+    "evidence_id": "sandal-soap-factory-junction-2024-10-05",
+    "site_id": "sandal-soap-factory-junction",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Sandal Soap Factory junction",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_junctions24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "areas that suffered from flooding were … Sandal Soap Factory"
+      }
+    ],
+    "longitude": 77.55410785000001,
+    "latitude": 13.0157561,
+    "positional_uncertainty_m": 100,
+    "geometry_role": "Tumkur Road bridge reference. The flooded arm and vertical level need checking. Farthest checked map node is 14.5 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 406674059,
+      "version": 2,
+      "timestamp": "2017-03-07T12:14:28Z"
+    },
+    "observed_condition": "The 6 October article lists this place in its report of Saturday’s storm. The single source does not delimit the flooded footprint.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        535,
+        397
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "cmti-junction-2024-10-05",
+    "site_id": "cmti-junction",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "CMTI junction",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_junctions24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "areas that suffered from flooding were … CMTI"
+      }
+    ],
+    "longitude": 77.5370628,
+    "latitude": 13.0303093,
+    "positional_uncertainty_m": 90,
+    "geometry_role": "Signal node in the CMTI junction area. The exact approach remains open. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 10991477214,
+      "version": 2,
+      "timestamp": "2024-07-17T18:05:58Z"
+    },
+    "observed_condition": "The 6 October article lists this place in its report of Saturday’s storm. The single source does not delimit the flooded footprint.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        481,
+        335
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1017,
+          1013,
+          1017,
+          1016
+        ],
+        "64": [
+          4085,
+          4086
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "goraguntepalya-junction-2024-10-05",
+    "site_id": "goraguntepalya-junction",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Goraguntepalya junction",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_junctions24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "areas that suffered from flooding were … Goraguntepalya"
+      }
+    ],
+    "longitude": 77.53987,
+    "latitude": 13.0290733,
+    "positional_uncertainty_m": 120,
+    "geometry_role": "Historical Gorguntepalaya Cross signal. The junction is complex and the affected level and extent are unspecified. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 419638217,
+      "version": 10,
+      "timestamp": "2024-06-08T17:11:04Z"
+    },
+    "observed_condition": "The 6 October article lists this place in its report of Saturday’s storm. The single source does not delimit the flooded footprint.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        486,
+        345
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1016
+        ],
+        "64": [
+          4086
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "yeshwanthpur-junction-2024-10-05",
+    "site_id": "yeshwanthpur-junction",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Yeshwanthpur junction",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_junctions24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "areas that suffered from flooding were … Yeshwanthpur"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "The exact junction and wet arm are unresolved.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 6 October article lists this place in its report of Saturday’s storm. The single source does not delimit the flooded footprint.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "jayamahal-main-road-cantonment-mekhri-2024-10-05",
+    "site_id": "jayamahal-main-road-cantonment-mekhri",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Jayamahal Main Road between Cantonment and Mekhri Circle",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_jayamahal24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "sewage overflowing into Jayamahal Main Road from Palace Grounds premises"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded sewage-affected corridor.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 6 October account describes traffic disruption attributed to sewage during the Saturday storm. Independent pluvial water is unverified.",
+    "mechanism": "sewage",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kalyan-nagar-orr-service-road-2024-10-05",
+    "site_id": "kalyan-nagar-orr-service-road",
+    "event_id": "bengaluru-2024-10-05",
+    "event_date_ist": "2024-10-05",
+    "event_window_ist": [
+      "2024-10-05",
+      "2024-10-05"
+    ],
+    "place": "Kalyan Nagar ORR service road",
+    "sources": [
+      {
+        "source_id": "tnm_oct05_kalyan24",
+        "url": "https://www.thenewsminute.com/amp/story/karnataka/bengaluru-faces-waterlogging-after-heavy-rains-imd-issues-yellow-warning-for-october-6",
+        "publisher": "The News Minute",
+        "published": "2024-10-06",
+        "quote": "Service roads, internal roads, underpasses are heavily waterlogged! … Kalyan Nagar Service Road, ORR."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved service-road segment.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The article attributes the flooded service road to a local group’s observation during the 5 October storm. Side and landmarks remain open.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "rgb-tech-park-sarjapur-frontage-2024-10-21",
+    "site_id": "rgb-tech-park-sarjapur-frontage",
+    "event_id": "bengaluru-2024-10-20",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-20",
+      "2024-10-21"
+    ],
+    "place": "Road in front of RGB Tech Park, Sarjapura",
+    "sources": [
+      {
+        "source_id": "ptv_oct21_rgb24",
+        "url": "https://english.publictv.in/bengaluru-other-parts-of-karnataka-can-expect-more-rain-till-october-23/",
+        "publisher": "Public TV English",
+        "published": "2024-10-21",
+        "quote": "The road in front of RGB Tech Park in Sarjapura was also inundated"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved campus name and frontage.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Monday morning account names RGB Tech Park. Check whether this is the RGA Tech Park and identify the flooded frontage before choosing a point or polygon.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "hosur-highway-fengal-2024-12-03",
+    "site_id": "hosur-highway-fengal",
+    "event_id": "bengaluru-2024-12-01",
+    "event_date_ist": "2024-12-03",
+    "event_window_ist": [
+      "2024-12-01",
+      "2024-12-03"
+    ],
+    "place": "Hosur Highway service road at Neraluru",
+    "sources": [
+      {
+        "source_id": "ptv_dec03_hosur24",
+        "url": "https://publictv.in/cyclone-fengal-effect-bengaluru-rains-hosur-highway-rain-water/",
+        "publisher": "Public TV Kannada",
+        "published": "2024-12-03",
+        "quote": "ಹೊಸೂರು-ಬೆಂಗಳೂರು ಮುಖ್ಯರಸ್ತೆಯ ನೆರಳೂರಲ್ಲಿ ನಿಂತಿದ್ದ ನೀರು ಅರ್ಧದಷ್ಟು ಟ್ರಕ್‌ ಅನ್ನೇ ಮುಳುಗಿಸಿಕೊಂಡಿದೆ."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Directional service-road and underpass approach observation.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 3 December report says water on the Hosur–Bengaluru main road at Neraluru half-covered a truck. It separately mentions water in front of an underpass. Confirm that both refer to the same crossing and check whether it is inside the v0.3 domain.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vs-garden-jj-nagar-2024-10-21",
+    "site_id": "jj-nagar",
+    "event_id": "bengaluru-2024-10-20",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-20",
+      "2024-10-21"
+    ],
+    "place": "VS Garden homes in JJR Nagar",
+    "sources": [
+      {
+        "source_id": "vk_oct21_vsgarden24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rains-rains-in-the-capital-bengaluru-culvert-water-entered-the-houses-okalipuram-underpass-overflowed/articleshow/114410660.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-10-21",
+        "quote": "ಮೋರಿಯ ಗೋಡೆ ಕುಸಿತವಾದ ಹಿನ್ನಲೆ ಜೆಜೆ ಆರ್ ನಗರದಲ್ಲಿ ೨೦ ಕ್ಕೂ ಹೆಚ್ಚು ಮನೆಗಳಿಗೆ ನೀರು ನುಗ್ಗಿದೆ. ವಿ ಎಸ್ ಗಾರ್ಡನ್ ನ ಮನೆಗಳಿಂದ ನೀರು ಹಾಕಲು ನಿವಾಸಿಗಳು ಕಷ್ಟಪಡುತ್ತಿದ್ದಾರೆ."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Subset of the reported JJR Nagar flooded homes.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Monday account identifies drain-wall collapse and foul-smelling drain water. Record the mixed mechanism and exclude the VS Garden subset. Evaluate overlap with the broader JJR Nagar observation before any merge.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:54:30+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

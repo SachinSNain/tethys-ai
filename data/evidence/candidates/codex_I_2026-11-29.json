@@ -1,0 +1,581 @@
+[
+  {
+    "evidence_id": "ramamurthy-nagar-underpass-2024-05-03",
+    "site_id": "ramamurthy-nagar-underpass",
+    "event_id": "bengaluru-2024-05-03",
+    "event_date_ist": "2024-05-03",
+    "event_window_ist": [
+      "2024-05-03",
+      "2024-05-03"
+    ],
+    "place": "Ramamurthy Nagar underpass on Outer Ring Road",
+    "sources": [
+      {
+        "source_id": "abp_may03_police24",
+        "url": "https://news.abplive.com/karnataka/bengaluru-rain-imd-forecast-heatwave-rain-karnataka-waterlogging-traffic-congestion-bangalore-news-1684883",
+        "publisher": "ABP News",
+        "published": "2024-05-03",
+        "quote": "The rainfall led to waterlogging and traffic congestion in various areas, including Ramamurthy Nagar underpass"
+      },
+      {
+        "source_id": "oi_may03_ramamurthy24",
+        "url": "https://www.oneindia.com/bengaluru/karnataka-weather-alert-is-bengaluru-rains-here-to-stay-as-city-sees-second-day-of-rainfall-3815289.html",
+        "publisher": "Oneindia",
+        "published": "2024-05-03",
+        "quote": "waterlogging was reported in the Ramamurthy Nagar underpass on the Outer Ring Road"
+      }
+    ],
+    "longitude": 77.66225145,
+    "latitude": 13.013263525,
+    "positional_uncertainty_m": 45,
+    "geometry_role": "Mean of four event-period portals on OSM ways 380704969 v11 and 380724486 v13. Farthest checked map node is 31.4 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 380704969,
+      "version": 11,
+      "timestamp": "2023-03-15T15:50:00Z"
+    },
+    "observed_condition": "ABP attributes the flooding list to Bengaluru Traffic Police. Both accounts report the Friday rain. The 45 m estimate allows for immediate approaches. This adds a May observation at the existing provisional site, which has an October observation.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        540,
+        788
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024
+        ],
+        "64": [
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "binny-mill-circle-2024-05-03",
+    "site_id": "binny-mill-circle",
+    "event_id": "bengaluru-2024-05-03",
+    "event_date_ist": "2024-05-03",
+    "event_window_ist": [
+      "2024-05-03",
+      "2024-05-03"
+    ],
+    "place": "Binny Mill Circle",
+    "sources": [
+      {
+        "source_id": "abp_may03_police24",
+        "url": "https://news.abplive.com/karnataka/bengaluru-rain-imd-forecast-heatwave-rain-karnataka-waterlogging-traffic-congestion-bangalore-news-1684883",
+        "publisher": "ABP News",
+        "published": "2024-05-03",
+        "quote": "waterlogging and traffic congestion in various areas, including Ramamurthy Nagar underpass, Binny Mill Circle"
+      }
+    ],
+    "longitude": 77.5662977,
+    "latitude": 12.9705248,
+    "positional_uncertainty_m": 150,
+    "geometry_role": "Event-period Binny Mill transit stop position, used as a search reference. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 7093027182,
+      "version": 3,
+      "timestamp": "2023-04-26T11:52:04Z"
+    },
+    "observed_condition": "Police-attributed Friday account. The transit stop and circle could differ and the flooded approach is unspecified.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        701,
+        442
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4096,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "rajarajeshwari-nagar-arch-2024-05-03",
+    "site_id": "rajarajeshwari-nagar-arch",
+    "event_id": "bengaluru-2024-05-03",
+    "event_date_ist": "2024-05-03",
+    "event_window_ist": [
+      "2024-05-03",
+      "2024-05-03"
+    ],
+    "place": "RR Nagar arch",
+    "sources": [
+      {
+        "source_id": "abp_may03_police24",
+        "url": "https://news.abplive.com/karnataka/bengaluru-rain-imd-forecast-heatwave-rain-karnataka-waterlogging-traffic-congestion-bangalore-news-1684883",
+        "publisher": "ABP News",
+        "published": "2024-05-03",
+        "quote": "waterlogging and traffic congestion in various areas, including ... RR Nagar arch"
+      }
+    ],
+    "longitude": 77.518236,
+    "latitude": 12.9364154,
+    "positional_uncertainty_m": 75,
+    "geometry_role": "Event-period traffic signal labelled Rajarajeshwarinagara Gate, used as a search reference. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 560642468,
+      "version": 6,
+      "timestamp": "2023-04-04T04:10:51Z"
+    },
+    "observed_condition": "Police-attributed Friday account. It leaves the affected carriageway and length open.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        829,
+        270
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1023,
+          1022
+        ],
+        "64": [
+          4082
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "maharani-college-underpass-2024-05-06",
+    "site_id": "maharani-college-underpass",
+    "event_id": "bengaluru-2024-05-06",
+    "event_date_ist": "2024-05-06",
+    "event_window_ist": [
+      "2024-05-06",
+      "2024-05-06"
+    ],
+    "place": "Maharani College Underpass",
+    "sources": [
+      {
+        "source_id": "ie_may06_maharani24",
+        "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-heavy-rains-waterlogging-traffic-blocks-flight-delays-9313175/",
+        "publisher": "The Indian Express",
+        "published": "2024-05-07",
+        "quote": "Waterlogging was reported in Electronic City, Bellandur, Nagawara, Kamakshipalya, Maharani underpass and Hebbal"
+      },
+      {
+        "source_id": "mint_may06_maharani24",
+        "url": "https://www.livemint.com/news/india/bengaluru-rains-waterlogged-roads-fallen-trees-hailstorm-grip-city-days-after-severe-water-crisis/amp-11715006817058.html",
+        "publisher": "Mint",
+        "published": "2024-05-06",
+        "quote": "Waterlogging was reported at various locations in Bengaluru, including ... Maharani underpass"
+      }
+    ],
+    "longitude": 77.58465484999999,
+    "latitude": 12.978416425,
+    "positional_uncertainty_m": 50,
+    "geometry_role": "Mean of the mapped ends of both carriageways, OSM ways 1167355002 v1 and 1167355003 v1. Farthest checked map node is 46.1 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 1167355002,
+      "version": 1,
+      "timestamp": "2023-04-29T13:36:06Z"
+    },
+    "observed_condition": "Mint published Monday evening and The Indian Express dates it to Monday. Both reports name the underpass itself. The event-period ways bound the named depression, but the approaches and wet footprint are unmeasured. Confirm source independence and whether the geometry allows only a 50 m radius.",
+    "mechanism": "pluvial",
+    "confidence": "corroborated",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        671,
+        509
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4091,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "sankey-road-underpass-le-meridien-2024-05-06",
+    "site_id": "sankey-road-underpass-le-meridien",
+    "event_id": "bengaluru-2024-05-06",
+    "event_date_ist": "2024-05-06",
+    "event_window_ist": [
+      "2024-05-06",
+      "2024-05-06"
+    ],
+    "place": "Underpass connecting towards Sankey Road near Kalpana Junction",
+    "sources": [
+      {
+        "source_id": "ie_may06_kalpana24",
+        "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-heavy-rains-waterlogging-traffic-blocks-flight-delays-9313175/",
+        "publisher": "The Indian Express",
+        "published": "2024-05-07",
+        "quote": "the underpass connecting towards Sankey Road near Kalpana Junction was closed due to waterlogging"
+      }
+    ],
+    "longitude": 77.58556513227614,
+    "latitude": 12.991223846500068,
+    "positional_uncertainty_m": 80,
+    "geometry_role": "Midpoint of event-period OSM Sankey Road Underpass geometry, a provisional alias match. Farthest checked map node is 36.6 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 1039668762,
+      "version": 4,
+      "timestamp": "2024-01-29T17:55:02Z"
+    },
+    "observed_condition": "Report dates the closure to Monday. Alias and exact wet segment need verification. Near the centre-mask limitation noted in workstream G.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        624,
+        511
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1016,
+          1016,
+          1017,
+          1017
+        ],
+        "64": [
+          4087,
+          4087
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "veerasandra-junction-2024-05-06",
+    "site_id": "veerasandra-junction",
+    "event_id": "bengaluru-2024-05-06",
+    "event_date_ist": "2024-05-06",
+    "event_window_ist": [
+      "2024-05-06",
+      "2024-05-06"
+    ],
+    "place": "Veerasandra junction towards City and Hosur",
+    "sources": [
+      {
+        "source_id": "ie_may06_veerasandra24",
+        "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-heavy-rains-waterlogging-traffic-blocks-flight-delays-9313175/",
+        "publisher": "The Indian Express",
+        "published": "2024-05-07",
+        "quote": "water logging at Veerasandra junction towards City and Hosur on Monday night"
+      }
+    ],
+    "longitude": 77.67693510000001,
+    "latitude": 12.84000605,
+    "positional_uncertainty_m": 100,
+    "geometry_role": "Midpoint of two event-period traffic signal nodes, 459513974 v8 and 459513975 v8. Farthest checked map node is 7.6 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 459513974,
+      "version": 8,
+      "timestamp": "2023-07-08T07:01:01Z"
+    },
+    "observed_condition": "The affected section could extend along both approaches.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        1178,
+        848
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4094
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "kasturi-tin-factory-2024-10-15",
+    "site_id": "kasturi-nagar-tin-factory-junction",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Kasturi Nagar junction towards Tin Factory",
+    "sources": [
+      {
+        "source_id": "btp_east_oct15_2024",
+        "url": "https://www.thenewsminute.com/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "publisher": "DCP Traffic East via The News Minute",
+        "published": "2024-10-15",
+        "quote": "Water logging at the following areas/roads ... Kasturi Nagar Jn towards Tin factory"
+      }
+    ],
+    "longitude": 77.6638955,
+    "latitude": 13.003433600000001,
+    "positional_uncertainty_m": 150,
+    "geometry_role": "Nearby railway tunnel used as a search reference. The event-period way is tagged construction. Farthest checked map node is 14.2 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 232875114,
+      "version": 4,
+      "timestamp": "2023-11-28T18:29:44Z"
+    },
+    "observed_condition": "The 15 October advisory names the direction from the junction. It does not identify the railway tunnel or limit the wet road to a 50 m radius. Updates the existing ambiguous inventory lead.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        576,
+        794
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024
+        ],
+        "64": [
+          4096,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "bellandur-up-ramp-2024-10-15",
+    "site_id": "bellandur-orr-up-ramp",
+    "event_id": "bengaluru-2024-10-15",
+    "event_date_ist": "2024-10-15",
+    "event_window_ist": [
+      "2024-10-15",
+      "2024-10-15"
+    ],
+    "place": "Outer Ring Road near Bellandur up-ramp",
+    "sources": [
+      {
+        "source_id": "btp_east_oct15_2024",
+        "url": "https://www.thenewsminute.com/karnataka/heavy-rain-brings-parts-of-bengaluru-to-a-halt-holiday-for-schools-tomorrow",
+        "publisher": "DCP Traffic East via The News Minute",
+        "published": "2024-10-15",
+        "quote": "Water logging at the following areas/roads ... On ORR near Bellandur up ramp"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved ramp and flood location.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The DCP advisory dates the waterlogging. Multiple access ramps and the separate Ecospace site remain possible matches. Updates the existing ambiguous inventory lead.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "yelahanka-underpass-unresolved-2024-10-22",
+    "site_id": "yelahanka-underpass-unresolved",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-22",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-22"
+    ],
+    "place": "Yelahanka underpass",
+    "sources": [
+      {
+        "source_id": "hindu_oct22_north24",
+        "url": "https://www.youtube.com/watch?v=rgWHiGYEN4M",
+        "publisher": "The Hindu",
+        "published": "2024-10-22",
+        "quote": "Heavy overnight rains on Tuesday (October 22, 2024) led to waterlogging on roads and in houses, particularly around the Kodigehalli and Yelahanka underpasses."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "No specific underpass identified.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The dated report names this separately from Kodigehalli. Exact crossing and relation to nearby lake overflow remain unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vidyashilp-underpass-service-road-2023-11-06",
+    "site_id": "vidyashilp-underpass-service-road",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "Vidya Shilpa underpass service road",
+    "sources": [
+      {
+        "source_id": "btp_nov06_vidyashilp23",
+        "url": "https://www.oneindia.com/bengaluru/heavy-rains-cause-traffic-jam-in-many-areas-check-weather-report-for-nov-7-3677201.html",
+        "publisher": "Bengaluru Traffic Police via Oneindia",
+        "published": "2023-11-06",
+        "quote": "Slow-moving traffic due to water logging at Vidya Shilpa underpass service road, traffic diversion is done at Kogilu junction."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Directional service-road observation.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The post is dated 6 November in the embed. The affected service-road arm and location along it remain unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:36:42+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

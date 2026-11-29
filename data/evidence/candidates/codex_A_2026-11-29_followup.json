@@ -1,0 +1,583 @@
+[
+  {
+    "evidence_id": "le-meridien-underpass-2023-06-20",
+    "site_id": "le-meridien-sankey-road-underpass",
+    "event_id": "bengaluru-2023-06-20",
+    "event_date_ist": "2023-06-20",
+    "event_window_ist": [
+      "2023-06-20",
+      "2023-06-20"
+    ],
+    "place": "Le Meridien underpass, Cunningham Road and Sankey Road",
+    "sources": [
+      {
+        "source_id": "news9_jun20_btp23",
+        "publisher": "News9live",
+        "published": "2023-06-20",
+        "url": "https://www.news9live.com/state/karnataka/roads-waterlogged-underpass-shut-as-rains-lash-bengaluru-on-tuesday-check-routes-to-avoid-2184602",
+        "quote": "Lee Meridian underpass has been closed now due to Waterlogging."
+      }
+    ],
+    "longitude": 77.58568795,
+    "latitude": 12.99113595,
+    "positional_uncertainty_m": 45,
+    "geometry_role": "Centre of the envelope of the seven event-period Sankey Road Underpass vertices. Republic World reproduces the identity reference at https://www.republicworld.com/amp/india/as-kambala-makes-grand-debut-in-bengaluru-know-roads-to-avoid-and-traffic-restrictions .",
+    "location_source": {
+      "type": "osm_way",
+      "id": 1039668762,
+      "version": 3,
+      "timestamp": "2023-04-29T13:30:17Z"
+    },
+    "observed_condition": "The 20 June Bengaluru Traffic Police advisory closes the named underpass because of waterlogging. A November traffic advisory uses Le Meridien underpass as the Cunningham Road endpoint. The mapped tunnel is a curved link at that junction. The central point lands on v0.3 mask row 624, column 512 (zero-based), which is invalid. Retain the historic location as context under the current point-extraction rule.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "anil-kumble-circle-2023-06-20",
+    "site_id": "anil-kumble-circle",
+    "event_id": "bengaluru-2023-06-20",
+    "event_date_ist": "2023-06-20",
+    "event_window_ist": [
+      "2023-06-20",
+      "2023-06-20"
+    ],
+    "place": "Near Anil Kumble Circle",
+    "sources": [
+      {
+        "source_id": "news9_jun20_btp23",
+        "publisher": "News9live",
+        "published": "2023-06-20",
+        "url": "https://www.news9live.com/state/karnataka/roads-waterlogged-underpass-shut-as-rains-lash-bengaluru-on-tuesday-check-routes-to-avoid-2184602",
+        "quote": "Waterlogging was also seen near the Anil Kumble Circle and Queen Statue, the police said."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police account names the vicinity of the circle. The impacted arm, approach and water extent are unspecified.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "salem-orr-2023-10-09",
+    "site_id": "salem-railway-bridge-orr",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-09",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-09"
+    ],
+    "place": "Salem railway bridge on the Outer Ring Road, Mahadevpura",
+    "sources": [
+      {
+        "source_id": "oi_oct09_jointcp23",
+        "publisher": "Oneindia",
+        "published": "2023-10-10",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-weather-alert-will-it-rain-today-evening-3655503.html",
+        "quote": "Waterlogging at Salem Bridge, Mahadevpura. Diversions have been made."
+      }
+    ],
+    "longitude": 77.6986687124,
+    "latitude": 12.973000298,
+    "positional_uncertainty_m": 45,
+    "geometry_role": "Mean of rail way 23515902 v7 intersections with ORR ways 1188322173 v1 and 1188322179 v2.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 23515902,
+      "version": 7,
+      "timestamp": "2021-05-15T12:15:35Z"
+    },
+    "observed_condition": "The Joint Commissioner of Police (Traffic) advisory dated 9 October names the flooded bridge and confirms diversions. Recomputed the two event-date road-rail intersections. The report names the crossing but leaves the wet approach extent open. Use 45 m provisionally for review together with the earlier 2 October 2024 lead at this site.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "horamavu-orr-underpass-2023-10-09",
+    "site_id": "horamavu-orr-underpass",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-09",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-09"
+    ],
+    "place": "Horamavu Underpass on ORR, KR Puram towards Nagawara",
+    "sources": [
+      {
+        "source_id": "mc_oct09_btp23",
+        "publisher": "Moneycontrol",
+        "published": "2023-10-09",
+        "url": "https://www.moneycontrol.com/news/business/heavy-rain-lashes-bengaluru-electronics-city-flyover-towards-city-closed-11504961.html",
+        "quote": "Waterlogging was reported at Horamavu underpass (KR Puram towards Nagawara)"
+      }
+    ],
+    "longitude": 77.65556205,
+    "latitude": 13.01900915,
+    "positional_uncertainty_m": 40,
+    "geometry_role": "Midpoint of the north-westbound event-period tunnel portals, nodes 1431881534 v4 and 1431881536 v5.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 376656221,
+      "version": 17,
+      "timestamp": "2023-04-29T11:48:12Z"
+    },
+    "observed_condition": "The named direction matches the north-westbound ORR trunk tunnel. The same-named secondary-road railway underpass is at a separate location. A same-date police advisory specific to this carriageway or another independent report is still needed.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "seshadripuram-railway-underpass-2023-10-09",
+    "site_id": "seshadripuram-railway-underpass-unresolved",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-09",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-09"
+    ],
+    "place": "Railway underpass in Sheshadripuram",
+    "sources": [
+      {
+        "source_id": "mc_oct09_btp23",
+        "publisher": "Moneycontrol",
+        "published": "2023-10-09",
+        "url": "https://www.moneycontrol.com/news/business/heavy-rain-lashes-bengaluru-electronics-city-flyover-towards-city-closed-11504961.html",
+        "quote": "waterlogging was reported in at least ten locations across the city. These affected areas included … railway underpass at Sheshadripuram"
+      },
+      {
+        "source_id": "tnm_oct09_btp23",
+        "publisher": "The News Minute",
+        "published": "2023-10-10",
+        "url": "https://www.thenewsminute.com/karnataka/bengaluru-sees-heavy-rains-many-commuters-stuck-on-roads-due-to-waterlogging",
+        "quote": "Railway underpass in Sheshadripuram"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Contemporaneous coverage names a railway underpass. Municipal records describe an underpass by the old Kino Theatre and an earlier TNM account describes a bridge by Hare Krishna Road. The police list does not distinguish the affected crossing. Treat the 6 November row as a provisional repeat until this is resolved.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kalyan-nagar-bridge-2023-10-09",
+    "site_id": "kalyan-nagar-underbridge",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-09",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-09"
+    ],
+    "place": "Kalyan Nagar bridge",
+    "sources": [
+      {
+        "source_id": "mc_oct09_btp23",
+        "publisher": "Moneycontrol",
+        "published": "2023-10-09",
+        "url": "https://www.moneycontrol.com/news/business/heavy-rain-lashes-bengaluru-electronics-city-flyover-towards-city-closed-11504961.html",
+        "quote": "waterlogging was reported … Kalyan Nagar bridge"
+      },
+      {
+        "source_id": "tnm_oct09_btp23",
+        "publisher": "The News Minute",
+        "published": "2023-10-10",
+        "url": "https://www.thenewsminute.com/karnataka/bengaluru-sees-heavy-rains-many-commuters-stuck-on-roads-due-to-waterlogging",
+        "quote": "Kalyan Nagar Bridge"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 9 October report lists Kalyan Nagar Bridge among the parts affected by the storm. The name may refer to the crossing associated with the existing 7th Main Road underbridge, and the report does not locate the deck, lower road or an approach. Treat the site link as provisional and verify an explicit flood report for the particular structure.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "seshadripuram-railway-underpass-2023-11-06",
+    "site_id": "seshadripuram-railway-underpass-unresolved",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-07"
+    ],
+    "place": "Seshadripuram underpass",
+    "sources": [
+      {
+        "source_id": "toi_nov06_waterlogging23",
+        "publisher": "Times of India",
+        "published": "2023-11-08",
+        "url": "https://timesofindia.indiatimes.com/city/bengaluru/rain-does-it-again-crawling-traffic-flooded-houses-and-underpasses/articleshow/105054080.cms",
+        "quote": "underpasses at Srirampura, Seshadripuram, Cantonment, Cauvery Junction, Byappanahalli and Panathur Main Road among other places waterlogged"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The account describes the Monday-night flooding. The site name is too broad to choose between Kino Theatre and nearby Hare Krishna Road. The follow-up lead for Shivananda Circle may clarify the ambiguity once its article is read independently.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vidya-shilpa-underpass-service-road-2023-11-06",
+    "site_id": "vidya-shilpa-underpass-service-road",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-07"
+    ],
+    "place": "Vidya Shilpa underpass service road by Kogilu junction",
+    "sources": [
+      {
+        "source_id": "it_nov06_waterlogging23",
+        "publisher": "India Today",
+        "published": "2023-11-07",
+        "url": "https://www.indiatoday.in/cities/bengaluru/story/bengaluru-heavy-rain-roads-flooded-traffic-slows-down-2459045-2023-11-07",
+        "quote": "Traffic was diverted at Kogilu junction after waterlogging was reported at Vidya Shilpa underpass service road."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The traffic advisory gives the service road rather than the tunnel. The article covers waterlogging from Monday night into Tuesday morning. Verify its bulletin timestamp and the affected approach before selecting a point, and check for an alias with the separately unresolved Kogilu lead.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "okalipuram-railway-underbridge-2024-05-03",
+    "site_id": "okalipuram-railway-underbridge",
+    "event_id": "bengaluru-2024-05-03",
+    "event_date_ist": "2024-05-03",
+    "event_window_ist": [
+      "2024-05-03",
+      "2024-05-03"
+    ],
+    "place": "Okalipuram underpass",
+    "sources": [
+      {
+        "source_id": "publictv_may03_okalipuram24",
+        "publisher": "Public TV",
+        "published": "2024-05-03",
+        "url": "https://english.publictv.in/bengaluru-cheers-as-city-receives-spell-of-rain-again-in-less-than-24-hours/",
+        "quote": "The Okalipuram underpass was flooded after about half an hour of rain"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Friday report names the underpass and includes an image of flooding. Verify the photographed roadway and which rail span is visible. Link this provisionally to the September 2022 candidate and check for an alias with the Khoday corridor.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "panathur-2024-08-12",
+    "site_id": "panathur-railway-underpass",
+    "event_id": "bengaluru-2024-08-12",
+    "event_date_ist": "2024-08-12",
+    "event_window_ist": [
+      "2024-08-12",
+      "2024-08-12"
+    ],
+    "place": "Panathur Railway Under Bridge, Panathur Main Road",
+    "sources": [
+      {
+        "source_id": "oi_aug12_btp24",
+        "publisher": "Oneindia",
+        "published": "2024-08-12",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-rain-overnight-shower-leads-to-waterlogging-at-silk-board-orr-hebbal-flyover-traffic-sn-3905157.html",
+        "quote": "Due to water logging panatturu railway bridge underpass"
+      },
+      {
+        "source_id": "ie_aug12_panathur24",
+        "publisher": "The Indian Express",
+        "published": "2024-08-12",
+        "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-flooded-overnight-rain-traffic-crawl-9509722/",
+        "quote": "The infamous Panathur Railway Under Bridge (PUB) road witnessed heavy waterlogging"
+      }
+    ],
+    "longitude": 77.7074819,
+    "latitude": 12.9359102,
+    "positional_uncertainty_m": 30,
+    "geometry_role": "Midpoint of the event-date traffic tunnel between nodes 1506383170 v3 and 1506383171 v3. Way 1221269788 v1 was tagged highway=construction.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 137321743,
+      "version": 6,
+      "timestamp": "2023-11-05T11:47:57Z"
+    },
+    "observed_condition": "HAL Airport Traffic Police names the underpass. Indian Express describes heavy waterlogging there and reports an ORR access interruption. Use the event-date traffic-bearing tunnel midpoint and a provisional 30 m flood radius. A nearby second mapped tunnel was tagged under construction. This is an observation at the existing reviewed site.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "jayadeva-underpass-2024-08-12",
+    "site_id": "jayadeva-hospital-underpass",
+    "event_id": "bengaluru-2024-08-12",
+    "event_date_ist": "2024-08-12",
+    "event_window_ist": [
+      "2024-08-12",
+      "2024-08-12"
+    ],
+    "place": "Jayadeva Hospital Underpass, both sides of Bannerghatta Road",
+    "sources": [
+      {
+        "source_id": "mc_aug12_btp24",
+        "publisher": "Moneycontrol",
+        "published": "2024-08-12",
+        "url": "https://www.moneycontrol.com/news/india/bengaluru-rains-add-to-monday-blues-roads-flooded-traffic-police-issue-advisory-12793211.html",
+        "quote": "both sides of the Jayadeva underpass due to waterlogging"
+      },
+      {
+        "source_id": "oi_aug12_btp24",
+        "publisher": "Oneindia",
+        "published": "2024-08-12",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-rain-overnight-shower-leads-to-waterlogging-at-silk-board-orr-hebbal-flyover-traffic-sn-3905157.html",
+        "quote": "Several areas are affected by waterlogging, including Wind Tunnel Road, Bannerghatta Road, Jayadeva Underpass"
+      }
+    ],
+    "longitude": 77.5999878,
+    "latitude": 12.916676925,
+    "positional_uncertainty_m": 80,
+    "geometry_role": "Mean of four event-date portals on parallel ways 40692574 v7 and 40692577 v7.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 40692574,
+      "version": 7,
+      "timestamp": "2023-04-29T13:30:17Z"
+    },
+    "observed_condition": "The named underpass is mapped on both Bannerghatta Road carriageways. Their tunnel envelopes are about 122 m long, and no wet subsection is described. The 80 m radius allows for the structure and near-portal ambiguity.",
+    "mechanism": "pluvial",
+    "confidence": "corroborated",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "okalipuram-railway-underbridge-2024-08-12",
+    "site_id": "okalipuram-railway-underbridge",
+    "event_id": "bengaluru-2024-08-12",
+    "event_date_ist": "2024-08-12",
+    "event_window_ist": [
+      "2024-08-12",
+      "2024-08-12"
+    ],
+    "place": "Okalipuram underpass near Rajaji Nagar",
+    "sources": [
+      {
+        "source_id": "mc_aug12_btp24",
+        "publisher": "Moneycontrol",
+        "published": "2024-08-12",
+        "url": "https://www.moneycontrol.com/news/india/bengaluru-rains-add-to-monday-blues-roads-flooded-traffic-police-issue-advisory-12793211.html",
+        "quote": "Waterlogging was also reported at … Okalipuram underpass near Rajaji Nagar"
+      },
+      {
+        "source_id": "bm_aug12_city24",
+        "publisher": "Bangalore Mirror",
+        "published": "2024-08-13",
+        "url": "https://bangaloremirror.indiatimes.com/bangalore/civic/downpour-throws-bengaluru-completely-out-of-gear/articleshow/112475789.cms",
+        "quote": "Areas such as the Okalipuram underpass were completely submerged"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Two reports name the underpass after the overnight storm. The corridor has multiple crossings and the reports do not provide a unique span. Link it provisionally to the other Okalipuram event dates for entity review.",
+    "mechanism": "pluvial",
+    "confidence": "corroborated",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "horamavu-underpass-unresolved-2024-10-23",
+    "site_id": "horamavu-underpass-unresolved",
+    "event_id": "bengaluru-2024-10-23",
+    "event_date_ist": "2024-10-23",
+    "event_window_ist": [
+      "2024-10-23",
+      "2024-10-23"
+    ],
+    "place": "Horamavu underpass",
+    "sources": [
+      {
+        "source_id": "salar_oct23_horamavu24",
+        "publisher": "Salar",
+        "published": "2024-10-24",
+        "url": "https://salarnews.in/public/uploads/images/epaper/pdf_24102024_001835_SALAR-ENGLISH-24-10-2024.pdf",
+        "quote": "On Wednesday, a team cleared stagnant water in the Horamavu underpass"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": null,
+    "location_source": {
+      "type": null,
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Salar reports traffic police clearing water on 23 October. The account leaves the exact onset, highway direction and choice of ORR or railway crossing unresolved. Check the same-named 9 October 2023 ORR candidate before counting this as a distinct site.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "ambiguous_geocode",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T03:41:55+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

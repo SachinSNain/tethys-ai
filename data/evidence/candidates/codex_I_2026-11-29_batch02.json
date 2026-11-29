@@ -1,0 +1,563 @@
+[
+  {
+    "evidence_id": "white-petals-back-gate-jayamahal-road-2024-08-05",
+    "site_id": "white-petals-back-gate-jayamahal-road",
+    "event_id": "bengaluru-2024-08-05",
+    "event_date_ist": "2024-08-05",
+    "event_window_ist": [
+      "2024-08-05",
+      "2024-08-05"
+    ],
+    "place": "Jayamahal Road near White Petals Back Gate towards Mekhri Circle",
+    "sources": [
+      {
+        "source_id": "kp_aug05_btp24",
+        "url": "https://www.kannadaprabha.com/karnataka/2024/Aug/05/thunderstorms-brings-bengaluru-to-standstill-once-more-netizens-complain-on-social-media",
+        "publisher": "Kannada Prabha",
+        "published": "2024-08-05",
+        "quote": "ಜಯಮಹಲ್ ರಸ್ತೆ, ವೈಟ್ ಪೆಟಲ್ಸ್ ಬ್ಯಾಕ್ ಗೇಟ್ ಬಳಿ, ಮೇಖ್ರಿ ಸರ್ಕಲ್ ಕಡೆಗೆ ನೀರು ಹರಿಯುವ ಬಗ್ಗೆ ಎಚ್ಚರಿಕೆ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved gate, carriageway and affected street length.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Kannada source reports an RT Nagar Traffic Police warning about water flowing on Jayamahal Road by the back gate towards Mekhri Circle. The 5 August report embeds a same-day storm post. Can be narrowed with the police visual.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "jj-nagar-2024-10-21",
+    "site_id": "jj-nagar",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-21"
+    ],
+    "place": "JJ Nagar residential area",
+    "sources": [
+      {
+        "source_id": "kp_oct21_jj24",
+        "url": "https://www.kannadaprabha.com/ampstories/web-stories/2024/Oct/22/in-pics-bengaluru-rains-uprooted-trees-flooded-roads-pose-major-issue",
+        "publisher": "Kannada Prabha",
+        "published": "2024-10-22",
+        "quote": "ಭಾರೀ ಮಳೆಯಿಂದಾಗಿ, ಸೋಮವಾರ, ಅಕ್ಟೋಬರ್ 21, 2024 ರಂದು ಬೆಂಗಳೂರಿನ ಜೆಜೆ ನಗರದಲ್ಲಿನ ಮನೆಗಳು ಜಲಾವೃತಗೊಂಡವು."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved wet houses within the named neighbourhood.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The caption identifies houses flooded on Monday, 21 October. Requires photo geolocation or corroboration naming a street.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "sakra-hospital-bellandur-kodi-connector-2022-10-20",
+    "site_id": "sakra-hospital-bellandur-kodi-connector",
+    "event_id": "bengaluru-2022-10-19",
+    "event_date_ist": "2022-10-20",
+    "event_window_ist": [
+      "2022-10-19",
+      "2022-10-20"
+    ],
+    "place": "Sakra Hospital to Bellandur Kodi connector",
+    "sources": [
+      {
+        "source_id": "hal_oct20_2022",
+        "url": "https://scroll.in/latest/1035488/bengaluru-waterlogged-after-overnight-rainfall-yellow-alert-issued",
+        "publisher": "HAL Airport Traffic Police via Scroll",
+        "published": "2022-10-20",
+        "quote": "the connective road frm sakra hospital to belanduru kodi is water logged"
+      }
+    ],
+    "longitude": 77.6847259,
+    "latitude": 12.9326863,
+    "positional_uncertainty_m": 800,
+    "geometry_role": "Hospital parcel used as a reference for one end of the road. Farthest checked map node is 168.5 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 631580848,
+      "version": 1,
+      "timestamp": "2018-10-07T12:54:00Z"
+    },
+    "observed_condition": "Thursday advisory states water still blocked traffic after the previous day’s rain. Endpoint coordinates do not resolve the affected part of the corridor.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        836,
+        873
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1022,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1022,
+          1024,
+          1024,
+          1022,
+          1022,
+          1024,
+          1024,
+          1022,
+          1022
+        ],
+        "64": [
+          4092,
+          4096,
+          4088,
+          4094,
+          4094,
+          4093
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "mathikere-bbmp-hospital-road-2024-10-23",
+    "site_id": "mathikere-bbmp-hospital-road",
+    "event_id": "bengaluru-2024-10-23",
+    "event_date_ist": "2024-10-23",
+    "event_window_ist": [
+      "2024-10-23",
+      "2024-10-23"
+    ],
+    "place": "Road near BBMP hospital, Mathikere",
+    "sources": [
+      {
+        "source_id": "vk_oct23_flood24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rain-breaks-all-records-it-is-the-4th-highest-rain-in-124-years/articleshow/114517294.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-10-24",
+        "quote": "ಮತ್ತಿಕೆರೆಯ ಬಿಬಿಎಂಪಿ ಆಸ್ಪತ್ರೆಯ ಸಮೀಪದ ರಸ್ತೆಯೆಲ್ಲಸಂಪೂರ್ಣ ನೀರಿನಿಂದ ಆವೃತವಾಗಿ ಸಂಚಾರ ಬಂದ್‌ ಆಗಿದ್ದರಿಂದ ವಾಹನ ಸವಾರರು ಒದ್ದಾಡಿದರು."
+      }
+    ],
+    "longitude": 77.5618693,
+    "latitude": 13.0364348,
+    "positional_uncertainty_m": 300,
+    "geometry_role": "Nethaji Circle clinic-area search reference. Farthest checked map node is 0.0 m from the reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 1096656632,
+      "version": 8,
+      "timestamp": "2016-02-02T18:23:31Z"
+    },
+    "observed_condition": "The Thursday report attributes water across the road near the BBMP hospital and its closure to Wednesday evening rain. The named facility and the wet span require verification.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        458,
+        424
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "64": [
+          4082,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "richmond-road-2024-10-23",
+    "site_id": "richmond-road",
+    "event_id": "bengaluru-2024-10-23",
+    "event_date_ist": "2024-10-23",
+    "event_window_ist": [
+      "2024-10-23",
+      "2024-10-23"
+    ],
+    "place": "Richmond Road",
+    "sources": [
+      {
+        "source_id": "vk_oct23_flood24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rain-breaks-all-records-it-is-the-4th-highest-rain-in-124-years/articleshow/114517294.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-10-24",
+        "quote": "ರಿಚ್ಮಂಡ್‌ ರಸ್ತೆ ನದಿಯಂತಾಗಿ, ಒಂದು ಗಂಟೆಗೂ ಹೆಚ್ಚು ಕಾಲ ವಾಹನ ಸಂಚಾರ ಸಂಪೂರ್ಣ ಸ್ತಬ್ಧವಾಗಿತ್ತು."
+      }
+    ],
+    "longitude": 77.6098095,
+    "latitude": 12.966867,
+    "positional_uncertainty_m": 1500,
+    "geometry_role": "One event-period Richmond Road segment as a corridor reference. Farthest checked map node is 115.7 m from the reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 133632534,
+      "version": 26,
+      "timestamp": "2023-12-02T17:35:20Z"
+    },
+    "observed_condition": "The Thursday article’s Wednesday-evening section reports water on Richmond Road and traffic halted for over an hour. The affected part of the long road is unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        713,
+        600
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024,
+          1024,
+          1022,
+          1021,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "64": [
+          4096,
+          4096,
+          4090,
+          4096,
+          4096,
+          4094,
+          4094,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4095,
+          4095,
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "royal-school-street-kadugodi-2024-10-23",
+    "site_id": "royal-school-street-kadugodi",
+    "event_id": "bengaluru-2024-10-23",
+    "event_date_ist": "2024-10-23",
+    "event_window_ist": [
+      "2024-10-23",
+      "2024-10-23"
+    ],
+    "place": "Homes by Royal School Street, Kadugodi",
+    "sources": [
+      {
+        "source_id": "vk_oct23_flood24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/bengaluru-rain-breaks-all-records-it-is-the-4th-highest-rain-in-124-years/articleshow/114517294.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-10-24",
+        "quote": "ಕಾಡುಗೋಡಿಯ ರಾಯಲ್‌ ಸ್ಕೂಲ್‌ ಸ್ಟ್ರೀಟ್‌ ಸಮೀಪದ ಹಲವು ಮನೆಗಳಿಗೆ ಮಳೆ ನೀರು ನುಗ್ಗಿದ್ದು"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved flooded houses near the named street.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Thursday report describes Wednesday evening rain entering several houses nearby. Which buildings flooded remains unclear.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "rayasandra-anekal-road-2024-12-02",
+    "site_id": "rayasandra-anekal-road",
+    "event_id": "bengaluru-2024-12-01",
+    "event_date_ist": "2024-12-02",
+    "event_window_ist": [
+      "2024-12-01",
+      "2024-12-03"
+    ],
+    "place": "Rayasandra towards Anekal",
+    "sources": [
+      {
+        "source_id": "oi_dec02_fengal24",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-traffic-alert-several-routes-affected-due-to-cyclone-induced-flooding-alternate-routes-a-4003757.html",
+        "publisher": "Oneindia",
+        "published": "2024-12-02",
+        "quote": "significant waterlogging, especially in the vicinity of Rayasandra towards Anekal"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Directional corridor.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "Site extent remains unresolved. The outlet attributes the report to traffic police. The road and side need a more specific advisory.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "sirsi-circle-2024-09-21",
+    "site_id": "sirsi-circle",
+    "event_id": "bengaluru-2024-09-21",
+    "event_date_ist": "2024-09-21",
+    "event_window_ist": [
+      "2024-09-21",
+      "2024-09-21"
+    ],
+    "place": "Sirsi Circle near the Balagangadhara Swamy flyover",
+    "sources": [
+      {
+        "source_id": "vk_sep21_rain24",
+        "url": "https://vijaykarnataka.com/news/bengaluru-city/sudden-rain-in-bangalore-on-21-sep-2024-light-shower-in-vijayanagar-rajarajeshwari-nagar-deepanjali-nagar-attiguppe-magadi-road-and-mysore-road/articleshow/113550061.cms",
+        "publisher": "Vijay Karnataka",
+        "published": "2024-09-21",
+        "quote": "ಶಿರಸಿ ಸರ್ಕಲ್ ನಲ್ಲಿರುವ ಬಾಲಗಂಗಾಧರ ಸ್ವಾಮಿ ಫ್ಲೈಓವರ್ ಬಳಿಯ ವೃತ್ತದಲ್ಲಿ ದೊಡ್ಡ ಟ್ರಾಫಿಕ್ ಜಾಮ್"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded congestion report.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 21 September account reports a traffic jam near the flyover. The separately reported low-area inundation is only city-wide evidence.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "babusapalya-collapse-2024-10-22",
+    "site_id": "babusapalya-collapse",
+    "event_id": "bengaluru-2024-10-22",
+    "event_date_ist": "2024-10-22",
+    "event_window_ist": [
+      "2024-10-22",
+      "2024-10-22"
+    ],
+    "place": "Building collapse in Babusapalya",
+    "sources": [
+      {
+        "source_id": "ap_oct22_collapse24",
+        "url": "https://apnews.com/article/51543a1d47fca92614f32bdd9d301a04",
+        "publisher": "Associated Press",
+        "published": "2024-10-23",
+        "quote": "The entire building collapsed Tuesday in the Babusapalya area of Bengaluru"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded structural collapse.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Wednesday report dates the collapse to Tuesday. It provides no evidence for a flood label at the structure.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "salem-railway-bridge-orr-2024-12-02",
+    "site_id": "salem-railway-bridge-orr",
+    "event_id": "bengaluru-2024-12-01",
+    "event_date_ist": "2024-12-02",
+    "event_window_ist": [
+      "2024-12-01",
+      "2024-12-03"
+    ],
+    "place": "Selam Bridge near Rainbow Junction towards Karthik Nagara",
+    "sources": [
+      {
+        "source_id": "btp_dec02_salem24",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-traffic-alert-several-routes-affected-due-to-cyclone-induced-flooding-alternate-routes-a-4003757.html",
+        "publisher": "Bengaluru Traffic Police via Oneindia",
+        "published": "2024-12-02",
+        "quote": "water logging near selam bridge Rainbo Junction towards Karthik nagara"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Directional approach. Event-period Salem crossing is a possible anchor.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The embedded 2 December bilingual advisory names both the bridge and Rainbow Junction. Group provisionally at Salem Bridge and check the actual wet extent along the approach. This phrase is broader than the October 2023 bridge advisory.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T09:39:26+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "evidence_id": "kino-theatre-railway-underpass-2024-06-02",
+    "site_id": "kino-theatre-railway-underpass",
+    "event_id": "bengaluru-2024-06-02",
+    "event_date_ist": "2024-06-02",
+    "event_window_ist": [
+      "2024-06-02",
+      "2024-06-02"
+    ],
+    "place": "Railway underpass near Kino Theatre, Subedar Chatram Road",
+    "sources": [
+      {
+        "source_id": "bm_jun02_kino24",
+        "url": "https://bangaloremirror.indiatimes.com/bangalore/civic/downpour-brings-bengaluru-to-screechy-halt-on-sunday/amp_articleshow/110645652.cms",
+        "publisher": "Bangalore Mirror",
+        "published": "2024-06-03",
+        "quote": "A BMTC bus carrying 25 passengers was half-submerged at an underpass near Kino Theatre."
+      },
+      {
+        "source_id": "toi_jun02_police24",
+        "url": "https://timesofindia.indiatimes.com/city/bengaluru/monsoon-arrival-leaves-trail-of-destruction-in-bengaluru-206-trees-fall-in-city/articleshow/110650102.cms",
+        "publisher": "Times of India",
+        "published": "2024-06-03",
+        "quote": "downpour across Bengaluru on Sunday led to waterlogging at 58 locations"
+      }
+    ],
+    "longitude": 77.5747615782,
+    "latitude": 12.9842776705,
+    "positional_uncertainty_m": 45,
+    "geometry_role": "Mean of the event-period road intersections with rail ways 44821467 v7, 55131981 v6 and 372083768 v2. BBMP names the road and its railway underpass in its public-works list (https://site.bbmp.gov.in/documents/CE%20Project-Bangalore.pdf).",
+    "location_source": {
+      "type": "osm_way",
+      "id": 142571619,
+      "version": 16,
+      "timestamp": "2023-12-01T03:53:54Z"
+    },
+    "observed_condition": "The bus incident places water inside the named underpass. The Mirror story title says Sunday and its text says Friday. The same publisher later dates the incident to the Sunday storm (https://bangaloremirror.indiatimes.com/bangalore/civic/bengaluru-records-wettest-june-day-in-133-years/articleshow/110677873.cms). Times of India dates the storm and names the police-reported traffic impact towards the police station. Confirm the June 2 date and 45 m wet extent before promoting. Keep separate from Shivananda and review whether broader Seshadripuram or Anand Rao leads refer to Kino.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T04:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "shivananda-circle-railway-underpass-2023-10-09",
+    "site_id": "shivananda-circle-railway-underpass",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-09",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-09"
+    ],
+    "place": "Shivananda underpass, Hare Krishna Road",
+    "sources": [
+      {
+        "source_id": "ptv_oct09_shivananda23",
+        "url": "https://english.publictv.in/bengaluru-several-districts-record-good-rainfall-on-monday-more-rain-expected-over-next-3-days/",
+        "publisher": "Public TV",
+        "published": "2023-10-10",
+        "quote": "There was massive flooding at the Shivananda underpass, leading to traffic jam near Shivananda Circle."
+      }
+    ],
+    "longitude": 77.5778311,
+    "latitude": 12.98787135,
+    "positional_uncertainty_m": 40,
+    "geometry_role": "Midpoint of event-period Hare Krishna Road tunnel, portal nodes 3756191826 v1 and 3756191724 v1. TNM describes the railway bridge by the circle (https://www.thenewsminute.com/article/one-more-steel-flyover-planned-bengaluru-residents-say-no-70816).",
+    "location_source": {
+      "type": "osm_way",
+      "id": 372083754,
+      "version": 3,
+      "timestamp": "2022-11-14T16:20:12Z"
+    },
+    "observed_condition": "Public TV names the underpass during the Monday-night storm. Other reports date a Sheshadripuram railway underpass incident to the same night but leave the crossing uncertain. Keep both labels linked as a possible alias until independently corroborated. Site is separate from the Kino crossing.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T04:09:05+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

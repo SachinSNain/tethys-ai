@@ -1,0 +1,247 @@
+{
+  "data_status": "real",
+  "release_status": "provisional",
+  "benchmark_status": "incomplete",
+  "settings": {
+    "policy_version": "matched-background-v2",
+    "split_version": "benchmark-dry-run-v0.1",
+    "sampling_seed": 42,
+    "backgrounds_per_positive": 3,
+    "positive_exclusion_m": 100,
+    "matching_fields": [
+      "catchment_id",
+      "built_up_class",
+      "road_class"
+    ],
+    "candidate_domain_id": "roads30m-validv03-wards-nowater-v0",
+    "cross_partition_embargo_m": 200,
+    "window_sizes_cells": [
+      32,
+      64
+    ],
+    "evaluation_background_rule": "exclude_conflicts_with_selected_training_supports"
+  },
+  "partition_checks": [
+    {
+      "outer_fold": "fold_1",
+      "inner_fold": null,
+      "counts": {
+        "train": {
+          "background": 12,
+          "positive": 4
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_1",
+      "inner_fold": "inner_1",
+      "counts": {
+        "train": {
+          "background": 6,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_1",
+      "inner_fold": "inner_2",
+      "counts": {
+        "train": {
+          "background": 6,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_2",
+      "inner_fold": null,
+      "counts": {
+        "train": {
+          "background": 12,
+          "positive": 4
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_2",
+      "inner_fold": "inner_1",
+      "counts": {
+        "train": {
+          "background": 6,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_2",
+      "inner_fold": "inner_2",
+      "counts": {
+        "train": {
+          "background": 6,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_3",
+      "inner_fold": null,
+      "counts": {
+        "train": {
+          "background": 12,
+          "positive": 4
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_3",
+      "inner_fold": "inner_1",
+      "counts": {
+        "train": {
+          "background": 6,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    },
+    {
+      "outer_fold": "fold_3",
+      "inner_fold": "inner_2",
+      "counts": {
+        "train": {
+          "background": 6,
+          "positive": 2
+        },
+        "evaluation": {
+          "background": 6,
+          "positive": 2
+        }
+      },
+      "shortfalls": {
+        "train": [],
+        "evaluation": []
+      },
+      "point_split_violations": {},
+      "window_overlap_pairs": {
+        "32": [],
+        "64": []
+      },
+      "both_classes_in_each_partition": true
+    }
+  ],
+  "refit_shortfalls": [],
+  "scope": "Point supports and U-Net windows. Predictor validity and observation opportunity come from the upstream candidate domain.",
+  "input_sha256": "eb5e914be2be6eb7c189f9970980219cde0153d60c75827970847c6f8eb0b863",
+  "rows": 24048,
+  "sampling_manifest_sha256": "e125a60e350b596f6b726f46e7998bcab254ec4a15b828644517de454d0c3214"
+}

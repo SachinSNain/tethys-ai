@@ -1,0 +1,1062 @@
+{
+  "data_status": "real",
+  "release_status": "provisional",
+  "benchmark_status": "incomplete",
+  "scope": "Development flood-only point inventory. Windows use the inference lattice and include the full halo. Mask coverage, when supplied, counts valid predictor cells without padding.",
+  "cohort_status": "Positive candidates only. Comparison sites and real fold assignments are pending.",
+  "parameters": {
+    "development_dates_inclusive": [
+      "2022-01-01",
+      "2024-12-31"
+    ],
+    "point_limit_m": 50,
+    "embargo_m": 200,
+    "diagnostic_block_m": 2000,
+    "block_origin_projected_m": [
+      0,
+      0
+    ],
+    "window_sizes_cells": [
+      32,
+      64
+    ],
+    "lattice_origin_projected_m": [
+      0,
+      0
+    ],
+    "core_and_halo_cells": {
+      "32": {
+        "core": 16,
+        "halo_per_side": 8
+      },
+      "64": {
+        "core": 32,
+        "halo_per_side": 16
+      }
+    },
+    "uncertainty_cell_rule": "positive-area intersection with the support circle, or point cell at zero radius",
+    "predictor_masks_supplied": 1,
+    "grid_crs": "EPSG:32643",
+    "grid_transform": [
+      30,
+      0,
+      765120,
+      0,
+      -30,
+      1456320
+    ]
+  },
+  "counts": {
+    "observations": 30,
+    "provisional_site_ids": 23,
+    "reviewed_positive_observations": 8,
+    "reviewed_positive_sites": 6,
+    "covered_dry_comparisons_in_inventory": 0,
+    "background_samples_in_inventory": 0,
+    "observations_by_inventory_status": {
+      "ambiguous_geocode": 13,
+      "context_only": 2,
+      "pending_benchmark_freeze": 8,
+      "pending_event_corroboration": 2,
+      "pending_geocode_review": 5
+    },
+    "sites_by_inventory_status": {
+      "ambiguous_geocode": 11,
+      "context_only": 1,
+      "pending_benchmark_freeze": 6,
+      "pending_event_corroboration": 2,
+      "pending_geocode_review": 4
+    }
+  },
+  "events": [
+    {
+      "event_id": "bengaluru-2022-09-05",
+      "provisional_sites": 6,
+      "reviewed_positive_site_ids": [
+        "kalyan-nagar-underbridge",
+        "panathur-railway-underpass"
+      ]
+    },
+    {
+      "event_id": "bengaluru-2023-05-21",
+      "provisional_sites": 1,
+      "reviewed_positive_site_ids": [
+        "kr-circle-underpass"
+      ]
+    },
+    {
+      "event_id": "bengaluru-2023-11-06",
+      "provisional_sites": 1,
+      "reviewed_positive_site_ids": [
+        "lingarajapuram-dr-rajkumar-underpass"
+      ]
+    },
+    {
+      "event_id": "bengaluru-2024-10-02",
+      "provisional_sites": 3,
+      "reviewed_positive_site_ids": []
+    },
+    {
+      "event_id": "bengaluru-2024-10-15",
+      "provisional_sites": 9,
+      "reviewed_positive_site_ids": [
+        "lowry-railway-underpass",
+        "panathur-railway-underpass"
+      ]
+    },
+    {
+      "event_id": "bengaluru-2024-10-20",
+      "provisional_sites": 2,
+      "reviewed_positive_site_ids": []
+    },
+    {
+      "event_id": "bengaluru-2024-10-21",
+      "provisional_sites": 6,
+      "reviewed_positive_site_ids": [
+        "panathur-railway-underpass",
+        "thindlu-kodigehalli-railway-underpass"
+      ]
+    },
+    {
+      "event_id": "bengaluru-2024-10-22",
+      "provisional_sites": 2,
+      "reviewed_positive_site_ids": []
+    }
+  ],
+  "reviewed_site_ids_by_diagnostic_block": {
+    "389:722": [
+      "thindlu-kodigehalli-railway-underpass"
+    ],
+    "390:717": [
+      "kr-circle-underpass"
+    ],
+    "392:719": [
+      "lingarajapuram-dr-rajkumar-underpass"
+    ],
+    "393:720": [
+      "kalyan-nagar-underbridge"
+    ],
+    "395:719": [
+      "lowry-railway-underpass"
+    ],
+    "396:715": [
+      "panathur-railway-underpass"
+    ]
+  },
+  "point_conflicts": [
+    {
+      "site_ids": [
+        "geddalahalli-railway-underbridge",
+        "vaddarapalya-hennur-bagalur-junction"
+      ],
+      "checks": [
+        "anchored_32_cell_window_overlap",
+        "anchored_64_cell_window_overlap",
+        "block_id"
+      ],
+      "checks_using_two_reviewed_observations": []
+    },
+    {
+      "site_ids": [
+        "jayanthi-nagar-circle-horamavu",
+        "ramamurthy-nagar-underpass"
+      ],
+      "checks": [
+        "anchored_64_cell_window_overlap",
+        "block_id"
+      ],
+      "checks_using_two_reviewed_observations": []
+    }
+  ],
+  "observations": [
+    {
+      "evidence_id": "balagere-vibgyor-2024-10-15",
+      "site_id": "balagere-vibgyor-junction",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "bellandur-up-ramp-2024-10-15",
+      "site_id": "bellandur-orr-up-ramp",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "bhoopasandra-underpass-2024-10-21",
+      "site_id": "bhoopasandra-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "cantonment-bridge-2024-10-21",
+      "site_id": "cantonment-railway-bridge",
+      "event_id": "bengaluru-2024-10-21",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "eco-2022-09-05",
+      "site_id": "ecospace-orr",
+      "event_id": "bengaluru-2022-09-05",
+      "confidence": "corroborated",
+      "inventory_status": "context_only",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "eco-2024-10-22",
+      "site_id": "ecospace-orr",
+      "event_id": "bengaluru-2024-10-22",
+      "confidence": "corroborated",
+      "inventory_status": "context_only",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "geddalahalli-2022-09-05",
+      "site_id": "geddalahalli-railway-underbridge",
+      "event_id": "bengaluru-2022-09-05",
+      "confidence": "official",
+      "inventory_status": "pending_geocode_review",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "393:721",
+      "diagnostic_row_col": [
+        424,
+        719
+      ],
+      "uncertainty_cell_count": 18,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              786000,
+              1443120,
+              786960,
+              1444080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1021,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              786480,
+              1443120,
+              787440,
+              1444080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1012,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              785760,
+              1442400,
+              787680,
+              1444320
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4084,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "geddalahalli-2024-10-15",
+      "site_id": "geddalahalli-railway-underbridge",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "pending_geocode_review",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "393:721",
+      "diagnostic_row_col": [
+        424,
+        719
+      ],
+      "uncertainty_cell_count": 15,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              786000,
+              1443120,
+              786960,
+              1444080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1021,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              786480,
+              1443120,
+              787440,
+              1444080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1012,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              785760,
+              1442400,
+              787680,
+              1444320
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4084,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "hebbal-2024-10-15",
+      "site_id": "hebbal-flyover-complex",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "jayanthi-circle-2022-09-05",
+      "site_id": "jayanthi-nagar-circle-horamavu",
+      "event_id": "bengaluru-2022-09-05",
+      "confidence": "official",
+      "inventory_status": "pending_geocode_review",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "394:720",
+      "diagnostic_row_col": [
+        483,
+        793
+      ],
+      "uncertainty_cell_count": 16,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              788400,
+              1441200,
+              789360,
+              1442160
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              787680,
+              1440480,
+              789600,
+              1442400
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "kalyan-underbridge-2022-09-05",
+      "site_id": "kalyan-nagar-underbridge",
+      "event_id": "bengaluru-2022-09-05",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "393:720",
+      "diagnostic_row_col": [
+        500,
+        719
+      ],
+      "uncertainty_cell_count": 13,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              786000,
+              1440720,
+              786960,
+              1441680
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              786480,
+              1440720,
+              787440,
+              1441680
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              785760,
+              1440480,
+              787680,
+              1442400
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "kasturi-tin-factory-2024-10-15",
+      "site_id": "kasturi-nagar-tin-factory-junction",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "khoday-underpass-2024-10-02",
+      "site_id": "khoday-underpass-corridor",
+      "event_id": "bengaluru-2024-10-02",
+      "confidence": "single",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "khoday-underpass-2024-10-20",
+      "site_id": "khoday-underpass-corridor",
+      "event_id": "bengaluru-2024-10-20",
+      "confidence": "corroborated",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "kogilu-cross-2024-10-22",
+      "site_id": "kogilu-cross-service-road",
+      "event_id": "bengaluru-2024-10-22",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "kr-circle-2023-05-21",
+      "site_id": "kr-circle-underpass",
+      "event_id": "bengaluru-2023-05-21",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "390:717",
+      "diagnostic_row_col": [
+        681,
+        519
+      ],
+      "uncertainty_cell_count": 8,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              780240,
+              1435440,
+              781200,
+              1436400
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              780000,
+              1434720,
+              781920,
+              1436640
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "kr-circle-2024-10-21",
+      "site_id": "kr-circle-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "confidence": "single",
+      "inventory_status": "pending_event_corroboration",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "390:717",
+      "diagnostic_row_col": [
+        681,
+        519
+      ],
+      "uncertainty_cell_count": 8,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              780240,
+              1435440,
+              781200,
+              1436400
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              780000,
+              1434720,
+              781920,
+              1436640
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "lingarajapuram-2023-11-06",
+      "site_id": "lingarajapuram-dr-rajkumar-underpass",
+      "event_id": "bengaluru-2023-11-06",
+      "confidence": "corroborated",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "392:719",
+      "diagnostic_row_col": [
+        560,
+        645
+      ],
+      "uncertainty_cell_count": 8,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              784080,
+              1439280,
+              785040,
+              1440240
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              784080,
+              1438800,
+              785040,
+              1439760
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              783840,
+              1438560,
+              785760,
+              1440480
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "lowry-2024-10-15",
+      "site_id": "lowry-railway-underpass",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "395:719",
+      "diagnostic_row_col": [
+        585,
+        857
+      ],
+      "uncertainty_cell_count": 8,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              790320,
+              1438320,
+              791280,
+              1439280
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              789600,
+              1437600,
+              791520,
+              1439520
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "nagavara-junction-2024-10-02",
+      "site_id": "nagavara-junction",
+      "event_id": "bengaluru-2024-10-02",
+      "confidence": "single",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "nagavara-junction-2024-10-20",
+      "site_id": "nagavara-junction",
+      "event_id": "bengaluru-2024-10-20",
+      "confidence": "single",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "panathur-2022-09-07",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2022-09-05",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "396:715",
+      "diagnostic_row_col": [
+        823,
+        955
+      ],
+      "uncertainty_cell_count": 8,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              793200,
+              1431120,
+              794160,
+              1432080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              792480,
+              1430880,
+              794400,
+              1432800
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4088,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "panathur-2024-10-15",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "396:715",
+      "diagnostic_row_col": [
+        823,
+        955
+      ],
+      "uncertainty_cell_count": 9,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              793200,
+              1431120,
+              794160,
+              1432080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              792480,
+              1430880,
+              794400,
+              1432800
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4088,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "panathur-2024-10-21",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "396:715",
+      "diagnostic_row_col": [
+        823,
+        955
+      ],
+      "uncertainty_cell_count": 9,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              793200,
+              1431120,
+              794160,
+              1432080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              792480,
+              1430880,
+              794400,
+              1432800
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4088,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "ramamurthy-underpass-2024-10-15",
+      "site_id": "ramamurthy-nagar-underpass",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "official",
+      "inventory_status": "pending_geocode_review",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "394:720",
+      "diagnostic_row_col": [
+        540,
+        788
+      ],
+      "uncertainty_cell_count": 14,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              788400,
+              1439760,
+              789360,
+              1440720
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              787680,
+              1439520,
+              789600,
+              1441440
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "sahakar-underpass-2024-10-21",
+      "site_id": "sahakar-nagar-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "confidence": "official",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    },
+    {
+      "evidence_id": "salem-orr-2024-10-02",
+      "site_id": "salem-railway-bridge-orr",
+      "event_id": "bengaluru-2024-10-02",
+      "confidence": "single",
+      "inventory_status": "pending_event_corroboration",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "396:717",
+      "diagnostic_row_col": [
+        687,
+        921
+      ],
+      "uncertainty_cell_count": 14,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              792240,
+              1435440,
+              793200,
+              1436400
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              792240,
+              1434960,
+              793200,
+              1435920
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1023,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              791520,
+              1434720,
+              793440,
+              1436640
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4095,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "thindlu-underpass-2024-10-21",
+      "site_id": "thindlu-kodigehalli-railway-underpass",
+      "event_id": "bengaluru-2024-10-21",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "389:722",
+      "diagnostic_row_col": [
+        364,
+        468
+      ],
+      "uncertainty_cell_count": 13,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              778800,
+              1445040,
+              779760,
+              1446000
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1024,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              778080,
+              1444320,
+              780000,
+              1446240
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "vaddarapalya-junction-2022-09-05",
+      "site_id": "vaddarapalya-hennur-bagalur-junction",
+      "event_id": "bengaluru-2022-09-05",
+      "confidence": "official",
+      "inventory_status": "pending_geocode_review",
+      "reviewed_positive_candidate": false,
+      "diagnostic_block_id": "393:721",
+      "diagnostic_row_col": [
+        444,
+        712
+      ],
+      "uncertainty_cell_count": 17,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              786000,
+              1442640,
+              786960,
+              1443600
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1021,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              785760,
+              1442400,
+              787680,
+              1444320
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4084,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "windsor-manor-2024-10-15",
+      "site_id": "windsor-manor-underbridge",
+      "event_id": "bengaluru-2024-10-15",
+      "confidence": "single",
+      "inventory_status": "ambiguous_geocode",
+      "reviewed_positive_candidate": false
+    }
+  ],
+  "reviewed_coverage": {
+    "site_ids_with_a_valid_point_cell": [
+      "kalyan-nagar-underbridge",
+      "kr-circle-underpass",
+      "lingarajapuram-dr-rajkumar-underpass",
+      "lowry-railway-underpass",
+      "panathur-railway-underpass",
+      "thindlu-kodigehalli-railway-underpass"
+    ],
+    "site_ids_with_full_context_for_all_reviewed_observations": {
+      "32": [
+        "kalyan-nagar-underbridge",
+        "kr-circle-underpass",
+        "lingarajapuram-dr-rajkumar-underpass",
+        "lowry-railway-underpass",
+        "panathur-railway-underpass",
+        "thindlu-kodigehalli-railway-underpass"
+      ],
+      "64": [
+        "kalyan-nagar-underbridge",
+        "kr-circle-underpass",
+        "lingarajapuram-dr-rajkumar-underpass",
+        "lowry-railway-underpass",
+        "thindlu-kodigehalli-railway-underpass"
+      ]
+    }
+  },
+  "input_sha256": {
+    "inventory": "323c7f8d323279fded8b0a87d0666786d83be3c6a350d1e8e0be9d933fbcc420",
+    "grid": "1cb5d3d87013613e49a7707f70aaff5cf964744708ba525e702cd1f8a88bd19f",
+    "masks": {
+      "runs\\phase2\\v0.3\\valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"
+    }
+  }
+}
