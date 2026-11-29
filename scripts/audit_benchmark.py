@@ -16,6 +16,7 @@ import rasterio
 from rasterio.windows import from_bounds
 
 from scripts.benchmark_splits import SiteSupport, split_violations, windows_overlap
+from scripts import site_geometry
 from scripts.window_lattice import WindowLattice
 
 
@@ -63,6 +64,30 @@ def check_point(row):
     return radius <= POINT_LIMIT_M
 
 
+def is_polygon(row):
+    """Polygon sites opt in with geometry_type "polygon" and a polygon_lonlat outline."""
+    return row.get("geometry_type") == "polygon"
+
+
+def check_polygon_row(row, transformer):
+    """Return (projected polygon, rejection reason or None) for a polygon observation."""
+    edge = row.get("positional_uncertainty_m")
+    if not row.get("polygon_lonlat") or not isinstance(edge, (int, float)) or isinstance(edge, bool):
+        raise ValueError(f"Polygon site needs polygon_lonlat and an edge uncertainty: {row['evidence_id']}")
+    polygon = site_geometry.project_polygon(row["polygon_lonlat"], transformer)
+    return polygon, site_geometry.check_polygon(polygon, edge)
+
+
+def make_polygon_support(row, polygon):
+    anchor = polygon.representative_point()
+    block = f"{floor(anchor.x / BLOCK_SIZE_M)}:{floor(anchor.y / BLOCK_SIZE_M)}"
+    return SiteSupport(
+        row["site_id"], block, anchor.x, anchor.y, row["positional_uncertainty_m"],
+        (row["evidence_id"],), tuple(row.get("source_polygon_ids", ())),
+        polygon=site_geometry.ring_coordinates(polygon),
+    )
+
+
 def make_support(row, transformer):
     x, y = transformer.transform(row["longitude"], row["latitude"], errcheck=True)
     block = f"{floor(x / BLOCK_SIZE_M)}:{floor(y / BLOCK_SIZE_M)}"
@@ -91,7 +116,7 @@ def spatial_conflicts(points):
             continue
         pair = (support_a.site_id, support_b.site_id)
         checks = set(split_violations([support_a], [support_b], embargo_m=EMBARGO_M))
-        if pixel_a == pixel_b:
+        if pixel_a is not None and pixel_a == pixel_b:
             checks.add("shared_point_cell")
         if cells_a & cells_b:
             checks.add("shared_uncertainty_cell")
@@ -125,6 +150,27 @@ def mask_coverage(masks, bounds, cell):
     return {"valid_pixels": int(valid.sum()), "total_pixels": int(valid.size)}
 
 
+def window_entries(windows, masks, coverage_cache, cell):
+    entries_by_size = {}
+    for size, footprints in windows.items():
+        entries = []
+        for bounds in footprints:
+            entry = {"bounds_m": bounds}
+            if masks:
+                if bounds not in coverage_cache:
+                    coverage_cache[bounds] = mask_coverage(masks, bounds, cell)
+                entry["predictor_validity"] = coverage_cache[bounds]
+            entries.append(entry)
+        entries_by_size[str(size)] = entries
+    return entries_by_size
+
+
+def cell_valid(masks, lattice, pixel, cell):
+    row, column = pixel
+    left, top = lattice.west + column * cell, lattice.north - row * cell
+    return bool(mask_coverage(masks, (left, top - cell, left + cell, top), cell)["valid_pixels"])
+
+
 def validate_masks(masks, grid_description, cell):
     crs = CRS.from_user_input(grid_description["crs"])
     for mask in masks:
@@ -149,11 +195,49 @@ def audit(inventory, grid_description, masks=()):
     reviewed_events = defaultdict(set)
     reviewed_blocks = defaultdict(set)
     rows, points = [], []
+    polygon_rows = 0
     for row in observations:
         status, confidence = row["benchmark_status"], row["confidence"]
         site_id, event_id = row["site_id"], row["event_id"]
-        point_in_range = check_point(row)
         reviewed = status == REVIEWED_STATUS
+        if is_polygon(row):
+            polygon_rows += 1
+            polygon, reason = check_polygon_row(row, transformer)
+            if reviewed and (reason or confidence not in BENCHMARK_CONFIDENCE):
+                raise ValueError(f"Reviewed observation fails polygon or evidence gate: {row['evidence_id']}")
+            site_statuses[status].add(site_id)
+            event_sites[event_id].add(site_id)
+            result = {key: row[key] for key in ("evidence_id", "site_id", "event_id", "confidence")}
+            result.update(inventory_status=status, reviewed_positive_candidate=reviewed,
+                          support_type="polygon", polygon_area_m2=round(polygon.area, 1),
+                          polygon_rejection_reason=reason)
+            if reason is None:
+                support = make_polygon_support(row, polygon)
+                edge = support.uncertainty_m
+                cells = set(site_geometry.support_cells(lattice, polygon, edge))
+                evaluation = site_geometry.evaluation_cells(lattice, polygon)
+                interior = site_geometry.interior_cells(lattice, polygon, edge)
+                windows = {size: lattice.bounds_for_cells(cells, size) for size in WINDOW_SIZES}
+                points.append((support, None, cells, windows, reviewed))
+                result.update(diagnostic_block_id=support.block_id,
+                              diagnostic_row_col=lattice.pixel(support.x, support.y),
+                              touched_block_ids=list(site_geometry.touched_blocks(polygon, edge, BLOCK_SIZE_M)),
+                              uncertainty_cell_count=len(cells),
+                              evaluation_cell_count=len(evaluation),
+                              interior_training_cells=[list(cell) for cell in interior],
+                              interior_cell_weight=1 / len(interior) if interior else None)
+                result["inference_windows"] = window_entries(windows, masks, coverage_cache, cell)
+                if masks:
+                    result["evaluation_cells_valid"] = sum(
+                        cell_valid(masks, lattice, c, cell) for c in evaluation)
+                    result["interior_cells_valid"] = sum(
+                        cell_valid(masks, lattice, c, cell) for c in interior)
+                if reviewed:
+                    reviewed_events[event_id].add(site_id)
+                    reviewed_blocks[support.block_id].add(site_id)
+            rows.append(result)
+            continue
+        point_in_range = check_point(row)
         if reviewed and (not point_in_range or confidence not in BENCHMARK_CONFIDENCE):
             raise ValueError(f"Reviewed observation fails point or evidence gate: {row['evidence_id']}")
         site_statuses[status].add(site_id)
@@ -168,23 +252,9 @@ def audit(inventory, grid_description, masks=()):
             points.append((support, pixel, cells, windows, reviewed))
             result.update(diagnostic_block_id=support.block_id, diagnostic_row_col=pixel)
             result["uncertainty_cell_count"] = len(cells)
-            result["inference_windows"] = {}
-            for size, footprints in windows.items():
-                entries = []
-                for bounds in footprints:
-                    entry = {"bounds_m": bounds}
-                    if masks:
-                        if bounds not in coverage_cache:
-                            coverage_cache[bounds] = mask_coverage(masks, bounds, cell)
-                        entry["predictor_validity"] = coverage_cache[bounds]
-                    entries.append(entry)
-                result["inference_windows"][str(size)] = entries
+            result["inference_windows"] = window_entries(windows, masks, coverage_cache, cell)
             if masks:
-                y, x = pixel
-                left, top = west + x * cell, north - y * cell
-                result["point_cell_valid"] = bool(mask_coverage(
-                    masks, (left, top - cell, left + cell, top), cell
-                )["valid_pixels"])
+                result["point_cell_valid"] = cell_valid(masks, lattice, pixel, cell)
             if reviewed:
                 reviewed_events[event_id].add(site_id)
                 reviewed_blocks[support.block_id].add(site_id)
@@ -210,6 +280,14 @@ def audit(inventory, grid_description, masks=()):
             "predictor_masks_supplied": len(masks),
             "grid_crs": grid_description["crs"],
             "grid_transform": grid_description["crs_transform"],
+            **({"polygon_rules": {
+                "design_note": "docs/polygon_site_design.md",
+                "max_area_m2": site_geometry.POLYGON_MAX_AREA_M2,
+                "edge_uncertainty_limit_m": site_geometry.POLYGON_EDGE_LIMIT_M,
+                "support_cell_rule": "positive-area intersection with the outline grown by the edge uncertainty",
+                "evaluation_cell_rule": "cell centre inside the outline; site score is the median valid score",
+                "interior_cell_rule": "cell centre inside the outline shrunk by the edge uncertainty, even global rows and columns, at most 16, equal weights summing to one",
+            }} if polygon_rows else {}),
         },
         "counts": {
             "observations": len(rows),
@@ -236,8 +314,12 @@ def audit(inventory, grid_description, masks=()):
         reviewed = [row for row in rows if row["reviewed_positive_candidate"]]
         report["reviewed_coverage"] = {
             "site_ids_with_a_valid_point_cell": sorted({
-                row["site_id"] for row in reviewed if row["point_cell_valid"]
+                row["site_id"] for row in reviewed if row.get("point_cell_valid")
             }),
+            **({"polygon_site_ids_with_valid_evaluation_and_interior_cells": sorted({
+                row["site_id"] for row in reviewed if row.get("support_type") == "polygon"
+                and row.get("evaluation_cells_valid") and row.get("interior_cells_valid")
+            })} if polygon_rows else {}),
             "site_ids_with_full_context_for_all_reviewed_observations": {
                 str(size): sorted(set(site_statuses[REVIEWED_STATUS]) - {
                     row["site_id"] for row in reviewed

@@ -15,6 +15,9 @@ class SiteSupport:
     source_polygon_ids: tuple[str, ...] = ()
     # Bounding boxes use west, south, east, north and include all model context.
     windows: tuple[tuple[float, float, float, float], ...] = ()
+    # Exterior ring in grid metres for a polygon site; empty for a point site. For a
+    # polygon, uncertainty_m is the edge uncertainty and x, y is a representative point.
+    polygon: tuple[tuple[float, float], ...] = ()
 
     def __post_init__(self):
         if not self.site_id or not self.block_id:
@@ -24,6 +27,23 @@ class SiteSupport:
         for west, south, east, north in self.windows:
             if not all(map(isfinite, (west, south, east, north))) or west >= east or south >= north:
                 raise ValueError("Window bounds must be finite and ordered")
+        if self.polygon and (len(self.polygon) < 4 or not all(map(isfinite, (v for xy in self.polygon for v in xy)))):
+            raise ValueError("Polygon supports need a closed ring of finite coordinates")
+
+
+def separation(a, b):
+    """Edge-to-edge distance between two supports after subtracting both uncertainties.
+
+    Two points keep the original circle formula exactly. A polygon uses its outline.
+    """
+    if not a.polygon and not b.polygon:
+        return hypot(a.x - b.x, a.y - b.y) - a.uncertainty_m - b.uncertainty_m
+    from shapely import Point, Polygon
+
+    def core(support):
+        return Polygon(support.polygon) if support.polygon else Point(support.x, support.y)
+
+    return core(a).distance(core(b)) - a.uncertainty_m - b.uncertainty_m
 
 
 def windows_overlap(a, b):
@@ -32,7 +52,7 @@ def windows_overlap(a, b):
 
 
 def split_violations(train, evaluation, embargo_m=200):
-    """Return cross-partition violations for circular point supports and full windows.
+    """Return cross-partition violations for point or polygon supports and full windows.
 
     Pass the actual source windows from the inference lattice for either an outer or
     inner split. Source polygon IDs prevent reuse of the same polygon across folds.
@@ -57,8 +77,7 @@ def split_violations(train, evaluation, embargo_m=200):
     embargo_pairs, window_pairs = [], []
     for a in train:
         for b in evaluation:
-            separation = hypot(a.x - b.x, a.y - b.y) - a.uncertainty_m - b.uncertainty_m
-            if separation < embargo_m:
+            if separation(a, b) < embargo_m:
                 embargo_pairs.append((a.site_id, b.site_id))
             if any(windows_overlap(x, y) for x in a.windows for y in b.windows):
                 window_pairs.append((a.site_id, b.site_id))

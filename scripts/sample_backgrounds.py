@@ -7,12 +7,13 @@ from datetime import date
 from functools import cache
 from hashlib import sha256
 import json
-from math import floor, hypot, isfinite
+from math import floor, isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from scripts.audit_benchmark import BLOCK_SIZE_M, EMBARGO_M, FIRST_DATE, LAST_DATE, POINT_LIMIT_M, WINDOW_SIZES
-from scripts.benchmark_splits import SiteSupport, split_violations, windows_overlap
+from scripts.benchmark_splits import SiteSupport, separation, split_violations, windows_overlap
+from scripts import site_geometry
 from scripts.window_lattice import WindowLattice
 
 
@@ -31,6 +32,16 @@ class SamplingSite:
     @property
     def block(self):
         return self.supports[0].block_id
+
+    @property
+    def touched_blocks(self):
+        """Blocks reached by any support; a point site touches only its own block."""
+        blocks = {self.block}
+        for support in self.supports:
+            if support.polygon:
+                blocks.update(site_geometry.touched_blocks(
+                    site_geometry.polygon_from_ring(support.polygon), support.uncertainty_m, BLOCK_SIZE_M))
+        return blocks
 
 
 def read_sites(rows):
@@ -55,7 +66,12 @@ def read_sites(rows):
                     raise ValueError(f"Missing or duplicate evidence ID: {evidence!r}")
                 evidence_ids.add(evidence)
                 support = point_support(site_id, observation, evidence)
-                if support.uncertainty_m > POINT_LIMIT_M:
+                if support.polygon:
+                    reason = site_geometry.check_polygon(
+                        site_geometry.polygon_from_ring(support.polygon), support.uncertainty_m)
+                    if reason:
+                        raise ValueError(f"{evidence} fails the polygon gate: {reason}")
+                elif support.uncertainty_m > POINT_LIMIT_M:
                     raise ValueError(f"{evidence} exceeds the {POINT_LIMIT_M} m point cutoff")
                 supports.append(support)
             if not supports or len({s.block_id for s in supports}) != 1:
@@ -78,10 +94,34 @@ def read_sites(rows):
 
 
 def point_support(site_id, row, evidence=None):
-    x, y = row["x"], row["y"]
+    """Point support from x, y, or polygon support from a projected exterior ring.
+
+    A polygon's block and x, y come from its representative point unless x, y are given.
+    """
+    ring = ()
+    if row.get("polygon"):
+        polygon = site_geometry.polygon_from_ring([tuple(xy) for xy in row["polygon"]])
+        if not polygon.is_valid or polygon.is_empty:
+            raise ValueError(f"{site_id} has an invalid polygon")
+        ring = site_geometry.ring_coordinates(polygon)
+        anchor = polygon.representative_point()
+        x, y = row.get("x", anchor.x), row.get("y", anchor.y)
+    else:
+        x, y = row["x"], row["y"]
     block = f"{floor(x / BLOCK_SIZE_M)}:{floor(y / BLOCK_SIZE_M)}"
     return SiteSupport(site_id, block, x, y, row.get("uncertainty_m", 0),
-                       (evidence,) if evidence else (), tuple(row.get("source_polygon_ids", ())))
+                       (evidence,) if evidence else (), tuple(row.get("source_polygon_ids", ())),
+                       polygon=ring)
+
+
+def check_polygon_folds(sites, folds, label):
+    """A polygon reaching another assigned fold's block must be merged or reserved first."""
+    fold_of = {block: name for name, blocks in folds.items() for block in blocks}
+    for site in sites:
+        reached = {fold_of[block] for block in site.touched_blocks if block in fold_of}
+        if len(reached) > 1:
+            raise ValueError(f"{label}: {site.site_id} crosses folds {sorted(reached)}; "
+                             "merge its blocks into one fold or reserve the site")
 
 
 def fold_blocks(mapping, expected_blocks, label):
@@ -132,8 +172,7 @@ def partition_rows(sites, reference_sites, partition, outer, inner, settings):
         if is_positive:
             continue
         point = site.supports[0]
-        if any(hypot(point.x - ref.x, point.y - ref.y) - point.uncertainty_m - ref.uncertainty_m
-               < settings["positive_exclusion_m"] for ref in exclusion_support):
+        if any(separation(point, ref) < settings["positive_exclusion_m"] for ref in exclusion_support):
             row["exclusion_reason"] = "near_eligible_flood_support"
         elif not positives[site.stratum]:
             row["exclusion_reason"] = "no_matching_positive_in_partition"
@@ -167,6 +206,8 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
     sites = read_sites(data["sites"])
     occupied = {site.block for site in sites}
     outer = fold_blocks(data["outer_folds"], occupied, "Outer design")
+    check_polygon_folds(sites, outer, "Outer design")
+    has_polygons = any(support.polygon for site in sites for support in site.supports)
     inner_designs = data.get("inner_folds", {})
     if inner_designs.keys() - outer.keys():
         raise ValueError("Inner design references an unknown outer fold")
@@ -177,12 +218,25 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
         "candidate_domain_id": data["candidate_domain_id"],
         "cross_partition_embargo_m": EMBARGO_M, "window_sizes_cells": WINDOW_SIZES,
     }
+    if has_polygons:
+        settings["polygon_rules"] = {
+            "design_note": "docs/polygon_site_design.md",
+            "max_area_m2": site_geometry.POLYGON_MAX_AREA_M2,
+            "edge_uncertainty_limit_m": site_geometry.POLYGON_EDGE_LIMIT_M,
+            "interior_spacing_cells": site_geometry.INTERIOR_SPACING_CELLS,
+            "interior_cell_cap": site_geometry.INTERIOR_CELL_CAP,
+            "distance": "edge to edge, minus both uncertainties",
+        }
     rows, checks = [], []
     lattice = WindowLattice(0, 0, GRID_CELL_M)
 
     @cache
     def windows(support, size):
-        cells = lattice.uncertainty_cells(support.x, support.y, support.uncertainty_m)
+        if support.polygon:
+            cells = site_geometry.support_cells(
+                lattice, site_geometry.polygon_from_ring(support.polygon), support.uncertainty_m)
+        else:
+            cells = lattice.uncertainty_cells(support.x, support.y, support.uncertainty_m)
         return lattice.bounds_for_cells(cells, size)
 
     def sample_pair(train, evaluation, reference, outer_name, inner_name):
@@ -223,6 +277,7 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
             parent_blocks = set().union(*(v for k, v in outer.items() if k != outer_name))
             inner = fold_blocks(inner_designs[outer_name], {s.block for s in train},
                                 f"Inner design for {outer_name}")
+            check_polygon_folds(train, inner, f"Inner design for {outer_name}")
             for inner_name, inner_blocks in inner.items():
                 if not inner_blocks <= parent_blocks:
                     raise ValueError(f"Inner fold {outer_name}/{inner_name} includes a held-out block")
@@ -235,7 +290,8 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
         "benchmark_status": "unavailable" if data["data_status"] == "fixture" else "incomplete",
         "settings": settings, "partition_checks": checks,
         "refit_shortfalls": shortfall,
-        "scope": "Point supports and U-Net windows. Predictor validity and observation opportunity come from the upstream candidate domain.",
+        "scope": ("Point and polygon supports and U-Net windows." if has_polygons else "Point supports and U-Net windows.")
+                 + " Predictor validity and observation opportunity come from the upstream candidate domain.",
     }
 
 
