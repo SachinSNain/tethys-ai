@@ -75,6 +75,23 @@
       "status": "boundary_or_gap"
     },
     {
+      "site_id": "kadubeesanahalli-underpass",
+      "ward_key": "3:48",
+      "candidate_ward_keys": [
+        "3:48"
+      ],
+      "evidence_ids": [
+        "kadubeesanahalli-underpass-2023-06-12"
+      ],
+      "event_ids": [
+        "bengaluru-2023-06-12"
+      ],
+      "observation_dates_ist": [
+        "2023-06-12"
+      ],
+      "status": "assigned"
+    },
+    {
       "site_id": "kalyan-nagar-underbridge",
       "ward_key": null,
       "candidate_ward_keys": [
@@ -271,7 +288,7 @@
     "wards": "53733db2674e9e1283dcc57172945b3b1963d2c25d84e57f571e49d3880af11e",
     "population": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
     "predictor_mask": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
-    "inventory": "e15f03feec4b04279c03ef96d156dbe9633926bf4b56bbca80e20309c4d28a51"
+    "inventory": "2e0184de1e0088184957f0eee333de62a67d8d2706ae7a811d099aec36b09e8a"
   },
   "limitations": [
     "Ward boundaries and names come from the provisional mirror. Use corporation ID and ward ID for joins.",
@@ -279,7 +296,7 @@
     "Flood site and event counts cover reviewed point evidence only. Zero denotes no assigned record in that cohort."
   ],
   "output_sha256": {
-    "ward_inputs.parquet": "2531380e1c28a2409706815f1096be195a3dd2a594af89ce5e88401468839ca1",
-    "ward_inputs.geojson": "9d752561702a4bd9ae7ee9142808f85f689d0e8e32d9c64baa4bd5058e199b26"
+    "ward_inputs.parquet": "0fa0e87cf5493223f1046bce62a2ad9061e9a1caba7cf7e06096d1aec0b2d7ac",
+    "ward_inputs.geojson": "d478e7afb89d3416af82861d8f96d704f3abb434d897b0b288c1abd4915c9fde"
   }
 }

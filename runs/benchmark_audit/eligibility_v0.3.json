@@ -47,23 +47,23 @@
     ]
   },
   "counts": {
-    "observations": 36,
-    "provisional_site_ids": 27,
-    "reviewed_positive_observations": 15,
-    "reviewed_positive_sites": 12,
+    "observations": 37,
+    "provisional_site_ids": 28,
+    "reviewed_positive_observations": 16,
+    "reviewed_positive_sites": 13,
     "covered_dry_comparisons_in_inventory": 0,
     "background_samples_in_inventory": 0,
     "observations_by_inventory_status": {
       "ambiguous_geocode": 13,
       "context_only": 2,
-      "pending_benchmark_freeze": 15,
+      "pending_benchmark_freeze": 16,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     },
     "sites_by_inventory_status": {
       "ambiguous_geocode": 11,
       "context_only": 1,
-      "pending_benchmark_freeze": 12,
+      "pending_benchmark_freeze": 13,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     }
@@ -86,8 +86,9 @@
     },
     {
       "event_id": "bengaluru-2023-06-12",
-      "provisional_sites": 2,
+      "provisional_sites": 3,
       "reviewed_positive_site_ids": [
+        "kadubeesanahalli-underpass",
         "marathahalli-orr-underpass",
         "panathur-railway-underpass"
       ]
@@ -180,6 +181,7 @@
       "lowry-railway-underpass"
     ],
     "396:715": [
+      "kadubeesanahalli-underpass",
       "panathur-railway-underpass"
     ],
     "396:716": [
@@ -209,6 +211,20 @@
         "block_id"
       ],
       "checks_using_two_reviewed_observations": []
+    },
+    {
+      "site_ids": [
+        "kadubeesanahalli-underpass",
+        "panathur-railway-underpass"
+      ],
+      "checks": [
+        "anchored_64_cell_window_overlap",
+        "block_id"
+      ],
+      "checks_using_two_reviewed_observations": [
+        "anchored_64_cell_window_overlap",
+        "block_id"
+      ]
     }
   ],
   "observations": [
@@ -465,6 +481,63 @@
             ],
             "predictor_validity": {
               "valid_pixels": 4096,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
+      "evidence_id": "kadubeesanahalli-underpass-2023-06-12",
+      "site_id": "kadubeesanahalli-underpass",
+      "event_id": "bengaluru-2023-06-12",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "396:715",
+      "diagnostic_row_col": [
+        811,
+        910
+      ],
+      "uncertainty_cell_count": 16,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              791760,
+              1431600,
+              792720,
+              1432560
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1019,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              792240,
+              1431600,
+              793200,
+              1432560
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1017,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              791520,
+              1430880,
+              793440,
+              1432800
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4088,
               "total_pixels": 4096
             }
           }
@@ -1378,6 +1451,7 @@
     "site_ids_with_a_valid_point_cell": [
       "devinagar-railway-underpass",
       "geddalahalli-railway-underbridge",
+      "kadubeesanahalli-underpass",
       "kalyan-nagar-underbridge",
       "kr-circle-underpass",
       "lingarajapuram-dr-rajkumar-underpass",
@@ -1415,7 +1489,7 @@
     }
   },
   "input_sha256": {
-    "inventory": "e15f03feec4b04279c03ef96d156dbe9633926bf4b56bbca80e20309c4d28a51",
+    "inventory": "2e0184de1e0088184957f0eee333de62a67d8d2706ae7a811d099aec36b09e8a",
     "grid": "1cb5d3d87013613e49a7707f70aaff5cf964744708ba525e702cd1f8a88bd19f",
     "masks": {
       "runs\\phase2\\v0.3\\valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"

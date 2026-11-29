@@ -1,0 +1,69 @@
+[
+ {
+  "evidence_id": "kadubeesanahalli-underpass-2023-06-12",
+  "site_id": "kadubeesanahalli-underpass",
+  "event_id": "bengaluru-2023-06-12",
+  "event_date_ist": "2023-06-12",
+  "event_window_ist": [
+   "2023-06-12",
+   "2023-06-12"
+  ],
+  "place": "Kadubeesanahalli underpass",
+  "sources": [
+   {
+    "source_id": "tnm_june12_waterlogging23",
+    "url": "https://www.thenewsminute.com/karnataka/bengaluru-experiences-waterlogging-again-after-several-hours-rain-178434",
+    "publisher": "The News Minute",
+    "published": "2023-06-13",
+    "quote": "kaadubeesanahalli underpass completely filled with rain water"
+   },
+   {
+    "source_id": "bm_june12_kadubeesanahalli23",
+    "url": "https://bangaloremirror.indiatimes.com/bangalore/others/water-water-everywhere-flood-proof-dont-think-so/articleshow/100974339.cms",
+    "publisher": "Bangalore Mirror",
+    "published": "2023-06-14",
+    "quote": "The HAL Airport traffic police also tweeted about the underpass being flooded"
+   },
+   {
+    "source_id": "halairporttrfps_june12_kadubeesanahalli23",
+    "url": "https://x.com/halairporttrfps/status/1668273465923887104",
+    "publisher": "HAL Airport Traffic Police",
+    "published": "2023-06-12",
+    "quote": "kaadubeesanahalli underpass completely filled with rain water"
+   }
+  ],
+  "longitude": 77.695209,
+  "latitude": 12.9394423,
+  "positional_uncertainty_m": 50,
+  "geometry_role": "Projected midpoint of the farthest event-period OSM tunnel portals, nodes 1614318710 v6 and 3803503770 v3, from ORR ways 377096333 v16 and 380929049 v13. The four mapped portal centreline points are 23.7 to 49.8 m away in EPSG:32643.",
+  "location_source": {
+   "type": "osm_way",
+   "id": 377096333,
+   "version": 16,
+   "timestamp": "2023-04-29T11:48:12Z"
+  },
+  "observed_condition": "On 12 June the HAL Airport Traffic Police reported the named underpass filled with rainwater. The accompanying photos include ponding under the roof. Bangalore Mirror reported Monday downpour and attributed aggravated ponding to a blocked drain during metro works.",
+  "mechanism": "pluvial",
+  "confidence": "official",
+  "proposed_status": "pending_benchmark_freeze",
+  "proposer": "codex",
+  "proposed_at": "2026-11-29T03:09:05+05:30",
+  "review": {
+   "reviewer": "claude-code",
+   "decision": "accept",
+   "reviewed_at": "2026-11-30T17:00:00+05:30",
+   "notes": "Independent recheck of the revision. From OSM history at 2023-06-12: ways 377096333 v16 and 380929049 v13 (both 2023-04-29) are tunnel=yes, layer=-1; portal nodes 1614318710 v6, 3771995984 v4, 3803503770 v3 and 1614318475 v6 lie 49.8, 23.7, 49.8 and 28.0 m from the point, matching Codex. The TNM quote of the HAL Airport Traffic Police post was checked in the earlier A review. Accept at 50 m; the v0.3 32-cell windows (1019 and 1017 of 1024) depend on the valid-context rule, like Panathur."
+  },
+  "proposer_recheck": {
+   "reviewer": "codex",
+   "decision": "accept",
+   "notes": "Proposer recheck of the point geometry and source. The original centre left one mapped portal 50.4 m away. The revised centre is 1.2 m from the original and bounds the mapped underpass centrelines at 49.8 m. The radius concerns the named tunnel location. The report gives no mapped wet extent outside it. In v0.3 the centre cell (811, 910) is valid. The two owning 32-cell windows have 1019/1024 and 1017/1024 valid cells, and the 64-cell window has 4088/4096. This review is by the proposer. The earlier independent acceptance covered context_only at 55 m and explicitly requires re-review before an upgrade. Independent review of this revision is pending under the standing sign-off.",
+   "reviewed_at": "2026-11-30T01:17:52+05:30",
+   "links": [
+    "https://x.com/halairporttrfps/status/1668273465923887104",
+    "https://www.openstreetmap.org/way/377096333/history",
+    "https://www.openstreetmap.org/way/380929049/history"
+   ]
+  }
+ }
+]

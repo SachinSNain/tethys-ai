@@ -768,6 +768,28 @@
       "benchmark_status": "pending_benchmark_freeze",
       "review_note": "Lead from an independent browser search; geocoded and proposed by Claude Code; accepted with changes by a second, independent Claude in Chrome session (construction caveat; HT wording rests on a team member's read). Signed off by Sachin Nain 2026-11-30 under standing authority.",
       "pilot_sample": false
+    },
+    {
+      "evidence_id": "kadubeesanahalli-underpass-2023-06-12",
+      "site_id": "kadubeesanahalli-underpass",
+      "event_id": "bengaluru-2023-06-12",
+      "event_date_ist": "2023-06-12",
+      "event_window_ist": ["2023-06-12", "2023-06-12"],
+      "place": "Kadubeesanahalli underpass, Outer Ring Road",
+      "source_ids": ["tnm_june12_waterlogging23", "bm_june12_kadubeesanahalli23", "halairporttrfps_june12_kadubeesanahalli23"],
+      "draft_evidence_ids": [],
+      "location_source_id": "osm_kadubeesanahalli_underpass23",
+      "location_source_version": 16,
+      "longitude": 77.695209,
+      "latitude": 12.9394423,
+      "geometry_role": "Midpoint of the farthest event-period portals (nodes 1614318710 v6, 3803503770 v3) of ORR tunnel ways 377096333 v16 and 380929049 v13; all four portals within 49.8 m",
+      "positional_uncertainty_m": 50,
+      "observed_condition": "HAL Airport Traffic Police: underpass completely filled with rain water on 12 June 2023 (photos show ponding under the roof)",
+      "mechanism": "Underpass waterlogging; Bangalore Mirror attributes aggravated ponding to a drain blocked during metro works",
+      "confidence": "official",
+      "benchmark_status": "pending_benchmark_freeze",
+      "review_note": "Proposed by Codex (revised from 55 m to 50 m), accepted by Claude Code after recomputing the portals from OSM history. Signed off by Sachin Nain 2026-11-30 under standing authority.",
+      "pilot_sample": false
     }
   ]
 }
