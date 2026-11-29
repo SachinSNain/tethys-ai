@@ -142,7 +142,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "accuracy_ai_provisional.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     with open(OUT / "point_comparison_ai_provisional.csv", "w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(result, indent=1))

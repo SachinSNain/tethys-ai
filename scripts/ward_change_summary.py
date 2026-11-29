@@ -246,7 +246,7 @@ def main():
     for name, data in (("ward_change.csv", rows), ("site_overlay.csv", sites)):
         keys = list(dict.fromkeys(k for r in data for k in r))
         with open(OUTPUT / name, "w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=keys)
+            writer = csv.DictWriter(handle, fieldnames=keys, lineterminator="\n")
             writer.writeheader()
             writer.writerows(data)
     (OUTPUT / "overlay_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")

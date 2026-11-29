@@ -108,7 +108,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, data in (("bbmp_flood_prone_locations.csv", locations), ("pending_geocode_worklist.csv", worklist)):
         with open(OUTPUT / name, "w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(k for r in data for k in r)))
+            writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(k for r in data for k in r)), lineterminator="\n")
             writer.writeheader()
             writer.writerows(data)
     manifest = {

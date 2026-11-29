@@ -1,10 +1,12 @@
-"""Rebuild the v0.3 predictor validity mask without QGIS or GRASS, and check it against the record.
+"""Rebuild a predictor validity mask without QGIS or GRASS, and check it against the record.
 
-    python -m scripts.rebuild_mask_v03 [--workers 16]
+    python -m scripts.rebuild_mask_v03 [--stack runs/phase2/v0.3] [--workers 16]
+
+Works for the v0.3 stack (default) and the v0.2 stack, which share the method and manifest layout.
 
 The full v0.3 build (`scripts.reproduce_v03`) needs Windows, QGIS and GRASS for the flow
 gates. The validity mask does not: it is the AND of finite values over the nine retained
-bands. The recorded manifest has 1,675,971 valid cells. This script rebuilds the three
+bands (v0.3 records 1,675,971 valid cells, v0.2 records 398,963). This script rebuilds the three
 Sentinel-2 bands with the unchanged v0.2 compositing code, from the 54 pinned scenes in the
 manifest, then checks:
 
@@ -29,7 +31,7 @@ from scripts.fetch_phase2_v02 import CACHE
 from scripts.fetch_s2_planetary import fetch as fetch_planetary, match_scenes
 from scripts.phase2_v02_grid import ROOT, StackGrid
 
-STACK = ROOT / "runs/phase2/v0.3"
+DEFAULT_STACK = ROOT / "runs/phase2/v0.3"
 
 
 def sha256_bytes(data):
@@ -41,8 +43,8 @@ def sha256_file(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def recorded_grid():
-    grid = json.loads((STACK / "grid.json").read_text(encoding="utf-8"))
+def recorded_grid(stack):
+    grid = json.loads((stack / "grid.json").read_text(encoding="utf-8"))
     scale, _, west, _, _, north = grid["crs_transform"]
     height, width = grid["shape"]
     if scale != build.CELL:
@@ -54,11 +56,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--attempts", type=int, default=8)
-    parser.add_argument("--output", type=Path, default=STACK / "valid_mask_30m.tif")
+    parser.add_argument("--stack", type=Path, default=DEFAULT_STACK)
+    parser.add_argument("--output", type=Path, help="Defaults to <stack>/valid_mask_30m.tif")
     args = parser.parse_args()
+    STACK = args.stack if args.stack.is_absolute() else ROOT / args.stack
+    args.output = args.output or STACK / "valid_mask_30m.tif"
 
     manifest = json.loads((STACK / "feature_manifest.json").read_text(encoding="utf-8"))
-    grid = recorded_grid()
+    grid = recorded_grid(STACK)
     cache = CACHE / "v02" / f"grid_{grid.west}_{grid.north}_{grid.width}x{grid.height}"
     cache.mkdir(parents=True, exist_ok=True)
     recorded = manifest["sentinel2"]["scenes"]

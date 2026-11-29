@@ -1,5 +1,40 @@
 # TETHYS-AI end-to-end audit
 
+## Second-machine run on 29 November 2026 (macOS, fresh clone)
+
+The audit was rerun on a second machine: macOS on arm64, Python 3.12, no QGIS, no GPU, starting from a fresh clone of GitHub `main`. The log is [`check_log_macos_2026-11-29.json`](../runs/end_to_end_audit/check_log_macos_2026-11-29.json). The Windows logs in `check_log.json` are kept unchanged.
+
+**Result: 75 checks. 44 passed, 12 fixture-only, 14 blocked, 5 planned, 0 failed.** Every blocked check is a limit of this machine or of the project:
+- No CUDA GPU and no QGIS or GRASS.
+- No Earth Engine credentials.
+- Gitignored rasters that were not rebuilt here: the v0.2 and v0.3 predictor stacks, the Landsat change maps and the pilot tile.
+- No real comparison cohort (a project gap).
+
+C016 still says a fresh machine was not attempted. That text predates this run, and this section is that evidence.
+
+**Rebuilt here and matched to the record**
+
+| Product | Result |
+| --- | --- |
+| v0.2 and v0.3 validity masks | Byte-identical to the recorded files (`scripts/rebuild_mask_v03.py`; `mask_rebuild_check.json` in each stack folder) |
+| Pilot DEM, ward GeoJSON and WorldPop raster | Match their source-register hashes |
+| v0.2 eligibility audit | Identical content |
+| Ward v0.1 rebuild | Reproduces all non-float fields; floats agree within 1e-9 relative |
+
+**What the second machine exposed and how it was fixed**
+
+- **CRLF hashes.** Python's `csv` writer emits CRLF on every platform. The manifests hashed those bytes, but Git stores LF (`text=auto`), so the groundwater and inventory-lead hashes failed on any fresh clone.
+  - The five CSV writers now emit LF.
+  - The audit accepts a difference in line endings only, and records when it does.
+- **Windows-only expectations.** One report records a mask path with backslashes. The audit now normalises path keys.
+- **Checks pinned to the pre-merge inventory** (counts, v0.2 audit, ward v0.1 rebuild, review aids, artifact chain).
+  - They now rerun against the inventory version each product records, fetched from Git history by hash.
+  - The current chain (v0.3 mask, v0.3 audit, ward v0.3, explorer) is checked against today's inventory.
+- **Explorer checks** now follow the run the app reads (ward v0.3) and derive their expectations from it, such as the wards outside the grid, the evidence links and the Panathur dates.
+- **Missing local files.** When a gitignored local file is absent, the audit reports blocked instead of failed. A checksum mismatch still fails.
+- **Version-control check.** The old check failed unconditionally. It now passes only when every file the explorer reads is tracked in Git.
+- **Missing Codex output.** The plan linked to Codex's SAR review copy, `manifest_reviewed.json`, which was never committed. The link is now marked missing.
+
 ## Next-phase checks on 29 November 2026
 
 After the [next-phase work](next_phases_plan.md), the audit gained a step for the new outputs and was rerun in full. Results: **102 checks, with 67 passed**, 16 fixture-only, 8 blocked, 9 planned and **2 failed**. Both failures are still the missing Git repository in the project folder (the work itself is on GitHub).

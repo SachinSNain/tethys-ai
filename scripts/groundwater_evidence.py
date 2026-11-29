@@ -113,7 +113,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, data in (("wells_annex_4_6.csv", well_rows), ("ward_groundwater.csv", ward_rows)):
         with open(OUTPUT / name, "w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(k for r in data for k in r)))
+            writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(k for r in data for k in r)), lineterminator="\n")
             writer.writeheader()
             writer.writerows(data)
     table = pa.Table.from_pylist(ward_rows).replace_schema_metadata(

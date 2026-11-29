@@ -62,6 +62,60 @@ def sha(path):
     return digest.hexdigest()
 
 
+TEXT_SUFFIXES = {".csv", ".json", ".geojson", ".md", ".txt"}
+
+
+def sha_matches(path, digest):
+    """Byte hash, or for text files the CRLF form of the LF bytes Git checks out (text=auto).
+
+    Python's csv writer emits CRLF on every platform, so manifests written before the file
+    was committed record the CRLF hash. Returns "exact", "line_endings_only" or "".
+    """
+    if sha(path) == digest:
+        return "exact"
+    if Path(path).suffix.lower() in TEXT_SUFFIXES:
+        raw = Path(path).read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest() == digest:
+            return "line_endings_only"
+    return ""
+
+
+def torch_cuda_available():
+    try:
+        import torch
+        return torch.cuda.is_available()
+    except Exception:
+        return False
+
+
+def missing_local_artifact(error):
+    """Path of a gitignored local file whose absence caused this error, if that is the cause."""
+    match = re.search(r"(/[^:'\"]+\.(?:tif|zip|npz|npy|pdf|pbf|qgz))", str(error))
+    if not match or Path(match.group(1)).exists():
+        return None
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", match.group(1)], cwd=ROOT,
+                             capture_output=True).returncode == 0
+    return None if tracked else match.group(1)
+
+
+def inventory_snapshot(digest):
+    """Write the committed inventory version with this SHA-256 to WORK and return its path."""
+    target = WORK / f"inventory_{digest[:12]}.json"
+    if target.exists() and sha(target) == digest:
+        return target
+    revisions = subprocess.run(["git", "log", "--format=%H", "--", "data/interim/flood_inventory.json"],
+                               cwd=ROOT, capture_output=True, text=True).stdout.split()
+    for revision in revisions:
+        blob = subprocess.run(["git", "show", f"{revision}:data/interim/flood_inventory.json"],
+                              cwd=ROOT, capture_output=True).stdout
+        for candidate in (blob, blob.replace(b"\n", b"\r\n")):
+            if hashlib.sha256(candidate).hexdigest() == digest:
+                WORK.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(candidate)
+                return target
+    return None
+
+
 def run(name, command, timeout=1800, env=None):
     log = LOGS / f"{name}.log"
     started = time.time()
@@ -90,8 +144,16 @@ def guarded(area, phase):
             try:
                 function()
             except Exception as error:  # record and continue
+                missing = missing_local_artifact(error)
+                if missing:
+                    observed = (f"Stopped at a gitignored local file that is not on this machine: {rel(Path(missing))}. "
+                                "Rebuild it with the documented command; later checks in this group did not run.")
+                elif isinstance(error, AttributeError) and "windll" in str(error):
+                    missing, observed = True, "Needs Windows (QGIS launcher); later checks in this group did not run."
+                else:
+                    observed = f"{type(error).__name__}: {error}"
                 record(phase, area, f"{function.__name__} raised", function.__name__, "completes",
-                       f"{type(error).__name__}: {error}", rel(LOGS / "harness_errors.log"), "failed")
+                       observed, rel(LOGS / "harness_errors.log"), "blocked" if missing else "failed")
                 with open(LOGS / "harness_errors.log", "a", encoding="utf-8") as handle:
                     handle.write(f"\n== {function.__name__}\n{traceback.format_exc()}")
         return inner
@@ -168,7 +230,8 @@ def environment():
     ok = bool(QGIS_ROOT) and Path(QGIS_ROOT, "bin/python-qgis-ltr.bat").exists()
     grass = sorted(Path(QGIS_ROOT, "bin").glob("grass8*.bat")) if ok else []
     record("1", A, "QGIS LTR and GRASS installed", r"C:\Program Files\QGIS 3.44*", "python-qgis-ltr.bat and grass8*.bat",
-           {"qgis_root": QGIS_ROOT, "grass": [g.name for g in grass]}, "-", "passed" if ok and grass else "failed")
+           {"qgis_root": QGIS_ROOT, "grass": [g.name for g in grass], "platform": sys.platform}, "-",
+           "passed" if ok and grass else ("failed" if sys.platform == "win32" else "blocked"))
     # Entry points.
     failures = []
     entries = ["audit_benchmark", "build_pilot_raster", "build_predictor_tile", "build_ward_inputs", "check_model_inputs",
@@ -213,7 +276,7 @@ def provenance():
             mismatch.append(f"{row['source_id']}: {local}")
     record("1", A, "Recorded source checksums match local files", "sha256 of every local_file with a 64-hex sha256",
            "all present and matching", {"verified": checked, "mismatched": mismatch, "missing_local_files": missing},
-           "configs/sources.csv", "passed" if not mismatch and not missing else "failed")
+           "configs/sources.csv", "failed" if mismatch else ("blocked" if missing else "passed"))
     inventory = json.loads((ROOT / "data/interim/flood_inventory.json").read_text(encoding="utf-8"))
     obs = inventory["observations"]
     unknown = sorted({s for o in obs for s in o["source_ids"]} - set(ids))
@@ -283,9 +346,13 @@ def gis():
         detail["pilot_json_samples_equal"] = new.get("samples") == old.get("samples") if "samples" in old else \
             json.dumps(new, sort_keys=True) == json.dumps(old, sort_keys=True)
         same = detail["arrays_equal"] and detail["transform_equal"]
+    inputs_missing = [p for p in ("data/raw/pilot/Copernicus_DSM_COG_10_N12_00_E077_00_DEM.tif",
+                                  "data/raw/pilot/gba_wards_2025_bharatlas.geojson") if not (ROOT / p).exists()]
+    if inputs_missing:
+        detail["missing_inputs"] = inputs_missing
     record("2", A, "Ecospace point-to-raster pilot reproduces", cmd("python scripts/build_pilot_raster.py --dem ... --wards ...",
            "--output", rel(out)), "identical raster values, transform and point samples", detail, log,
-           "passed" if same else "failed", objective="O1")
+           "passed" if same else ("blocked" if inputs_missing else "failed"), objective="O1")
     # v0.1 handoff tile.
     try:
         tile = load_tile(ROOT / "runs/phase2/tile")
@@ -399,10 +466,11 @@ def inventory_and_audit():
               "reviewed_sites": len(sites), "repeat_sites": {k: v for k, v in sites.items() if v > 1},
               "reviewed_max_uncertainty_m": max(o["positional_uncertainty_m"] for o in reviewed),
               "status_counts": Counter(o["benchmark_status"] for o in obs)}
-    ok = (detail["observations"] == detail["unique_evidence_ids"] == 30 and detail["provisional_sites"] == 23
-          and detail["reviewed_observations"] == 8 and detail["reviewed_sites"] == 6 and detail["reviewed_max_uncertainty_m"] <= 50)
+    # Counts after the 29 November 2026 sign-off merge (data/evidence/signoffs/signoff_2026-11-29.json).
+    ok = (detail["observations"] == detail["unique_evidence_ids"] == 33 and detail["provisional_sites"] == 25
+          and detail["reviewed_observations"] == 11 and detail["reviewed_sites"] == 8 and detail["reviewed_max_uncertainty_m"] <= 50)
     record("2", A, "Inventory counts, unique IDs, repeat events and 50 m gate", "data/interim/flood_inventory.json",
-           "30 observations, 30 unique evidence IDs, 23 sites, 8 reviewed observations at 6 sites, all <= 50 m",
+           "33 observations, 33 unique evidence IDs, 25 sites, 11 reviewed observations at 8 sites, all <= 50 m",
            detail, "data/interim/flood_inventory.json", "passed" if ok else "failed", objective="O1")
     mismatch = [(o["evidence_id"], o["event_id"], o["event_date_ist"]) for o in obs
                 if not o["event_id"].endswith(o["event_date_ist"]) and not o.get("event_window_ist")]
@@ -420,10 +488,22 @@ def inventory_and_audit():
            "data/evidence/drafts/lane_A_evidence_draft_merged.csv", "passed" if len(drafts) > len(reviewed) else "failed")
     # Rerun the real audit into the audit folder and compare with the delivered report.
     target = WORK / "eligibility_v0.2.json"
+    delivered = json.loads((ROOT / "runs/benchmark_audit/eligibility_v0.2.json").read_text(encoding="utf-8"))
+    snapshot = inventory_snapshot(delivered["input_sha256"]["inventory"])
     rc, _, log = run("audit_benchmark_v02", [PY, "-m", "scripts.audit_benchmark", "--grid", "runs/phase2/v0.2/grid.json",
-                                             "--mask", "runs/phase2/v0.2/valid_mask_30m.tif", "--output", target])
-    same = rc == 0 and json.loads(target.read_text(encoding="utf-8")) == json.loads(
-        (ROOT / "runs/benchmark_audit/eligibility_v0.2.json").read_text(encoding="utf-8"))
+                                             "--mask", "runs/phase2/v0.2/valid_mask_30m.tif", "--output", target,
+                                             "--inventory", snapshot or "data/interim/flood_inventory.json"])
+    same = False
+    if rc == 0:
+        rerun = json.loads(target.read_text(encoding="utf-8"))
+        body_same = {k: v for k, v in rerun.items() if k != "input_sha256"} == {
+            k: v for k, v in delivered.items() if k != "input_sha256"}
+        # Hashes: Windows path keys and CRLF text inputs are the only expected platform differences.
+        masks = {k.replace("\\", "/"): v for k, v in delivered["input_sha256"]["masks"].items()}
+        hashes_same = (rerun["input_sha256"]["inventory"] == delivered["input_sha256"]["inventory"]
+                       and rerun["input_sha256"]["masks"] == masks
+                       and bool(sha_matches(ROOT / "runs/phase2/v0.2/grid.json", delivered["input_sha256"]["grid"])))
+        same = body_same and hashes_same
     record("2", A, "Real inventory audit reruns against the v0.2 mask", "python -m scripts.audit_benchmark --grid "
            "runs/phase2/v0.2/grid.json --mask runs/phase2/v0.2/valid_mask_30m.tif --output " + rel(target),
            "exit 0 and identical to runs/benchmark_audit/eligibility_v0.2.json", {"exit": rc, "identical": same}, log,
@@ -441,7 +521,9 @@ def inventory_and_audit():
     r0, c0 = -north // 30, west // 30  # global row/col of the stack's first cell
     mine, mismatches, full = {}, [], {32: set(), 64: set()}
     site_ok = {32: {}, 64: {}}
-    for o in reviewed:
+    # The report was built from the inventory version it records; later merges add observations it never saw.
+    covered = {r["evidence_id"] for r in coverage["reviewed_observations"]}
+    for o in (o for o in reviewed if o["evidence_id"] in covered):
         x, y = to_utm.transform(o["longitude"], o["latitude"])
         cells = uncertainty_cells(x, y, o["positional_uncertainty_m"])
         for size in (32, 64):
@@ -475,7 +557,8 @@ def inventory_and_audit():
     overlaps = []
     by_site = {}
     for o in reviewed:
-        by_site.setdefault(o["site_id"], set()).update((w[0], w[1]) for w in mine[o["evidence_id"]])
+        if o["evidence_id"] in mine:
+            by_site.setdefault(o["site_id"], set()).update((w[0], w[1]) for w in mine[o["evidence_id"]])
     keys = sorted(by_site)
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:
@@ -485,6 +568,19 @@ def inventory_and_audit():
                         overlaps.append((a, b))
     record("2", A, "No 64-cell window overlap between reviewed sites", "pairwise window intersection", "no overlap",
            {"overlapping_pairs": sorted(set(overlaps))}, "runs/end_to_end_audit/check_log.json", "passed" if not overlaps else "failed")
+    # The current cohort, from the mask-based audit of the signed-off inventory on the citywide stack.
+    current = ROOT / "runs/benchmark_audit/eligibility_v0.3.json"
+    if current.exists():
+        report = json.loads(current.read_text(encoding="utf-8"))
+        conflicts = [c for c in report["point_conflicts"] if c["checks_using_two_reviewed_observations"]]
+        linked = report["input_sha256"]["inventory"] == sha(ROOT / "data/interim/flood_inventory.json")
+        record("2", A, "Current reviewed cohort: no conflicts between reviewed sites (v0.3 audit)",
+               "runs/benchmark_audit/eligibility_v0.3.json", "audit built from the current inventory; no reviewed-pair conflicts",
+               {"reviewed_sites": report["counts"]["reviewed_positive_sites"],
+                "reviewed_observations": report["counts"]["reviewed_positive_observations"],
+                "built_from_current_inventory": linked, "reviewed_pair_conflicts": conflicts,
+                "full_context_64": report["reviewed_coverage"]["site_ids_with_full_context_for_all_reviewed_observations"]["64"]},
+               rel(current), "passed" if linked and not conflicts else "failed", objective="O1")
     record("2", A, "Real comparison cohort, folds and sampling manifest", "runs/, data/", "frozen comparison cohort, "
            "folds.gpkg, splits.parquet and real sampling_manifest.parquet",
            "None exist: inventory has 0 verified dry comparisons and 0 sampled backgrounds; only the fixture sampling "
@@ -611,7 +707,8 @@ def models():
                           models={k: {kk: vv for kk, vv in v.items() if any(t in kk for t in ("second", "time", "peak", "memory"))}
                                   for k, v in profile.items() if isinstance(v, dict)})
         record("3", A, f"Neural profiler on {device}", f"python -m scripts.profile_neural_models --device {device} {' '.join(extra)} --output {rel(target)}",
-               "exit 0; device name and runtime recorded (VRAM on CUDA)", detail, log, "fixture-only" if rc == 0 else "failed")
+               "exit 0; device name and runtime recorded (VRAM on CUDA)", detail, log,
+               "fixture-only" if rc == 0 else ("blocked" if device == "cuda" and not torch_cuda_available() else "failed"))
     profiles = {p.name: json.loads(p.read_text(encoding="utf-8")).get("device") for p in (ROOT / "runs/model_profiles").glob("*.json")}
     ada = [p for p, d in profiles.items() if d and "4000" in d]
     record("3", A, "Delivered GPU profiles name the device they ran on", "runs/model_profiles/*.json", "no RTX 4000 Ada claim "
@@ -849,22 +946,52 @@ def wards():
     out = WORK / "ward_rebuild"
     rc, _, log = run("build_ward_inputs", [PY, "-m", "scripts.build_ward_inputs", "--wards", "data/raw/pilot/gba_wards_2025_bharatlas.geojson",
                      "--population", "data/raw/ward_analysis/ind_pop_2025_CN_100m_R2025A_v1.tif", "--predictor-mask",
-                     "runs/phase2/v0.2/valid_mask_30m.tif", "--inventory", "data/interim/flood_inventory.json", "--output-dir", out], timeout=3600)
+                     "runs/phase2/v0.2/valid_mask_30m.tif", "--inventory",
+                     inventory_snapshot(manifest["input_sha256"]["inventory"]) or "data/interim/flood_inventory.json",
+                     "--output-dir", out], timeout=3600)
     detail = {"exit": rc}
     if rc == 0:
         new = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
         detail.update(parquet_identical=sha(out / "ward_inputs.parquet") == sha(W / "ward_inputs.parquet"),
                       geojson_identical=sha(out / "ward_inputs.geojson") == sha(W / "ward_inputs.geojson"),
                       output_sha_match=new.get("output_sha256") == manifest.get("output_sha256"))
+        # Another platform's floating-point arithmetic can change the last bits of areas and counts.
+        old_rows, new_rows = pq.read_table(W / "ward_inputs.parquet").to_pylist(), pq.read_table(out / "ward_inputs.parquet").to_pylist()
+        worst, exact_fields = 0.0, True
+        for a, b in zip(old_rows, new_rows):
+            for key, value in a.items():
+                other = b.get(key)
+                if isinstance(value, float) and isinstance(other, float):
+                    if not (value == other or (math.isnan(value) and math.isnan(other))):
+                        worst = max(worst, abs(value - other) / max(abs(value), 1.0))
+                elif value != other:
+                    exact_fields = False
+        detail.update(rows=len(new_rows), non_float_fields_identical=exact_fields and len(old_rows) == len(new_rows),
+                      max_relative_float_difference=worst)
+        detail["values_match"] = detail["non_float_fields_identical"] and worst <= 1e-9
     record("5", A, "Ward inputs rebuild from documented command", "python -m scripts.build_ward_inputs --wards ... --population ... "
            "--predictor-mask runs/phase2/v0.2/valid_mask_30m.tif --inventory ... --output-dir " + rel(out),
-           "exit 0; identical Parquet and GeoJSON", detail, log,
-           "passed" if rc == 0 and detail.get("parquet_identical") and detail.get("geojson_identical") else "failed", objective="O4")
+           "exit 0; identical Parquet and GeoJSON, or on another platform identical non-float fields and floats within 1e-9",
+           detail, log,
+           "passed" if rc == 0 and ((detail.get("parquet_identical") and detail.get("geojson_identical"))
+                                    or detail.get("values_match")) else "failed", objective="O4")
     inputs = {"wards": "data/raw/pilot/gba_wards_2025_bharatlas.geojson", "population": "data/raw/ward_analysis/ind_pop_2025_CN_100m_R2025A_v1.tif",
               "predictor_mask": "runs/phase2/v0.2/valid_mask_30m.tif", "inventory": "data/interim/flood_inventory.json"}
-    stale = {k: v for k, v in inputs.items() if sha(ROOT / v) != manifest["input_sha256"][k]}
-    record("5", A, "Ward manifest input hashes match current inputs", "runs/ward_analysis/v0.1/manifest.json input_sha256",
-           "all four match", {"stale": stale}, "runs/ward_analysis/v0.1/manifest.json", "passed" if not stale else "failed")
+    # The delivered v0.1 run keeps the inventory it was built from; that version must be a committed one.
+    stale = {k: v for k, v in inputs.items() if k != "inventory" and sha(ROOT / v) != manifest["input_sha256"][k]}
+    v01_inventory_resolves = inventory_snapshot(manifest["input_sha256"]["inventory"]) is not None
+    # The run the explorer reads must match today's inputs exactly.
+    import app.ward_dashboard as dash
+    current = json.loads((dash.WARD_RUN / "manifest.json").read_text(encoding="utf-8"))
+    current_inputs = dict(inputs, predictor_mask="runs/phase2/v0.3/valid_mask_30m.tif")
+    current_stale = {k: v for k, v in current_inputs.items() if sha(ROOT / v) != current["input_sha256"][k]}
+    record("5", A, "Ward manifest input hashes match their inputs",
+           f"runs/ward_analysis/v0.1/manifest.json and {rel(dash.WARD_RUN)}/manifest.json input_sha256",
+           "v0.1: wards, population and mask match, inventory is a committed version; app run: all four match current inputs",
+           {"v0.1_stale": stale, "v0.1_inventory_resolves_in_git": v01_inventory_resolves,
+            "app_run": rel(dash.WARD_RUN), "app_run_stale": current_stale},
+           f"{rel(dash.WARD_RUN)}/manifest.json",
+           "passed" if not stale and v01_inventory_resolves and not current_stale else "failed")
     table = pq.read_table(W / "ward_inputs.parquet").to_pylist()
     features = json.loads((W / "ward_inputs.geojson").read_text(encoding="utf-8"))["features"]
     keys = [r["ward_key"] for r in table]
@@ -972,7 +1099,9 @@ def dashboard():
     import app.ward_dashboard as dash
     from app.ward_answers import answer_question
     from app.ward_report import build_ward_pdf
-    W = ROOT / "runs/ward_analysis/v0.1"
+    import pyarrow.parquet as pq
+    W = dash.WARD_RUN  # the run the explorer actually reads
+    V01 = ROOT / "runs/ward_analysis/v0.1"  # delivered sample brief lives here
     # AppTest: default render, filters, selection, assistant form.
     at = AppTest.from_file(str(ROOT / "app/ward_dashboard.py"), default_timeout=300)
     at.run()
@@ -982,15 +1111,18 @@ def dashboard():
     ok = not at.exception and not at.error and detail["default_selection"] == ["3:48", "1:4"]
     record("5", A, "Streamlit ward explorer renders", "streamlit AppTest.from_file(app/ward_dashboard.py).run()",
            "no exception; defaults 3:48 and 1:4; extent metrics 176/73/120", detail, "app/ward_dashboard.py", "passed" if ok else "failed", objective="O4")
+    loaded_table = pq.read_table(W / "ward_inputs.parquet").to_pylist()
+    expected_outside = sum(1 for r in loaded_table if not r["predictor_extent_fraction_of_ward"])
     at.selectbox[1].set_value("Outside grid").run()
     outside = {"exception": [str(e.value) for e in at.exception], "metrics": {m.label: m.value for m in at.metric},
-               "options": len(at.multiselect[0].options)}
+               "options": len(at.multiselect[0].options) if at.multiselect else 0, "expected": expected_outside}
     at.selectbox[1].set_value("All").run()
     corp = [o for o in at.selectbox[0].options if o != "All"][0]
     at.selectbox[0].set_value(corp).run()
     by_corp = {"corporation": corp, "options": len(at.multiselect[0].options), "exception": [str(e.value) for e in at.exception]}
-    ok = not outside["exception"] and outside["options"] == 120 and not by_corp["exception"]
-    record("5", A, "Explorer filters (grid extent, corporation)", "AppTest selectbox set_value", "120 wards when Outside grid; corporation filter runs",
+    ok = not outside["exception"] and outside["options"] == expected_outside and not by_corp["exception"]
+    record("5", A, "Explorer filters (grid extent, corporation)", "AppTest selectbox set_value",
+           f"{expected_outside} wards when Outside grid (from {rel(W)}); corporation filter runs",
            {"outside": outside, "corporation": by_corp}, "app/ward_dashboard.py", "passed" if ok else "failed")
     at.selectbox[0].set_value("All").run()
     at.multiselect[0].set_value(["3:48", "1:4", "2:31"]).run()
@@ -1043,14 +1175,18 @@ def dashboard():
             gate = f"rejected: {error}"
     record("5", A, "PDF export blocked when the inventory changes", "evidence_source_links with a modified inventory copy",
            "rejected", {"links_for_reviewed_evidence": len(links), "modified_inventory": gate}, "app/ward_dashboard.py:153",
-           "passed" if gate.startswith("rejected") and len(links) == 8 else "failed")
+           "passed" if gate.startswith("rejected") and len(links) == len({e for a in manifest["reviewed_site_assignments"]
+                                                                            for e in a["evidence_ids"]}) else "failed")
     # PDF cases.
     table = wards
     ext = "predictor_extent_fraction_of_ward"
-    cases = {"full_coverage": next(k for k, r in table.items() if r[ext] >= 1 - 1e-8 and k != "3:48"),
-             "partial_coverage": next(k for k, r in table.items() if 0 < r[ext] < 1 - 1e-8),
-             "boundary_crossing_site": "2:31", "outside_grid": next(k for k, r in table.items() if not r[ext]),
-             "assigned_repeat_site": "3:48"}
+    candidates = {"full_coverage": next((k for k, r in table.items() if r[ext] >= 1 - 1e-8 and k != "3:48"), None),
+                  "partial_coverage": next((k for k, r in table.items() if 0 < r[ext] < 1 - 1e-8), None),
+                  "boundary_crossing_site": "2:31", "outside_grid": next((k for k, r in table.items() if not r[ext]), None),
+                  "assigned_repeat_site": "3:48"}
+    # On the citywide run every ward is inside the grid, so partial and outside cases may not exist.
+    cases = {case: k for case, k in candidates.items() if k}
+    absent_cases = sorted(set(candidates) - set(cases))
     pdfs = {}
     for case, k in cases.items():
         rows = dash.comparison_rows(table, [k])
@@ -1062,9 +1198,13 @@ def dashboard():
     rows = dash.comparison_rows(table, combined[:4])
     path = WORK / "pdf_four_wards.pdf"
     path.write_bytes(build_ward_pdf(rows, {k: dash.evidence_rows(manifest, table, [k]) for k in combined[:4]}, shapes, manifest, links))
-    rc, _, log = run("pdf_text", ["uv", "run", "--quiet", "--no-project", "--with", "pypdf", "python",
-                                  str(OUT / "tools/pdf_text.py"), str(WORK / "pdf_text.json")] + [str(p[1]) for p in pdfs.values()]
-                     + [str(path), str(ROOT / "runs/ward_analysis/v0.1/sample_ward_brief.pdf")], timeout=600)
+    try:
+        import pypdf  # noqa: F401
+        reader = [PY]
+    except ImportError:
+        reader = ["uv", "run", "--quiet", "--no-project", "--with", "pypdf", "python"]
+    rc, _, log = run("pdf_text", reader + [str(OUT / "tools/pdf_text.py"), str(WORK / "pdf_text.json")] + [str(p[1]) for p in pdfs.values()]
+                     + [str(path), str(V01 / "sample_ward_brief.pdf")], timeout=600)
     if rc != 0:
         record("5", A, "PDF text extraction", "uv run --with pypdf tools/pdf_text.py", "exit 0", {"exit": rc}, log, "blocked")
         return
@@ -1084,23 +1224,33 @@ def dashboard():
         and results["boundary_crossing_site"]["evidence_rows"] >= 1 and results["assigned_repeat_site"]["link_count"] >= 1
     record("5", A, "Cited ward PDF across full, partial, boundary-crossing, outside-grid and repeat-site wards",
            "app.ward_report.build_ward_pdf; text and links via pypdf", "one A4 page per ward; figures equal the app table; "
-           "evidence links for assigned/boundary sites; groundwater unknown", results, rel(WORK), "passed" if ok else "failed")
+           "evidence links for assigned/boundary sites; groundwater unknown",
+           results | {"cases_not_present_in_run": absent_cases, "run": rel(W)}, rel(WORK), "passed" if ok else "failed")
     four = extracted[str(path)]
-    sample = extracted[str(ROOT / "runs/ward_analysis/v0.1/sample_ward_brief.pdf")]
+    sample = extracted[str(V01 / "sample_ward_brief.pdf")]
+    selected_four = min(4, len(combined))
     record("5", A, "Multi-ward PDF and delivered sample brief open", "pdf_four_wards.pdf; runs/ward_analysis/v0.1/sample_ward_brief.pdf",
-           "one page per selected ward", {"four_ward_pages": len(four), "sample_brief_pages": len(sample)},
-           "runs/ward_analysis/v0.1/sample_ward_brief.pdf", "passed" if len(four) == 4 and len(sample) >= 1 else "failed")
+           "one page per selected ward", {"four_ward_pages": len(four), "selected": selected_four, "sample_brief_pages": len(sample)},
+           "runs/ward_analysis/v0.1/sample_ward_brief.pdf", "passed" if len(four) == selected_four and len(sample) >= 1 else "failed")
     shown = next(r["Event dates"] for r in dash.evidence_rows(manifest, table, ["3:48"]) if r["Site ID"].startswith("panathur"))
     pdf_text = re.sub(r"\s+", " ", " ".join(pg["text"] for pg in extracted[str(pdfs["assigned_repeat_site"][1])]))
     sample_text = re.sub(r"\s+", " ", " ".join(pg["text"] for pg in sample))
     # Read the dates printed on the Panathur evidence line only (Kalyan Nagar is genuinely dated 2022-09-05).
     panathur = lambda text: re.findall(r"Panathur railway underpass · [^·]+ · ((?:\d{4}-\d\d-\d\d(?:, )?)+)", text, re.I)
-    detail = {"table_shows": shown, "pdf_panathur_line": panathur(pdf_text), "sample_brief_panathur_line": panathur(sample_text)}
-    want = "2022-09-07, 2024-10-15, 2024-10-21"
+    def panathur_dates(inventory_path):
+        rows = json.loads(Path(inventory_path).read_text(encoding="utf-8"))["observations"]
+        return ", ".join(sorted(o["event_date_ist"] for o in rows if o["site_id"] == "panathur-railway-underpass"
+                                and o["benchmark_status"] == "pending_benchmark_freeze"))
+    want = panathur_dates(ROOT / "data/interim/flood_inventory.json")
+    v01_inventory = inventory_snapshot(json.loads((V01 / "manifest.json").read_text(encoding="utf-8"))["input_sha256"]["inventory"])
+    want_sample = panathur_dates(v01_inventory) if v01_inventory else None
+    detail = {"table_shows": shown, "expected_current": want, "pdf_panathur_line": panathur(pdf_text),
+              "sample_brief_panathur_line": panathur(sample_text), "expected_sample_brief": want_sample}
     ok = shown == want and detail["pdf_panathur_line"] and all(d.strip(", ") == want for d in detail["pdf_panathur_line"]) \
-        and all(d.strip(", ") == want for d in detail["sample_brief_panathur_line"])
+        and want_sample and all(d.strip(", ") == want_sample for d in detail["sample_brief_panathur_line"])
     record("5", A, "Displayed event dates match observation dates", "evidence_rows 'Event dates' and PDF text for ward 3:48; "
-           "runs/ward_analysis/v0.1/sample_ward_brief.pdf", "2022-09-07, 2024-10-15, 2024-10-21; no 2022-09-05",
+           "runs/ward_analysis/v0.1/sample_ward_brief.pdf", "Panathur dates equal its reviewed observation dates in the inventory each "
+           "product was built from (current for the app; the v0.1 snapshot for the delivered sample brief)",
            detail, "app/ward_dashboard.py:130", "passed" if ok else "failed")
     # Assistant.
     sel = ["3:48", "1:4"]
@@ -1142,19 +1292,31 @@ def end_to_end():
     eligibility = json.loads((ROOT / "runs/benchmark_audit/eligibility_v0.2.json").read_text(encoding="utf-8"))
     v2 = json.loads((ROOT / "runs/phase2/v0.2/feature_manifest.json").read_text(encoding="utf-8"))
     check = json.loads((ROOT / "runs/phase2/v0.2/model_input_check.json").read_text(encoding="utf-8"))
+    import app.ward_dashboard as dash
+    mask3 = ROOT / "runs/phase2/v0.3/valid_mask_30m.tif"
+    v3 = json.loads((ROOT / "runs/phase2/v0.3/feature_manifest.json").read_text(encoding="utf-8"))
+    eligibility3 = json.loads((ROOT / "runs/benchmark_audit/eligibility_v0.3.json").read_text(encoding="utf-8"))
+    app_ward = json.loads((dash.WARD_RUN / "manifest.json").read_text(encoding="utf-8"))
     chain = {
-        "mask -> ward manifest": sha(mask) == ward["input_sha256"]["predictor_mask"] == v2["files"].get("valid_mask_30m.tif"),
-        "mask -> eligibility audit": sha(mask) == next(iter(eligibility["input_sha256"]["masks"].values())),
-        "inventory -> coverage report": sha(inventory) == coverage["inventory_sha256"],
-        "inventory -> eligibility audit": sha(inventory) == eligibility["input_sha256"]["inventory"],
-        "inventory -> ward manifest": sha(inventory) == ward["input_sha256"]["inventory"],
+        # Current release chain: citywide v0.3 stack -> audit of the signed-off inventory -> the explorer's ward run.
+        "v0.3 mask -> v0.3 manifest": sha(mask3) == v3["files"].get("valid_mask_30m.tif"),
+        "v0.3 mask -> eligibility_v0.3": sha(mask3) == next(iter(eligibility3["input_sha256"]["masks"].values())),
+        "v0.3 mask -> app ward manifest": sha(mask3) == app_ward["input_sha256"]["predictor_mask"],
+        "inventory -> eligibility_v0.3": sha(inventory) == eligibility3["input_sha256"]["inventory"],
+        "inventory -> app ward manifest": sha(inventory) == app_ward["input_sha256"]["inventory"],
+        # Delivered v0.2 products: same mask, and the inventory they record is a committed version.
+        "v0.2 mask -> v0.1 ward manifest": sha(mask) == ward["input_sha256"]["predictor_mask"] == v2["files"].get("valid_mask_30m.tif"),
+        "v0.2 mask -> eligibility_v0.2": sha(mask) == next(iter(eligibility["input_sha256"]["masks"].values())),
+        "coverage report inventory is committed": inventory_snapshot(coverage["inventory_sha256"]) is not None,
+        "eligibility_v0.2 inventory is committed": inventory_snapshot(eligibility["input_sha256"]["inventory"]) is not None,
+        "v0.1 ward inventory is committed": inventory_snapshot(ward["input_sha256"]["inventory"]) is not None,
         "window_lattice.py -> coverage report": sha(lattice) == coverage["window_lattice_sha256"],
         "window_lattice.py -> model_input_check": sha(lattice) == check.get("window_lattice_sha256"),
         "inference_adapters.py -> model_input_check": sha(ROOT / "scripts/inference_adapters.py") == check.get("adapter_sha256"),
-        "v0.2 manifest -> model_input_check": sha(ROOT / "runs/phase2/v0.2/feature_manifest.json") == check.get("manifest_sha256"),
+        "v0.2 manifest -> model_input_check": bool(sha_matches(ROOT / "runs/phase2/v0.2/feature_manifest.json", check.get("manifest_sha256"))),
     }
     record("6", A, "Real artifact chain: sources -> stack -> audit -> wards (hash links)", "recorded sha256 in coverage_report, "
-           "eligibility_v0.2, ward manifest, model_input_check vs files on disk", "every link matches", chain,
+           "eligibility_v0.2/v0.3, ward manifests, model_input_check vs files on disk", "every link matches", chain,
            "runs/end_to_end_audit/check_log.json", "passed" if all(chain.values()) else "failed", objective="O1/O4")
     record("6", A, "Fixture benchmark chain kept separate", "runs/benchmark_fixture/*", "fixture artifacts tagged data_status=fixture",
            {"baselines": json.loads((ROOT / "runs/benchmark_fixture/baselines.json").read_text(encoding="utf-8")).get("data_status"),
@@ -1194,10 +1356,19 @@ def end_to_end():
            "passed" if not any(stale.values()) else "failed")
     large = {p: round((ROOT / p).stat().st_size / 1e6, 1) for p in ("data/raw/ward_analysis/ind_pop_2025_CN_100m_R2025A_v1.tif",
              "data/raw/phase2/v02/osm/india-210101.osm.pbf") if (ROOT / p).exists()}
-    record("6", A, "Demo artifacts are local and not under version control", "workspace", "release package or tracked storage",
-           {"git_repository": (ROOT / ".git").exists(), "demo_needs": ["runs/ward_analysis/v0.1", "data/interim/flood_inventory.json",
-            "configs/sources.csv", "runs/phase2/v0.2", "runs/historical_change/v0.1"], "large_rebuild_inputs_MB": large,
-            "onedrive_folder": "OneDrive" in str(ROOT)}, "-", "failed")
+    import app.ward_dashboard as dash
+    app_needs = [rel(dash.WARD_RUN / n) for n in ("manifest.json", "ward_inputs.parquet", "ward_inputs.geojson")] + [
+        "data/interim/flood_inventory.json", "configs/sources.csv", "app/ward_dashboard.py", "app/ward_report.py",
+        "app/ward_answers.py", "requirements.txt"]
+    untracked = [f for f in app_needs if subprocess.run(["git", "ls-files", "--error-unmatch", f], cwd=ROOT,
+                                                         capture_output=True).returncode != 0]
+    record("6", A, "Demo artifacts are under version control", "git ls-files", "every file the ward explorer reads is tracked; "
+           "rasters are rebuilt with documented commands",
+           {"git_repository": (ROOT / ".git").exists(), "app_files": app_needs, "untracked": untracked,
+            "rebuild_only": ["runs/phase2/v0.2 and v0.3 rasters (scripts.rebuild_mask_v03 for the masks)",
+                             "runs/historical_change/v0.1 rasters"], "large_rebuild_inputs_MB": large,
+            "onedrive_folder": "OneDrive" in str(ROOT)}, "-",
+           "passed" if (ROOT / ".git").exists() and not untracked else "failed")
     record("6", A, "Release manifest and second-environment rehearsal", "release/", "release.json and rehearsal record (s13 phase 6)",
            {"release_dir": (ROOT / "release").exists()}, "-", "planned")
 
@@ -1236,7 +1407,7 @@ def new_phases():
 
     def outputs_match(folder, key="outputs"):
         manifest = json.loads((ROOT / folder / "manifest.json").read_text(encoding="utf-8"))
-        bad = [n for n, d in manifest.get(key, {}).items() if sha(ROOT / folder / n) != d]
+        bad = [n for n, d in manifest.get(key, {}).items() if not sha_matches(ROOT / folder / n, d)]
         return manifest, bad
 
     # Groundwater evidence.
@@ -1269,15 +1440,24 @@ def new_phases():
         with open(ROOT / folder / "bbmp_flood_prone_locations.csv", encoding="utf-8") as handle:
             bbmp = list(csv.DictReader(handle))
         serials = sorted(int(r["serial"]) for r in bbmp)
-        ok = (not bad and serials == list(range(1, len(serials) + 1)) and len(serials) == 174
-              and manifest["inputs"]["inventory"] == sha(ROOT / "data/interim/flood_inventory.json"))
-        record("2", A, "Inventory review aids: complete BBMP list; inventory unchanged",
-               "runs/inventory_leads/v0.1", "174 consecutive serials; manifest inventory hash equals current inventory",
-               {"mismatched_outputs": bad, "rows": len(serials), "worklist": manifest["worklist"]["observations"]},
+        # The aids are built from a committed inventory; later signed-off merges may change the current one.
+        built_from = manifest["inputs"]["inventory"]
+        resolves = inventory_snapshot(built_from) is not None
+        ok = not bad and serials == list(range(1, len(serials) + 1)) and len(serials) == 174 and resolves
+        record("2", A, "Inventory review aids: complete BBMP list; built from a committed inventory",
+               "runs/inventory_leads/v0.1", "174 consecutive serials; recorded inventory hash is a committed inventory version",
+               {"mismatched_outputs": bad, "rows": len(serials), "worklist": manifest["worklist"]["observations"],
+                "inventory_hash_resolves_in_git": resolves,
+                "built_from_current_inventory": built_from == sha(ROOT / "data/interim/flood_inventory.json")},
                folder, "passed" if ok else "failed")
-    # Ward change and RQ3 overlay.
+    # Ward change and RQ3 overlay. Needs the gitignored Landsat raster; without it, record and move on.
     folder = "runs/ward_change/v0.1"
-    if (ROOT / folder / "manifest.json").exists():
+    if (ROOT / folder / "manifest.json").exists() and not (ROOT / "runs/historical_change/v0.1/water_change.tif").exists():
+        record("5", A, "Ward change areas: complete, class sums and totals bounded by the raster", "runs/ward_change/v0.1",
+               "369 wards; class areas sum to valid area; ward former water <= raster total",
+               "runs/historical_change/v0.1/water_change.tif is not on this machine (gitignored); rebuild it with "
+               "python -m scripts.reproduce_historical_change", folder, "blocked", objective="O3/RQ3")
+    elif (ROOT / folder / "manifest.json").exists():
         manifest, bad = outputs_match(folder)
         with open(ROOT / folder / "ward_change.csv", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
@@ -1308,7 +1488,9 @@ def new_phases():
                "load_tile(runs/phase2/v0.3); coverage_all_observations.json; comparison_with_v02.json",
                "accepted by the loader; 8 reviewed points valid", {"load": loaded, "summary": coverage["summary"],
                "v02_agreement": {k: (v.get("identical_share") if isinstance(v, dict) else v) for k, v in comparison.items()
-                                 if k != "offset_rows_cols"}}, "runs/phase2/v0.3", "passed" if ok else "failed", objective="O1")
+                                 if k != "offset_rows_cols"}}, "runs/phase2/v0.3",
+               "passed" if ok else ("blocked" if not (ROOT / "runs/phase2/v0.3/predictors_30m.tif").exists() else "failed"),
+               objective="O1")
     # Exploratory dry run.
     folder = ROOT / "runs/benchmark_dry_run/v0.1"
     if (folder / "dry_run_report.json").exists():

@@ -115,3 +115,7 @@ A second full run on this machine, with cached downloads, reproduced all three r
 ## Attribution
 
 © OpenStreetMap contributors (ODbL; the vector files and `water_distance` derive from OSM, so check ODbL terms before redistribution). Copernicus DEM GLO-30 Public. Contains modified Copernicus Sentinel data 2019–2021. © ESA WorldCover project 2021 (CC BY 4.0).
+
+## Rebuild the mask without QGIS
+
+`python -m scripts.rebuild_mask_v03 --stack runs/phase2/v0.2` rebuilds `valid_mask_30m.tif` from the pinned Sentinel-2 scenes (about 1 GB). It checks the result against the record. On 29 November 2026 it was byte-identical (`mask_rebuild_check.json`).
