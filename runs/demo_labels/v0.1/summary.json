@@ -1,0 +1,41 @@
+{
+ "status": "DEMONSTRATION ONLY. Not the benchmark inventory. Tier 3 points are synthetic.",
+ "counts_by_tier": {
+  "synthetic_derived": 776,
+  "official_list": 388,
+  "verified": 14
+ },
+ "official_by_list": {
+  "flood_vulnerable": 191,
+  "low_lying": 127,
+  "flood_prone": 70
+ },
+ "official_raw_placemarks": 399,
+ "official_skipped_no_coordinates": [
+  "KARAMCHAND LAYOUT NEAR KARIYANNA PALYA"
+ ],
+ "official_duplicates_removed_within_m": {
+  "m": 30,
+  "removed": 10
+ },
+ "official_inside_grid": 388,
+ "official_on_valid_cell": 388,
+ "official_within_100m_of_a_verified_site": 2,
+ "official_within_300m_of_a_verified_site": 7,
+ "synthetic_rule": {
+  "radius_m": 150,
+  "per_official_point": 2,
+  "min_spacing_m": 60,
+  "criterion": "lowest tpi_90m (valid cells only)"
+ },
+ "input_sha256": {
+  "flood_vulnerable.kml": "a10ee4c2b647f61b5a373f3eba2ba9dbf2f8a43cb79dd39853da9b11b8d10e5e",
+  "flood_prone.kml": "b9a2df47c412401b811dacd895cb2abc05603fbbe3a915ce97064521309c8207",
+  "low_lying.kml": "72e0cea9febaca1e849a14b62f52682c0112ab839675fe443650092e656feab0"
+ },
+ "sources": {
+  "flood_vulnerable": "Map of Locations Vulnerable to Flooding in Bengaluru Urban (BBMP/KSRSAC via OpenCity)",
+  "flood_prone": "Flood Prone Locations Map (BBMP via OpenCity)",
+  "low_lying": "BBMP Low Lying Areas (via OpenCity)"
+ }
+}
