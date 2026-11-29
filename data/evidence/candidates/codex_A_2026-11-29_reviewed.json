@@ -8,7 +8,7 @@
    "2023-06-12",
    "2023-06-12"
   ],
-  "place": "HAL–Marathahalli underpass",
+  "place": "HAL-Marathahalli underpass",
   "sources": [
    {
     "source_id": "tnm_june12_waterlogging23",
@@ -28,7 +28,7 @@
    "version": 9,
    "timestamp": "2023-03-15T15:50:00Z"
   },
-  "observed_condition": "The 12 June police update describes two cars stuck in the named underpass. The report separately names Kadubeesanahalli and Panathur railway bridge. Review the HAL–Marathahalli alias against the ORR junction before accepting the 40 m radius.",
+  "observed_condition": "The 12 June police update describes two cars stuck in the named underpass. The report separately names Kadubeesanahalli and Panathur railway bridge. Review the HAL-Marathahalli alias against the ORR junction before accepting the 40 m radius.",
   "mechanism": "pluvial",
   "confidence": "official",
   "proposed_status": "pending_benchmark_freeze",

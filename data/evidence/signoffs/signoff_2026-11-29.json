@@ -1,0 +1,52 @@
+{
+  "signoff_id": "cohort-signoff-2026-11-29",
+  "sheet": "docs/cohort_signoff_2026-11-29.md",
+  "signed_by": "Aryan Malik",
+  "role": "Inventory and benchmark owner (implementation.md s13)",
+  "signed_at": "2026-11-29",
+  "scope": "Records agreed by both agents in the cohort expansion review swap. Only records listed here may be merged into data/interim/flood_inventory.json.",
+  "decisions": [
+    {
+      "evidence_id": "marathahalli-orr-underpass-2023-06-12",
+      "candidate_file": "data/evidence/candidates/codex_A_2026-11-29_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "HAL-Marathahalli underpass, Outer Ring Road",
+        "location_source_id": "osm_marathahalli_underpass23",
+        "location_source_version": 9,
+        "geometry_role": "Mean of the four tunnel portals on the event-period ways 380704970 v9 and 380787521 v9 at the Marathahalli ORR junction",
+        "observed_condition": "Bengaluru City Police reported the underpass water-logged with two cars stuck on the night of 12 June",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed by Codex and accepted with a change by Claude Code (ASCII hyphen in the place name). Aryan signed off on 2026-11-29. Portal midpoint recomputed from event-period OSM node history with zero difference. The 40 m estimate allows for the two carriageways."
+      }
+    },
+    {
+      "evidence_id": "devinagar-underpass-2024-10-16",
+      "candidate_file": "data/evidence/candidates/codex_A_2026-11-29_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Devinagar railway bridge on the Outer Ring Road approach",
+        "location_source_id": "osm_devinagar_tunnel",
+        "location_source_version": 1,
+        "geometry_role": "Midpoint of the event-period two-portal road tunnel way 559092688 v1 under the railway",
+        "observed_condition": "Traffic police reported water accumulation at the railway bridge approaching the Outer Ring Road",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed by Codex and accepted by Claude Code. Aryan signed off on 2026-11-29. Rests on one readable source (The South First); the Hindustan Times copy could not be read automatically. Tunnel midpoint recomputed from event-period OSM node history with zero difference."
+      }
+    },
+    {
+      "evidence_id": "panathur-2023-06-12",
+      "candidate_file": "data/evidence/candidates/codex_A_2026-11-29_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "Panathur railway bridge",
+        "location_source_id": "osm_panathur22",
+        "location_source_version": 5,
+        "geometry_role": "Midpoint of the tunnel mapped before the June 2023 event (way 137321743 v5); same point as the reviewed September 2022 observation",
+        "observed_condition": "HAL Airport Traffic Police reported waterlogging at the railway bridge with slow traffic",
+        "mechanism": "Underpass waterlogging, precise pathway unverified",
+        "review_note": "Proposed by Codex and accepted by Claude Code. Aryan signed off on 2026-11-29. Repeat observation at the existing reviewed site; adds no new site."
+      }
+    }
+  ]
+}

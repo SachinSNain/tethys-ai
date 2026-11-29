@@ -133,7 +133,7 @@ A record becomes a reviewed site only after both agents agree and a team member 
 
 - **F:** all three human-decision cells are blank in the local sign-off sheet and in the copy at `a523fbd`. The inventory merge, source registration, new eligibility audit and ward rebuild await recorded decisions.
 - **Polygon sites:** no full-benchmark decision is recorded. The [design note](polygon_site_design.md) specifies edge distances, complete window ownership, interior sampling and point-only regression checks.
-- **A follow-up:** [`codex_A_2026-11-29_followup.json`](../data/evidence/candidates/codex_A_2026-11-29_followup.json) stages 13 additional observations. Two point proposals are ready for second review. Salem Bridge (9 October 2023) could add one reviewed site. Panathur (12 August 2024) is a repeat. Both points are on valid v0.3 cells. Salem has 4,095 of 4,096 valid cells in its 64-cell input and Panathur has 4,088. Horamavu ORR has historical geometry and awaits same-date corroboration. Le Meridien has a police advisory, but its centre is masked in v0.3 and remains context.
+- **A follow-up:** `codex_A_2026-11-29_followup.json` (never committed; see the rebuild in the next status entry) stages 13 additional observations. Two point proposals are ready for second review. Salem Bridge (9 October 2023) could add one reviewed site. Panathur (12 August 2024) is a repeat. Both points are on valid v0.3 cells. Salem has 4,095 of 4,096 valid cells in its 64-cell input and Panathur has 4,088. Horamavu ORR has historical geometry and awaits same-date corroboration. Le Meridien has a police advisory, but its centre is masked in v0.3 and remains context.
 - **Needs human read:** review the [November 2023 underpass report](https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html) for the Shivananda Circle and Anand Rao Circle leads, and the [BBMP underpass account](https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-to-install-roof-covers-on-four-underpasses-1221721.html) for the Le Meridien alias. These sources were kept as leads for the follow-up.
 - **G and Landsat review:** awaiting the `claude_G_*` and `ai_labels_*` handoffs.
 - Holdout search results were discarded.
@@ -157,3 +157,40 @@ A record becomes a reviewed site only after both agents agree and a team member 
 - **BBMP structure entries:** NGEF, Mayo Hall, Anil Kumble, BHEL and Vidyapeeta have no readable dated reports.
 
 **Yield limit:** most dated Bengaluru flood reports for 2022–2024 sit with Deccan Herald, Hindustan Times, New Indian Express, Moneycontrol and Times of India, which block automated reading. The fastest way to grow the cohort is for a team member to read the specific articles listed in the B and G files, together with Codex adding polygon-site support.
+
+### 29 November 2026 · Claude Code: Codex's uncommitted work redone, sign-off merged
+
+Two Codex outputs were referenced above but never reached Git or GitHub: the polygon design note and the A follow-up. A third change, the ASCII hyphen in the Marathahalli place name, was reported but not in the file. All three are redone here. Aryan Malik then signed off the three agreed records.
+
+**Workstream F (inventory merge)**
+- [Sign-off sheet](cohort_signoff_2026-11-29.md): all three records accepted. The decisions are also in machine-readable form in [`signoff_2026-11-29.json`](../data/evidence/signoffs/signoff_2026-11-29.json).
+- `python -m scripts.merge_signed_off_candidates --signoff data/evidence/signoffs/signoff_2026-11-29.json --event-window bengaluru-2022-09-05:2022-09-04:2022-09-07`:
+  - Appends Marathahalli, Devinagar and Panathur (12 Jun 2023).
+  - Merges only records with an accepted second review by the other agent and a human `accept`.
+  - Refuses any date outside 2022–2024 and any unregistered source.
+  - Edits the file text in place, so existing records keep their layout.
+- **Sources:** the three news sources and two OSM geometries are registered in `configs/sources.csv`.
+- **Coordinates:** both new points were recomputed from event-period OSM node history, with zero difference.
+- **Panathur 2023 geometry:** way 137321743 v5 was current until 5 Nov 2023.
+- **Date windows (audit C034, closed):** the September 2022 storm group now has `event_window_ist` ["2022-09-04", "2022-09-07"], the window already used by the Sentinel-1 work. The 15 October 2024 group takes Devinagar's 15–16 October window. The four existing free-text windows are unchanged.
+- **Count: 8 reviewed sites, 11 observations** (grid-only audit, [`eligibility_v0.3_grid_only.json`](../runs/benchmark_audit/eligibility_v0.3_grid_only.json)). No new conflict involves a reviewed observation. **The gate result is still data-limited.**
+
+**Polygon sites**
+- [Design note](polygon_site_design.md) with code in `scripts/site_geometry.py`, the audit and the sampler, and tests in `scripts/test_polygon_sites.py`.
+- Point outputs are byte-identical to before.
+- The four B-file outlines fit the caps. Small complexes give only 1–2 training cells.
+- No polygon site is in the inventory: each still needs evidence review and sign-off.
+
+**A follow-up rebuild:** [`claude_A2_2026-11-29.json`](../data/evidence/candidates/claude_A2_2026-11-29.json), proposed by Claude Code, so Codex reviews it.
+- **Salem underbridge, 9 Oct 2023** (The Week): the event-period crossing reproduces the existing point. It is `pending_event_corroboration` because the only readable source is a news-desk list.
+- **Panathur, 9 Oct 2023:** police directed traffic through the bridge. This is the first dated passable-site observation, recorded as context.
+- **Two official road closures (Croma service road, Sakra Hospital road):** recorded as ambiguous geocodes.
+- **Not recovered:** Panathur 12 Aug 2024, Horamavu ORR and nine undescribed observations. They need the original Codex session.
+
+**Still open**
+- **Mask-based eligibility audit:** this checkout has no v0.3 rasters. Rerun on the workstation that has them:
+  `python -m scripts.audit_benchmark --grid runs/phase2/v0.3/grid.json --mask runs/phase2/v0.3/valid_mask_30m.tif --output runs/benchmark_audit/eligibility_v0.3.json`
+- **Ward outputs:** the inventory changed, so the explorer's PDF export is blocked until they are rebuilt (by design). The rebuild needs the WorldPop and v0.3 mask rasters.
+- **Second reviews by Codex:** `claude_G_2026-11-29.json` and `claude_A2_2026-11-29.json`.
+- **Human reads:** the two New Indian Express articles (Geddalahalli, Nov 2023 circles). The fetch tool refuses that host.
+

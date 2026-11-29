@@ -342,7 +342,11 @@ The submission deadline remains the outer time limit. Work advances when a phase
 
 ### Current phase
 
-**Status as of 29 November 2026. Phase 1 reached its pilot gate. Phase 2 is active, and provisional Phase 5 products exist.** The provisional citywide v0.3 stack covers all 369 wards and every geocoded inventory observation, using the unchanged v0.2 method. Progress against the [next-phase plan](docs/next_phases_plan.md) is tracked there. The benchmark still needs a feature freeze, more reviewed sites, a comparison cohort and verified folds.
+**Status as of 29 November 2026. Phase 1 reached its pilot gate. Phase 2 is active, and provisional Phase 5 products exist.** **Cohort update, same day:**
+- **Reviewed cohort: 8 sites, 11 observations.** Marathahalli, Devinagar and a Panathur repeat were signed off by Aryan and merged ([sign-off](docs/cohort_signoff_2026-11-29.md)). That is still under the 30-site gate, so the route is data-limited unless more sites are signed off.
+- **Polygon support:** the audit and sampler now accept polygon sites ([design](docs/polygon_site_design.md)).
+- **AI-assisted Landsat review:** it flags the 1988–1992 built-up layer as over-predicted ([review](docs/reference_review_ai_v0.1.md)).
+- **Open items:** the mask-based eligibility rerun and the ward rebuild both need the v0.3 rasters. Status is in the [cohort plan](docs/cohort_expansion_plan.md). The provisional citywide v0.3 stack covers all 369 wards and every geocoded inventory observation, using the unchanged v0.2 method. Progress against the [next-phase plan](docs/next_phases_plan.md) is tracked there. The benchmark still needs a feature freeze, more reviewed sites, a comparison cohort and verified folds.
 
 An [end-to-end audit](docs/end_to_end_audit.md) reran every documented command and recomputed key results independently: 97 checks, with 63 passed, 15 fixture-only, 8 blocked and 9 planned. The real data path works across handoffs, from sources to the predictor stack, inventory audit, ward tables, app, PDF and template assistant, and every recorded hash link matches. **Modelling is still fixture-only.** No comparison cohort, folds, trained model, explanation or susceptibility map exists, which blocks O2, RQ1, RQ2 and Phases 3–4. The two failures, a missing Git repository, are resolved by publishing the workspace to [GitHub](https://github.com/SachinSNain/tethys-ai).
 
