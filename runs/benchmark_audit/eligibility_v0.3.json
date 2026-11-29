@@ -47,23 +47,23 @@
     ]
   },
   "counts": {
-    "observations": 35,
-    "provisional_site_ids": 26,
-    "reviewed_positive_observations": 14,
-    "reviewed_positive_sites": 11,
+    "observations": 36,
+    "provisional_site_ids": 27,
+    "reviewed_positive_observations": 15,
+    "reviewed_positive_sites": 12,
     "covered_dry_comparisons_in_inventory": 0,
     "background_samples_in_inventory": 0,
     "observations_by_inventory_status": {
       "ambiguous_geocode": 13,
       "context_only": 2,
-      "pending_benchmark_freeze": 14,
+      "pending_benchmark_freeze": 15,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     },
     "sites_by_inventory_status": {
       "ambiguous_geocode": 11,
       "context_only": 1,
-      "pending_benchmark_freeze": 11,
+      "pending_benchmark_freeze": 12,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     }
@@ -108,6 +108,13 @@
       ]
     },
     {
+      "event_id": "bengaluru-2024-05-09",
+      "provisional_sites": 1,
+      "reviewed_positive_site_ids": [
+        "rr-nagar-arch-mysuru-road"
+      ]
+    },
+    {
       "event_id": "bengaluru-2024-10-02",
       "provisional_sites": 3,
       "reviewed_positive_site_ids": []
@@ -142,6 +149,9 @@
     }
   ],
   "reviewed_site_ids_by_diagnostic_block": {
+    "386:715": [
+      "rr-nagar-arch-mysuru-road"
+    ],
     "389:718": [
       "shivananda-circle-railway-underpass"
     ],
@@ -1075,6 +1085,87 @@
       "point_cell_valid": true
     },
     {
+      "evidence_id": "rr-nagar-arch-mysuru-road-2024-05-09",
+      "site_id": "rr-nagar-arch-mysuru-road",
+      "event_id": "bengaluru-2024-05-09",
+      "confidence": "official",
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
+      "diagnostic_block_id": "386:715",
+      "diagnostic_row_col": [
+        830,
+        270
+      ],
+      "uncertainty_cell_count": 17,
+      "inference_windows": {
+        "32": [
+          {
+            "bounds_m": [
+              772560,
+              1431120,
+              773520,
+              1432080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1023,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              773040,
+              1431120,
+              774000,
+              1432080
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1022,
+              "total_pixels": 1024
+            }
+          },
+          {
+            "bounds_m": [
+              772560,
+              1430640,
+              773520,
+              1431600
+            ],
+            "predictor_validity": {
+              "valid_pixels": 1023,
+              "total_pixels": 1024
+            }
+          }
+        ],
+        "64": [
+          {
+            "bounds_m": [
+              772320,
+              1430880,
+              774240,
+              1432800
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4082,
+              "total_pixels": 4096
+            }
+          },
+          {
+            "bounds_m": [
+              772320,
+              1429920,
+              774240,
+              1431840
+            ],
+            "predictor_validity": {
+              "valid_pixels": 4090,
+              "total_pixels": 4096
+            }
+          }
+        ]
+      },
+      "point_cell_valid": true
+    },
+    {
       "evidence_id": "sahakar-underpass-2024-10-21",
       "site_id": "sahakar-nagar-underpass",
       "event_id": "bengaluru-2024-10-21",
@@ -1294,6 +1385,7 @@
       "marathahalli-orr-underpass",
       "panathur-railway-underpass",
       "ramamurthy-nagar-underpass",
+      "rr-nagar-arch-mysuru-road",
       "shivananda-circle-railway-underpass",
       "thindlu-kodigehalli-railway-underpass"
     ],
@@ -1323,7 +1415,7 @@
     }
   },
   "input_sha256": {
-    "inventory": "5a8673dd614c4f8d19f5730cf322f5b031e4fc9ebd62958a893385b0fef5f42f",
+    "inventory": "e15f03feec4b04279c03ef96d156dbe9633926bf4b56bbca80e20309c4d28a51",
     "grid": "1cb5d3d87013613e49a7707f70aaff5cf964744708ba525e702cd1f8a88bd19f",
     "masks": {
       "runs\\phase2\\v0.3\\valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"

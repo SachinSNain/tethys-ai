@@ -210,6 +210,25 @@
       "status": "boundary_or_gap"
     },
     {
+      "site_id": "rr-nagar-arch-mysuru-road",
+      "ward_key": null,
+      "candidate_ward_keys": [
+        "5:22",
+        "5:23",
+        "5:81"
+      ],
+      "evidence_ids": [
+        "rr-nagar-arch-mysuru-road-2024-05-09"
+      ],
+      "event_ids": [
+        "bengaluru-2024-05-09"
+      ],
+      "observation_dates_ist": [
+        "2024-05-09"
+      ],
+      "status": "boundary_or_gap"
+    },
+    {
       "site_id": "shivananda-circle-railway-underpass",
       "ward_key": null,
       "candidate_ward_keys": [
@@ -252,7 +271,7 @@
     "wards": "53733db2674e9e1283dcc57172945b3b1963d2c25d84e57f571e49d3880af11e",
     "population": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
     "predictor_mask": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
-    "inventory": "5a8673dd614c4f8d19f5730cf322f5b031e4fc9ebd62958a893385b0fef5f42f"
+    "inventory": "e15f03feec4b04279c03ef96d156dbe9633926bf4b56bbca80e20309c4d28a51"
   },
   "limitations": [
     "Ward boundaries and names come from the provisional mirror. Use corporation ID and ward ID for joins.",

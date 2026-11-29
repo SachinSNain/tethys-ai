@@ -1,0 +1,23 @@
+{
+  "signoff_id": "cohort-signoff-2026-11-30-rr-nagar-arch",
+  "sheet": "docs/cohort_signoff_2026-11-29.md",
+  "signed_by": "Sachin Nain",
+  "signed_at": "2026-11-30",
+  "scope": "Under Sachin Nain's standing authority (30 Nov 2026): merged after an independent second review accepted with changes.",
+  "decisions": [
+    {
+      "evidence_id": "rr-nagar-arch-mysuru-road-2024-05-09",
+      "candidate_file": "data/evidence/candidates/claude_W_2026-11-30_reviewed.json",
+      "decision": "accept",
+      "inventory_fields": {
+        "place": "RR Nagar (Rajarajeshwari Nagar) Arch on Mysuru Road",
+        "location_source_id": "osm_rr_nagar_arch",
+        "location_source_version": 4,
+        "geometry_role": "Rajarajeshwari Arch node 248614815 v4 at the mouth of Kenchenahalli Main Road, 39-51 m from the Mysuru Road carriageways",
+        "observed_condition": "Traffic police post quoted by Hindustan Times: 'RR Nagar Arch on Mysuru Road is flooded'; incoming traffic to Nayandahalli stopped and diverted",
+        "mechanism": "Rain-associated junction waterlogging; a stalled flyover construction at the junction (since Aug 2022) may have aggravated drainage",
+        "review_note": "Lead from an independent browser search; geocoded and proposed by Claude Code; accepted with changes by a second, independent Claude in Chrome session (construction caveat; HT wording rests on a team member's read). Signed off by Sachin Nain 2026-11-30 under standing authority."
+      }
+    }
+  ]
+}

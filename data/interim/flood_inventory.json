@@ -746,6 +746,28 @@
       "benchmark_status": "pending_benchmark_freeze",
       "review_note": "Proposed by Codex, accepted with changes by Claude Code (confidence corroborated, window 2-3 May, Deccan Herald added). Signed off by Sachin Nain 2026-11-30.",
       "pilot_sample": false
+    },
+    {
+      "evidence_id": "rr-nagar-arch-mysuru-road-2024-05-09",
+      "site_id": "rr-nagar-arch-mysuru-road",
+      "event_id": "bengaluru-2024-05-09",
+      "event_date_ist": "2024-05-09",
+      "event_window_ist": ["2024-05-09", "2024-05-10"],
+      "place": "RR Nagar (Rajarajeshwari Nagar) Arch on Mysuru Road",
+      "source_ids": ["ht-2024-05-10-intense-pour"],
+      "draft_evidence_ids": [],
+      "location_source_id": "osm_rr_nagar_arch",
+      "location_source_version": 4,
+      "longitude": 77.5183096,
+      "latitude": 12.9359565,
+      "geometry_role": "Rajarajeshwari Arch node 248614815 v4 at the mouth of Kenchenahalli Main Road, 39-51 m from the Mysuru Road carriageways",
+      "positional_uncertainty_m": 50,
+      "observed_condition": "Traffic police post quoted by Hindustan Times: 'RR Nagar Arch on Mysuru Road is flooded'; incoming traffic to Nayandahalli stopped and diverted",
+      "mechanism": "Rain-associated junction waterlogging; a stalled flyover construction at the junction (since Aug 2022) may have aggravated drainage",
+      "confidence": "official",
+      "benchmark_status": "pending_benchmark_freeze",
+      "review_note": "Lead from an independent browser search; geocoded and proposed by Claude Code; accepted with changes by a second, independent Claude in Chrome session (construction caveat; HT wording rests on a team member's read). Signed off by Sachin Nain 2026-11-30 under standing authority.",
+      "pilot_sample": false
     }
   ]
 }
