@@ -87,7 +87,7 @@ def answer_question(question, rows, evidence, evidence_links, manifest):
         )
 
     ward_source = Source("gba_wards_2025", "2025 GBA ward boundaries", BOUNDARY_SOURCE)
-    predictor_source = Source("phase2-stack-v0.2.0", "TETHYS-AI v0.2 · 30 m predictor-validity mask")
+    predictor_source = Source("phase2-stack-v0.3.0", "TETHYS-AI v0.3 · 30 m predictor-validity mask")
     ward_run = Source(manifest["version"], f"TETHYS-AI ward data · {manifest['version']} · provisional")
     sources = [ward_run]
     selected_evidence = []

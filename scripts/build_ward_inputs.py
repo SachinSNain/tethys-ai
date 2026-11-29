@@ -241,7 +241,7 @@ def build(args):
     output.mkdir(parents=True, exist_ok=True)
     status = {
         "data_status": "real", "release_status": "provisional", "benchmark_status": "incomplete",
-        "version": "ward-inputs-v0.1", "predictor_mask_role": "Provisional predictor presence",
+        "version": getattr(args, "version", "ward-inputs-v0.1"), "predictor_mask_role": "Provisional predictor presence",
         "population_source": {"id": POPULATION_SOURCE, "year": 2025, "release": "R2025A v1",
                               "source_url": POPULATION_URL, "doi": "10.5258/SOTON/WP00839",
                               "licence": "CC BY 4.0", "native_grid": population_grid},
@@ -283,6 +283,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("wards", "population", "predictor-mask", "inventory", "output-dir"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--version", default="ward-inputs-v0.1",
+                        help="Label written to the manifest and Parquet metadata")
     args = parser.parse_args()
     report = build(args)
     print(f"{report['wards']} wards written to {args.output_dir}")

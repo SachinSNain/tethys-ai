@@ -194,3 +194,34 @@ Two Codex outputs were referenced above but never reached Git or GitHub: the pol
 - **Second reviews by Codex:** `claude_G_2026-11-29.json` and `claude_A2_2026-11-29.json`.
 - **Human reads:** the two New Indian Express articles (Geddalahalli, Nov 2023 circles). The fetch tool refuses that host.
 
+### 29 November 2026 · Claude Code: open items closed on this workstation
+
+- **Mask rebuilt without QGIS.** `python -m scripts.rebuild_mask_v03` refetches the 54 pinned Sentinel-2 scenes and reruns the unchanged v0.2 compositing code. Every check passed (`runs/phase2/v0.3/mask_rebuild_check.json`):
+
+  | Check | Result |
+  | --- | --- |
+  | Scene list SHA-256 | Matches the record |
+  | Clear fraction, all 54 scenes | Matches the manifest |
+  | Valid cells | 1,675,971, as recorded |
+  | Mask file | Byte-identical to the recorded `valid_mask_30m.tif` (`031b6568…`) |
+
+- **Mask-based eligibility audit:** [`eligibility_v0.3.json`](../runs/benchmark_audit/eligibility_v0.3.json) covers 8 reviewed sites and 11 observations.
+  - All 8 sites have a valid point cell and full 32-cell context.
+  - Seven have full 64-cell context. Panathur keeps 4,088 of 4,096 at 64 cells, the 8-cell halo gap already known.
+  - Marathahalli and Devinagar have fully valid windows, as Codex reported.
+- **Ward reproduction check:** rebuilding ward v0.2 from the pre-merge inventory on this Mac matches the committed v0.2 values to floating-point precision.
+  - All 369 wards, IDs and site assignments are identical.
+  - Areas differ by at most 2.5e-13 km², and population by at most 5e-9 people.
+  - The files are not byte-identical (platform arithmetic). The ward GeoJSON and WorldPop raster were downloaded and match their recorded hashes.
+- **Ward v0.3** (`runs/ward_analysis/v0.3`, label `ward-inputs-v0.3`) is built on the merged inventory and the v0.3 mask.
+  - `scripts/build_ward_inputs.py` gained a `--version` option. Its default output is unchanged.
+  - Devinagar, like Kalyan Nagar, lies on a ward boundary and is recorded as `boundary_or_gap`.
+- **Explorer switched to ward v0.3 (Naman, please review).** Ward v0.1 can never match the merged inventory, so its PDF export would stay blocked.
+  - The run path and the three predictor-stack captions now say v0.3.
+  - Tested: the checksum-verified load, the inventory gate (11 evidence links), a 3-page PDF, the template assistant and a headless Streamlit launch.
+  - Groundwater display is unchanged and remains the app owner's item.
+
+**Still needs people or Codex:**
+- Codex second reviews of `claude_G_2026-11-29.json` and `claude_A2_2026-11-29.json`.
+- A human read of the two New Indian Express articles (Geddalahalli, Nov 2023 circles). Automated access to that site is refused.
+

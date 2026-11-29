@@ -90,6 +90,14 @@ python -m scripts.build_ward_inputs --wards data/raw/pilot/gba_wards_2025_bharat
 
 The Parquet table and QGIS-ready GeoJSON use corporation ID and ward ID as the join key. The manifest records input and output hashes, geometry repairs, reviewed flood-site assignments and population reconciliation against the union of all wards. The pipeline allocates counts by fractional cell area and computes the population estimate within the valid predictor area. The outputs keep groundwater status unknown and leave susceptibility exposure and intervention ranks pending.
 
+The explorer reads `runs/ward_analysis/v0.3`. Build it on the citywide mask and the current inventory with:
+
+```console
+python -m scripts.build_ward_inputs --wards data/raw/pilot/gba_wards_2025_bharatlas.geojson --population data/raw/ward_analysis/ind_pop_2025_CN_100m_R2025A_v1.tif --predictor-mask runs/phase2/v0.3/valid_mask_30m.tif --inventory data/interim/flood_inventory.json --output-dir runs/ward_analysis/v0.3 --version ward-inputs-v0.3
+```
+
+Without Windows or QGIS, rebuild and verify the v0.3 mask first with `python -m scripts.rebuild_mask_v03`. It downloads about 4 GB of pinned Sentinel-2 clips and checks the result against the recorded hash.
+
 Open the local ward explorer after building the ward outputs.
 
 ```console

@@ -19,7 +19,7 @@ from app.ward_report import BOUNDARY_SOURCE, build_ward_pdf
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WARD_RUN = ROOT / "runs/ward_analysis/v0.1"
+WARD_RUN = ROOT / "runs/ward_analysis/v0.3"
 POPULATION = "population_estimate_2025_on_valid_support"
 COVERED_POPULATION = "population_estimate_2025_inside_valid_predictor_area"
 VALID_SHARE = "predictor_valid_fraction_of_ward"
@@ -271,7 +271,7 @@ def main():
             "- Population is a 2025 modelled residential estimate on available raster cells. "
             "Values within valid predictor coverage describe residents in that area. "
             f"[WorldPop dataset](https://doi.org/{manifest['population_source']['doi']})\n"
-            "- Predictor data use the v0.2 30 m validity mask. Reviewed flood evidence covers 2022–2024."
+            "- Predictor data use the citywide v0.3 30 m validity mask. Reviewed flood evidence covers 2022–2024."
         )
         st.caption(f"Ward data version {manifest['version']}")
 

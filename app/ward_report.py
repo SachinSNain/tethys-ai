@@ -296,7 +296,7 @@ def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links):
             paragraph("Sources and versions", LABEL),
             Paragraph(f'{link("GBA 2025 ward boundaries", BOUNDARY_SOURCE)} · '
                       f'{link("WorldPop R2025A v1", "https://doi.org/" + manifest["population_source"]["doi"])}'
-                      f' · Predictor stack v0.2 (30 m) · {escape(manifest["version"])} · Flood records 2022–2024', META),
+                      f' · Predictor stack v0.3 (30 m) · {escape(manifest["version"])} · Flood records 2022–2024', META),
         ])
 
     def footer(canvas, doc):

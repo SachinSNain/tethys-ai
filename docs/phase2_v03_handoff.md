@@ -78,3 +78,14 @@ python -m scripts.reproduce_v03
 ```
 
 The v0.2 stack, its scripts and its recorded checksums are unchanged.
+
+### Rebuild the mask without QGIS
+
+The validity mask needs only the Sentinel-2 bands. On any platform, run:
+
+```console
+python -m scripts.rebuild_mask_v03
+```
+
+The script rebuilds the mask from the 54 pinned scenes and checks the result against the recorded scene-list hash, per-scene clear fractions, valid-cell count and file hash. On 29 November 2026 it reproduced `valid_mask_30m.tif` byte for byte on macOS (`mask_rebuild_check.json`).
+

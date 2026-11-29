@@ -1,0 +1,15 @@
+{
+  "purpose": "Cross-platform rebuild of the v0.3 validity mask from the pinned Sentinel-2 scenes",
+  "method": "Unchanged v0.2 spectral_composite and normalized_difference; mask = finite ndvi, ndbi and mndwi. The recorded mask is the AND over nine bands, so equal valid counts imply identical cell sets.",
+  "scenes": 54,
+  "checks": {
+    "scene_list_sha256_matches": true,
+    "scene_clear_fractions_match": true,
+    "spectral_valid_cells": 1675971,
+    "recorded_valid_cells": 1675971,
+    "total_cells": 1679360,
+    "mask_sha256": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
+    "recorded_mask_sha256": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
+    "mask_file_identical": true
+  }
+}
