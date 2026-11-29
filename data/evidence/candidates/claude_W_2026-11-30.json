@@ -402,6 +402,51 @@
     "notes": null,
     "reviewed_at": null
    }
+  },
+  {
+   "evidence_id": "kadubeesanahalli-underpass-orr-2023-10-09",
+   "site_id": "kadubeesanahalli-underpass",
+   "event_id": "bengaluru-2023-10-09",
+   "event_date_ist": "2023-10-09",
+   "event_window_ist": [
+    "2023-10-09",
+    "2023-10-09"
+   ],
+   "place": "Kadubeesanahalli underpass",
+   "sources": [
+    {
+     "source_id": "dh-2023-10-11-bbmp-vs-bmrcl",
+     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-vs-bmrcl-metro-work-causing-floods-says-palike-official-2722775",
+     "publisher": "Deccan Herald",
+     "published": "2023-10-11",
+     "quote": "Kadubeesanahalli underpass waterlogged amid Bengaluru rainfall on Monday",
+     "access": "read by an independent browser session (batch 3); photo caption"
+    }
+   ],
+   "longitude": 77.69522,
+   "latitude": 12.93943,
+   "positional_uncertainty_m": 55,
+   "geometry_role": "Same point as Codex's kadubeesanahalli-underpass-2023-06-12: the two ORR tunnels (2022 snapshot ways 380929049 v8 and 377096333 v11, each about 70 m)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 380929049,
+    "version": 8,
+    "timestamp": "2022 snapshot"
+   },
+   "observed_condition": "underpass waterlogged (photo caption); the article reports an official blaming metro works",
+   "mechanism": "uncertain",
+   "confidence": "likely",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "lead_found_by": "claude-in-chrome batch 3",
+   "proposed_at": "2026-11-30T15:00:00+05:30",
+   "notes": "Second dated report at the Kadubeesanahalli site after Codex's official 12 Jun 2023 advisory (context_only at 55 m). The browser's way 1302220812 postdates both events. GEOCODE QUESTION FOR CODEX: the farthest tunnel portal is about 40 m from the midpoint, so 50 m covers the underpass itself; if Codex agrees that 'underpass waterlogged' locates the water within the structure, 12 Jun 2023 becomes pending_benchmark_freeze at 50 m.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
   }
  ],
  "searched_no_result_batch2": [
@@ -416,5 +461,10 @@
   "Queens Road junction",
   "Jakkur underpass (undated only)",
   "Kasturi Nagar RUB and Banaswadi RUB (undated only)"
+ ],
+ "batch3_overlaps": [
+  "Selam/Salem Bridge 2 Dec 2024 = codex_I batch02 salem-railway-bridge-orr-2024-12-02",
+  "Ramamurthy Nagar signal 2 Dec 2024 = codex_I batch03 ramamurthy-nagar-main-road-signal-2024-12-02",
+  "Spice Garden 5 Sep 2022 = held B record (layout; polygon only)"
  ]
 }
