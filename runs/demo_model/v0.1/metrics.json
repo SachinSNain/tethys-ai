@@ -1,0 +1,198 @@
+{
+ "meta": {
+  "status": "DEMONSTRATION ONLY - trained on official-list and synthetic labels; not a validated flood-risk map",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A500 Laptop GPU",
+  "seed": 20261130,
+  "exclude_m": 300,
+  "backgrounds_per_positive": 3,
+  "eval_backgrounds": 2000,
+  "verified_test_sites": 14,
+  "features": [
+   "elevation",
+   "slope",
+   "tpi_90m",
+   "tpi_300m",
+   "ndvi",
+   "ndbi",
+   "mndwi",
+   "built_up",
+   "water_distance"
+  ],
+  "epochs": 12,
+  "runtime_s": 432,
+  "how_to_read": "verified_auc: chance is 0.5. With only 14 test sites the 95% interval is wide. Percentile: where each verified site's cell ranks among random valid cells (100 = highest predicted susceptibility)."
+ },
+ "results": {
+  "baselines": {
+   "baseline_sunken_ground(-tpi_90m)": {
+    "verified_auc": 0.721,
+    "verified_auc_95ci": [
+     0.607,
+     0.831
+    ],
+    "median_site_percentile": 72.9,
+    "sites_in_top_10pct": 4,
+    "sites_in_top_25pct": 7
+   },
+   "baseline_near_basin(-water_distance)": {
+    "verified_auc": 0.505,
+    "verified_auc_95ci": [
+     0.356,
+     0.639
+    ],
+    "median_site_percentile": 53.1,
+    "sites_in_top_10pct": 0,
+    "sites_in_top_25pct": 4
+   }
+  },
+  "official": {
+   "_training": {
+    "positives": 380,
+    "backgrounds": 1140,
+    "dropped_within_300m_of_verified": 8
+   },
+   "logistic_regression": {
+    "verified_auc": 0.858,
+    "verified_auc_95ci": [
+     0.803,
+     0.901
+    ],
+    "median_site_percentile": 88.0,
+    "sites_in_top_10pct": 5,
+    "sites_in_top_25pct": 12,
+    "spatial_cv_auc_on_training_labels": 0.831,
+    "spatial_cv_pr_auc": 0.516
+   },
+   "random_forest": {
+    "verified_auc": 0.872,
+    "verified_auc_95ci": [
+     0.818,
+     0.92
+    ],
+    "median_site_percentile": 89.8,
+    "sites_in_top_10pct": 7,
+    "sites_in_top_25pct": 12,
+    "spatial_cv_auc_on_training_labels": 0.855,
+    "spatial_cv_pr_auc": 0.593
+   },
+   "xgboost": {
+    "verified_auc": 0.853,
+    "verified_auc_95ci": [
+     0.793,
+     0.912
+    ],
+    "median_site_percentile": 88.5,
+    "sites_in_top_10pct": 6,
+    "sites_in_top_25pct": 11,
+    "spatial_cv_auc_on_training_labels": 0.836,
+    "spatial_cv_pr_auc": 0.581
+   },
+   "_xgboost_feature_importance": {
+    "elevation": 0.0764,
+    "slope": 0.058,
+    "tpi_90m": 0.0626,
+    "tpi_300m": 0.0681,
+    "ndvi": 0.0849,
+    "ndbi": 0.0846,
+    "mndwi": 0.1924,
+    "built_up": 0.3122,
+    "water_distance": 0.0608
+   },
+   "ft_transformer": {
+    "verified_auc": 0.835,
+    "verified_auc_95ci": [
+     0.741,
+     0.913
+    ],
+    "median_site_percentile": 86.2,
+    "sites_in_top_10pct": 5,
+    "sites_in_top_25pct": 11
+   },
+   "hydro_unet": {
+    "verified_auc": 0.88,
+    "verified_auc_95ci": [
+     0.79,
+     0.952
+    ],
+    "median_site_percentile": 96.5,
+    "sites_in_top_10pct": 8,
+    "sites_in_top_25pct": 12
+   }
+  },
+  "official_synthetic": {
+   "_training": {
+    "positives": 1098,
+    "backgrounds": 3294,
+    "dropped_within_300m_of_verified": 19
+   },
+   "logistic_regression": {
+    "verified_auc": 0.89,
+    "verified_auc_95ci": [
+     0.829,
+     0.939
+    ],
+    "median_site_percentile": 90.2,
+    "sites_in_top_10pct": 7,
+    "sites_in_top_25pct": 13,
+    "spatial_cv_auc_on_training_labels": 0.89,
+    "spatial_cv_pr_auc": 0.747
+   },
+   "random_forest": {
+    "verified_auc": 0.846,
+    "verified_auc_95ci": [
+     0.773,
+     0.915
+    ],
+    "median_site_percentile": 90.2,
+    "sites_in_top_10pct": 7,
+    "sites_in_top_25pct": 10,
+    "spatial_cv_auc_on_training_labels": 0.918,
+    "spatial_cv_pr_auc": 0.818
+   },
+   "xgboost": {
+    "verified_auc": 0.864,
+    "verified_auc_95ci": [
+     0.807,
+     0.918
+    ],
+    "median_site_percentile": 88.7,
+    "sites_in_top_10pct": 7,
+    "sites_in_top_25pct": 12,
+    "spatial_cv_auc_on_training_labels": 0.917,
+    "spatial_cv_pr_auc": 0.815
+   },
+   "_xgboost_feature_importance": {
+    "elevation": 0.0613,
+    "slope": 0.0497,
+    "tpi_90m": 0.3353,
+    "tpi_300m": 0.0551,
+    "ndvi": 0.0596,
+    "ndbi": 0.0573,
+    "mndwi": 0.1439,
+    "built_up": 0.1897,
+    "water_distance": 0.048
+   },
+   "ft_transformer": {
+    "verified_auc": 0.884,
+    "verified_auc_95ci": [
+     0.825,
+     0.934
+    ],
+    "median_site_percentile": 90.8,
+    "sites_in_top_10pct": 8,
+    "sites_in_top_25pct": 12
+   },
+   "hydro_unet": {
+    "verified_auc": 0.792,
+    "verified_auc_95ci": [
+     0.676,
+     0.893
+    ],
+    "median_site_percentile": 87.3,
+    "sites_in_top_10pct": 6,
+    "sites_in_top_25pct": 9
+   }
+  }
+ }
+}

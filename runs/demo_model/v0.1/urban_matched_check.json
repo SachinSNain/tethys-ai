@@ -1,0 +1,72 @@
+{
+ "official__ft_transformer": {
+  "urban_matched_auc": 0.637,
+  "ci95": [
+   0.48,
+   0.794
+  ]
+ },
+ "official__hydro_unet": {
+  "urban_matched_auc": 0.768,
+  "ci95": [
+   0.624,
+   0.884
+  ]
+ },
+ "official__logistic_regression": {
+  "urban_matched_auc": 0.623,
+  "ci95": [
+   0.482,
+   0.736
+  ]
+ },
+ "official__random_forest": {
+  "urban_matched_auc": 0.66,
+  "ci95": [
+   0.537,
+   0.779
+  ]
+ },
+ "official__xgboost": {
+  "urban_matched_auc": 0.629,
+  "ci95": [
+   0.487,
+   0.768
+  ]
+ },
+ "official_synthetic__ft_transformer": {
+  "urban_matched_auc": 0.729,
+  "ci95": [
+   0.603,
+   0.84
+  ]
+ },
+ "official_synthetic__hydro_unet": {
+  "urban_matched_auc": 0.657,
+  "ci95": [
+   0.518,
+   0.786
+  ]
+ },
+ "official_synthetic__logistic_regression": {
+  "urban_matched_auc": 0.716,
+  "ci95": [
+   0.578,
+   0.837
+  ]
+ },
+ "official_synthetic__random_forest": {
+  "urban_matched_auc": 0.647,
+  "ci95": [
+   0.496,
+   0.794
+  ]
+ },
+ "official_synthetic__xgboost": {
+  "urban_matched_auc": 0.686,
+  "ci95": [
+   0.562,
+   0.813
+  ]
+ }
+}
