@@ -49,21 +49,21 @@
   "counts": {
     "observations": 33,
     "provisional_site_ids": 25,
-    "reviewed_positive_observations": 11,
-    "reviewed_positive_sites": 8,
+    "reviewed_positive_observations": 12,
+    "reviewed_positive_sites": 9,
     "covered_dry_comparisons_in_inventory": 0,
     "background_samples_in_inventory": 0,
     "observations_by_inventory_status": {
       "ambiguous_geocode": 13,
       "context_only": 2,
-      "pending_benchmark_freeze": 11,
+      "pending_benchmark_freeze": 12,
       "pending_event_corroboration": 2,
-      "pending_geocode_review": 5
+      "pending_geocode_review": 4
     },
     "sites_by_inventory_status": {
       "ambiguous_geocode": 11,
       "context_only": 1,
-      "pending_benchmark_freeze": 8,
+      "pending_benchmark_freeze": 9,
       "pending_event_corroboration": 2,
       "pending_geocode_review": 4
     }
@@ -109,6 +109,7 @@
       "provisional_sites": 10,
       "reviewed_positive_site_ids": [
         "devinagar-railway-underpass",
+        "geddalahalli-railway-underbridge",
         "lowry-railway-underpass",
         "panathur-railway-underpass"
       ]
@@ -147,6 +148,9 @@
     ],
     "393:720": [
       "kalyan-nagar-underbridge"
+    ],
+    "393:721": [
+      "geddalahalli-railway-underbridge"
     ],
     "395:719": [
       "lowry-railway-underpass"
@@ -339,8 +343,8 @@
       "site_id": "geddalahalli-railway-underbridge",
       "event_id": "bengaluru-2024-10-15",
       "confidence": "official",
-      "inventory_status": "pending_geocode_review",
-      "reviewed_positive_candidate": false,
+      "inventory_status": "pending_benchmark_freeze",
+      "reviewed_positive_candidate": true,
       "diagnostic_block_id": "393:721",
       "diagnostic_row_col": [
         424,
@@ -1178,6 +1182,7 @@
   "reviewed_coverage": {
     "site_ids_with_a_valid_point_cell": [
       "devinagar-railway-underpass",
+      "geddalahalli-railway-underbridge",
       "kalyan-nagar-underbridge",
       "kr-circle-underpass",
       "lingarajapuram-dr-rajkumar-underpass",
@@ -1209,10 +1214,10 @@
     }
   },
   "input_sha256": {
-    "inventory": "27c55a233f11bbc20d3684a526987cb40f8ee44e0e786e0ed5a2b7fa6becf1f1",
-    "grid": "f647051093311dda2ad25c3125316b3cb89cae6447457ee242282352cf816518",
+    "inventory": "1240c775ecad271988c7b726d91895aa0e9e59586bb1cdd123db671f900ce737",
+    "grid": "1cb5d3d87013613e49a7707f70aaff5cf964744708ba525e702cd1f8a88bd19f",
     "masks": {
-      "runs/phase2/v0.3/valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"
+      "runs\\phase2\\v0.3\\valid_mask_30m.tif": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c"
     }
   }
 }

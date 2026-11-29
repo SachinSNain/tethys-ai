@@ -876,9 +876,15 @@
   "proposed_at": "2026-11-29T03:09:05+05:30",
   "review": {
    "reviewer": "claude-code",
-   "decision": "hold",
-   "notes": "The only source (New Indian Express, 16 Oct 2024) could not be read by the reviewer's fetch tool, so the quote is unverified. Geometry consistent with the existing site (OSM way 537741942 v25, Hennur Bagalur Road, Feb 2024). A team member should confirm the NIE text or add a readable second source; then accept.",
-   "reviewed_at": "2026-11-28T21:43:35+00:00"
+   "decision": "accept",
+   "reviewed_at": "2026-11-29T23:30:00+05:30",
+   "notes": "Hold released after the human read of the NIE 16 Oct 2024 report (docs/human_read_queue.md row 3): the control-room waterlogging list names 'Geddalahalli Railway Under Bridge'. The report does not separate the structure from its approaches; the 50 m radius around the event-period underbridge (way 537741942) covers the low point and the immediate approaches. Ready for human sign-off.",
+   "previous": {
+    "reviewer": "claude-code",
+    "decision": "hold",
+    "notes": "The only source (New Indian Express, 16 Oct 2024) could not be read by the reviewer's fetch tool, so the quote is unverified. Geometry consistent with the existing site (OSM way 537741942 v25, Hennur Bagalur Road, Feb 2024). A team member should confirm the NIE text or add a readable second source; then accept.",
+    "reviewed_at": "2026-11-28T21:43:35+00:00"
+   }
   }
  }
 ]

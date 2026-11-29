@@ -39,11 +39,21 @@ Both candidate centre cells checked in this review are valid on the v0.3 grid. T
 
 Devinagar's acceptance matches Codex's verification and needs no change.
 
+## Second sign-off, 30 November 2026
+
+After the [human-read queue](human_read_queue.md) was answered, a team member signed off two more sites. The signer's name is still to be added to both sign-off files.
+
+| Record | Site | Evidence | Status |
+| --- | --- | --- | --- |
+| `geddalahalli-2024-10-15` | Geddalahalli railway underbridge | NIE, 16 Oct 2024: the control-room list names "Geddalahalli Railway Under Bridge" (queue row 3). Proposed by Codex; accepted by Claude Code after the read. 50 m point. | **Merged.** Status upgraded with `python -m scripts.apply_signoff_status_changes --signoff data/evidence/signoffs/signoff_2026-11-30_geddalahalli.json`. The point cell is valid. Its two 32-cell windows have 1,021 and 1,012 of 1,024 valid cells, so it depends on the valid-context rule, like Panathur |
+| `shivananda-circle-railway-underpass-2022-10-20`, `-2023-11-06` | Shivananda Circle railway underpass | TOI, 20 Oct 2022 (queue row 17) and NIE, 7 Nov 2023 (queue row 1), both read by a team member. Proposed by Claude Code. | **Signed off, waiting for Codex's second review.** `python -m scripts.merge_signed_off_candidates --signoff data/evidence/signoffs/signoff_2026-11-30_shivananda_pending_codex.json` refuses to run until `claude_H_2026-11-29_batch02_reviewed.json` records Codex's acceptance |
+
+**Count: 9 reviewed sites, 12 observations** ([eligibility audit](../runs/benchmark_audit/eligibility_v0.3.json), [ward v0.3](../runs/ward_analysis/v0.3/manifest.json) rebuilt on this inventory). It becomes **10** when Codex accepts Shivananda, and drops by one if Marathahalli is held.
+
 ## Held: needs a person
 
 | Record | Why held | What would release it |
 | --- | --- | --- |
-| `geddalahalli-2024-10-15` | Its only source ([New Indian Express, 16 Oct 2024](https://www.newindianexpress.com/cities/bengaluru/2024/Oct/16/65-mm-rain-batters-city)) could not be read by the reviewer | Confirm the article names the Geddalahalli Railway Under Bridge with waterlogging, or add a second readable source |
 | Spice Garden, HAL Airport Road (4–5 Sep 2022) | The police advisory gives no flood extent (Codex's review) | A report that fixes where the water was |
 | Railway underbridges at Okalipuram, Kasturinagar and Majestic (4–5 Sep 2022) | Dated report verified (Asianet Newsable), but each structure is unnamed in OSM | Identify the exact underbridge, using event-period OSM history or local knowledge |
 | Rainbow Drive Layout, Sunny Brooks, DivyaSree 77 Place (4–5 Sep 2022) | Dated reports verified; the sites are mapped complexes, not 50 m points | Polygon-site support in the audit and sampler (Codex), then sign-off as polygon sites |

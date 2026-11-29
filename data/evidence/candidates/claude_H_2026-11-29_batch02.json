@@ -1,0 +1,215 @@
+{
+ "workstream": "H",
+ "batch": 2,
+ "proposer": "claude-code",
+ "created": "2026-11-29T23:30:00+05:30",
+ "scope": "human-read results for 2022-2023 rows (queue rows 1 and 17)",
+ "records": [
+  {
+   "evidence_id": "shivananda-circle-railway-underpass-2022-10-20",
+   "site_id": "shivananda-circle-railway-underpass",
+   "event_id": "bengaluru-2022-10-19",
+   "event_date_ist": "2022-10-20",
+   "event_window_ist": [
+    "2022-10-19",
+    "2022-10-20"
+   ],
+   "place": "Railway underpass of Shivananda Circle (Hare Krishna Road)",
+   "sources": [
+    {
+     "source_id": "toi-2022-10-20-metro-wall",
+     "url": "https://timesofindia.indiatimes.com/city/bengaluru/bengaluru-rain-metro-retaining-wall-collapses-imd-forecasts-thundershowers-for-next-two-days/articleshow/94983427.cms",
+     "publisher": "Times of India",
+     "published": "2022-10-20",
+     "quote": "About 100 meter stretch of road near the railway underpass of Shivananda Circle has washed away... The low-lying area resembled a pool with rain water stagnating for over four hours in the wee hours.",
+     "access": "Human read recorded in docs/human_read_queue.md (team member, 29 Nov 2026); the publisher blocks automated reading"
+    }
+   ],
+   "longitude": 77.577831,
+   "latitude": 12.987871,
+   "positional_uncertainty_m": 50,
+   "geometry_role": "Midpoint of Hare Krishna Road tunnel under the railway (way 372083754), same point as Codex's 2023-10-09 Shivananda record",
+   "location_source": {
+    "type": "osm_way",
+    "id": 372083754,
+    "version": 2,
+    "timestamp": "2016-06-23T15:53:44Z",
+    "snapshot": "Geofabrik southern-zone-220101; v3 (2022-11-14) postdates the event"
+   },
+   "observed_condition": "rainwater stagnating for over four hours at the low-lying underpass area, overnight 19-20 Oct",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-29T23:30:00+05:30",
+   "notes": "Proposes the Shivananda site for the cohort. The TOI line places standing water at the underpass low point, separate from the washed-out road stretch and the Mantri Square wall collapse. 50 m allows for 'near the railway underpass'. v0.3: centre valid, 32-cell window 1024/1024, 64-cell 4087/4096 (same halo gap class as Panathur). The BBMP control-room report of the 'railway underpass near Seshadripuram' the same night (claude_H seshadripuram-railway-underpass-2022-10-19) is very likely this structure: propose merging it here as corroboration.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "shivananda-circle-railway-underpass-2023-11-06",
+   "site_id": "shivananda-circle-railway-underpass",
+   "event_id": "bengaluru-2023-11-06",
+   "event_date_ist": "2023-11-06",
+   "event_window_ist": [
+    "2023-11-06",
+    "2023-11-07"
+   ],
+   "place": "Shivananda Circle underpass",
+   "sources": [
+    {
+     "source_id": "nie-2023-11-07-heavy-rain",
+     "url": "https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html",
+     "publisher": "New Indian Express",
+     "published": "2023-11-07",
+     "quote": "Underpasses at Anand Rao Circle, Okalipuram, Lingarajapuram and Shivananda Circle were flooded and barricaded by traffic police (reader's summary; no finer location within each circle)",
+     "access": "Human read recorded in docs/human_read_queue.md (team member, 29 Nov 2026); the publisher blocks automated reading"
+    }
+   ],
+   "longitude": 77.577831,
+   "latitude": 12.987871,
+   "positional_uncertainty_m": 50,
+   "geometry_role": "Midpoint of Hare Krishna Road tunnel under the railway (way 372083754 v3, current at the event)",
+   "location_source": {
+    "type": "osm_way",
+    "id": 372083754,
+    "version": 3,
+    "timestamp": "2022-11-14T16:20:12Z"
+   },
+   "observed_condition": "underpass flooded and barricaded by traffic police",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "pending_benchmark_freeze",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-29T23:30:00+05:30",
+   "notes": "Second observation for the Shivananda site, independent of the 2022 report. Resolves Codex's row-1 human-read request.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "anand-rao-circle-underpass-2023-11-06",
+   "site_id": "anand-rao-circle-underpass",
+   "event_id": "bengaluru-2023-11-06",
+   "event_date_ist": "2023-11-06",
+   "event_window_ist": [
+    "2023-11-06",
+    "2023-11-07"
+   ],
+   "place": "Anand Rao Circle underpass",
+   "sources": [
+    {
+     "source_id": "nie-2023-11-07-heavy-rain",
+     "url": "https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html",
+     "publisher": "New Indian Express",
+     "published": "2023-11-07",
+     "quote": "Underpasses at Anand Rao Circle, Okalipuram, Lingarajapuram and Shivananda Circle were flooded and barricaded by traffic police (reader's summary; no finer location within each circle)",
+     "access": "Human read recorded in docs/human_read_queue.md (team member, 29 Nov 2026); the publisher blocks automated reading"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved: no tunnel-tagged way at the circle in the 1 Jan 2022 snapshot (circle node 286681888; Ananda Rao Flyover ways 36884551, 760543008)",
+   "location_source": null,
+   "observed_condition": "underpass flooded and barricaded",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-29T23:30:00+05:30",
+   "notes": "Needs the event-period geometry of the underpass at the circle, distinct from the flyover deck.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "okalipuram-underpass-2023-11-06",
+   "site_id": "okalipuram-underpass",
+   "event_id": "bengaluru-2023-11-06",
+   "event_date_ist": "2023-11-06",
+   "event_window_ist": [
+    "2023-11-06",
+    "2023-11-07"
+   ],
+   "place": "Okalipuram underpass",
+   "sources": [
+    {
+     "source_id": "nie-2023-11-07-heavy-rain",
+     "url": "https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html",
+     "publisher": "New Indian Express",
+     "published": "2023-11-07",
+     "quote": "Underpasses at Anand Rao Circle, Okalipuram, Lingarajapuram and Shivananda Circle were flooded and barricaded by traffic police (reader's summary; no finer location within each circle)",
+     "access": "Human read recorded in docs/human_read_queue.md (team member, 29 Nov 2026); the publisher blocks automated reading"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "unresolved: Okalipuram corridor has several crossings",
+   "location_source": null,
+   "observed_condition": "underpass flooded and barricaded",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "ambiguous_geocode",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-29T23:30:00+05:30",
+   "notes": "Earlier observation for Codex's okalipuram-underpass (2024). Resolve together with the Khoday alias.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  },
+  {
+   "evidence_id": "lingarajapuram-2023-11-06-nie",
+   "site_id": "lingarajapuram-dr-rajkumar-underpass",
+   "event_id": "bengaluru-2023-11-06",
+   "event_date_ist": "2023-11-06",
+   "event_window_ist": [
+    "2023-11-06",
+    "2023-11-07"
+   ],
+   "place": "Lingarajapuram underpass",
+   "sources": [
+    {
+     "source_id": "nie-2023-11-07-heavy-rain",
+     "url": "https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html",
+     "publisher": "New Indian Express",
+     "published": "2023-11-07",
+     "quote": "Underpasses at Anand Rao Circle, Okalipuram, Lingarajapuram and Shivananda Circle were flooded and barricaded by traffic police (reader's summary; no finer location within each circle)",
+     "access": "Human read recorded in docs/human_read_queue.md (team member, 29 Nov 2026); the publisher blocks automated reading"
+    }
+   ],
+   "longitude": null,
+   "latitude": null,
+   "positional_uncertainty_m": null,
+   "geometry_role": "existing reviewed observation",
+   "location_source": null,
+   "observed_condition": "underpass flooded and barricaded",
+   "mechanism": "pluvial",
+   "confidence": "corroborated",
+   "proposed_status": "context_only",
+   "proposer": "claude-code",
+   "proposed_at": "2026-11-29T23:30:00+05:30",
+   "notes": "Independent corroboration of the reviewed 2023-11-06 Lingarajapuram observation; add the source to that record at the next merge, no new observation.",
+   "review": {
+    "reviewer": null,
+    "decision": null,
+    "notes": null,
+    "reviewed_at": null
+   }
+  }
+ ]
+}

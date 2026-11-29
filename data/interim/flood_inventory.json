@@ -633,8 +633,8 @@
       "observed_condition": "The BBMP control room listed the underbridge among reported waterlogged locations",
       "mechanism": "Rain-associated underbridge waterlogging, precise pathway unverified",
       "confidence": "official",
-      "benchmark_status": "pending_geocode_review",
-      "review_note": "The 15 October 2024 control-room report names the underbridge. Intersected road ways 537741942 v25 (nodes 6182716677 v2 and 2125916039 v1) and 452221863 v25 (nodes 6182716676 v2 and 4490108930 v3) with rail ways 30288224 v4 (nodes 333823338 v4 and 333823323 v4) and 520581576 v2 (nodes 5073663785 v1 and 5073663786 v2) in EPSG:32643. Every crossing lies within 6.5 m of the centre. The 50 m estimate is provisional because the report leaves the wet extent unspecified. The September 2022 observation shares this site ID and retains its separate review status.",
+      "benchmark_status": "pending_benchmark_freeze",
+      "review_note": "The 15 October 2024 control-room report names the underbridge. Intersected road ways 537741942 v25 (nodes 6182716677 v2 and 2125916039 v1) and 452221863 v25 (nodes 6182716676 v2 and 4490108930 v3) with rail ways 30288224 v4 (nodes 333823338 v4 and 333823323 v4) and 520581576 v2 (nodes 5073663785 v1 and 5073663786 v2) in EPSG:32643. Every crossing lies within 6.5 m of the centre. The 50 m estimate is provisional because the report leaves the wet extent unspecified. The September 2022 observation shares this site ID and retains its separate review status. Proposed by Codex (workstream D), held then accepted by Claude Code after a team member read the NIE report (control-room list names 'Geddalahalli Railway Under Bridge'; wet extent not separated from the approaches). Signed off 2026-11-30.",
       "pilot_sample": false
     },
     {

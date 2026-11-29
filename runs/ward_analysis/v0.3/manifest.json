@@ -34,9 +34,9 @@
   "wards_intersecting_predictor_extent": 369,
   "wards_fully_inside_predictor_extent": 369,
   "predictor_valid_cells": 1675971,
-  "population_estimate_allocated_to_wards": 6048447.237244317,
-  "population_estimate_on_boundary_union": 6048447.237246312,
-  "population_reconciliation_difference": -1.994892954826355e-06,
+  "population_estimate_allocated_to_wards": 6048447.237244354,
+  "population_estimate_on_boundary_union": 6048447.237246309,
+  "population_reconciliation_difference": -1.955777406692505e-06,
   "reviewed_site_assignments": [
     {
       "site_id": "devinagar-railway-underpass",
@@ -53,6 +53,24 @@
       ],
       "observation_dates_ist": [
         "2024-10-16"
+      ],
+      "status": "boundary_or_gap"
+    },
+    {
+      "site_id": "geddalahalli-railway-underbridge",
+      "ward_key": null,
+      "candidate_ward_keys": [
+        "3:1",
+        "3:2"
+      ],
+      "evidence_ids": [
+        "geddalahalli-2024-10-15"
+      ],
+      "event_ids": [
+        "bengaluru-2024-10-15"
+      ],
+      "observation_dates_ist": [
+        "2024-10-15"
       ],
       "status": "boundary_or_gap"
     },
@@ -191,13 +209,13 @@
       "status": "boundary_or_gap"
     }
   ],
-  "population_estimate_in_valid_predictor_area": 6044117.83584353,
-  "population_estimate_on_valid_predictor_and_ward_union": 6044117.835844231,
+  "population_estimate_in_valid_predictor_area": 6044117.83584357,
+  "population_estimate_on_valid_predictor_and_ward_union": 6044117.835844226,
   "input_sha256": {
     "wards": "53733db2674e9e1283dcc57172945b3b1963d2c25d84e57f571e49d3880af11e",
     "population": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
     "predictor_mask": "031b65684546f3567d442810690813b22205467b5c36039d0eb4dd19b769155c",
-    "inventory": "27c55a233f11bbc20d3684a526987cb40f8ee44e0e786e0ed5a2b7fa6becf1f1"
+    "inventory": "1240c775ecad271988c7b726d91895aa0e9e59586bb1cdd123db671f900ce737"
   },
   "limitations": [
     "Ward boundaries and names come from the provisional mirror. Use corporation ID and ward ID for joins.",
@@ -205,7 +223,7 @@
     "Flood site and event counts cover reviewed point evidence only. Zero denotes no assigned record in that cohort."
   ],
   "output_sha256": {
-    "ward_inputs.parquet": "710835bc70632512cf11f8dac37f0197ff8f4a08ec0f44362ad43db06ec44902",
-    "ward_inputs.geojson": "d126e67d8331826547d41b6d6ce73fb364273398e2458a865ff30ad2756b5f1e"
+    "ward_inputs.parquet": "2531380e1c28a2409706815f1096be195a3dd2a594af89ce5e88401468839ca1",
+    "ward_inputs.geojson": "9d752561702a4bd9ae7ee9142808f85f689d0e8e32d9c64baa4bd5058e199b26"
   }
 }
