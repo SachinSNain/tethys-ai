@@ -27,8 +27,11 @@ class SiteSupport:
         for west, south, east, north in self.windows:
             if not all(map(isfinite, (west, south, east, north))) or west >= east or south >= north:
                 raise ValueError("Window bounds must be finite and ordered")
-        if self.polygon and (len(self.polygon) < 4 or not all(map(isfinite, (v for xy in self.polygon for v in xy)))):
-            raise ValueError("Polygon supports need a closed ring of finite coordinates")
+        if self.polygon:
+            from scripts.site_geometry import valid_ring
+
+            if not valid_ring(self.polygon):
+                raise ValueError("Polygon supports need a closed ring of finite coordinate pairs")
 
 
 def separation(a, b):
@@ -43,7 +46,8 @@ def separation(a, b):
     def core(support):
         return Polygon(support.polygon) if support.polygon else Point(support.x, support.y)
 
-    return core(a).distance(core(b)) - a.uncertainty_m - b.uncertainty_m
+    # GEOS can return a value just below an exact embargo measurement.
+    return round(max(0, core(a).distance(core(b)) - a.uncertainty_m - b.uncertainty_m), 6)
 
 
 def windows_overlap(a, b):

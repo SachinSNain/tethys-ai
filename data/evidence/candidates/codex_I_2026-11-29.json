@@ -535,47 +535,5 @@
       "notes": null,
       "reviewed_at": null
     }
-  },
-  {
-    "evidence_id": "vidyashilp-underpass-service-road-2023-11-06",
-    "site_id": "vidyashilp-underpass-service-road",
-    "event_id": "bengaluru-2023-11-06",
-    "event_date_ist": "2023-11-06",
-    "event_window_ist": [
-      "2023-11-06",
-      "2023-11-06"
-    ],
-    "place": "Vidya Shilpa underpass service road",
-    "sources": [
-      {
-        "source_id": "btp_nov06_vidyashilp23",
-        "url": "https://www.oneindia.com/bengaluru/heavy-rains-cause-traffic-jam-in-many-areas-check-weather-report-for-nov-7-3677201.html",
-        "publisher": "Bengaluru Traffic Police via Oneindia",
-        "published": "2023-11-06",
-        "quote": "Slow-moving traffic due to water logging at Vidya Shilpa underpass service road, traffic diversion is done at Kogilu junction."
-      }
-    ],
-    "longitude": null,
-    "latitude": null,
-    "positional_uncertainty_m": null,
-    "geometry_role": "Directional service-road observation.",
-    "location_source": {
-      "type": "other",
-      "id": null,
-      "version": null,
-      "timestamp": null
-    },
-    "observed_condition": "The post is dated 6 November in the embed. The affected service-road arm and location along it remain unresolved.",
-    "mechanism": "uncertain",
-    "confidence": "official",
-    "proposed_status": "context_only",
-    "proposer": "codex",
-    "proposed_at": "2026-11-29T09:36:42+05:30",
-    "review": {
-      "reviewer": null,
-      "decision": null,
-      "notes": null,
-      "reviewed_at": null
-    }
   }
 ]

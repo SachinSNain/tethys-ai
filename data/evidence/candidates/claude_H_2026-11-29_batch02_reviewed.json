@@ -128,10 +128,14 @@
    "proposed_at": "2026-11-29T23:30:00+05:30",
    "notes": "Needs the event-period geometry of the underpass at the circle, distinct from the flyover deck.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": "Not part of the 30 Nov browser review",
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "hold",
+    "notes": "The team read of the 7 November article (queue row 1) supports flooding on 6 November. The event-period OSM ways 36884551 v16 and 760543008 v4 describe elevated flyover spans. The report supplies no street arm, ramp or landmark to identify the lower flooded roadway within 50 m. Keep ambiguous_geocode pending an original advisory or locatable photograph.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://www.openstreetmap.org/way/36884551/history",
+     "https://www.openstreetmap.org/way/760543008/history"
+    ]
    }
   },
   {
@@ -167,10 +171,16 @@
    "proposed_at": "2026-11-29T23:30:00+05:30",
    "notes": "Earlier observation for Codex's okalipuram-underpass (2024). Resolve together with the Khoday alias.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": "Not part of the 30 Nov browser review",
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "hold",
+    "notes": "The team read of the 7 November article (queue row 1) supports flooding on 6 November. The event-period Old Mysuru Road tunnels include 737503001 v2, 737503004 v4, 1190621346 v1 and 1190621348 v1, with distinct spans. The report supplies no approach, direction or image that separates these from one another or resolves the Khoday alias. Keep ambiguous_geocode.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://www.openstreetmap.org/way/737503001/history",
+     "https://www.openstreetmap.org/way/737503004/history",
+     "https://www.openstreetmap.org/way/1190621346/history",
+     "https://www.openstreetmap.org/way/1190621348/history"
+    ]
    }
   },
   {

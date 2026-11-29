@@ -100,6 +100,20 @@
         "published": "2023-10-10",
         "url": "https://www.oneindia.com/bengaluru/bengaluru-weather-alert-will-it-rain-today-evening-3655503.html",
         "quote": "Waterlogging at Salem Bridge, Mahadevpura. Diversions have been made."
+      },
+      {
+        "source_id": "jointcp_oct09_salem23",
+        "url": "https://x.com/Jointcptraffic/status/1711396186610143320",
+        "publisher": "Joint Commissioner of Police (Traffic), Bengaluru",
+        "published": "2023-10-09",
+        "quote": "Waterlogging at Salem Bridge, Mahadevpura. Diversions have been made."
+      },
+      {
+        "source_id": "week_oct09_waterlogging23",
+        "url": "https://www.theweek.in/news/india/2023/10/10/there-is-no-way-out-bengaluru-motorists-struggle-as-heavy-rain-throws-traffic-out-of-gear.html",
+        "publisher": "The Week",
+        "published": "2023-10-10",
+        "quote": "inundated forcing motorists to wade through the waterlogged roads ... Salem underbridge at Mahadevapura"
       }
     ],
     "longitude": 77.6986687124,
@@ -112,7 +126,7 @@
       "version": 7,
       "timestamp": "2021-05-15T12:15:35Z"
     },
-    "observed_condition": "The Joint Commissioner of Police (Traffic) advisory dated 9 October names the flooded bridge and confirms diversions. Recomputed the two event-date road-rail intersections. The report names the crossing but leaves the wet approach extent open. Use 45 m provisionally for review together with the earlier 2 October 2024 lead at this site.",
+    "observed_condition": "The Joint Commissioner of Police (Traffic) advisory dated 9 October names the flooded bridge and confirms diversions. Recomputed the two event-date road-rail intersections. The report names the crossing but leaves the wet approach extent open. Use 45 m provisionally for review together with the earlier 2 October 2024 lead at this site. The official post is timestamped 20:30 IST. The Week also names the underbridge in its report of the Monday storm. This is the canonical proposal after the A2 reconciliation.",
     "mechanism": "pluvial",
     "confidence": "official",
     "proposed_status": "pending_benchmark_freeze",
@@ -324,6 +338,20 @@
         "published": "2023-11-07",
         "url": "https://www.indiatoday.in/cities/bengaluru/story/bengaluru-heavy-rain-roads-flooded-traffic-slows-down-2459045-2023-11-07",
         "quote": "Traffic was diverted at Kogilu junction after waterlogging was reported at Vidya Shilpa underpass service road."
+      },
+      {
+        "source_id": "btp_nov06_vidyashilp23",
+        "url": "https://www.oneindia.com/bengaluru/heavy-rains-cause-traffic-jam-in-many-areas-check-weather-report-for-nov-7-3677201.html",
+        "publisher": "Bengaluru Traffic Police via Oneindia",
+        "published": "2023-11-06",
+        "quote": "Slow-moving traffic due to water logging at Vidya Shilpa underpass service road, traffic diversion is done at Kogilu junction."
+      },
+      {
+        "source_id": "btp_vidya_nov06_2023",
+        "url": "https://x.com/blrcitytraffic/status/1721508271025201421",
+        "publisher": "Bengaluru Traffic Police",
+        "published": "2023-11-06",
+        "quote": "Slow-moving traffic due to water logging at Vidya Shilpa underpass service road, traffic diversion is done at Kogilu junction."
       }
     ],
     "longitude": null,
@@ -336,7 +364,7 @@
       "version": null,
       "timestamp": null
     },
-    "observed_condition": "The traffic advisory gives the service road rather than the tunnel. The article covers waterlogging from Monday night into Tuesday morning. Verify its bulletin timestamp and the affected approach before selecting a point, and check for an alias with the separately unresolved Kogilu lead.",
+    "observed_condition": "The traffic advisory gives the service road rather than the tunnel. The article covers waterlogging from Monday night into Tuesday morning. Verify its bulletin timestamp and the affected approach before selecting a point, and check for an alias with the separately unresolved Kogilu lead. The original police post is timestamped 18:12 IST. The structure catalogue does not establish the affected service-road arm. It is the canonical proposal after merging the I duplicate.",
     "mechanism": "pluvial",
     "confidence": "official",
     "proposed_status": "ambiguous_geocode",

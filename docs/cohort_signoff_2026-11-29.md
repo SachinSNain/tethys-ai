@@ -55,6 +55,8 @@ After the [human-read queue](human_read_queue.md) was answered, Sachin Nain sign
 
 **Caveat on Shivananda (30 Nov):** the merged point is about 75 m from Nehru Circle and 210 m from the Shivananda Circle node, and a 31 May 2023 Deccan Herald report lists Nehru Circle and Shivananda Circle as separate flooded underpasses. The name-to-structure match needs a second look (`claude_W_2026-11-30.json`, `nehru-circle-underpass-2023-05-31`); if 'Shivananda Circle underpass' turns out to be another structure, the 6 Nov 2023 observation is re-labelled or held.
 
+**Shivananda identity check (30 Nov):** Confirmed for the 6 November 2023 observation. The resident association describes the railway underbridge exit toward Nehru Circle, and the follow-up identifies the same gratings with Shivananda Circle. Event-period way 372083754 v3 is the Hare Krishna Road tunnel at that crossing. The separate May 2023 Nehru Circle lead remains held. [December account](https://bangaloremirror.indiatimes.com/bangalore/cover-story/grate-full-dead/articleshow/106254511.cms), [January follow-up](https://bangaloremirror.indiatimes.com/bangalore/others/grate-expectations-met-as-railway-underpass-issue-resolved/articleshow/106583266.cms), [OSM history](https://www.openstreetmap.org/way/372083754/history)
+
 **Count: 12 reviewed sites, 15 observations** ([eligibility audit](../runs/benchmark_audit/eligibility_v0.3.json), [ward v0.3](../runs/ward_analysis/v0.3/manifest.json) rebuilt on this inventory). It drops to 11 if Marathahalli is held.
 
 ## Held: needs a person

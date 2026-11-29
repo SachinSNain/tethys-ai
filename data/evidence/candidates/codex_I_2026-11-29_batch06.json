@@ -1,0 +1,531 @@
+[
+  {
+    "evidence_id": "panathur-2023-10-11",
+    "site_id": "panathur-railway-underpass",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-11",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-11"
+    ],
+    "place": "Panathur Railway Underpass towards ORR",
+    "sources": [
+      {
+        "source_id": "wftrps_panathur_oct11_2023",
+        "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-news-live-updates-rains-waterlogging-8975684/",
+        "publisher": "Whitefield Traffic Police via The Indian Express",
+        "published": "2023-10-11",
+        "quote": "Traffic movement is restricted via 'Panathur Railway Underpass' from Balegere Road towards ORR due to water logging."
+      },
+      {
+        "source_id": "hal_panathur_oct10_2023",
+        "url": "https://x.com/halairporttrfps/status/1711758199244878172",
+        "publisher": "HAL Airport Traffic Police",
+        "published": "2023-10-10",
+        "quote": "Due to water logging in panatturu railway bridge,all vehicles are diverted to ORR"
+      }
+    ],
+    "longitude": 77.7074819,
+    "latitude": 12.9359102,
+    "positional_uncertainty_m": 30,
+    "geometry_role": "Midpoint of OSM tunnel way 137321743 v5, nodes 1506383170 v3 and 1506383171 v3. The structure catalogue identified the span. The parallel mapped span is later.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 137321743,
+      "version": 5,
+      "timestamp": "2016-06-24T17:25:18Z"
+    },
+    "observed_condition": "The 11 October advisory restricts the ORR-bound direction. A 10 October post confirms water at the same bridge in the storm window. The 9 October Croma diversion does not establish whether Panathur was wet or dry. One repeat observation at the existing reviewed site.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        823,
+        955
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024
+        ],
+        "64": [
+          4088
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "jeevika-hospital-frontage-2023-10-10",
+    "site_id": "jeevika-hospital-frontage",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-10",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-11"
+    ],
+    "place": "ORR near Jeevika Hospital, Karthik Nagar",
+    "sources": [
+      {
+        "source_id": "hal_jeevika_oct10_2023",
+        "url": "https://x.com/halairporttrfps/status/1711745366943748344",
+        "publisher": "HAL Airport Traffic Police",
+        "published": "2023-10-10",
+        "quote": "slow moving traffic near jeevika hospital due to water logging"
+      }
+    ],
+    "longitude": 77.70255004663079,
+    "latitude": 12.965919683823682,
+    "positional_uncertainty_m": 120,
+    "geometry_role": "Centroid of event-period hospital outline used as a frontage reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 360347699,
+      "version": 3,
+      "timestamp": "2022-08-23T15:13:21Z"
+    },
+    "observed_condition": "The 19:37 IST advisory confirms flooding near the hospital. The attached visual could not be retrieved for location verification. The 2023 hospital listing identifies the ORR address. The wet carriageway remains unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        713,
+        936
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024
+        ],
+        "64": [
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "devarabisanahalli-kadubeesanahalli-corridor-2023-10-10",
+    "site_id": "devarabisanahalli-kadubeesanahalli-corridor",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-10",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-11"
+    ],
+    "place": "Devarabisanahalli junction towards Kadubeesanahalli",
+    "sources": [
+      {
+        "source_id": "btp_devara_oct10_2023",
+        "url": "https://x.com/bellandurutrfps/status/1711747682921025643",
+        "publisher": "Bellandur Traffic Police",
+        "published": "2023-10-10",
+        "quote": "slow moving traffic from devarabisanahalli junction towards kadubisnahalli due to heavy rain and water logging"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Directional road corridor with unresolved wet footprint.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The original 19:47 IST post names the directional stretch. Verify the affected carriageway, extent and relationship to the existing Ecospace ORR site.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kalyan-nagar-underbridge-2023-11-22",
+    "site_id": "kalyan-nagar-underbridge",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Kalyan Nagar flyover towards KR Puram",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ಕೆಆರ್ ಪುರ ಕಡೆ ತಲುಪುವ ಕಲ್ಯಾಣ ನಗರ ಫ್ಲೈಓವರ್ ಬಳಿ ನೀರು ನಿಂತಿದ್ದು"
+      }
+    ],
+    "longitude": 77.6432132,
+    "latitude": 13.024615,
+    "positional_uncertainty_m": 140,
+    "geometry_role": "Event-period mapped flyover landmark, used as a search reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 1601910138,
+      "version": 4,
+      "timestamp": "2023-03-12T18:23:46Z"
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The direction narrows the corridor. The deck and the ground-level approaches remain possible. Compare the Kalyan Nagar bridge observation from October.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        499,
+        719
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "64": [
+          4096
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "ibbalur-2023-11-22",
+    "site_id": "ibbalur",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Ibbalur",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ಇಬ್ಬಲೂರು … ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved road within the named area.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The report groups Ibbalur with other areas affected by pooled water. The wet approach remains open.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "nagawara-roads-2023-11-22",
+    "site_id": "nagawara-roads",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Nagawara",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ನಾಗವಾರ … ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved road within the named area.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The area-level name leaves the junction and road unspecified. Compare the 31 July 2024 junction candidate if a named 2023 road is recovered.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "veerannapalya-2023-11-22",
+    "site_id": "veerannapalya",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Veerannapalya",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ವೀರಣ್ಣನ ಪಾಳ್ಯ … ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": 77.6135614,
+    "latitude": 13.0421646,
+    "positional_uncertainty_m": 180,
+    "geometry_role": "Mapped event-period flyover landmark used as a search reference.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 1601910122,
+      "version": 5,
+      "timestamp": "2020-11-09T10:25:56Z"
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The report names the area and standing water. It gives no affected lane or level.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        435,
+        611
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1011,
+          1018,
+          1022,
+          1022
+        ],
+        "64": [
+          4082,
+          4084
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "hennur-bagalur-road-2023-11-22",
+    "site_id": "hennur-bagalur-road",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Hennur–Bagalur Road",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ಹೆಣ್ಣೂರು - ಬಾಗಲೂರು ರಸ್ತೆ … ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved section of a long road.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The report names the road separately from Vaddarapalya. Compare overlapping locations before assigning a point.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "vaddarapalya-hennur-bagalur-junction-2023-11-22",
+    "site_id": "vaddarapalya-hennur-bagalur-junction",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Vaddarapalya",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ವಡ್ಡರಪಾಳ್ಯ … ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": 77.6416555,
+    "latitude": 13.0395254,
+    "positional_uncertainty_m": 100,
+    "geometry_role": "Event-period signal node on Hennur–Bagalur Road.",
+    "location_source": {
+      "type": "osm_node",
+      "id": 2125916087,
+      "version": 4,
+      "timestamp": "2023-04-12T19:03:30Z"
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The event-period signal is a search reference. The report names Vaddarapalya generally, so reuse the provisional site linkage and verify whether the signal itself flooded.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        444,
+        713
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1021
+        ],
+        "64": [
+          4084
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  },
+  {
+    "evidence_id": "hebbal-flyover-2023-11-22",
+    "site_id": "hebbal-flyover",
+    "event_id": "bengaluru-2023-11-22",
+    "event_date_ist": "2023-11-22",
+    "event_window_ist": [
+      "2023-11-22",
+      "2023-11-22"
+    ],
+    "place": "Near Hebbal flyover",
+    "sources": [
+      {
+        "source_id": "ko_nov22_road_flood23",
+        "url": "https://kannada.oneindia.com/news/bengaluru/bengaluru-rains-waterlogging-disrupts-traffic-thundershowers-expected-until-nov-24-328607.html",
+        "publisher": "Kannada Oneindia",
+        "published": "2023-11-22",
+        "quote": "ಹೆಬ್ಬಾಳ ಫ್ಲೈಓವರ್ ಬಳಿ ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಂತ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Unresolved section of the interchange.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The Wednesday evening report describes standing water after rain. The source says near the flyover. It gives no branch or deck. Link to the prior flyover context observations for site review.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:23:15+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]

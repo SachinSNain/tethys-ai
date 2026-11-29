@@ -99,8 +99,8 @@ def point_support(site_id, row, evidence=None):
     A polygon's block and x, y come from its representative point unless x, y are given.
     """
     ring = ()
-    if row.get("polygon"):
-        polygon = site_geometry.polygon_from_ring([tuple(xy) for xy in row["polygon"]])
+    if row.get("polygon") is not None:
+        polygon = site_geometry.polygon_from_ring(row["polygon"])
         if not polygon.is_valid or polygon.is_empty:
             raise ValueError(f"{site_id} has an invalid polygon")
         ring = site_geometry.ring_coordinates(polygon)
@@ -140,7 +140,7 @@ def fold_blocks(mapping, expected_blocks, label):
     return folds
 
 
-def partition_rows(sites, reference_sites, partition, outer, inner, settings):
+def partition_rows(sites, reference_sites, partition, outer, inner, settings, evaluation_conflict=None):
     positives = Counter(site.stratum for site in sites if site.label_type == "positive")
     exclusion_support = [s for site in reference_sites if site.label_type == "positive"
                          for s in site.supports]
@@ -176,6 +176,8 @@ def partition_rows(sites, reference_sites, partition, outer, inner, settings):
             row["exclusion_reason"] = "near_eligible_flood_support"
         elif not positives[site.stratum]:
             row["exclusion_reason"] = "no_matching_positive_in_partition"
+        elif evaluation_conflict is not None and evaluation_conflict(point):
+            row["exclusion_reason"] = "cross_partition_support_conflict"
         else:
             candidates[site.stratum].append(site.site_id)
     for stratum, ids in candidates.items():
@@ -196,7 +198,7 @@ def partition_rows(sites, reference_sites, partition, outer, inner, settings):
     return list(records.values()), shortfalls
 
 
-def sampling_plan(data, seed=42, ratio=1, exclusion=100):
+def sampling_plan(data, seed=42, ratio=1, exclusion=100, *, separate_evaluation_backgrounds=False):
     if isinstance(ratio, bool) or not isinstance(ratio, int) or ratio < 1 or not isfinite(exclusion) or exclusion <= 0:
         raise ValueError("Sampling ratio and exclusion distance must be positive")
     if data["data_status"] not in {"fixture", "real"} or data["crs"] != "EPSG:32643":
@@ -218,6 +220,9 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
         "candidate_domain_id": data["candidate_domain_id"],
         "cross_partition_embargo_m": EMBARGO_M, "window_sizes_cells": WINDOW_SIZES,
     }
+    if separate_evaluation_backgrounds:
+        settings["policy_version"] = "matched-background-v2"
+        settings["evaluation_background_rule"] = "exclude_conflicts_with_selected_training_supports"
     if has_polygons:
         settings["polygon_rules"] = {
             "design_note": "docs/polygon_site_design.md",
@@ -239,14 +244,25 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
             cells = lattice.uncertainty_cells(support.x, support.y, support.uncertainty_m)
         return lattice.bounds_for_cells(cells, size)
 
+    def conflicts_with_training(candidate, training):
+        return any(separation(candidate, support) < EMBARGO_M
+                   or any(windows_overlap(left, right) for size in WINDOW_SIZES
+                          for left in windows(candidate, size) for right in windows(support, size))
+                   for support in training)
+
     def sample_pair(train, evaluation, reference, outer_name, inner_name):
         selected = {}
         shortfalls = {}
         counts = {}
         for partition, group, scope in (("train", train, train),
                                         ("evaluation", evaluation, reference)):
+            evaluation_conflict = None
+            if separate_evaluation_backgrounds and partition == "evaluation":
+                def evaluation_conflict(candidate):
+                    return conflicts_with_training(candidate, selected["train"])
+
             output, shortfalls[partition] = partition_rows(
-                group, scope, partition, outer_name, inner_name, settings,
+                group, scope, partition, outer_name, inner_name, settings, evaluation_conflict,
             )
             rows.extend(output)
             accepted = {r["site_id"] for r in output if r["eligible"]}
@@ -295,12 +311,13 @@ def sampling_plan(data, seed=42, ratio=1, exclusion=100):
     }
 
 
-def write_manifest(data_path, output_dir, seed=42, ratio=1, exclusion=100):
+def write_manifest(data_path, output_dir, seed=42, ratio=1, exclusion=100, *, separate_evaluation_backgrounds=False):
     import pyarrow as pa
     import pyarrow.parquet as pq
 
     raw = data_path.read_bytes()
-    rows, report = sampling_plan(json.loads(raw), seed, ratio, exclusion)
+    rows, report = sampling_plan(json.loads(raw), seed, ratio, exclusion,
+                                 separate_evaluation_backgrounds=separate_evaluation_backgrounds)
     schema = pa.schema([
         ("site_id", pa.string()), ("block_id", pa.string()), ("label_type", pa.string()),
         ("partition", pa.string()), ("outer_fold", pa.string()), ("inner_fold", pa.string()),
@@ -332,9 +349,12 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--ratio", type=int, default=1)
     parser.add_argument("--exclusion-m", type=float, default=100)
+    parser.add_argument("--separate-evaluation-backgrounds", action="store_true",
+                        help="Apply the embargo and full window checks before ranking evaluation backgrounds.")
     args = parser.parse_args()
     try:
-        path = write_manifest(args.input, args.output_dir, args.seed, args.ratio, args.exclusion_m)
+        path = write_manifest(args.input, args.output_dir, args.seed, args.ratio, args.exclusion_m,
+                              separate_evaluation_backgrounds=args.separate_evaluation_backgrounds)
     except (KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
     print(path)

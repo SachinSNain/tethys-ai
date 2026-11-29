@@ -1,0 +1,399 @@
+[
+  {
+    "evidence_id": "ecospace-orr-2023-10-11",
+    "site_id": "ecospace-orr",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-11",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-11"
+    ],
+    "place": "Outer Ring Road from Ecospace towards Ibbalur",
+    "sources": [
+      {
+        "source_id": "btp_ecospace_oct11_2023",
+        "url": "https://x.com/blrcitytraffic/status/1712075203533299832",
+        "publisher": "Bengaluru Traffic Police",
+        "published": "2023-10-11",
+        "quote": "Due to water logging slow moving traffic from ecospace towards Ibbalur."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Long directional road corridor.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The original 17:28 IST post refers to a directional corridor. Reuse the existing Ecospace ORR site ID provisionally. The affected section is unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "croma-service-road-2023-10-11",
+    "site_id": "croma-service-road",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-11",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-11"
+    ],
+    "place": "Croma service road",
+    "sources": [
+      {
+        "source_id": "hal_croma_oct11_2023",
+        "url": "https://x.com/halairporttrfps/status/1711938858387153256",
+        "publisher": "HAL Airport Traffic Police",
+        "published": "2023-10-11",
+        "quote": "Croma service road remain closed due to water logging"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Continuing observation at the same unmapped service-road site.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 08:26 IST post confirms the closure was still in effect. It extends the 9 October A2 observation in the same storm. The exact store and wet roadway remain unresolved.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "context_only",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "gunjur-road-conditions-2023-10-11",
+    "site_id": "gunjur-road-conditions",
+    "event_id": "bengaluru-2023-10-09",
+    "event_date_ist": "2023-10-11",
+    "event_window_ist": [
+      "2023-10-09",
+      "2023-10-11"
+    ],
+    "place": "Gunjur",
+    "sources": [
+      {
+        "source_id": "wftrps_gunjur_oct11_2023",
+        "url": "https://x.com/wftrps/status/1711926547060609426",
+        "publisher": "Whitefield Traffic Police",
+        "published": "2023-10-11",
+        "quote": "Slow moving Traffic due to after Rain Bad Road Conditions at Gunjur."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded road-condition advisory.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The 07:37 IST police advisory reports slow traffic and bad road conditions after rain. It supplies no flood extent or standing-water observation.",
+    "mechanism": "uncertain",
+    "confidence": "official",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kasturi-nagar-orr-service-road-2023-11-06",
+    "site_id": "kasturi-nagar-orr-service-road",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "Kasturi Nagar Ring Road from Tin Factory towards Ramamurthy Nagar signal",
+    "sources": [
+      {
+        "source_id": "kp_nov06_traffic23",
+        "url": "https://www.kannadaprabha.com/karnataka/2023/Nov/06/bengaluru-rains-bengaluru-traffic-police-issues-advisory-to-avoid-traffic-congestion-areas-and-water-logged-roads-505793.html",
+        "publisher": "Kannada Prabha",
+        "published": "2023-11-06",
+        "quote": "ಕಸ್ತೂರಿ ನಗರ ರಿಂಗ್ ರಸ್ತೆಯ ಟಿನ್ ಫ್ಯಾಕ್ಟರಿ ಕಡೆಯಿಂದ ಆರ್.ಎಂ ನಗರ ಸಿಗ್ನಲ್ … ವಾಹನಗಳ ಸಂಚಾರ ನಿಧಾನಗತಿಯಲ್ಲಿರುತ್ತದೆ"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded congestion or vehicle-breakdown lead.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The police summary names the direction and slow traffic after rain. No standing water is identified on this road in the advisory.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "mmt-junction-kr-puram-railway-station-2023-11-06",
+    "site_id": "mmt-junction-kr-puram-railway-station",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "MMT Junction towards KR Puram railway station",
+    "sources": [
+      {
+        "source_id": "kp_nov06_traffic23",
+        "url": "https://www.kannadaprabha.com/karnataka/2023/Nov/06/bengaluru-rains-bengaluru-traffic-police-issues-advisory-to-avoid-traffic-congestion-areas-and-water-logged-roads-505793.html",
+        "publisher": "Kannada Prabha",
+        "published": "2023-11-06",
+        "quote": "ಎಂ.ಎಂ.ಟಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ ಹ್ಯಾಂಗಿಂಗ್ ಬ್ರಿಡ್ಜ್ ಮೇಲೆ KSRTC ಬಸ್ ಕೆಟ್ಟು ನಿಂತಿದ್ದು"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded congestion or vehicle-breakdown lead.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The specific disruption is a broken-down bus on the hanging bridge. No road flooding is stated.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "kalyan-nagar-underbridge-2023-11-06",
+    "site_id": "kalyan-nagar-underbridge",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "Kalyan Nagar 80 Feet Road by the underbridge",
+    "sources": [
+      {
+        "source_id": "oi_nov06_traffic23",
+        "url": "https://www.oneindia.com/bengaluru/heavy-rains-cause-traffic-jam-in-many-areas-check-weather-report-for-nov-7-3677201.html",
+        "publisher": "Oneindia",
+        "published": "2023-11-06",
+        "quote": "The slow movement of traffic was reported … Kalyananagara 80 feet road near Kalyan Nagar under bridge"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded congestion or vehicle-breakdown lead.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The article lists slow traffic here and names flooding elsewhere. The location-specific claim gives no flooded span.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "veerannapalya-down-ramp-2023-11-06",
+    "site_id": "veerannapalya-down-ramp",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "Veerannapalya down ramp",
+    "sources": [
+      {
+        "source_id": "oi_nov06_traffic23",
+        "url": "https://www.oneindia.com/bengaluru/heavy-rains-cause-traffic-jam-in-many-areas-check-weather-report-for-nov-7-3677201.html",
+        "publisher": "Oneindia",
+        "published": "2023-11-06",
+        "quote": "The slow movement of traffic was reported … Veeranyapalya Down Ramp road"
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded congestion or vehicle-breakdown lead.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The list gives slow traffic. The ramp needs a flood-specific police advisory.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "dinnur-main-road-2023-11-06",
+    "site_id": "dinnur-main-road",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "Dinnur Main Road",
+    "sources": [
+      {
+        "source_id": "oi_nov06_traffic23",
+        "url": "https://www.oneindia.com/bengaluru/heavy-rains-cause-traffic-jam-in-many-areas-check-weather-report-for-nov-7-3677201.html",
+        "publisher": "Oneindia",
+        "published": "2023-11-06",
+        "quote": "The slow movement of traffic was reported … Dinnur main road 2."
+      }
+    ],
+    "longitude": null,
+    "latitude": null,
+    "positional_uncertainty_m": null,
+    "geometry_role": "Excluded congestion or vehicle-breakdown lead.",
+    "location_source": {
+      "type": "other",
+      "id": null,
+      "version": null,
+      "timestamp": null
+    },
+    "observed_condition": "The list gives slow traffic. The suffix and affected road portion are unclear.",
+    "mechanism": "uncertain",
+    "confidence": "likely",
+    "proposed_status": "excluded",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "evidence_id": "banaswadi-main-road-jai-bharat-nagar-petrol-bunk-2023-11-06",
+    "site_id": "banaswadi-main-road-jai-bharat-nagar-petrol-bunk",
+    "event_id": "bengaluru-2023-11-06",
+    "event_date_ist": "2023-11-06",
+    "event_window_ist": [
+      "2023-11-06",
+      "2023-11-06"
+    ],
+    "place": "Banaswadi Main Road near the Jai Bharat Nagar petrol bunk",
+    "sources": [
+      {
+        "source_id": "kp_nov06_banaswadi23",
+        "url": "https://www.kannadaprabha.com/karnataka/2023/Nov/06/bengaluru-rains-bengaluru-traffic-police-issues-advisory-to-avoid-traffic-congestion-areas-and-water-logged-roads-505793.html",
+        "publisher": "Kannada Prabha",
+        "published": "2023-11-06",
+        "quote": "ಬಾಣಸವಾಡಿ ಮುಖ್ಯರಸ್ತೆಯಲ್ಲಿ (ಜೈ ಭಾರತ್ ನಗರ ಪೆಟ್ರೋಲ್ ಬಂಕ್ ಬಳಿ) ರಸ್ತೆ ಜಲಾವೃತಗೊಂಡಿದ್ದು"
+      }
+    ],
+    "longitude": 77.63150317668709,
+    "latitude": 13.001720528382362,
+    "positional_uncertainty_m": 50,
+    "geometry_role": "Nearest point on event-period Banaswadi Road to the later mapped station. Used as a frontage search reference.",
+    "location_source": {
+      "type": "osm_way",
+      "id": 173571200,
+      "version": 27,
+      "timestamp": "2023-09-12T05:04:50Z"
+    },
+    "observed_condition": "The 21:36 IST report states that the road flooded near the petrol bunk. A later OSM station outline suggests Bharat Petroleum beside the historical carriageway. Confirm the station existed at this position in 2023 and verify the wet span before promotion.",
+    "mechanism": "pluvial",
+    "confidence": "likely",
+    "proposed_status": "pending_event_corroboration",
+    "proposer": "codex",
+    "proposed_at": "2026-11-29T22:26:16+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    },
+    "predictor_coverage_v0_3": {
+      "centre_row_col": [
+        583,
+        677
+      ],
+      "centre_valid": true,
+      "owning_window_valid_cells": {
+        "32": [
+          1024
+        ],
+        "64": [
+          4095
+        ]
+      },
+      "total_cells_per_window": {
+        "32": 1024,
+        "64": 4096
+      }
+    }
+  }
+]

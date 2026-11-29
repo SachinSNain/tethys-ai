@@ -1,0 +1,202 @@
+{
+  "workstream": "A2",
+  "event": "Rebuild of the unpushed Codex A follow-up (codex_A_2026-11-29_followup.json)",
+  "proposer": "claude-code",
+  "created": "2026-11-29",
+  "inventory_unchanged": true,
+  "summary": "The cohort plan describes a Codex follow-up file with 13 observations that was never committed. Only what the plan text describes could be rebuilt, and only from sources readable now. Codex must second-review this file. Claude Code did not review it, so the two-agent independence holds.",
+  "not_recovered": [
+    {
+      "item": "Panathur railway underpass, 12 Aug 2024 (repeat)",
+      "reason": "The readable 12 Aug 2024 report (The South First) does not name Panathur. Other reports use Deccan Herald copies, which block automated reads. Codex's source is unknown."
+    },
+    {
+      "item": "Horamavu ORR",
+      "reason": "The plan gives no date or source. Historical geometry was said to exist but was not committed."
+    },
+    {
+      "item": "Le Meridien police advisory",
+      "reason": "Covered by claude_G_2026-11-29.json (20 Jun 2023, Sankey Road underpass). Codex's note that the hotel centre is masked in v0.3 must be reconciled with the G proposal at review."
+    },
+    {
+      "item": "Nine further observations",
+      "reason": "Not described anywhere in the repository. They must come from the Codex session that wrote them."
+    }
+  ],
+  "unreadable_sources": [
+    {
+      "url": "https://www.newindianexpress.com/cities/bengaluru/2023/Nov/07/heavy-rain-lashes-bengaluru-many-areas-roads-flooded-2630742.html",
+      "needed_for": "Shivananda Circle and Anand Rao Circle leads",
+      "status": "Fetch tool refuses this host. A person must read it."
+    },
+    {
+      "url": "https://www.newindianexpress.com/amp/story/cities/bengaluru/2024/Oct/16/65-mm-rain-batters-city",
+      "needed_for": "Releasing the held Geddalahalli 2024-10-15 record",
+      "status": "Fetch tool refuses this host. A person must read it."
+    }
+  ],
+  "records": [
+    {
+      "evidence_id": "salem-orr-2023-10-09",
+      "site_id": "salem-railway-bridge-orr",
+      "event_id": "bengaluru-2023-10-09",
+      "event_date_ist": "2023-10-09",
+      "event_window_ist": [
+        "2023-10-09",
+        "2023-10-09"
+      ],
+      "place": "Salem underbridge at Mahadevapura (ORR Salem railway bridge, Doddanekkundi)",
+      "sources": [
+        {
+          "source_id": "week_oct09_waterlogging23",
+          "url": "https://www.theweek.in/news/india/2023/10/10/there-is-no-way-out-bengaluru-motorists-struggle-as-heavy-rain-throws-traffic-out-of-gear.amp.html",
+          "publisher": "The Week",
+          "published": "2023-10-10",
+          "quote": "Several roads in Bengaluru were inundated forcing motorists to wade through the waterlogged roads ... The affected areas include Devarabeesanahalli along Outer Ring Road, Salem underbridge at Mahadevapura"
+        }
+      ],
+      "longitude": 77.6986687125,
+      "latitude": 12.9730002981,
+      "positional_uncertainty_m": 45,
+      "geometry_role": "Mean of the two ORR carriageway crossings of rail way 23515902 v7, using the versions current on 9 Oct 2023 (road ways 1188322173 v1 and 1188322179 v2). Recomputed in EPSG:32643; same point as the existing 2024 record, crossings 22.1 m apart.",
+      "location_source": {
+        "type": "osm_way",
+        "id": 23515902,
+        "version": 7,
+        "timestamp": "2021-05-15"
+      },
+      "observed_condition": "The Week's web desk lists the underbridge among the areas affected by inundated, waterlogged roads on the night of Monday 9 October 2023. No official advisory naming it was found in a readable source.",
+      "mechanism": "pluvial",
+      "confidence": "likely",
+      "proposed_status": "pending_event_corroboration",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T00:00:00+05:30",
+      "review": {
+        "reviewer": "codex",
+        "decision": "reject",
+        "notes": "Duplicate of the canonical Codex follow-up record with the identical evidence ID and site. The Joint CP post confirms waterlogging at Salem Bridge, Mahadevpura at 20:30 IST on 9 October (https://x.com/Jointcptraffic/status/1711396186610143320). The Week confirms the named underbridge in its account of the Monday storm. Both sources belong on the Codex record for Claude Code to review.",
+        "reviewed_at": "2026-11-29T22:21:49+05:30"
+      },
+      "notes_for_reviewer": "Second dated observation at an existing site whose 2024-10-02 record also awaits corroboration. A search summary attributes a 'worst-affected due to heavy waterlogging' list naming the Salem railway bridge to Deccan Herald, but that page cannot be read automatically. A same-day official or second independent source would release it to pending_benchmark_freeze and add the site."
+    },
+    {
+      "evidence_id": "panathur-passable-2023-10-09",
+      "site_id": "panathur-railway-underpass",
+      "event_id": "bengaluru-2023-10-09",
+      "event_date_ist": "2023-10-09",
+      "event_window_ist": [
+        "2023-10-09",
+        "2023-10-09"
+      ],
+      "place": "Panathur railway bridge (advised as the alternative route)",
+      "sources": [
+        {
+          "source_id": "tnm_oct09_waterlogging23",
+          "url": "https://www.thenewsminute.com/karnataka/bengaluru-sees-heavy-rains-many-commuters-stuck-on-roads-due-to-waterlogging",
+          "publisher": "The News Minute (embedding @halairporttrfps)",
+          "published": "2023-10-10",
+          "quote": "Due to water logging croma service road is completely closed, commuters please avoid this route and use panatturu railway bridge as an alternative"
+        }
+      ],
+      "longitude": 77.7074819,
+      "latitude": 12.9359102,
+      "positional_uncertainty_m": 30,
+      "geometry_role": "Existing reviewed Panathur point (way 137321743 v5, current until 2023-11-05)",
+      "location_source": {
+        "type": "osm_way",
+        "id": 137321743,
+        "version": 5,
+        "timestamp": "2016-06-24T17:25:18Z"
+      },
+      "observed_condition": "HAL Airport Traffic Police directed traffic through the railway bridge on the evening of 9 October 2023, which implies it was passable. This is a dated observation of a usable, apparently dry site during a rain event, not a flood.",
+      "mechanism": "not_applicable",
+      "confidence": "official",
+      "proposed_status": "context_only",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T00:00:00+05:30",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "Keep as context for route availability at the time of the 9 October advisory. The post reports waterlogging on Croma service road and points motorists to Panathur. It does not verify a dry road or an observed lack of flooding at Panathur. The HAL Airport Traffic Police separately reported waterlogging in the bridge on 10 October (https://x.com/halairporttrfps/status/1711758199244878172). Exclude this route-only item from wet and dry labels.",
+        "reviewed_at": "2026-11-29T22:21:49+05:30"
+      },
+      "notes_for_reviewer": "implementation.md s3.3 keeps a dry observation at a site with an eligible positive in the event evidence table. It cannot make Panathur a comparison site, but it is the first dated dry-condition evidence in the cohort work and informs observation opportunity."
+    },
+    {
+      "evidence_id": "croma-service-road-2023-10-09",
+      "site_id": "croma-service-road",
+      "event_id": "bengaluru-2023-10-09",
+      "event_date_ist": "2023-10-09",
+      "event_window_ist": [
+        "2023-10-09",
+        "2023-10-09"
+      ],
+      "place": "Croma service road (HAL Airport traffic police jurisdiction)",
+      "sources": [
+        {
+          "source_id": "tnm_oct09_waterlogging23",
+          "url": "https://www.thenewsminute.com/karnataka/bengaluru-sees-heavy-rains-many-commuters-stuck-on-roads-due-to-waterlogging",
+          "publisher": "The News Minute (embedding @halairporttrfps)",
+          "published": "2023-10-10",
+          "quote": "Due to water logging croma service road is completely closed"
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "Not geocoded",
+      "location_source": null,
+      "observed_condition": "Official closure of a service road for waterlogging. The page gives no junction or landmark, and the Croma store meant is not identified.",
+      "mechanism": "pluvial",
+      "confidence": "official",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T00:00:00+05:30",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept",
+        "notes": "The embedded HAL Airport Traffic Police advisory dates the closure to 9 October. Its exact wet road segment is unresolved. The 11 October police advisory says it remained closed (https://x.com/halairporttrfps/status/1711938858387153256), which may be the same closure. Keep one site ID and treat the later report as a continuation.",
+        "reviewed_at": "2026-11-29T22:21:49+05:30"
+      },
+      "notes_for_reviewer": "Probably an ORR service road near a Croma store within the HAL Airport traffic limits (Marathahalli or Kadubeesanahalli), but this is not established. A service road is a segment, so it may stay context even once located."
+    },
+    {
+      "evidence_id": "sakra-hospital-road-2023-10-10",
+      "site_id": "sakra-hospital-road",
+      "event_id": "bengaluru-2023-10-09",
+      "event_date_ist": "2023-10-10",
+      "event_window_ist": [
+        "2023-10-09",
+        "2023-10-10"
+      ],
+      "place": "Sakra Hospital road, Bellandur",
+      "sources": [
+        {
+          "source_id": "tnm_oct09_waterlogging23",
+          "url": "https://www.thenewsminute.com/karnataka/bengaluru-sees-heavy-rains-many-commuters-stuck-on-roads-due-to-waterlogging",
+          "publisher": "The News Minute (embedding @halairporttrfps)",
+          "published": "2023-10-10",
+          "quote": "Due to water logging sakra hospital road is completely closed"
+        }
+      ],
+      "longitude": null,
+      "latitude": null,
+      "positional_uncertainty_m": null,
+      "geometry_role": "Not geocoded",
+      "location_source": null,
+      "observed_condition": "Official closure of the road for waterlogging in a 10 October 2023 advisory, which also advised avoiding Bellandur Kodi road. A road-scale record with no point location.",
+      "mechanism": "pluvial",
+      "confidence": "official",
+      "proposed_status": "ambiguous_geocode",
+      "proposer": "claude-code",
+      "proposed_at": "2026-11-29T00:00:00+05:30",
+      "review": {
+        "reviewer": "codex",
+        "decision": "accept_with_changes",
+        "notes": "The original HAL Airport Traffic Police post at 06:41 IST confirms the 10 October closure (https://x.com/halairporttrfps/status/1711550108075274287). The 08:35 IST rescue post shows standing water near Bellanduru Kodi during the same storm (https://x.com/halairporttrfps/status/1711578762297638913). Keep the flooded road extent and lake contribution uncertain. Compare the 2022 Sakra Hospital to Bellandur Kodi connector observation before assigning a canonical site ID.",
+        "reviewed_at": "2026-11-29T22:21:49+05:30"
+      },
+      "notes_for_reviewer": "Bellandur Kodi (the lake outfall) is nearby, so the mechanism may be lake-related. Treat it as uncertain until a report locates the water."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ edge uncertainty in metres. Four cell sets are derived from it:
 from math import ceil, floor, isfinite
 
 from shapely import Polygon, box, get_coordinates
-from shapely.geometry import Point, shape
+from shapely.geometry import Point
 from shapely.validation import explain_validity
 
 POLYGON_MAX_AREA_M2 = 250_000      # 25 ha: a complex or layout, not a neighbourhood
@@ -27,15 +27,24 @@ BUFFER_SEGMENTS = 16
 
 def project_polygon(geojson, transformer):
     """GeoJSON Polygon in EPSG:4326 to a validated shapely Polygon in grid metres."""
-    geometry = shape(geojson)
-    if geometry.geom_type != "Polygon":
+    if not isinstance(geojson, dict) or geojson.get("type") != "Polygon":
         raise ValueError("Polygon sites need a single GeoJSON Polygon")
-    rings = [list(geometry.exterior.coords)] + [list(ring.coords) for ring in geometry.interiors]
+    rings = geojson.get("coordinates")
+    if not isinstance(rings, (list, tuple)) or not rings or not all(valid_ring(ring) for ring in rings):
+        raise ValueError("Polygon sites need closed rings of finite coordinate pairs")
+    if any(not (-180 <= lon <= 180 and -90 <= lat <= 90) for ring in rings for lon, lat in ring):
+        raise ValueError("Polygon inventory coordinates must be longitude and latitude in EPSG:4326")
     projected = [[transformer.transform(lon, lat, errcheck=True) for lon, lat in ring] for ring in rings]
     polygon = Polygon(projected[0], projected[1:])
     if not polygon.is_valid or polygon.is_empty:
         raise ValueError(f"Invalid polygon: {explain_validity(polygon)}")
     return polygon
+
+
+def valid_ring(ring):
+    return (isinstance(ring, (list, tuple)) and len(ring) >= 4 and ring[0] == ring[-1]
+            and all(isinstance(xy, (list, tuple)) and len(xy) == 2
+                    and all(type(value) in (int, float) and isfinite(value) for value in xy) for xy in ring))
 
 
 def ring_coordinates(polygon):
@@ -44,6 +53,8 @@ def ring_coordinates(polygon):
 
 
 def polygon_from_ring(ring):
+    if not valid_ring(ring):
+        raise ValueError("Polygon sites need a closed ring of finite coordinate pairs")
     return Polygon(ring)
 
 
@@ -107,7 +118,7 @@ def interior_cells(lattice, polygon, edge_m, spacing=INTERIOR_SPACING_CELLS, cap
               if (origin_row + row) % spacing == 0 and (origin_col + col) % spacing == 0]
     if not spaced and inside:
         point = core.representative_point()
-        spaced = [lattice.pixel(point.x, point.y)]
+        spaced = [min(inside, key=lambda cell: point.distance(_cell_center(lattice, *cell)))]
     if len(spaced) > cap:
         step = ceil(len(spaced) / cap)
         spaced = spaced[::step]

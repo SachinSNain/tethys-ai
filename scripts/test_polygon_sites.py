@@ -8,12 +8,16 @@ python -m scripts.test_window_lattice and python -m scripts.test_background_samp
 
 from math import hypot
 
+import numpy as np
 from pyproj import Transformer
-from shapely import box
+from rasterio.io import MemoryFile
+from rasterio.transform import from_origin
+from shapely import Point, Polygon, box
+from sklearn.preprocessing import StandardScaler
 
 from scripts import site_geometry as sg
 from scripts.audit_benchmark import audit
-from scripts.benchmark_splits import SiteSupport, separation, split_violations
+from scripts.benchmark_splits import SiteSupport, separation, split_violations, windows_overlap
 from scripts.sample_backgrounds import sampling_plan
 from scripts.window_lattice import WindowLattice
 
@@ -63,6 +67,23 @@ def test_gates_and_blocks():
     assert sg.touched_blocks(box(1900, 100, 1990, 300), 0, 2000) == ("0:0",)
 
 
+def test_holes_and_interior_fallback():
+    hole = box(375, -525, 525, -375)
+    footprint = Polygon(SQUARE.exterior, [hole.exterior])
+    assert (14, 14) not in sg.support_cells(GRID, footprint, 0)
+    assert (14, 14) not in sg.evaluation_cells(GRID, footprint)
+    assert (14, 14) not in sg.interior_cells(GRID, footprint, 0)
+    assert (12, 12) in sg.support_cells(GRID, footprint, 0)
+    assert (12, 12) not in sg.evaluation_cells(GRID, footprint)
+    # No even/even centre lies in this footprint. Use an interior odd/odd cell.
+    thin = box(389, -426, 426, -389)
+    assert sg.interior_cells(GRID, thin, 0) == ((13, 13),)
+    assert thin.contains(Point(405, -405))
+    for cap in (2, 8, 16):
+        cells = sg.interior_cells(GRID, SQUARE, 0, cap=cap)
+        assert len(cells) <= cap and abs(sum(sg.interior_weights(cells).values()) - 1) < 1e-12
+
+
 def polygon_support(site_id, polygon, edge, evidence="e"):
     anchor = polygon.representative_point()
     return SiteSupport(site_id, "0:0", anchor.x, anchor.y, edge, (evidence,),
@@ -79,6 +100,19 @@ def test_separation():
     assert split_violations([site], [point], embargo_m=200)["embargo_pairs"] == [("p", "q")]
     far = SiteSupport("r", "0:1", 1000, -450, 0)
     assert "embargo_pairs" not in split_violations([site], [far], embargo_m=200)
+
+    for gap in (199, 200, 201):
+        disk = SiteSupport("disk", "1:0", 640 + gap, -450, 10)
+        outline = polygon_support("outline", box(650 + gap, -550, 750 + gap, -350), 20, "other")
+        for other in (disk, outline):
+            assert separation(site, other) == separation(other, site) == gap
+            assert ("embargo_pairs" in split_violations([site], [other])) == (gap < 200)
+    inside = polygon_support("inside", box(400, -500, 500, -400), 0, "inside-evidence")
+    assert separation(site, inside) == 0
+    for size in (32, 64):
+        windows_site = GRID.bounds_for_cells(sg.support_cells(GRID, SQUARE, 30), size)
+        windows_far = GRID.bounds_for_cells(GRID.uncertainty_cells(far.x, far.y, 0), size)
+        assert any(windows_overlap(x, y) for x in windows_site for y in windows_far)
 
 
 def sampler_fixture(polygon):
@@ -117,6 +151,40 @@ def test_sampler():
         raise AssertionError("A polygon crossing folds reached sampling")
 
 
+def test_polygon_holdout_isolation():
+    def nearby_fixture(footprint):
+        data = sampler_fixture(footprint)
+        data["outer_folds"]["east"] = ["1:-1"]
+        sites = {row["site_id"]: row for row in data["sites"]}
+        sites["east-bg"].update(x=2005, y=-450)
+        sites["east-flood"]["observations"][0]["x"] = 3500
+        return data
+
+    def train_rows_and_transform(data):
+        rows, _ = sampling_plan(data)
+        train = [row for row in rows if row["outer_fold"] == "west" and row["partition"] == "train"]
+        assert {r["site_id"] for r in train if r["eligible"]} == {"east-bg", "east-flood"}
+        coords = {site["site_id"]: (site.get("observations") or [site])[0] for site in data["sites"]}
+        selected = [r for r in train if r["eligible"]]
+        model = StandardScaler().fit([[coords[r["site_id"]]["x"], coords[r["site_id"]]["y"]] for r in selected],
+                                     sample_weight=[r["weight"] for r in selected])
+        return train, model.mean_, model.scale_
+
+    near = train_rows_and_transform(nearby_fixture(box(1650, -600, 1950, -300)))
+    far = train_rows_and_transform(nearby_fixture(SQUARE))
+    assert near[0] == far[0]
+    np.testing.assert_array_equal(near[1:], far[1:])
+
+    data = nearby_fixture(box(1650, -600, 1950, -300))
+    next(site for site in data["sites"] if site["site_id"] == "east-bg")["x"] = 2110
+    default, _ = sampling_plan(data)
+    separated, _ = sampling_plan(data, separate_evaluation_backgrounds=True)
+    for rows, reason in ((default, None), (separated, "cross_partition_support_conflict")):
+        background = next(row for row in rows if row["site_id"] == "east-bg"
+                          and row["outer_fold"] == "east" and row["partition"] == "evaluation")
+        assert background["exclusion_reason"] == reason
+
+
 def test_audit():
     grid = {"crs": "EPSG:32643", "cell_size_m": 30, "crs_transform": [30, 0, 765120, 0, -30, 1456320]}
     to_lonlat = Transformer.from_crs("EPSG:32643", "EPSG:4326", always_xy=True)
@@ -141,6 +209,28 @@ def test_audit():
     assert report["counts"]["reviewed_positive_sites"] == 2
     assert "polygon_rules" in report["parameters"]
 
+    footprint = inventory["observations"][0]
+    for rings in ([], [[[780000, 1430000], [780030, 1430000], [780030, 1430030], [780000, 1430000]]],
+                  [footprint["polygon_lonlat"]["coordinates"][0][:-1]]):
+        malformed = dict(footprint, polygon_lonlat={"type": "Polygon", "coordinates": rings})
+        try:
+            audit({"observations": [malformed]}, grid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("A malformed or wrong-CRS ring passed the audit")
+
+    masked = np.ones((70, 70), dtype=np.uint8)
+    masked[35:55, 20:50] = 0
+    with MemoryFile() as memory:
+        with memory.open(driver="GTiff", width=70, height=70, count=1, dtype="uint8", crs=grid["crs"],
+                         transform=from_origin(779100, 1431540, 30, 30)) as mask:
+            mask.write(masked, 1)
+            masked_report = audit({"observations": [footprint]}, grid, [mask])["observations"][0]
+    assert masked_report["uncertainty_cell_count"] == row["uncertainty_cell_count"]
+    assert masked_report["evaluation_cells_valid"] < masked_report["evaluation_cell_count"]
+    assert masked_report["interior_cells_valid"] < len(masked_report["interior_training_cells"])
+
     too_big = dict(inventory["observations"][0], polygon_lonlat=outline(780000, 1430000, 600))
     try:
         audit({"observations": [too_big]}, grid)
@@ -155,8 +245,10 @@ def test_audit():
 
 if __name__ == "__main__":
     test_cell_sets()
+    test_holes_and_interior_fallback()
     test_gates_and_blocks()
     test_separation()
     test_sampler()
+    test_polygon_holdout_isolation()
     test_audit()
     print("Polygon site checks passed.")

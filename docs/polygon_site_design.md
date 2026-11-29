@@ -59,6 +59,8 @@ Weights for training cells, and the minimum valid coverage applied to evaluation
   | Oversized reviewed polygon | fails the audit |
   | Oversized context-only polygon | reported with its reason |
 
+- **Additional fixtures** cover polygon-to-point and polygon-to-polygon distances just below, at and above 200 m. They also cover containment, holes in the cell sets, full-window overlap, invalid rings, mask coverage and the weight sum after changing the cell cap. A held-out polygon can move while training rows, weights and the fitted scaler remain identical. The opt-in evaluation background filter uses the same polygon distances and full windows as the split checks.
+
 ## The B-file outlines on the v0.3 grid
 
 A 30 m edge uncertainty is assumed below. These outlines were run as context-only rows; the inventory is unchanged.
@@ -78,4 +80,10 @@ Rainbow Drive and Sunny Brooks lie within 200 m of each other, so a fold design 
 python -m scripts.test_polygon_sites
 python -m scripts.test_window_lattice
 python -m scripts.test_background_sampling
+```
+
+Reproduce the saved opt-in dry-run sampling output from its original point input with a separate output directory.
+
+```console
+python -m scripts.sample_backgrounds --input runs/benchmark_dry_run/v0.1/sampler_input.json --output-dir temp_sampling --ratio 3 --separate-evaluation-backgrounds
 ```

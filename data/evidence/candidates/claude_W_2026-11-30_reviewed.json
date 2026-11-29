@@ -92,10 +92,14 @@
    "proposed_at": "2026-11-30T12:00:00+05:30",
    "notes": "Also among the worst-hit spots on 2 Jun 2024 (DH, paraphrase). Candidates in structures_osm2022.csv within about 600 m of Benniganahalli station: F C I Main Road tunnel (way 270572419) by the ORR, and the rail crossing of Old Madras Road at Nagavarapalaya (ways 799366214, 799366217, rail 37703193). The report does not say which.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "hold",
+    "notes": "The team read (queue row 7) supports a police report of waterlogging on 8 May. The June lead in row 10 is a different date and does not identify the May span. The FCI Road rail underpass (270572419) and the Old Madras Road crossing by rail way 37703193 are competing matches. Keep ambiguous_geocode until the advisory or image identifies a road or direction.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://www.openstreetmap.org/way/270572419/history",
+     "https://www.openstreetmap.org/way/37703193/history"
+    ]
    }
   },
   {
@@ -131,10 +135,10 @@
    "proposed_at": "2026-11-30T12:00:00+05:30",
    "notes": "Both sides of a junction; the extent along Mysuru Road is unknown, so likely over 50 m.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "reject",
+    "notes": "Duplicate of jayaram-das-junction-2024-10-20 in codex_A_2026-11-29.json, which preserves the same NIE article and both-sides quote. The Vijay Karnataka lead jayaramdas-junction-2024-10-20 in I batch 3 is corroboration for the same observation. The junction arms and flooded lengths remain unresolved.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30"
    }
   },
   {
@@ -170,10 +174,10 @@
    "proposed_at": "2026-11-30T12:00:00+05:30",
    "notes": "Already an ambiguous inventory site (khoday-underpass-corridor). A TOI report puts the same evening's water 'on both sides of Khoday Underpass towards Lulu Mall'.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "reject",
+    "notes": "Duplicate for cohort purposes of khoday-underpass-2024-10-20 in the inventory. Queue rows 14 and 19 distinguish evening reports toward Lulu Mall and early reports near the station. Retain those as source context for one site-date unless an original advisory establishes a separate flooded structure.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30"
    }
   },
   {
@@ -209,10 +213,10 @@
    "proposed_at": "2026-11-30T12:00:00+05:30",
    "notes": "Junction-scale (70 m) and the report does not separate the at-grade junction from the flyover; corroborates Codex's silk-board records.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "reject",
+    "notes": "Duplicate of silk-board-junction-2024-10-20 in codex_A_2026-11-29.json, which quotes the same report. Hold that geocode until a source resolves the affected approach, road level and extent.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30"
    }
   },
   {
@@ -249,10 +253,15 @@
    "proposed_at": "2026-11-30T13:00:00+05:30",
    "notes": "IDENTITY QUESTION FOR THE SHIVANANDA SITE. The merged Shivananda point (Hare Krishna Road tunnel under the railway, way 372083754) is about 75 m from the Nehru Circle ways (45715647, 458439808/9, 503401199/200) and about 210 m from the Shivananda Circle node 2562423885. This report lists Nehru Circle and Shivananda Circle as separately flooded underpasses. Either both names refer to this one railway underpass, or 'Shivananda Circle underpass' is another structure; the only other rail crossing nearby is the Serpentine Road rail bridge (ways 55130586, 45019389), about 230 m north of the tunnel. Resolve before adding any further Shivananda observation; the same report also lists KR Circle (a repeat date for the reviewed KR Circle site).",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "hold",
+    "notes": "December 2023 and January 2024 Bangalore Mirror reports identify the Shivananda railway underpass and describe its exit toward Nehru Circle. That supports the merged 6 November Shivananda point on Hare Krishna Road, way 372083754 v3. The 31 May Deccan Herald list names both circles without locating a second structure. Hold the May Nehru observation until a locator distinguishes a separate crossing or establishes that this is another date at the same site.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://bangaloremirror.indiatimes.com/bangalore/cover-story/grate-full-dead/articleshow/106254511.cms",
+     "https://bangaloremirror.indiatimes.com/bangalore/others/grate-expectations-met-as-railway-underpass-issue-resolved/articleshow/106583266.cms",
+     "https://www.openstreetmap.org/way/372083754/history"
+    ]
    }
   },
   {
@@ -289,10 +298,13 @@
    "proposed_at": "2026-11-30T13:00:00+05:30",
    "notes": "Repeat date for the reviewed KR Circle site; add as a second dated report at the next merge (no new site).",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "accept",
+    "notes": "Accept as context_only for a possible repeat at the existing KR Circle site (OSM 52032737 v6 on 31 May). The closure list leaves the onset and extent of the flooding unresolved. Keep this separate from the 21 May 2023 event and outside the benchmark.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://www.openstreetmap.org/way/52032737/history"
+    ]
    }
   },
   {
@@ -328,10 +340,10 @@
    "proposed_at": "2026-11-30T13:00:00+05:30",
    "notes": "Same Deccan Herald article as the existing inventory observation salem-orr-2024-10-02 (pending_event_corroboration), so it is not independent corroboration. The inventory point (Doddanekkundi crossing near Rainbow Hospital, 45 m) already exists; the browser could not find 'Salem' in OSM because it is a local name.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "reject",
+    "notes": "Duplicate of salem-orr-2024-10-02 in the inventory. This is the same Deccan Herald report, so it provides no independent geocode corroboration for the October 2024 observation. The 9 October 2023 follow-up is a different event.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30"
    }
   },
   {
@@ -367,10 +379,13 @@
    "proposed_at": "2026-11-30T13:00:00+05:30",
    "notes": "Excluded: attributed to a damaged stormwater pipeline (suspected construction damage), not rainfall.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "accept",
+    "notes": "Accept the exclusion. The 13 October report attributes ponding to a damaged outlet during metro piling work and does not establish rainfall as the trigger. Keep separate from the June and October 2023 reports.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://inshorts.com/en/news/waterlogging-in-underpass-at-bengalurus-kadubeesanahalli-due-to-pipeline-damage-1665632217078"
+    ]
    }
   },
   {
@@ -406,10 +421,13 @@
    "proposed_at": "2026-11-30T13:00:00+05:30",
    "notes": "Private building-scale flooding; does not resolve the Sahakar Nagar railway underpass (21 Oct 2024), which Codex holds over two same-name spans.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "accept",
+    "notes": "Accept as context_only. Oneindia locates the 15 October inundation at the mall entrance and parking area but supplies no defensible wet footprint or point within 50 m. Retain as a polygon lead separate from the 21 October railway underpass event.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://www.oneindia.com/bengaluru/phoenix-mall-of-asia-flooded-after-intense-rain-in-bengalurus-yelahanka-3961527.html"
+    ]
    }
   },
   {
@@ -451,10 +469,15 @@
    "proposed_at": "2026-11-30T15:00:00+05:30",
    "notes": "Second dated report at the Kadubeesanahalli site after Codex's official 12 Jun 2023 advisory (context_only at 55 m). The browser's way 1302220812 postdates both events. GEOCODE QUESTION FOR CODEX: the farthest tunnel portal is about 40 m from the midpoint, so 50 m covers the underpass itself; if Codex agrees that 'underpass waterlogged' locates the water within the structure, 12 Jun 2023 becomes pending_benchmark_freeze at 50 m.",
    "review": {
-    "reviewer": null,
-    "decision": null,
-    "notes": null,
-    "reviewed_at": null
+    "reviewer": "codex",
+    "decision": "accept_with_changes",
+    "notes": "Accept the 9 October report as context_only at the same Kadubeesanahalli site. Use event-period ways 377096333 v16 and 380929049 v13 and the revised 77.69520900 E, 12.93944230 N reference when joining dates. The human-read photo caption locates water in the underpass. Metro works may have contributed, and the 10 October police corridor advisory neither locates water in the tunnel nor independently verifies the 9 October event. Keep likely confidence and uncertain mechanism.",
+    "reviewed_at": "2026-11-30T01:17:52+05:30",
+    "links": [
+     "https://www.openstreetmap.org/way/377096333/history",
+     "https://www.openstreetmap.org/way/380929049/history",
+     "https://indianexpress.com/article/cities/bangalore/bengaluru-news-live-updates-rains-waterlogging-8975684/"
+    ]
    }
   }
  ],

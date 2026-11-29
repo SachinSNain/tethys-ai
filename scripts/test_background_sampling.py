@@ -78,12 +78,41 @@ def check_sampling(data):
         raise AssertionError("The May holdout reached development sampling")
 
 
+def check_evaluation_background_separation(data):
+    data = deepcopy(data)
+    candidate = next(r for r in data["sites"] if r["site_id"] == "east-edge-bg")
+    candidate.update(x=782150, y=1431250)
+    rows, report = sampling_plan(data, separate_evaluation_backgrounds=True)
+    baseline, _ = sampling_plan(data)
+    assert report["settings"]["policy_version"] == "matched-background-v2"
+    assert [r for r in rows if r["partition"] != "evaluation"] == [
+        r for r in baseline if r["partition"] != "evaluation"
+    ]
+    background = next(r for r in rows if r["outer_fold"] == "east" and r["inner_fold"] is None
+                      and r["partition"] == "evaluation" and r["site_id"] == "east-edge-bg")
+    assert not background["eligible"]
+    assert background["exclusion_reason"] == "cross_partition_support_conflict"
+    check = next(r for r in report["partition_checks"] if r["outer_fold"] == "east" and r["inner_fold"] is None)
+    assert check["shortfalls"]["evaluation"][0]["stratum"]["road_class"] == "edge"
+    assert all("east-edge-bg" not in pair for pairs in check["window_overlap_pairs"].values() for pair in pairs)
+    assert check["point_split_violations"]["embargo_pairs"] == [("west-edge-bg", "east-edge-flood")]
+    modified = deepcopy(data)
+    site = next(r for r in modified["sites"] if r["site_id"] == "east-edge-flood")
+    site["observations"][0]["x"] += 300
+    changed, _ = sampling_plan(modified, separate_evaluation_backgrounds=True)
+    assert [r for r in rows if r["outer_fold"] == "east" and
+            (r["partition"] == "train" or r["inner_fold"] is not None)] == [
+                r for r in changed if r["outer_fold"] == "east" and
+                (r["partition"] == "train" or r["inner_fold"] is not None)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("runs/benchmark_fixture/background_sampling"))
     args = parser.parse_args()
     data = fixture()
     check_sampling(data)
+    check_evaluation_background_separation(data)
 
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
