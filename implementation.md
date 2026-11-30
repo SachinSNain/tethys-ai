@@ -6,7 +6,7 @@
 
 **Delivery window** · The existing six-to-seven-day submission target sets the time limit. Phase exit checks govern handoffs. See the [current phase](#current-phase) for verified progress and blockers.
 
-> **Proposed change, 1 December 2026:** [Protocol v2](docs/protocol_v2.md) adds a separate benchmark using undated official hotspots for training and held-out testing. The verified sites become a secondary check. If the team approves it, its rules replace the development-label, sampling, split, tuning and model-selection rules below **for that benchmark only**. The verified-site inventory, its evidence rules and the 30- and 100-site targets do not change. May 2025 stays locked. Until approved, Protocol v2 results are provisional.
+> **Proposed change, 1 December 2026:** [Protocol v2](docs/protocol_v2.md) adds a separate benchmark using BBMP's 2020-21 vulnerable points for training and held-out testing. These are not confirmed floods. The verified sites become a secondary check. If the team approves it, its rules replace the development-label, sampling, split, tuning and model-selection rules below **for that benchmark only**. The verified-site inventory, its evidence rules and the 30- and 100-site targets do not change. May 2025 stays locked. Until approved, Protocol v2 results are provisional.
 
 ## 1. Scope and research design
 

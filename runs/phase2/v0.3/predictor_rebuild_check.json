@@ -1,0 +1,153 @@
+{
+  "purpose": "Cross-platform rebuild of the nine retained v0.3 predictor bands",
+  "method": "Unchanged v0.2 band functions on the recorded v0.3 grid. No flow bands, QGIS or GRASS.",
+  "limits": "Summary statistics can match while individual cells differ. This is not a cell-by-cell comparison.",
+  "relative_tolerance": 0.0001,
+  "passed": true,
+  "valid_pixels": 1675971,
+  "input_sha256_checked": [
+    "glo30_n12_e077",
+    "glo30_n13_e077",
+    "osm_snapshot"
+  ],
+  "worldcover_clip_sha256_matches": true,
+  "bands": {
+    "elevation": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 0,
+        "observed_min": 708.1234130859375,
+        "observed_median": 888.1342163085938,
+        "observed_max": 982.2031860351562
+      },
+      "recorded": {
+        "nodata_pixels": 0,
+        "observed_min": 708.1234130859375,
+        "observed_median": 888.1342163085938,
+        "observed_max": 982.2031860351562
+      }
+    },
+    "slope": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 0,
+        "observed_min": 0.0,
+        "observed_median": 2.1476263999938965,
+        "observed_max": 32.25626754760742
+      },
+      "recorded": {
+        "nodata_pixels": 0,
+        "observed_min": 0.0,
+        "observed_median": 2.1476263999938965,
+        "observed_max": 32.25626754760742
+      }
+    },
+    "tpi_90m": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 0,
+        "observed_min": -16.77461051940918,
+        "observed_median": -0.07346528023481369,
+        "observed_max": 15.873847007751465
+      },
+      "recorded": {
+        "nodata_pixels": 0,
+        "observed_min": -16.77461051940918,
+        "observed_median": -0.07346528023481369,
+        "observed_max": 15.873847007751465
+      }
+    },
+    "tpi_300m": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 0,
+        "observed_min": -25.862388610839844,
+        "observed_median": -0.10181626677513123,
+        "observed_max": 41.946807861328125
+      },
+      "recorded": {
+        "nodata_pixels": 0,
+        "observed_min": -25.862388610839844,
+        "observed_median": -0.10181626677513123,
+        "observed_max": 41.946807861328125
+      }
+    },
+    "ndvi": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 3389,
+        "observed_min": -0.7312775254249573,
+        "observed_median": 0.275951623916626,
+        "observed_max": 0.9210794568061829
+      },
+      "recorded": {
+        "nodata_pixels": 3389,
+        "observed_min": -0.7312775254249573,
+        "observed_median": 0.275951623916626,
+        "observed_max": 0.9210794568061829
+      }
+    },
+    "ndbi": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 3389,
+        "observed_min": -0.7622496485710144,
+        "observed_median": 0.07935240119695663,
+        "observed_max": 0.6048102378845215
+      },
+      "recorded": {
+        "nodata_pixels": 3389,
+        "observed_min": -0.7622496485710144,
+        "observed_median": 0.07935240119695663,
+        "observed_max": 0.6048102378845215
+      }
+    },
+    "mndwi": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 3389,
+        "observed_min": -0.9253731369972229,
+        "observed_median": -0.47668421268463135,
+        "observed_max": 0.8209823369979858
+      },
+      "recorded": {
+        "nodata_pixels": 3389,
+        "observed_min": -0.9253731369972229,
+        "observed_median": -0.47668421268463135,
+        "observed_max": 0.8209823369979858
+      }
+    },
+    "built_up": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 0,
+        "observed_min": 0.0,
+        "observed_median": 0.0,
+        "observed_max": 1.0
+      },
+      "recorded": {
+        "nodata_pixels": 0,
+        "observed_min": 0.0,
+        "observed_median": 0.0,
+        "observed_max": 1.0
+      }
+    },
+    "water_distance": {
+      "matches": true,
+      "rebuilt": {
+        "nodata_pixels": 0,
+        "observed_min": 0.0,
+        "observed_median": 931.9334716796875,
+        "observed_max": 4718.0185546875
+      },
+      "recorded": {
+        "nodata_pixels": 0,
+        "observed_min": 0.0,
+        "observed_median": 931.9334716796875,
+        "observed_max": 4718.0185546875
+      }
+    }
+  },
+  "file_sha256": "ec0d8c0401655ca028c090df256e885be6a0fa9369769d5c8194df30f84d58d7",
+  "file_identical_to_record": false
+}

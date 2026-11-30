@@ -1,4 +1,4 @@
-"""Shared rules for the Protocol v2 official-hotspot benchmark. Settings are in configs/protocol_v2.json."""
+"""Shared rules for the Protocol v2 BBMP vulnerable-point benchmark. Settings are in configs/protocol_v2.json."""
 
 import hashlib
 import json
@@ -10,7 +10,8 @@ from pyproj import Transformer
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs/protocol_v2.json"
-OUTPUT = ROOT / "runs/protocol_v2/v0.1"
+OUTPUT = ROOT / "runs/protocol_v2/v0.2"
+PRIVATE = ROOT / "data/raw/protocol_v2"  # Git ignores this; reuse terms for the BBMP list are not confirmed
 REVIEWED_STATUS = "pending_benchmark_freeze"
 
 

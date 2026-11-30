@@ -1,0 +1,28 @@
+# Decisions and assumptions
+
+Record important choices, when they were made and whether model results had been seen. Add new rows instead of changing old ones.
+
+| Date | Decision | Reason | Had we seen Protocol v2 results on real data? |
+| --- | --- | --- | --- |
+| 1 Dec 2026 | Add a separate benchmark instead of verifying every training site by hand | Manual checking is too slow, and the proposal uses an official BBMP/GBA list. The verified-site benchmark stays the same | No. Earlier demo results were known |
+| 1 Dec 2026 | Replace the v2.0 lists with BBMP's 2020-21 list | Its publication date is known. Project notes date the OpenCity flood-prone and low-lying uploads to July 2025, after the locked event | No |
+| 1 Dec 2026 | Use OpenCity's flood-vulnerable list only as a shared-origin check | Most of its points closely match BBMP's 2020-21 list, so it is not independent | No |
+| 1 Dec 2026 | Leave out missing or clearly wrong coordinates; never guess replacements | Wrong locations would add wrong training examples | No |
+| 1 Dec 2026 | Set the section-distance limit at 15 km | The other coordinates are within 12.5 km. The ten excluded points are at least 17.5 km away | No. The coordinates had been checked |
+| 1 Dec 2026 | Use the same 100 m support for every row | Using BBMP's varying radius only for listed places could reveal the label. The radius still keeps background places away | No |
+| 1 Dec 2026 | Do not use severity as a training weight | It does not measure label reliability. Severe points are tested separately | No |
+| 1 Dec 2026 | Keep the nine pre-2022 inputs and 30 m grid | The flow layers failed their checks, later maps could include changes after the floods, and resampling height data does not add detail | No |
+| 1 Dec 2026 | Do not use rainfall in the main map | IMERG's grid is too coarse, and the map does not predict separate flood events. Suitable pre-2022 gauge data could be tested later | No |
+| 1 Dec 2026 | Compare features in three groups | NDVI, NDBI and MNDWI overlap strongly (VIF 19-53), so their individual rankings are unreliable | No. Only inputs had been checked |
+| 1 Dec 2026 | Keep the 1.2 km training gap and add a 2.4 km sensitivity test | 1.2 km keeps U-Net patches apart, but several inputs stay similar over longer distances. The 2.4 km test was set before the input check | No |
+| 1 Dec 2026 | Use fixed settings, with no tuning | The dataset is small. If tuning is added later, it must use only inner training areas and have its rules set first | No |
+| 1 Dec 2026 | Keep full BBMP point data out of Git | No reuse licence was found | No |
+| 1 Dec 2026 | Keep May 2025 with a human steward until everything is frozen | Looking at it earlier could affect the final test | No |
+
+## Assumptions to check
+
+- The printed BBMP coordinates use WGS 84.
+- Being on the list means BBMP considered a place vulnerable. It does not confirm a flood or its cause.
+- The 100 m support is close enough for most places. The location audit and 50 m and 200 m tests will help check this.
+- Roads mapped in 2021 roughly show where flooding may be noticed or reported. This does not remove all reporting bias.
+- The inputs are from before 2022, but may miss changes before the later verified floods.

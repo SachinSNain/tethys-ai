@@ -1,25 +1,34 @@
-"""Build the cleaned official-hotspot list, test areas and location audit sheets for Protocol v2.
+"""Clean the BBMP 2020-21 list and create places, test areas and location audit sheets.
 
     python -m scripts.hotspot_inventory
 
-These are official hotspots, not verified flood events. The source lists give no flood dates, and
-the accuracy of their locations is unknown until the audit is complete. This never changes the
-verified inventory or reads May 2025 evidence. Completed audit sheets are never overwritten.
+These are BBMP-identified vulnerable points, not confirmed floods. Point names and coordinates go to
+data/raw/protocol_v2/, which Git ignores, until reuse terms are confirmed. Git keeps only counts and
+test-area boundaries. The verified inventory is never changed, and May 2025 evidence is never read.
+Completed audit sheets are never overwritten.
 """
 
 import csv
 import hashlib
 import json
 from collections import Counter
+from math import dist
 
 import numpy as np
+import shapely
+from pyproj import Transformer
+from shapely.geometry import shape
 
+from scripts import bbmp_points
 from scripts.protocol_v2 import (
-    CONFIG, OUTPUT, ROOT, block_of, fold_of, group_points, load_config, make_folds, sha256, verified_sites,
+    CONFIG, OUTPUT, PRIVATE, ROOT, block_of, fold_of, group_points, load_config, make_folds, sha256, verified_sites,
 )
 
-AUDIT_FIELDS = ["audit_no", "hotspot_id", "name", "ward_name", "latitude", "longitude", "map_link",
+AUDIT_FIELDS = ["audit_no", "point_id", "name", "section", "latitude", "longitude", "map_link",
                 "location_matches_name", "place_type", "distance_error_m", "evidence_link", "reviewer", "review_date", "notes"]
+POINT_FIELDS = ["point_id", "place_id", "source_row", "section", "subsection", "severity", "name", "latitude", "longitude",
+                "listed_radius_m", "remark", "x", "y", "status", "exclusion_reason", "role", "fold", "block_id",
+                "nearest_verified_m", "low_lying_flag", "tackled_flag", "water_name_flag", "crosscheck_agrees"]
 
 
 def write_csv(path, fields, rows):
@@ -29,40 +38,61 @@ def write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
-def build(config):
-    rules, inputs = config["positives"], config["inputs"]
-    with (ROOT / inputs["official_points"]).open(encoding="utf-8", newline="") as handle:
-        source = [r for r in csv.DictReader(handle)
-                  if r["label_tier"] == "official_list" and r["source_list"] in rules["source_lists"]]
+def ward_union(config):
+    to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32643", always_xy=True)
+    features = json.loads((ROOT / config["inputs"]["wards"]).read_text(encoding="utf-8"))["features"]
+    return shapely.union_all([shapely.make_valid(shapely.transform(
+        shape(f["geometry"]), lambda c: np.column_stack(to_utm.transform(c[:, 0], c[:, 1])))) for f in features])
+
+
+def clean(source, config):
+    """Mark each source row as used or excluded. Every row is kept, with its reason."""
+    rules = config["positives"]
+    to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32643", always_xy=True)
+    wards = ward_union(config)
+    with (ROOT / config["inputs"]["crosscheck_points"]).open(encoding="utf-8", newline="") as handle:
+        other = np.array([(float(r["x"]), float(r["y"])) for r in csv.DictReader(handle)
+                          if r["source_list"] == rules["crosscheck"]["list"] and r["label_tier"] == "official_list"])
     rows = []
     for r in source:
-        name = " ".join(r["name"].split())
-        # The published IDs repeat (190 are "None"), so use a stable ID from the content.
-        key = f"{r['source_list']}|{float(r['lon']):.7f}|{float(r['lat']):.7f}|{name}"
-        lower = name.lower()
-        rows.append({
-            "hotspot_id": "OH-" + hashlib.sha256(key.encode()).hexdigest()[:10],
-            "source_list": r["source_list"], "name": name, "ward_name": r["ward_name"], "ward_no": r["ward_no"],
-            "longitude": float(r["lon"]), "latitude": float(r["lat"]), "x": float(r["x"]), "y": float(r["y"]),
-            "cell_valid": r["cell_valid"] == "True",
-            "area_name_flag": any(k in lower for k in rules["area_name_keywords"]),
-            "water_name_flag": any(k in lower for k in rules["water_name_keywords"]),
-            "evidence_level": "official_hotspot_undated",
-        })
-    rows.sort(key=lambda r: r["hotspot_id"])
-    if len({r["hotspot_id"] for r in rows}) != len(rows):
-        raise SystemExit("Hotspot IDs are not unique")
+        key = "|".join((r["source_row"], r["name"], r["latitude"], r["longitude"]))
+        text = f"{r['name']} {r['remark']}".lower()
+        has = lambda words: any(w in text for w in rules["sensitivity_flags"][words])
+        row = {**r, "point_id": "BP-" + hashlib.sha256(key.encode()).hexdigest()[:10], "status": "used", "exclusion_reason": "",
+               "low_lying_flag": has("low_lying_words"), "tackled_flag": has("tackled_words"), "water_name_flag": has("water_words")}
+        if r["latitude"]:
+            row["x"], row["y"] = to_utm.transform(float(r["longitude"]), float(r["latitude"]))
+        else:
+            row.update(status="excluded", exclusion_reason="no coordinates")
+        rows.append(row)
+    medians = {s: np.median([(r["x"], r["y"]) for r in rows if r["section"] == s and "x" in r], axis=0)
+               for s in {r["section"] for r in rows}}
+    for r in rows:
+        if "x" not in r:
+            continue
+        if dist((r["x"], r["y"]), medians[r["section"]]) > rules["max_km_from_section_median"] * 1000:
+            r.update(status="excluded", exclusion_reason="coordinates too far from their BBMP section")
+        elif not shapely.contains_xy(wards, r["x"], r["y"]):
+            r.update(status="excluded", exclusion_reason="outside the project's ward area")
+        r["crosscheck_agrees"] = bool(np.hypot(*(other - (r["x"], r["y"])).T).min() <= rules["crosscheck"]["agree_within_m"])
+    if len({r["point_id"] for r in rows}) != len(rows):
+        raise SystemExit("Point IDs are not unique")
+    return rows
 
-    verified = np.array(list(verified_sites(ROOT / inputs["verified_inventory"]).values()))
-    groups = group_points([(r["x"], r["y"]) for r in rows], rules["group_within_m"])
+
+def build(config, source=None):
+    rules = config["positives"]
+    rows = clean(source if source is not None else bbmp_points.load(config), config)
+    used = [r for r in rows if r["status"] == "used"]
+    verified = np.array(list(verified_sites(ROOT / config["inputs"]["verified_inventory"]).values()))
     members = {}
-    for row, group in zip(rows, groups):
+    for row, group in zip(used, group_points([(r["x"], r["y"]) for r in used], rules["group_within_m"])):
         members.setdefault(group, []).append(row)
     places = []
     for group in members.values():
         xy = np.array([(r["x"], r["y"]) for r in group])
         nearest = float(min(np.hypot(*(verified - p).T).min() for p in xy))
-        place = {"place_id": "PL-" + group[0]["hotspot_id"][3:], "x": float(xy[:, 0].mean()), "y": float(xy[:, 1].mean()),
+        place = {"place_id": "PL-" + min(r["point_id"] for r in group)[3:], "x": float(xy[:, 0].mean()), "y": float(xy[:, 1].mean()),
                  "nearest_verified_m": round(nearest, 1),
                  "role": "reserved_near_verified" if nearest <= rules["reserve_within_m_of_verified"] else "development"}
         places.append(place)
@@ -71,20 +101,21 @@ def build(config):
     f = config["folds"]
     development = [p for p in places if p["role"] == "development"]
     folds = make_folds([(p["x"], p["y"]) for p in development], f["columns"], f["rows"], f["block_m"])
+    by_place = {}
     for place, fold in zip(places, fold_of([(p["x"], p["y"]) for p in places], folds)):
         place["fold"], place["block_id"] = int(fold), block_of(place["x"], place["y"], f["block_m"])
-    by_place = {p["place_id"]: p for p in places}
-    for r in rows:
+        by_place[place["place_id"]] = place
+    for r in used:
         r["fold"], r["block_id"] = by_place[r["place_id"]]["fold"], by_place[r["place_id"]]["block_id"]
     return rows, places, folds
 
 
 def audit_sample(rows, size, seed):
-    """Random sample in proportion to each list and fold, using largest remainders."""
-    pool = [r for r in rows if r["role"] == "development"]
+    """Random sample in proportion to each severity group and test area, using largest remainders."""
+    pool = [r for r in rows if r.get("role") == "development"]
     strata = {}
-    for r in pool:
-        strata.setdefault((r["source_list"], r["fold"]), []).append(r)
+    for r in sorted(pool, key=lambda r: r["point_id"]):
+        strata.setdefault((r["severity"], r["fold"]), []).append(r)
     keys = sorted(strata)
     quota = {k: size * len(strata[k]) / len(pool) for k in keys}
     take = {k: int(quota[k]) for k in keys}
@@ -99,49 +130,48 @@ def main():
     config = load_config()
     rows, places, folds = build(config)
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    fields = ["hotspot_id", "place_id", "source_list", "name", "ward_name", "ward_no", "longitude", "latitude", "x", "y",
-              "cell_valid", "role", "fold", "block_id", "nearest_verified_m", "area_name_flag", "water_name_flag",
-              "evidence_level"]
-    write_csv(OUTPUT / "hotspots.csv", fields, rows)
-    (OUTPUT / "hotspots.geojson").write_text(json.dumps({"type": "FeatureCollection", "name": "official_hotspots_undated", "features": [
-        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["longitude"], r["latitude"]]},
-         "properties": {k: r[k] for k in fields if k not in ("longitude", "latitude", "x", "y")}} for r in rows]},
-        ensure_ascii=False) + "\n", encoding="utf-8")
+    audit = PRIVATE / "audit"
+    audit.mkdir(parents=True, exist_ok=True)
+    write_csv(PRIVATE / "points.csv", POINT_FIELDS, rows)
     (OUTPUT / "folds.json").write_text(json.dumps({"crs": "EPSG:32643", **folds}, indent=2) + "\n", encoding="utf-8")
-
     sample = audit_sample(rows, config["audit"]["sample_size"], config["seed"])
-    sheet = [{"audit_no": i, **r, "map_link": f"https://www.google.com/maps?q={r['latitude']:.7f},{r['longitude']:.7f}"}
+    sheet = [{"audit_no": i, **r, "map_link": f"https://www.google.com/maps?q={r['latitude']},{r['longitude']}"}
              for i, r in enumerate(sample, 1)]
-    audit = OUTPUT / "audit"
-    audit.mkdir(exist_ok=True)
     for name in ("reviewer_a.csv", "reviewer_b.csv", "agreed.csv"):
         path = audit / name
         if path.exists():
-            with path.open(encoding="utf-8", newline="") as handle:
-                old = list(csv.DictReader(handle))
-            if any(r["location_matches_name"].strip() or r["reviewer"].strip() for r in old):
-                print(f"kept {name}: it already has answers")
-                continue
+            with path.open(encoding="utf-8-sig", newline="") as handle:
+                if any((r.get("location_matches_name") or "").strip() or (r.get("reviewer") or "").strip()
+                       for r in csv.DictReader(handle)):
+                    print(f"kept {name}: it already has answers")
+                    continue
         write_csv(path, AUDIT_FIELDS, sheet)
 
+    used = [r for r in rows if r["status"] == "used"]
     development = [p for p in places if p["role"] == "development"]
     summary = {
-        "protocol": config["version"], "evidence_level": "official hotspots, undated; not verified flood events",
-        "points": len(rows), "points_by_list": dict(sorted(Counter(r["source_list"] for r in rows).items())),
+        "protocol": config["version"], "label_meaning": config["positives"]["meaning"],
+        "source_rows": len(rows), "source_rows_by_severity": dict(sorted(Counter(r["severity"] for r in rows).items())),
+        "source_rows_reported_in_article": 211,
+        "difference_from_article": "The PDF has two fewer rows, both in RR Nagara (37 rather than 39)",
+        "excluded_rows": dict(sorted(Counter(r["exclusion_reason"] for r in rows if r["status"] == "excluded").items())),
+        "used_points": len(used), "used_points_by_severity": dict(sorted(Counter(r["severity"] for r in used).items())),
         "places": len(places), "development_places": len(development),
         "reserved_places_near_verified": len(places) - len(development),
         "verified_sites": len(verified_sites(ROOT / config["inputs"]["verified_inventory"])),
         "development_places_by_fold": dict(sorted(Counter(p["fold"] for p in development).items())),
         "development_blocks": len({p["block_id"] for p in development}),
-        "points_with_valid_cell": sum(r["cell_valid"] for r in rows),
-        "flags_are_keyword_hints_only": {"area_name": sum(r["area_name_flag"] for r in rows),
-                                         "water_name": sum(r["water_name_flag"] for r in rows)},
-        "audit_points": len(sheet),
-        "audit_points_by_list": dict(sorted(Counter(r["source_list"] for r in sample).items())),
-        "audit_status": "not started", "holdout": config["holdout"],
-        "source_kml_sha256": json.loads((ROOT / config["inputs"]["official_points_summary"]).read_text(encoding="utf-8"))["input_sha256"],
-        "input_sha256": {"config": sha256(CONFIG), "official_points": sha256(ROOT / config["inputs"]["official_points"]),
-                         "verified_inventory": sha256(ROOT / config["inputs"]["verified_inventory"])},
+        "used_points_flagged": {k: sum(bool(r[k]) for r in used) for k in ("low_lying_flag", "tackled_flag", "water_name_flag")},
+        "used_points_within_100m_of_opencity_flood_vulnerable": sum(bool(r["crosscheck_agrees"]) for r in used),
+        "crosscheck_note": config["positives"]["crosscheck"]["use"],
+        "audit_points": len(sheet), "audit_points_by_severity": dict(sorted(Counter(r["severity"] for r in sample).items())),
+        "audit_status": "run scripts.hotspot_audit to check",
+        "private_files": "Point names, coordinates, the model table and audit sheets stay in data/raw/protocol_v2/ until reuse terms are confirmed",
+        "holdout": config["holdout"],
+        "sha256": {"pdf": config["inputs"]["bbmp_pdf"]["sha256"], "config": sha256(CONFIG),
+                   "points_csv_private": sha256(PRIVATE / "points.csv"),
+                   "verified_inventory": sha256(ROOT / config["inputs"]["verified_inventory"]),
+                   "crosscheck_points": sha256(ROOT / config["inputs"]["crosscheck_points"])},
     }
     (OUTPUT / "inventory_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))

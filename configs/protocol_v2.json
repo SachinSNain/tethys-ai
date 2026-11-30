@@ -1,61 +1,202 @@
 {
-  "version": "protocol-v2.0",
-  "name": "Official-hotspot benchmark",
+  "version": "protocol-v2.1",
+  "name": "BBMP 2020-21 vulnerable-point benchmark",
   "status": "proposed; needs team approval and the location audit before results are final",
   "seed": 42,
   "inputs": {
-    "official_points": "runs/demo_labels/v0.1/demo_labels.csv",
-    "official_points_summary": "runs/demo_labels/v0.1/summary.json",
     "verified_inventory": "data/interim/flood_inventory.json",
     "stack": "runs/phase2/v0.3",
-    "wards": "runs/ward_analysis/v0.3/ward_inputs.geojson"
+    "wards": "runs/ward_analysis/v0.3/ward_inputs.geojson",
+    "bbmp_pdf": {
+      "url": "https://citizenmatters.in/wp-content/uploads/2020/06/SWD-Vul-lat-long-details-18.5.2020-1.pdf",
+      "file": "data/raw/official_lists/bbmp_swd_vulnerable_points_2020-21.pdf",
+      "sha256": "722e771436aa3a32018739e07b6dc21e8f898ae86328294b92e9fa56383213be"
+    },
+    "crosscheck_points": "runs/demo_labels/v0.1/demo_labels.csv"
   },
   "positives": {
-    "source_lists": ["flood_vulnerable", "flood_prone"],
-    "excluded_lists": {"low_lying": "Low ground is not evidence of flooding, and terrain is a predictor"},
+    "source": "BBMP Storm Water Drain department, List of vulnerable points identified for the year 2020-21",
+    "meaning": "Places BBMP called vulnerable. Not confirmed floods",
+    "max_km_from_section_median": 15,
+    "section_rule": "Leave out coordinates more than this far from their section's median point. Never correct or guess coordinates. Set after seeing a gap between 12.5 km and 17.5 km in the coordinates, before any Protocol v2 model run on real data",
     "group_within_m": 100,
     "reserve_within_m_of_verified": 300,
-    "area_name_keywords": ["layout", "nagar", "colony", "block", "apartment", "area", "village"],
-    "water_name_keywords": ["lake", "tank", "valley", "nala", "nalla", "kaluve", "drain", "stream", "culvert", "bund", "kere"]
+    "sensitivity_flags": {
+      "low_lying_words": [
+        "low lying",
+        "low laying"
+      ],
+      "tackled_words": [
+        "tackled"
+      ],
+      "water_words": [
+        "lake",
+        "tank",
+        "valley",
+        "nala",
+        "halla",
+        "inlet"
+      ]
+    },
+    "sensitivity_max_listed_radius_m": 200,
+    "crosscheck": {
+      "list": "flood_vulnerable",
+      "agree_within_m": 100,
+      "use": "Shared-origin check only. Most of its points closely match this list, so it is not independent evidence"
+    },
+    "not_used": {
+      "flood_prone": "Project notes date its upload to July 2025, after the locked event. Needs holdout steward clearance",
+      "low_lying": "Project notes date its upload to July 2025, after the locked event. Low ground is also not evidence of flooding",
+      "synthetic": "Made from a terrain feature used by the models"
+    }
   },
-  "support": {"radius_m": 100, "sensitivity_radii_m": [50, 200], "statistic": "mean over valid cells"},
+  "support": {
+    "radius_m": 100,
+    "sensitivity_radii_m": [
+      50,
+      200
+    ],
+    "statistic": "mean over valid cells",
+    "why": "One size for every row, so the size of the support area cannot reveal the label. The listed radius is used for background exclusion and a sensitivity test"
+  },
   "backgrounds": {
     "per_positive": 3,
     "per_verified_site": 20,
-    "min_distance_to_positive_or_verified_m": 300,
     "min_spacing_m": 200,
     "max_road_distance_m": 30,
     "major_road_within_m": 100,
-    "built_up_bin_edges": [0.2, 0.4, 0.6, 0.8],
-    "meaning": "Sampled background with unknown flood status, never dry or non-flooded"
+    "built_up_bin_edges": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "meaning": "Sampled background with unknown flood status, never dry or non-flooded",
+    "min_distance_m": 300,
+    "distance_rule": "At least the larger of 300 m and the listed radius from each usable BBMP point, and at least 300 m from each verified site"
   },
-  "folds": {"columns": 3, "rows": 2, "block_m": 2000, "purge_chebyshev_m": 1200},
+  "folds": {
+    "columns": 3,
+    "rows": 2,
+    "block_m": 2000,
+    "purge_chebyshev_m": 1200,
+    "sensitivity_purge_m": 2400
+  },
   "models": {
-    "logistic_regression": {"features": ["slope", "tpi_90m", "built_up", "water_distance"], "C": 1.0},
-    "random_forest": {"n_estimators": 400, "min_samples_leaf": 5, "max_features": "sqrt"},
-    "xgboost": {"n_estimators": 300, "max_depth": 4, "learning_rate": 0.05, "subsample": 0.8, "colsample_bytree": 0.8},
-    "ft_transformer": {"epochs": 60, "batch_size": 64, "lr": 0.0003, "weight_decay": 0.0001},
-    "hydro_unet": {"patch_cells": 32, "width": 16, "epochs": 20, "batch_size": 16, "lr": 0.001, "weight_decay": 0.0001,
-                   "priors": ["tpi_90m", "tpi_300m", "water_distance"]}
+    "logistic_regression": {
+      "features": [
+        "slope",
+        "tpi_90m",
+        "built_up",
+        "water_distance"
+      ],
+      "C": 1.0
+    },
+    "random_forest": {
+      "n_estimators": 400,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt"
+    },
+    "xgboost": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "ft_transformer": {
+      "epochs": 60,
+      "batch_size": 64,
+      "lr": 0.0003,
+      "weight_decay": 0.0001
+    },
+    "hydro_unet": {
+      "patch_cells": 32,
+      "width": 16,
+      "epochs": 20,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "priors": [
+        "tpi_90m",
+        "tpi_300m",
+        "water_distance"
+      ]
+    }
   },
   "selection": {
     "metric": "mean fold average precision",
     "equivalence_margin": 0.01,
-    "simplicity_order": [["logistic_regression"], ["random_forest", "xgboost"], ["ft_transformer"]],
-    "map_eligible": ["logistic_regression", "random_forest", "xgboost", "ft_transformer"],
+    "simplicity_order": [
+      [
+        "logistic_regression"
+      ],
+      [
+        "random_forest",
+        "xgboost"
+      ],
+      [
+        "ft_transformer"
+      ]
+    ],
+    "map_eligible": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost",
+      "ft_transformer"
+    ],
     "note": "hydro_unet is compared, but cannot supply the v2.0 map because the map runner does not use its patch scoring"
   },
   "bootstrap_repeats": 1000,
   "audit": {
     "sample_size": 40,
-    "max_wrong_location_rate": 0.10,
+    "max_wrong_location_rate": 0.1,
     "max_unsure_rate": 0.25,
     "rule": "Two people work separately and do not see model scores. Disagreements are settled before scoring. If either limit is exceeded, fix the locations and draw a new audit sample. Never remove points because of model results"
   },
   "holdout": {
     "name": "May 2025",
     "status": "locked",
-    "independence": "not established",
-    "rule": "Do not open until the model, map and cutoffs are frozen. Do not call it independent unless evidence shows the official lists predate May 2025"
-  }
+    "independence": "The training list was published in June 2020, so it cannot include the May 2025 event. Repeat places and places near training points must still be reported separately",
+    "rule": "Do not search for, collect or open it. A separate human steward holds it until the model, map and cutoffs are frozen"
+  },
+  "explanations": {
+    "exact_shapley_rows_per_area": 20,
+    "exact_shapley_reference_rows": 20,
+    "exact_shapley_models": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost",
+      "ft_transformer"
+    ],
+    "feature_groups": {
+      "terrain": [
+        "elevation",
+        "slope",
+        "tpi_90m",
+        "tpi_300m"
+      ],
+      "land_cover": [
+        "ndvi",
+        "ndbi",
+        "mndwi",
+        "built_up"
+      ],
+      "distance_to_water": [
+        "water_distance"
+      ]
+    },
+    "group_note": "Added after the input-only VIF check and before any Protocol v2 model run on real data. The satellite features strongly overlap, so use group importance as the main RQ1 result"
+  },
+  "diagnostics": {
+    "variogram_cells": 2500,
+    "variogram_bin_m": 1000,
+    "variogram_max_m": 12000,
+    "use": "Uses model inputs only, without labels or scores. Describes overlap and spatial similarity. Does not remove features automatically"
+  },
+  "overlap": {
+    "permutations": 5000,
+    "rule": "Shuffle labels only within the same area, built-up level and major-road group"
+  },
+  "severity": "Not used as a weight. BBMP severity does not measure label reliability. Used only in a severe-points sensitivity test"
 }

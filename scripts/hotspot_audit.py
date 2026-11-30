@@ -1,6 +1,7 @@
 """Score the completed location audit: python -m scripts.hotspot_audit
 
-Needs reviewer_a.csv, reviewer_b.csv and agreed.csv in runs/protocol_v2/v0.1/audit/.
+Needs reviewer_a.csv, reviewer_b.csv and agreed.csv in data/raw/protocol_v2/audit/, which Git ignores.
+Only the summary result goes to runs/protocol_v2/v0.2/audit_result.json.
 location_matches_name must be yes, no or unsure. place_type must be spot, area or unclear.
 This checks locations only. It does not show that a place flooded.
 """
@@ -9,7 +10,7 @@ import csv
 import json
 import re
 
-from scripts.protocol_v2 import OUTPUT, load_config, wilson
+from scripts.protocol_v2 import OUTPUT, PRIVATE, load_config, wilson
 
 MATCH = {"yes", "no", "unsure"}
 PLACE = {"spot", "area", "unclear"}
@@ -17,7 +18,7 @@ PLACE = {"spot", "area", "unclear"}
 
 def read(path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        return {r["hotspot_id"]: {k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(handle)}
+        return {r["point_id"]: {k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(handle)}
 
 
 def kappa(a, b):
@@ -28,11 +29,11 @@ def kappa(a, b):
 
 
 def check(name, sheet):
-    for hotspot, row in sheet.items():
+    for point, row in sheet.items():
         if row["location_matches_name"].lower() not in MATCH or row["place_type"].lower() not in PLACE:
-            raise ValueError(f"{name}: {hotspot} needs valid answers")
+            raise ValueError(f"{name}: {point} needs valid answers")
         if not row["reviewer"] or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["review_date"]):
-            raise ValueError(f"{name}: {hotspot} needs a reviewer name and a YYYY-MM-DD date")
+            raise ValueError(f"{name}: {point} needs a reviewer name and a YYYY-MM-DD date")
 
 
 def score(a, b, agreed, rules):
@@ -65,12 +66,12 @@ def score(a, b, agreed, rules):
 
 
 def main():
-    folder = OUTPUT / "audit"
+    folder = PRIVATE / "audit"
     try:
         result = score(*(read(folder / f"{n}.csv") for n in ("reviewer_a", "reviewer_b", "agreed")), load_config()["audit"])
     except ValueError as error:
         raise SystemExit(f"Audit not complete: {error}")
-    (folder / "audit_result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / "audit_result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 

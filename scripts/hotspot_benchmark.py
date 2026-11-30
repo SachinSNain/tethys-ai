@@ -1,6 +1,9 @@
 """Run the Protocol v2 comparison: python -m scripts.hotspot_benchmark [--skip-neural] [--skip-sensitivity]
 
-Needs the v0.3 stack (scripts.rebuild_predictors_v03) and hotspot files (scripts.hotspot_inventory).
+Needs the v0.3 stack (scripts.rebuild_predictors_v03) and BBMP places (scripts.hotspot_inventory).
+Label 1 means a place is on BBMP's 2020-21 vulnerable list. Label 0 is background with unknown flood
+status. Neither label is a confirmed flood or dry place.
+
 Each place is scored by models trained in other areas. Training rows within the purge distance of
 any evaluation row are removed, so U-Net input patches cannot overlap. Verified sites are never
 trained on. They are scored by their own area's held-out model. May 2025 evidence is never read.
@@ -10,10 +13,11 @@ probabilities. Results stay provisional until the team approves the protocol and
 """
 
 import argparse
-import csv
 import json
 import time
 from collections import Counter
+from itertools import combinations
+from math import factorial
 
 import numpy as np
 import pandas as pd
@@ -32,7 +36,7 @@ from sklearn.preprocessing import StandardScaler
 from xgboost import DMatrix, XGBClassifier
 
 from scripts.neural_models import FTTransformer, HydroUNet, NumericTransform, weighted_bce
-from scripts.protocol_v2 import CONFIG, OUTPUT, ROOT, block_of, fold_of, load_config, purge, sha256, verified_sites
+from scripts.protocol_v2 import CONFIG, OUTPUT, PRIVATE, ROOT, block_of, fold_of, load_config, purge, sha256, verified_sites
 
 CELL = 30
 TABULAR = ("logistic_regression", "random_forest", "xgboost")
@@ -148,7 +152,7 @@ def sample_backgrounds(pool, pool_xy, strata, needed, avoid, spacing, rng):
     return pool[chosen], shortfall
 
 
-def build_cohort(scene, hotspots, radius, matched=True, keep=lambda r: True, avoid_low_lying=False):
+def build_cohort(scene, points, radius, matched=True, keep=lambda r: True):
     """One row per place, background or verified site. `role` controls how each row is used."""
     config, bg = scene.config, scene.config["backgrounds"]
     focal = scene.focal(radius)
@@ -162,11 +166,11 @@ def build_cohort(scene, hotspots, radius, matched=True, keep=lambda r: True, avo
         return np.digitize(np.nan_to_num(built[rows, cols]), edges) * 2 + major
 
     rows = []
-    development = hotspots[(hotspots.role == "development") & hotspots.apply(keep, axis=1)]
+    development = points[(points.role == "development") & points.apply(keep, axis=1)]
     for place, group in development.groupby("place_id", sort=True):
         cells = [c for c in (scene.cell(x, y) for x, y in zip(group.x, group.y)) if scene.valid[c]]
         if cells:
-            rows.append({"row_id": place, "role": "hotspot", "y": 1, "x": group.x.mean(), "y_m": group.y.mean(),
+            rows.append({"row_id": place, "role": "listed", "y": 1, "x": group.x.mean(), "y_m": group.y.mean(),
                          "cells": cells, "fold": int(group.fold.iloc[0])})
     for site, (x, y) in scene.verified.items():
         if not scene.valid[scene.cell(x, y)]:
@@ -174,21 +178,24 @@ def build_cohort(scene, hotspots, radius, matched=True, keep=lambda r: True, avo
         rows.append({"row_id": site, "role": "verified", "y": 1, "x": x, "y_m": y, "cells": [scene.cell(x, y)],
                      "fold": int(fold_of([(x, y)], scene.folds)[0])})
 
-    # Keep backgrounds away from every included-list hotspot and verified site, even unused ones.
-    blocked = np.ones(scene.valid.shape, bool)
-    exclusions = [tuple(p) for p in hotspots[["x", "y"]].to_numpy()] + list(scene.verified.values())
-    if avoid_low_lying:
-        table = pd.read_csv(ROOT / config["inputs"]["official_points"])
-        exclusions += [tuple(p) for p in table[table.source_list == "low_lying"][["x", "y"]].to_numpy()]
-    for x, y in exclusions:
-        blocked[scene.cell(x, y)] = False
-    # One extra cell covers the offset between a point and its cell centre.
-    far = distance_transform_edt(blocked) * CELL >= bg["min_distance_to_positive_or_verified_m"] + CELL
+    # Keep backgrounds outside every usable BBMP point's radius and away from verified sites, even
+    # if this run does not use the point. One extra cell covers the offset to the cell centre.
+    minimum = bg["min_distance_m"]
+    limits = {}
+    for x, y, listed in zip(points.x, points.y, points.listed_radius_m):
+        limits.setdefault(max(minimum, 0 if np.isnan(listed) else float(listed)), []).append((x, y))
+    limits.setdefault(float(minimum), []).extend(scene.verified.values())
+    far = np.ones(scene.valid.shape, bool)
+    for limit, centres in limits.items():
+        marked = np.ones(scene.valid.shape, bool)
+        for x, y in centres:
+            marked[scene.cell(x, y)] = False
+        far &= distance_transform_edt(marked) * CELL >= limit + CELL
     pool = np.column_stack(np.nonzero(scene.domain & far if matched else scene.valid & far))
     pool_xy = scene.centre(pool[:, 0], pool[:, 1])
     pool_fold, pool_stratum = fold_of(pool_xy, scene.folds), stratum(pool[:, 0], pool[:, 1])
     rng, shortfalls, taken = np.random.default_rng(config["seed"]), {}, []
-    for role, source, ratio in (("background", "hotspot", bg["per_positive"]),
+    for role, source, ratio in (("background", "listed", bg["per_positive"]),
                                 ("verified_background", "verified", bg["per_verified_site"])):
         for fold in sorted({r["fold"] for r in rows if r["role"] == source}):
             positives = [r for r in rows if r["role"] == source and r["fold"] == fold]
@@ -204,6 +211,8 @@ def build_cohort(scene, hotspots, radius, matched=True, keep=lambda r: True, avo
             rows += [{"row_id": f"BG-{r}-{c}", "role": role, "y": 0, "x": x, "y_m": y, "cells": [(int(r), int(c))], "fold": fold}
                      for (r, c), (x, y) in zip(cells, xy)]
     table = pd.DataFrame(rows)
+    main = np.array([c[0] for c in table.cells])
+    table["stratum"] = stratum(main[:, 0], main[:, 1])
     table["block_id"] = [block_of(x, y, config["folds"]["block_m"]) for x, y in zip(table.x, table.y_m)]
     features = np.stack([np.nanmean([focal[:, r, c] for r, c in cells], axis=0) for cells in table.cells]).astype("float32")
     return table, features, shortfalls
@@ -213,7 +222,7 @@ def split(table, fold, config):
     """Training and evaluation row numbers for one held-out area."""
     xy = table[["x", "y_m"]].to_numpy()
     evaluation = np.flatnonzero(table.fold == fold)
-    candidates = np.flatnonzero((table.fold != fold) & table.role.isin(["hotspot", "background"]))
+    candidates = np.flatnonzero((table.fold != fold) & table.role.isin(["listed", "background"]))
     return candidates[purge(xy[candidates], xy[evaluation], config["folds"]["purge_chebyshev_m"])], evaluation
 
 
@@ -362,6 +371,33 @@ def fit_predict(name, scene, table, X, train, rows, patches, config):
     return predict(X[rows]), predict
 
 
+def exact_shapley(predict, rows, reference):
+    """Exact interventional Shapley values over every feature subset (512 subsets for nine features).
+
+    A subset's value is the mean score when its features come from the row and the others come from
+    each reference row. Values add up to the row's score minus the mean reference score.
+    """
+    n, m, k = rows.shape[1], len(rows), len(reference)
+    value = {}
+    for size in range(n + 1):
+        for subset in combinations(range(n), size):
+            mixed = np.tile(reference, (m, 1))
+            if subset:
+                mixed[:, subset] = np.repeat(rows[:, subset], k, axis=0)
+            value[subset] = np.asarray(predict(mixed), float).reshape(m, k).mean(axis=1)
+    out = np.zeros((m, n))
+    for j in range(n):
+        others = [i for i in range(n) if i != j]
+        for size in range(n):
+            weight = factorial(size) * factorial(n - size - 1) / factorial(n)
+            for subset in combinations(others, size):
+                out[:, j] += weight * (value[tuple(sorted((*subset, j)))] - value[subset])
+    full = value[tuple(range(n))]
+    if not np.allclose(out.sum(axis=1), full - value[()], atol=1e-6):
+        raise RuntimeError("Shapley values do not add up to the model output")
+    return out
+
+
 # --- Metrics ------------------------------------------------------------------------------------
 
 def best_threshold(y, score):
@@ -441,7 +477,7 @@ def select(summary, rule):
 
 # --- Runs ---------------------------------------------------------------------------------------
 
-def cross_validate(scene, table, X, models, config, patches=None, thresholds=False, explain=False, log=print):
+def cross_validate(scene, table, X, models, config, patches=None, thresholds=False, explain=False, log=print, shapley=None):
     """Held-out scores for every row. Thresholds come from a separate inner area, never the outer one."""
     folds = sorted(table.fold.unique())
     pred = table[["row_id", "role", "y", "fold", "block_id"]].copy()
@@ -452,11 +488,11 @@ def cross_validate(scene, table, X, models, config, patches=None, thresholds=Fal
     rng = np.random.default_rng(config["seed"])
     for fold in folds:
         train, evaluation = split(table, fold, config)
-        sizes[int(fold)] = {"train_hotspots": int(y[train].sum()), "train_backgrounds": int((1 - y[train]).sum()),
+        sizes[int(fold)] = {"train_listed": int(y[train].sum()), "train_backgrounds": int((1 - y[train]).sum()),
                             "evaluation": {k: int(v) for k, v in table.role.iloc[evaluation].value_counts().items()}}
         for b, (feature, sign) in BASELINES.items():
             pred.loc[evaluation, b] = sign * X[evaluation, scene.names.index(feature)]
-        main = evaluation[table.role.iloc[evaluation].isin(["hotspot", "background"]).to_numpy()]
+        main = evaluation[table.role.iloc[evaluation].isin(["listed", "background"]).to_numpy()]
         for m in models:
             scores, predict = fit_predict(m, scene, table, X, train, evaluation, patches, config)
             pred.loc[evaluation, m] = scores
@@ -479,14 +515,26 @@ def cross_validate(scene, table, X, models, config, patches=None, thresholds=Fal
                 raw = patches.get([table.cells.iloc[i][0] for i in main]) if m == "hydro_unet" else None
                 if raw is not None:
                     base = average_precision_score(y[main], predict(raw))
-                for j, feature in enumerate(scene.names):
+                targets = [("feature", f, [j]) for j, f in enumerate(scene.names)]
+                targets += [("group", g, [scene.names.index(f) for f in members])
+                            for g, members in config["explanations"]["feature_groups"].items()]
+                for kind, feature, columns in targets:
                     drops = []
                     for _ in range(3 if raw is not None else 10):
+                        # Shuffle a group's features together, so relationships inside it stay intact.
                         order = rng.permutation(len(main))
                         shuffled = (raw if raw is not None else X[main]).copy()
-                        shuffled[:, j] = shuffled[order, j]
+                        shuffled[:, columns] = shuffled[order][:, columns]
                         drops.append(base - average_precision_score(y[main], predict(shuffled)))
-                    importance[m].append({"fold": int(fold), "feature": feature, "ap_drop": float(np.mean(drops))})
+                    importance[m].append({"fold": int(fold), "kind": kind, "feature": feature, "ap_drop": float(np.mean(drops))})
+                settings = config["explanations"]
+                if shapley is not None and m in settings["exact_shapley_models"]:
+                    pick = np.random.default_rng([config["seed"], int(fold)])
+                    chosen = pick.choice(main, min(settings["exact_shapley_rows_per_area"], len(main)), replace=False)
+                    reference = pick.choice(train, min(settings["exact_shapley_reference_rows"], len(train)), replace=False)
+                    values = exact_shapley(predict, X[chosen], X[reference])
+                    shapley += [{"model": m, "fold": int(fold), "feature": f, "mean_abs_score_change": float(v)}
+                                for f, v in zip(scene.names, np.abs(values).mean(axis=0))]
                 if m == "xgboost":
                     filled = predict.fill(X[main])
                     parts = predict.model.get_booster().predict(DMatrix(filled), pred_contribs=True)
@@ -498,7 +546,7 @@ def cross_validate(scene, table, X, models, config, patches=None, thresholds=Fal
                 if m == "hydro_unet":
                     shown = np.flatnonzero(y[main] == 1)
                     order = shown[np.argsort(pred.loc[main[shown], m].to_numpy())]
-                    for kind, group in (("lowest_scoring_hotspots", order[:5]), ("highest_scoring_hotspots", order[-5:])):
+                    for kind, group in (("lowest_scoring_listed_places", order[:5]), ("highest_scoring_listed_places", order[-5:])):
                         for k, cam in zip(group, grad_cam(predict, raw[group])):
                             cams.append({"fold": int(fold), "group": kind, "row_id": table.row_id.iloc[main[k]],
                                          "grad_cam_share_in_support": float(cam[patches.support].sum()),
@@ -508,7 +556,7 @@ def cross_validate(scene, table, X, models, config, patches=None, thresholds=Fal
 
 
 def summarise(pred, models, config, decisions=None, intervals=True):
-    main = pred[pred.role.isin(["hotspot", "background"])].reset_index(drop=True)
+    main = pred[pred.role.isin(["listed", "background"])].reset_index(drop=True)
     draws = bootstrap(main, models, config["bootstrap_repeats"], config["seed"]) if intervals else {}
     out = {}
     for m in models:
@@ -530,7 +578,7 @@ def summarise(pred, models, config, decisions=None, intervals=True):
 def write_map(scene, table, X, model, config):
     """Fit the selected model on all development rows away from verified sites. Write a relative map."""
     xy = table[["x", "y_m"]].to_numpy()
-    train = np.flatnonzero(table.role.isin(["hotspot", "background"]))
+    train = np.flatnonzero(table.role.isin(["listed", "background"]))
     train = train[purge(xy[train], xy[(table.role == "verified").to_numpy()], config["folds"]["purge_chebyshev_m"])]
     focal = scene.focal(config["support"]["radius_m"])
     index = np.flatnonzero(scene.valid.ravel())
@@ -563,7 +611,7 @@ def write_map(scene, table, X, model, config):
                         "mean_relative_score": round(float(score[cells].mean()), 5) if n else None,
                         "high_class_share": round(float((classes[cells] == 3).mean()), 5) if n else None})
     pd.DataFrame(records).to_csv(OUTPUT / "ward_susceptibility.csv", index=False, lineterminator="\n")
-    return {"model": model, "training_hotspots": int(y[train].sum()), "training_backgrounds": int((1 - y[train]).sum()),
+    return {"model": model, "training_listed_places": int(y[train].sum()), "training_backgrounds": int((1 - y[train]).sum()),
             "classes": "High: top 10% of scored ward cells. Medium: next 20%. Low: the rest. Ties can change the exact shares.",
             "cutoffs": {"high": high, "medium": medium},
             "actual_shares": {k: round(float((classes[inside] == v).mean()), 5) for k, v in (("high", 3), ("medium", 2), ("low", 1))},
@@ -580,16 +628,18 @@ def main():
     torch.use_deterministic_algorithms(True)
     config = load_config()
     scene = Scene(config)
-    hotspots = pd.read_csv(OUTPUT / "hotspots.csv")
+    points = pd.read_csv(PRIVATE / "points.csv")
+    points = points[points.status == "used"].reset_index(drop=True)
     models = [m for m in config["models"] if not (args.skip_neural and m in NEURAL)]
     everything = [*models, *BASELINES]
     radius = config["support"]["radius_m"]
-    table, X, shortfalls = build_cohort(scene, hotspots, radius)
+    table, X, shortfalls = build_cohort(scene, points, radius)
     log(f"cohort {dict(table.role.value_counts())}; background shortfalls {shortfalls or 'none'}")
 
     patches = Patches(scene, radius) if "hydro_unet" in models else None
+    shapley = []
     pred, decisions, sizes, importance, shap_rows, cams = cross_validate(
-        scene, table, X, models, config, patches, thresholds=True, explain=True, log=log)
+        scene, table, X, models, config, patches, thresholds=True, explain=True, log=log, shapley=shapley)
     del patches
     summary, draws = summarise(pred, everything, config, decisions)
     verified, site_ranks = verified_check(pred, everything, config["bootstrap_repeats"], config["seed"])
@@ -606,19 +656,27 @@ def main():
     if not args.skip_sensitivity:
         variants = {
             **{f"support_{r}m": {"radius": r} for r in config["support"]["sensitivity_radii_m"]},
-            "no_area_names": {"keep": lambda r: not r.area_name_flag},
+            "severe_points_only": {"keep": lambda r: r.severity == "severe"},
+            "no_low_lying_remarks": {"keep": lambda r: not r.low_lying_flag},
+            "no_tackled_remarks": {"keep": lambda r: not r.tackled_flag},
             "no_water_names": {"keep": lambda r: not r.water_name_flag},
-            "flood_prone_list_only": {"keep": lambda r: r.source_list == "flood_prone"},
-            "backgrounds_avoid_low_lying_list": {"avoid_low_lying": True},
+            f"listed_radius_up_to_{config['positives']['sensitivity_max_listed_radius_m']}m": {
+                "keep": lambda r: r.listed_radius_m <= config["positives"]["sensitivity_max_listed_radius_m"]},
+            "near_an_opencity_point": {"keep": lambda r: bool(r.crosscheck_agrees)},
+            f"purge_{config['folds']['sensitivity_purge_m']}m": {"purge": config["folds"]["sensitivity_purge_m"]},
             "unmatched_citywide_backgrounds_easier_test": {"matched": False},
         }
         for name, options in variants.items():
             options = dict(options)
-            t, features, short = build_cohort(scene, hotspots, options.pop("radius", radius), **options)
-            counts = t[t.role == "hotspot"].fold.value_counts()
-            p, *_ = cross_validate(scene, t, features, TABULAR, config, log=lambda text: None)
+            settings = {**config, "folds": {**config["folds"], "purge_chebyshev_m": options.pop("purge", config["folds"]["purge_chebyshev_m"])}}
+            t, features, short = build_cohort(scene, points, options.pop("radius", radius), **options)
+            counts = t[t.role == "listed"].fold.value_counts().reindex(range(len(sizes)), fill_value=0)
+            if counts.min() < 2:
+                sensitivity[name] = {"skipped": "An area has fewer than two listed places", "listed_places_by_area": counts.tolist()}
+                continue
+            p, *_ = cross_validate(scene, t, features, TABULAR, settings, log=lambda text: None)
             result, _ = summarise(p, [*TABULAR, *BASELINES], config, intervals=False)
-            sensitivity[name] = {"hotspot_places": int((t.role == "hotspot").sum()), "fewest_hotspots_in_an_area": int(counts.min()),
+            sensitivity[name] = {"listed_places": int((t.role == "listed").sum()), "fewest_listed_places_in_an_area": int(counts.min()),
                                  "background_shortfalls": short,
                                  "results": {m: {k: v[k] for k in ("mean_average_precision", "mean_roc_auc")} for m, v in result.items()}}
             log(f"sensitivity {name} finished")
@@ -627,13 +685,27 @@ def main():
     map_info = write_map(scene, table, X, chosen, config)
     pred.round(6).to_csv(OUTPUT / "held_out_predictions.csv", index=False, lineterminator="\n")
     cohort = table.drop(columns="cells").assign(cells=[";".join(f"{r}:{c}" for r, c in v) for v in table.cells])
-    cohort.round(3).to_csv(OUTPUT / "cohort.csv", index=False, lineterminator="\n")
+    # The full dataset includes BBMP locations, so it stays out of Git until reuse terms are confirmed.
+    dataset = pd.concat([cohort.reset_index(drop=True), pd.DataFrame(X, columns=scene.names)], axis=1).rename(columns={"y": "label", "y_m": "northing_m", "x": "easting_m"})
+    dataset.insert(2, "label_meaning", dataset.role.map({
+        "listed": "on BBMP 2020-21 vulnerable list (not a confirmed flood)", "background": "matched background (flood status unknown)",
+        "verified": "verified 2022-2024 flood site (separate check only)",
+        "verified_background": "background for the separate check (flood status unknown)"}))
+    dataset.round(6).to_csv(PRIVATE / "dataset.csv", index=False, lineterminator="\n")
     explanations = {
-        "meaning": "Associations with the official hotspot list, not causes of flooding. Related features share importance. "
+        "meaning": "Associations with the BBMP vulnerable list, not causes of flooding. Related features share importance. "
                    "AP-drop sizes are comparable within a model.",
-        "permutation_importance_mean_ap_drop": {m: dict(sorted(((f, round(float(g.ap_drop.mean()), 5)) for f, g in
-            pd.DataFrame(v).groupby("feature")), key=lambda kv: -kv[1])) for m, v in importance.items()},
+        "group_note": config["explanations"]["group_note"],
+        **{f"{kind}_importance_mean_ap_drop": {m: dict(sorted(((f, round(float(g.ap_drop.mean()), 5)) for f, g in
+            pd.DataFrame([r for r in v if r["kind"] == kind]).groupby("feature")), key=lambda kv: -kv[1]))
+            for m, v in importance.items()} for kind in ("group", "feature")},
         "permutation_importance_by_fold": importance,
+        "exact_shapley_note": "Exact for the selected held-out rows and training reference rows, using model scores. "
+                              "Mixed rows can be unrealistic because features are related. Compare rankings, not causes.",
+        "exact_shapley_mean_abs_score_change": {m: dict(sorted(((f, round(float(v), 5)) for f, v in
+            g.groupby("feature").mean_abs_score_change.mean().items()), key=lambda kv: -kv[1]))
+            for m, g in (pd.DataFrame(shapley).groupby("model") if shapley else ())},
+        "exact_shapley_by_fold": shapley,
         "xgboost_treeshap_mean_abs_log_odds": dict(sorted(((f, round(float(g.mean_abs_log_odds.mean()), 5)) for f, g in
             pd.DataFrame(shap_rows).groupby("feature")), key=lambda kv: -kv[1])),
         "xgboost_treeshap_by_fold": shap_rows,
@@ -642,17 +714,17 @@ def main():
                           "examples": cams},
     }
     (OUTPUT / "explanations.json").write_text(json.dumps(explanations, indent=1, allow_nan=False) + "\n", encoding="utf-8")
-    audit = OUTPUT / "audit/audit_result.json"
+    audit = OUTPUT / "audit_result.json"
     audit_passed = audit.exists() and json.loads(audit.read_text(encoding="utf-8"))["passed"]
     report = {
         "protocol": config["version"], "benchmark": config["name"],
         "result_status": "provisional: team approval not recorded by this script; "
                          + ("location audit passed" if audit_passed else "location audit not passed or not complete"),
-        "label_meaning": "Undated official hotspots against matched backgrounds with unknown flood status",
-        "score_meaning": "Relative similarity to listed hotspots, not flood probability",
+        "label_meaning": "1 = on BBMP's 2020-21 vulnerable list, not a confirmed flood. 0 = matched background with unknown flood status",
+        "score_meaning": "Relative similarity to BBMP-listed places, not flood probability",
         "cohort": {"roles": {k: int(v) for k, v in table.role.value_counts().items()}, "background_shortfalls": shortfalls,
                    "by_area": sizes},
-        "hotspot_comparison": summary, "ranking_by_mean_ap": ranked, "best_tree_model": trees, "paired_differences": paired,
+        "model_comparison": summary, "ranking_by_mean_ap": ranked, "best_tree_model": trees, "paired_differences": paired,
         "verified_site_check": {
             "note": "Secondary check. These sites were used in earlier demo tests and are mostly underpasses. mean_rank_share is the "
                     "average share of matched backgrounds in the same area that score lower than the site (0.5 = chance). "
@@ -664,10 +736,11 @@ def main():
                           "Treat these metrics as approximate.",
         "interval_note": "Intervals resample 2 km blocks within each area. They do not cover new labels, retraining or seed changes.",
         "holdout": config["holdout"],
-        "input_sha256": {"config": sha256(CONFIG), "hotspots": sha256(OUTPUT / "hotspots.csv"), "folds": sha256(OUTPUT / "folds.json"),
+        "input_sha256": {"config": sha256(CONFIG), "points_csv_private": sha256(PRIVATE / "points.csv"),
+                         "dataset_csv_private": sha256(PRIVATE / "dataset.csv"), "folds": sha256(OUTPUT / "folds.json"),
                          "verified_inventory": sha256(ROOT / config["inputs"]["verified_inventory"]),
                          "predictors": sha256(ROOT / config["inputs"]["stack"] / "predictors_30m.tif"),
-                         "code": {n: sha256(ROOT / "scripts" / n) for n in ("protocol_v2.py", "hotspot_benchmark.py", "neural_models.py")}},
+                         "code": {n: sha256(ROOT / "scripts" / n) for n in ("protocol_v2.py", "bbmp_points.py", "hotspot_inventory.py", "hotspot_benchmark.py", "neural_models.py")}},
         "runtime_s": round(time.time() - started),
     }
     (OUTPUT / "results.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n", encoding="utf-8")

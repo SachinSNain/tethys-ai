@@ -1,0 +1,61 @@
+{
+  "protocol": "protocol-v2.1",
+  "label_meaning": "Places BBMP called vulnerable. Not confirmed floods",
+  "source_rows": 209,
+  "source_rows_by_severity": {
+    "moderate": 151,
+    "severe": 58
+  },
+  "source_rows_reported_in_article": 211,
+  "difference_from_article": "The PDF has two fewer rows, both in RR Nagara (37 rather than 39)",
+  "excluded_rows": {
+    "coordinates too far from their BBMP section": 10,
+    "no coordinates": 8,
+    "outside the project's ward area": 2
+  },
+  "used_points": 189,
+  "used_points_by_severity": {
+    "moderate": 134,
+    "severe": 55
+  },
+  "places": 175,
+  "development_places": 171,
+  "reserved_places_near_verified": 4,
+  "verified_sites": 14,
+  "development_places_by_fold": {
+    "0": 26,
+    "1": 28,
+    "2": 38,
+    "3": 30,
+    "4": 24,
+    "5": 25
+  },
+  "development_blocks": 94,
+  "used_points_flagged": {
+    "low_lying_flag": 10,
+    "tackled_flag": 17,
+    "water_name_flag": 13
+  },
+  "used_points_within_100m_of_opencity_flood_vulnerable": 165,
+  "crosscheck_note": "Shared-origin check only. Most of its points closely match this list, so it is not independent evidence",
+  "audit_points": 40,
+  "audit_points_by_severity": {
+    "moderate": 29,
+    "severe": 11
+  },
+  "audit_status": "run scripts.hotspot_audit to check",
+  "private_files": "Point names, coordinates, the model table and audit sheets stay in data/raw/protocol_v2/ until reuse terms are confirmed",
+  "holdout": {
+    "name": "May 2025",
+    "status": "locked",
+    "independence": "The training list was published in June 2020, so it cannot include the May 2025 event. Repeat places and places near training points must still be reported separately",
+    "rule": "Do not search for, collect or open it. A separate human steward holds it until the model, map and cutoffs are frozen"
+  },
+  "sha256": {
+    "pdf": "722e771436aa3a32018739e07b6dc21e8f898ae86328294b92e9fa56383213be",
+    "config": "401fc039b0a0ff86a4accdcaa6eb9fdf18937951dbf3709c211be373f78181cf",
+    "points_csv_private": "ff584b28813229f4cdfec6239780a0bf94abc5ff506cd6260a2906cf89a7d910",
+    "verified_inventory": "ab7b90f8a8a262e142d70cc2469d900f77f2d7263253e5be886bf36242decec0",
+    "crosscheck_points": "9017a3819acf8d57cbc95aab6d2c3a068091efa0c9cc23f3a5488c2f3565488b"
+  }
+}
