@@ -1,0 +1,51 @@
+[
+  {
+    "evidence_id": "cantonment-railway-bridge-2024-10-21",
+    "site_id": "cantonment-railway-bridge",
+    "event_id": "bengaluru-2024-10-21",
+    "event_date_ist": "2024-10-21",
+    "event_window_ist": [
+      "2024-10-21",
+      "2024-10-21"
+    ],
+    "place": "Cantonment railway bridge, northbound approach to the Millers Road underpass",
+    "sources": [
+      {
+        "source_id": "highgroundtrfps_oct21_cantonment24",
+        "url": "https://x.com/highgroundtrfps/status/1848191418998960397",
+        "publisher": "High Ground Traffic Police, Bengaluru",
+        "published": "2024-10-21",
+        "quote": "Slow-moving traffic due to Water logging at Contonment railway bridge"
+      },
+      {
+        "source_id": "oi_oct21_police24",
+        "url": "https://www.oneindia.com/bengaluru/bengaluru-traffic-advisory-find-out-which-areas-are-affected-and-roads-closed-3965701.html",
+        "publisher": "Oneindia",
+        "published": "2024-10-21",
+        "quote": "Slow-moving traffic due to Water logging at Contonment railway bridge"
+      }
+    ],
+    "longitude": 77.5958826999694,
+    "latitude": 12.994462950011586,
+    "positional_uncertainty_m": 50,
+    "geometry_role": "Midpoint in EPSG:32643 of the 28.6 m northbound approach, OSM way 764327045 v4, between nodes 1568898440 v5 and 1568898460 v3 (tunnel mouth). The 50 m radius also reaches the far end of northbound tunnel 143364234 v5 (42.1 m) and the upstream node 2105846890 v4 (49.0 m).",
+    "location_source": {
+      "type": "osm_way",
+      "id": 764327045,
+      "version": 4,
+      "timestamp": "2024-10-16T05:07:51Z"
+    },
+    "observed_condition": "The police post (08:05:46 IST, decoded from its ID) has photos and videos of brown water across the approach from a drain grating to the mouth of a multi-bay railway underpass, seen by the proposer as user-supplied screenshots. Location: the elephant (node 11282630691 v1) and Thimmaiah (7255929407 v2) statues were mapped before the event. From the tunnel mouth they bear 180 and 184 degrees, left of the approach road at 205, matching their order in the photo and the northbound traffic. This map-to-photo match needs an independent check, ideally against dated street imagery. Limits: the grating is not mapped; one clip shows a thin sheet of water beyond it whose end is not shown, and the 50 m limit is only 1 m past node 2105846890. Water in or north of the tunnel is not established. Oneindia embeds the same post, so this is one source. The recording time is not shown. Rain is supported by ETV Bharat and the Oneindia article, but the post mentions a water blockage and does not state a cause; check for sewage, drainage and roadworks. Storm grouping is unresolved: this is a morning report, while three records in the group say 'Night of October 21-22'. A merge would also add this window to group records without one. The existing cantonment-bridge-2024-10-21 record is the same observation and must be superseded, not counted twice.",
+    "mechanism": "pluvial",
+    "confidence": "official",
+    "proposed_status": "pending_benchmark_freeze",
+    "proposer": "claude-code",
+    "proposed_at": "2026-11-30T18:46:56+05:30",
+    "review": {
+      "reviewer": null,
+      "decision": null,
+      "notes": null,
+      "reviewed_at": null
+    }
+  }
+]
