@@ -6,6 +6,8 @@
 
 **Delivery window** · The existing six-to-seven-day submission target sets the time limit. Phase exit checks govern handoffs. See the [current phase](#current-phase) for verified progress and blockers.
 
+> **Proposed change, 1 December 2026:** [Protocol v2](docs/protocol_v2.md) adds a separate benchmark using undated official hotspots for training and held-out testing. The verified sites become a secondary check. If the team approves it, its rules replace the development-label, sampling, split, tuning and model-selection rules below **for that benchmark only**. The verified-site inventory, its evidence rules and the 30- and 100-site targets do not change. May 2025 stays locked. Until approved, Protocol v2 results are provisional.
+
 ## 1. Scope and research design
 
 Produce a city-scale map of **urban pluvial flood susceptibility**, meaning the relative tendency of a location to experience rainfall-driven surface flooding under the conditions represented by the inventory. The core map uses static or long-term predictors and supports planning. Live warnings, event timing, water depth, return periods and drain capacity require additional observations or hydraulic modelling and are outside this implementation. Use **susceptibility** for the model output, **exposure** for the population and assets in susceptible areas, and **intervention priority** for a documented combination of evidence layers.

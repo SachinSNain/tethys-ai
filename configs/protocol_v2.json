@@ -1,0 +1,61 @@
+{
+  "version": "protocol-v2.0",
+  "name": "Official-hotspot benchmark",
+  "status": "proposed; needs team approval and the location audit before results are final",
+  "seed": 42,
+  "inputs": {
+    "official_points": "runs/demo_labels/v0.1/demo_labels.csv",
+    "official_points_summary": "runs/demo_labels/v0.1/summary.json",
+    "verified_inventory": "data/interim/flood_inventory.json",
+    "stack": "runs/phase2/v0.3",
+    "wards": "runs/ward_analysis/v0.3/ward_inputs.geojson"
+  },
+  "positives": {
+    "source_lists": ["flood_vulnerable", "flood_prone"],
+    "excluded_lists": {"low_lying": "Low ground is not evidence of flooding, and terrain is a predictor"},
+    "group_within_m": 100,
+    "reserve_within_m_of_verified": 300,
+    "area_name_keywords": ["layout", "nagar", "colony", "block", "apartment", "area", "village"],
+    "water_name_keywords": ["lake", "tank", "valley", "nala", "nalla", "kaluve", "drain", "stream", "culvert", "bund", "kere"]
+  },
+  "support": {"radius_m": 100, "sensitivity_radii_m": [50, 200], "statistic": "mean over valid cells"},
+  "backgrounds": {
+    "per_positive": 3,
+    "per_verified_site": 20,
+    "min_distance_to_positive_or_verified_m": 300,
+    "min_spacing_m": 200,
+    "max_road_distance_m": 30,
+    "major_road_within_m": 100,
+    "built_up_bin_edges": [0.2, 0.4, 0.6, 0.8],
+    "meaning": "Sampled background with unknown flood status, never dry or non-flooded"
+  },
+  "folds": {"columns": 3, "rows": 2, "block_m": 2000, "purge_chebyshev_m": 1200},
+  "models": {
+    "logistic_regression": {"features": ["slope", "tpi_90m", "built_up", "water_distance"], "C": 1.0},
+    "random_forest": {"n_estimators": 400, "min_samples_leaf": 5, "max_features": "sqrt"},
+    "xgboost": {"n_estimators": 300, "max_depth": 4, "learning_rate": 0.05, "subsample": 0.8, "colsample_bytree": 0.8},
+    "ft_transformer": {"epochs": 60, "batch_size": 64, "lr": 0.0003, "weight_decay": 0.0001},
+    "hydro_unet": {"patch_cells": 32, "width": 16, "epochs": 20, "batch_size": 16, "lr": 0.001, "weight_decay": 0.0001,
+                   "priors": ["tpi_90m", "tpi_300m", "water_distance"]}
+  },
+  "selection": {
+    "metric": "mean fold average precision",
+    "equivalence_margin": 0.01,
+    "simplicity_order": [["logistic_regression"], ["random_forest", "xgboost"], ["ft_transformer"]],
+    "map_eligible": ["logistic_regression", "random_forest", "xgboost", "ft_transformer"],
+    "note": "hydro_unet is compared, but cannot supply the v2.0 map because the map runner does not use its patch scoring"
+  },
+  "bootstrap_repeats": 1000,
+  "audit": {
+    "sample_size": 40,
+    "max_wrong_location_rate": 0.10,
+    "max_unsure_rate": 0.25,
+    "rule": "Two people work separately and do not see model scores. Disagreements are settled before scoring. If either limit is exceeded, fix the locations and draw a new audit sample. Never remove points because of model results"
+  },
+  "holdout": {
+    "name": "May 2025",
+    "status": "locked",
+    "independence": "not established",
+    "rule": "Do not open until the model, map and cutoffs are frozen. Do not call it independent unless evidence shows the official lists predate May 2025"
+  }
+}

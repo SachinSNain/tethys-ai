@@ -9,6 +9,7 @@ The project has a provisional nine-band predictor stack, a reviewed flood invent
 - [Provisional v0.2 predictor stack and reproduction steps](docs/phase2_v02_handoff.md)
 - [Provisional Landsat historical change and reproduction steps](docs/historical_change_v0.1.md)
 - [End-to-end audit and follow-up](docs/end_to_end_audit.md)
+- [Protocol v2: proposed official-hotspot benchmark](docs/protocol_v2.md) and its [location audit guide](docs/protocol_v2_audit_guide.md)
 - [Source register](configs/sources.csv) and [working flood inventory](data/interim/flood_inventory.json)
 
 ## Workspace layout
@@ -26,6 +27,7 @@ The project has a provisional nine-band predictor stack, a reviewed flood invent
 | `scripts/` | Raster preparation, neural models and verification tools |
 | `runs/phase2/v0.2/` | Provisional predictor stack and validity mask |
 | `runs/historical_change/v0.1/` | Provisional Landsat outputs and reference review package |
+| `runs/protocol_v2/v0.1/` | Protocol v2 hotspots, test areas, location audit and provisional results |
 | `runs/ward_analysis/v0.1/` | Provisional ward table, geometry and sample report |
 | `runs/benchmark_*/`, `runs/model_profiles/` | Benchmark audit, fixture outputs and device profiles |
 

@@ -1,0 +1,50 @@
+# Location audit guide: 40 official hotspots
+
+**For the two reviewers. Expect about 3-4 hours each, plus time to settle disagreements.**
+
+You are checking **whether each map point matches its listed name**. You are **not** checking whether it flooded.
+
+## Before you start
+
+- Use two different people. **Neither should have seen Protocol v2 model scores, maps or results.** Do not open `results.json`, `held_out_predictions.csv`, `explanations.json` or a susceptibility map.
+- Do not discuss your answers until both sheets are finished.
+- Reviewer A uses `runs/protocol_v2/v0.1/audit/reviewer_a.csv`. Reviewer B uses `reviewer_b.csv`.
+- Do not search for or use May 2025 flood information. You do not need flood reports for this check.
+
+## Check each point
+
+1. Open `map_link`.
+2. Look for the listed place on the map, nearby signs, official maps or OpenStreetMap. Use `ward_name` as a clue if it is filled in. Ward names may come from an older boundary map.
+3. Fill in these columns:
+
+| Column | What to enter |
+| --- | --- |
+| `location_matches_name` | `yes`: the point is at the named place. For an area, it is inside or right beside it. `no`: evidence shows the point is somewhere else. `unsure`: the place cannot be found, has more than one likely match, or the evidence is unclear |
+| `place_type` | `spot`: one junction, underpass, building or short stretch of road. `area`: a layout, neighbourhood, lake area or long road. `unclear`: you cannot tell |
+| `distance_error_m` | If clearly wrong, the approximate distance to the correct place in metres. Otherwise, leave it blank |
+| `evidence_link` | The map or source you used. Required for `no`, and helpful for other answers |
+| `reviewer` | Your own name, written the same way in every row |
+| `review_date` | The actual date, as `YYYY-MM-DD` |
+| `notes` | A short reason, especially for `no`, `unsure` and `unclear` |
+
+Do not change `hotspot_id`, the name, coordinates or row order. **Do not guess. Use `unsure` when needed.** AI may help find a place, but you must check the evidence and choose the answer yourself.
+
+## Settle disagreements
+
+1. Save both finished sheets and keep the original answers.
+2. Compare them. Discuss only the rows where `location_matches_name` or `place_type` is different. Ask a third person if you cannot agree.
+3. Put the final answer for **all 40 rows** in `agreed.csv`. If both reviewers gave the same answer, use it. Put the names of the people who agreed the answers in `reviewer`, fill in the date, and explain changed answers in `notes`.
+4. From the project root, run:
+
+   ```console
+   python -m scripts.hotspot_audit
+   ```
+
+The script stops if any answers are missing, both sheets use the same reviewer, the points do not match, or an agreed answer changes something both reviewers already agreed on.
+
+| Result | What to do |
+| --- | --- |
+| **Passed:** at most 4 of 40 wrong and at most 10 of 40 unsure | Share `audit_result.json` and all three sheets. Rerun the benchmark |
+| **Failed** | Fix the location method for the full list and record the change. Keep all three old sheets, then draw a new random sample. Do not only fix these 40 points or use model results to choose which ones to remove |
+
+Share the result, including its confidence intervals, whether it passes or fails.
