@@ -402,8 +402,16 @@ def interval(values):
 
 
 def verified_check(pred, models, repeats, seed):
-    """Rank each verified site against matched backgrounds in its own held-out area."""
+    """Rank each verified site against matched backgrounds in its own held-out area.
+
+    Sites in an area with no such backgrounds cannot be ranked. They are left out and counted.
+    """
     sites = pred[pred.role == "verified"]
+    usable = set(pred[pred.role == "verified_background"].fold)
+    missing = sorted(sites[~sites.fold.isin(usable)].row_id)
+    sites = sites[sites.fold.isin(usable)]
+    if sites.empty:
+        raise SystemExit("No verified site has comparison backgrounds in its area")
     result, percentiles = {}, {}
     for m in models:
         values = []
@@ -413,7 +421,7 @@ def verified_check(pred, models, repeats, seed):
         values = np.array(values)
         rng = np.random.default_rng(seed)
         boot = [values[rng.integers(len(values), size=len(values))].mean() for _ in range(repeats)]
-        result[m] = {"sites": len(values), "mean_rank_share": round(float(values.mean()), 4), "mean_rank_share_95ci": interval(boot),
+        result[m] = {"sites": len(values), "sites_without_backgrounds": missing, "mean_rank_share": round(float(values.mean()), 4), "mean_rank_share_95ci": interval(boot),
                      "sites_in_top_quarter": int((values >= 0.75).sum())}
         percentiles[m] = dict(zip(sites.row_id, np.round(values, 4).tolist()))
     return result, percentiles
@@ -633,7 +641,7 @@ def main():
                           "meaning": "Share of Grad-CAM inside the support. Compare with the support's share of the patch area",
                           "examples": cams},
     }
-    (OUTPUT / "explanations.json").write_text(json.dumps(explanations, indent=1) + "\n", encoding="utf-8")
+    (OUTPUT / "explanations.json").write_text(json.dumps(explanations, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     audit = OUTPUT / "audit/audit_result.json"
     audit_passed = audit.exists() and json.loads(audit.read_text(encoding="utf-8"))["passed"]
     report = {
@@ -662,7 +670,7 @@ def main():
                          "code": {n: sha256(ROOT / "scripts" / n) for n in ("protocol_v2.py", "hotspot_benchmark.py", "neural_models.py")}},
         "runtime_s": round(time.time() - started),
     }
-    (OUTPUT / "results.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    (OUTPUT / "results.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     for m in sorted(everything, key=lambda m: -summary[m]["mean_average_precision"]):
         s = summary[m]
         print(f"{m:24s} AP {s['mean_average_precision']:.3f} {s['average_precision_95ci']}  AUC {s['mean_roc_auc']:.3f} "

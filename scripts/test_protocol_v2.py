@@ -141,6 +141,9 @@ def test_metrics_and_selection():
                           "fold": [0, 0, 0, 1], "m": [0.5, 0.4, 0.5, 0.9]})
     result, ranks = verified_check(check, ["m"], 20, 0)
     assert ranks["m"]["s"] == 0.75 and result["m"]["sites"] == 1, "use only backgrounds in the same area, with half for ties"
+    alone = pd.concat([check, pd.DataFrame({"row_id": ["alone"], "role": ["verified"], "fold": [5], "m": [0.9]})])
+    result, ranks = verified_check(alone, ["m"], 20, 0)
+    assert result["m"]["sites_without_backgrounds"] == ["alone"] and list(ranks["m"]) == ["s"]
 
 
 def test_audit():
