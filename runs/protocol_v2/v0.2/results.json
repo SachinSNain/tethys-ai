@@ -1,0 +1,1653 @@
+{
+ "protocol": "protocol-v2.1",
+ "benchmark": "BBMP 2020-21 vulnerable-point benchmark",
+ "result_status": "provisional: team approval not recorded by this script; location audit not passed or not complete",
+ "label_meaning": "1 = on BBMP's 2020-21 vulnerable list, not a confirmed flood. 0 = matched background with unknown flood status",
+ "score_meaning": "Relative similarity to BBMP-listed places, not flood probability",
+ "cohort": {
+  "roles": {
+   "background": 510,
+   "verified_background": 280,
+   "listed": 170,
+   "verified": 14
+  },
+  "background_shortfalls": {},
+  "by_area": {
+   "0": {
+    "train_listed": 139,
+    "train_backgrounds": 414,
+    "evaluation": {
+     "background": 78,
+     "listed": 26,
+     "verified_background": 20,
+     "verified": 1
+    }
+   },
+   "1": {
+    "train_listed": 136,
+    "train_backgrounds": 411,
+    "evaluation": {
+     "background": 81,
+     "listed": 27
+    }
+   },
+   "2": {
+    "train_listed": 116,
+    "train_backgrounds": 367,
+    "evaluation": {
+     "background": 114,
+     "listed": 38,
+     "verified_background": 20,
+     "verified": 1
+    }
+   },
+   "3": {
+    "train_listed": 128,
+    "train_backgrounds": 392,
+    "evaluation": {
+     "background": 90,
+     "verified_background": 80,
+     "listed": 30,
+     "verified": 4
+    }
+   },
+   "4": {
+    "train_listed": 140,
+    "train_backgrounds": 418,
+    "evaluation": {
+     "background": 72,
+     "verified_background": 60,
+     "listed": 24,
+     "verified": 3
+    }
+   },
+   "5": {
+    "train_listed": 136,
+    "train_backgrounds": 416,
+    "evaluation": {
+     "verified_background": 100,
+     "background": 75,
+     "listed": 25,
+     "verified": 5
+    }
+   }
+  }
+ },
+ "model_comparison": {
+  "logistic_regression": {
+   "mean_average_precision": 0.3443,
+   "mean_roc_auc": 0.5747,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.35082630270689363,
+     "roc_auc": 0.6277120315581854
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.5080639682897281,
+     "roc_auc": 0.6849565614997712
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.22002938223817595,
+     "roc_auc": 0.4009695290858726
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.33975980295555874,
+     "roc_auc": 0.5762962962962963
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.3320841581865861,
+     "roc_auc": 0.5734953703703703
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.3148262042476078,
+     "roc_auc": 0.5845333333333333
+    }
+   },
+   "average_precision_95ci": [
+    0.2895,
+    0.4342
+   ],
+   "roc_auc_95ci": [
+    0.5211,
+    0.6294
+   ],
+   "threshold_metrics_fold_mean": {
+    "f1": 0.3971,
+    "precision": 0.2795,
+    "recall": 0.7363,
+    "specificity_against_background": 0.3437,
+    "cohen_kappa": 0.0584
+   },
+   "threshold_details": [
+    {
+     "fold": 0,
+     "inner_area": 1,
+     "threshold": 0.4986949861049652,
+     "f1": 0.42105263157894735,
+     "precision": 0.32,
+     "recall": 0.6153846153846154,
+     "specificity_against_background": 0.5641025641025641,
+     "cohen_kappa": 0.13725490196078427
+    },
+    {
+     "fold": 1,
+     "inner_area": 2,
+     "threshold": 0.2544539272785187,
+     "f1": 0.4,
+     "precision": 0.25,
+     "recall": 1.0,
+     "specificity_against_background": 0.0,
+     "cohen_kappa": 0.0
+    },
+    {
+     "fold": 2,
+     "inner_area": 3,
+     "threshold": 0.4755399227142334,
+     "f1": 0.2786885245901639,
+     "precision": 0.20238095238095238,
+     "recall": 0.4473684210526316,
+     "specificity_against_background": 0.41228070175438597,
+     "cohen_kappa": -0.10000000000000009
+    },
+    {
+     "fold": 3,
+     "inner_area": 4,
+     "threshold": 0.4774619936943054,
+     "f1": 0.4444444444444444,
+     "precision": 0.35294117647058826,
+     "recall": 0.6,
+     "specificity_against_background": 0.6333333333333333,
+     "cohen_kappa": 0.18918918918918914
+    },
+    {
+     "fold": 4,
+     "inner_area": 5,
+     "threshold": 0.46392539143562317,
+     "f1": 0.4421052631578947,
+     "precision": 0.29577464788732394,
+     "recall": 0.875,
+     "specificity_against_background": 0.3055555555555556,
+     "cohen_kappa": 0.10924369747899154
+    },
+    {
+     "fold": 5,
+     "inner_area": 0,
+     "threshold": 0.4281690716743469,
+     "f1": 0.3963963963963964,
+     "precision": 0.2558139534883721,
+     "recall": 0.88,
+     "specificity_against_background": 0.14666666666666667,
+     "cohen_kappa": 0.014705882352941124
+    }
+   ]
+  },
+  "random_forest": {
+   "mean_average_precision": 0.398,
+   "mean_roc_auc": 0.6624,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.38871340408415106,
+     "roc_auc": 0.5719921104536488
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.45281187184083055,
+     "roc_auc": 0.7279378143575674
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.3871870395972968,
+     "roc_auc": 0.6869806094182825
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.5140774977006921,
+     "roc_auc": 0.7766666666666666
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.2975354576323225,
+     "roc_auc": 0.5769675925925927
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.3476347464807636,
+     "roc_auc": 0.6336
+    }
+   },
+   "average_precision_95ci": [
+    0.3451,
+    0.4991
+   ],
+   "roc_auc_95ci": [
+    0.6071,
+    0.7104
+   ],
+   "threshold_metrics_fold_mean": {
+    "f1": 0.4293,
+    "precision": 0.3742,
+    "recall": 0.5981,
+    "specificity_against_background": 0.5932,
+    "cohen_kappa": 0.1724
+   },
+   "threshold_details": [
+    {
+     "fold": 0,
+     "inner_area": 1,
+     "threshold": 0.4151706520195493,
+     "f1": 0.4036697247706422,
+     "precision": 0.26506024096385544,
+     "recall": 0.8461538461538461,
+     "specificity_against_background": 0.21794871794871795,
+     "cohen_kappa": 0.03703703703703709
+    },
+    {
+     "fold": 1,
+     "inner_area": 2,
+     "threshold": 0.4964997581835068,
+     "f1": 0.4166666666666667,
+     "precision": 0.47619047619047616,
+     "recall": 0.37037037037037035,
+     "specificity_against_background": 0.8641975308641975,
+     "cohen_kappa": 0.2533333333333333
+    },
+    {
+     "fold": 2,
+     "inner_area": 3,
+     "threshold": 0.3900465288237733,
+     "f1": 0.46153846153846156,
+     "precision": 0.34177215189873417,
+     "recall": 0.7105263157894737,
+     "specificity_against_background": 0.543859649122807,
+     "cohen_kappa": 0.18709677419354842
+    },
+    {
+     "fold": 3,
+     "inner_area": 4,
+     "threshold": 0.43392101533993327,
+     "f1": 0.48148148148148145,
+     "precision": 0.5416666666666666,
+     "recall": 0.43333333333333335,
+     "specificity_against_background": 0.8777777777777778,
+     "cohen_kappa": 0.33333333333333337
+    },
+    {
+     "fold": 4,
+     "inner_area": 5,
+     "threshold": 0.4547855823442124,
+     "f1": 0.4,
+     "precision": 0.2786885245901639,
+     "recall": 0.7083333333333334,
+     "specificity_against_background": 0.3888888888888889,
+     "cohen_kappa": 0.06422018348623848
+    },
+    {
+     "fold": 5,
+     "inner_area": 0,
+     "threshold": 0.48624569409283436,
+     "f1": 0.4126984126984127,
+     "precision": 0.34210526315789475,
+     "recall": 0.52,
+     "specificity_against_background": 0.6666666666666666,
+     "cohen_kappa": 0.15909090909090906
+    }
+   ]
+  },
+  "xgboost": {
+   "mean_average_precision": 0.4122,
+   "mean_roc_auc": 0.6579,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.3548750501221886,
+     "roc_auc": 0.5601577909270217
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.4533278159192528,
+     "roc_auc": 0.7110196616369455
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.42559708671566626,
+     "roc_auc": 0.6844413665743306
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.5694925550981218,
+     "roc_auc": 0.7877777777777778
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.2658391270051873,
+     "roc_auc": 0.5393518518518519
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.403772857796622,
+     "roc_auc": 0.6645333333333333
+    }
+   },
+   "average_precision_95ci": [
+    0.3586,
+    0.4987
+   ],
+   "roc_auc_95ci": [
+    0.608,
+    0.7074
+   ],
+   "threshold_metrics_fold_mean": {
+    "f1": 0.4522,
+    "precision": 0.3369,
+    "recall": 0.7188,
+    "specificity_against_background": 0.5064,
+    "cohen_kappa": 0.1693
+   },
+   "threshold_details": [
+    {
+     "fold": 0,
+     "inner_area": 1,
+     "threshold": 0.28929850459098816,
+     "f1": 0.35294117647058826,
+     "precision": 0.2857142857142857,
+     "recall": 0.46153846153846156,
+     "specificity_against_background": 0.6153846153846154,
+     "cohen_kappa": 0.06382978723404253
+    },
+    {
+     "fold": 1,
+     "inner_area": 2,
+     "threshold": 0.17899414896965027,
+     "f1": 0.5217391304347826,
+     "precision": 0.42857142857142855,
+     "recall": 0.6666666666666666,
+     "specificity_against_background": 0.7037037037037037,
+     "cohen_kappa": 0.3125
+    },
+    {
+     "fold": 2,
+     "inner_area": 3,
+     "threshold": 0.2167051136493683,
+     "f1": 0.49586776859504134,
+     "precision": 0.3614457831325301,
+     "recall": 0.7894736842105263,
+     "specificity_against_background": 0.5350877192982456,
+     "cohen_kappa": 0.23270440251572322
+    },
+    {
+     "fold": 3,
+     "inner_area": 4,
+     "threshold": 0.0865745097398758,
+     "f1": 0.5227272727272727,
+     "precision": 0.39655172413793105,
+     "recall": 0.7666666666666667,
+     "specificity_against_background": 0.6111111111111112,
+     "cohen_kappa": 0.288135593220339
+    },
+    {
+     "fold": 4,
+     "inner_area": 5,
+     "threshold": 0.3003111481666565,
+     "f1": 0.38202247191011235,
+     "precision": 0.26153846153846155,
+     "recall": 0.7083333333333334,
+     "specificity_against_background": 0.3333333333333333,
+     "cohen_kappa": 0.026548672566371723
+    },
+    {
+     "fold": 5,
+     "inner_area": 0,
+     "threshold": 0.06556080281734467,
+     "f1": 0.4380952380952381,
+     "precision": 0.2875,
+     "recall": 0.92,
+     "specificity_against_background": 0.24,
+     "cohen_kappa": 0.09230769230769231
+    }
+   ]
+  },
+  "ft_transformer": {
+   "mean_average_precision": 0.3313,
+   "mean_roc_auc": 0.6095,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.32810396988996393,
+     "roc_auc": 0.5872781065088757
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.31023206058363867,
+     "roc_auc": 0.5811614083219021
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.3686758124373016,
+     "roc_auc": 0.61865189289012
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.28892247509830726,
+     "roc_auc": 0.6207407407407407
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.33196551463722,
+     "roc_auc": 0.6105324074074074
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.3599011586301332,
+     "roc_auc": 0.6389333333333334
+    }
+   },
+   "average_precision_95ci": [
+    0.284,
+    0.4161
+   ],
+   "roc_auc_95ci": [
+    0.5593,
+    0.6567
+   ],
+   "threshold_metrics_fold_mean": {
+    "f1": 0.4061,
+    "precision": 0.3085,
+    "recall": 0.6832,
+    "specificity_against_background": 0.453,
+    "cohen_kappa": 0.1053
+   },
+   "threshold_details": [
+    {
+     "fold": 0,
+     "inner_area": 1,
+     "threshold": 0.10044074058532715,
+     "f1": 0.3875968992248062,
+     "precision": 0.24271844660194175,
+     "recall": 0.9615384615384616,
+     "specificity_against_background": 0.0,
+     "cohen_kappa": -0.019354838709677358
+    },
+    {
+     "fold": 1,
+     "inner_area": 2,
+     "threshold": 0.7111356854438782,
+     "f1": 0.33962264150943394,
+     "precision": 0.34615384615384615,
+     "recall": 0.3333333333333333,
+     "specificity_against_background": 0.7901234567901234,
+     "cohen_kappa": 0.125
+    },
+    {
+     "fold": 2,
+     "inner_area": 3,
+     "threshold": 0.19267277419567108,
+     "f1": 0.40816326530612246,
+     "precision": 0.27522935779816515,
+     "recall": 0.7894736842105263,
+     "specificity_against_background": 0.30701754385964913,
+     "cohen_kappa": 0.05945945945945941
+    },
+    {
+     "fold": 3,
+     "inner_area": 4,
+     "threshold": 0.2454720288515091,
+     "f1": 0.4666666666666667,
+     "precision": 0.35,
+     "recall": 0.7,
+     "specificity_against_background": 0.5666666666666667,
+     "cohen_kappa": 0.19999999999999996
+    },
+    {
+     "fold": 4,
+     "inner_area": 5,
+     "threshold": 0.32309243083000183,
+     "f1": 0.46153846153846156,
+     "precision": 0.31343283582089554,
+     "recall": 0.875,
+     "specificity_against_background": 0.3611111111111111,
+     "cohen_kappa": 0.14782608695652177
+    },
+    {
+     "fold": 5,
+     "inner_area": 0,
+     "threshold": 0.6736567616462708,
+     "f1": 0.3728813559322034,
+     "precision": 0.3235294117647059,
+     "recall": 0.44,
+     "specificity_against_background": 0.6933333333333334,
+     "cohen_kappa": 0.11904761904761907
+    }
+   ]
+  },
+  "hydro_unet": {
+   "mean_average_precision": 0.4838,
+   "mean_roc_auc": 0.6902,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.6007088825602537,
+     "roc_auc": 0.7435897435897436
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.4961330235502272,
+     "roc_auc": 0.6744398719707362
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.38678426344048794,
+     "roc_auc": 0.6943674976915974
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.681501119294068,
+     "roc_auc": 0.8411111111111111
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.39253352131341085,
+     "roc_auc": 0.5949074074074074
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.34539956274509576,
+     "roc_auc": 0.5925333333333332
+    }
+   },
+   "average_precision_95ci": [
+    0.4133,
+    0.5688
+   ],
+   "roc_auc_95ci": [
+    0.6287,
+    0.7379
+   ],
+   "threshold_metrics_fold_mean": {
+    "f1": 0.3467,
+    "precision": 0.4353,
+    "recall": 0.5047,
+    "specificity_against_background": 0.6381,
+    "cohen_kappa": 0.1216
+   },
+   "threshold_details": [
+    {
+     "fold": 0,
+     "inner_area": 1,
+     "threshold": 0.5219812989234924,
+     "f1": 0.4731182795698925,
+     "precision": 0.3283582089552239,
+     "recall": 0.8461538461538461,
+     "specificity_against_background": 0.4230769230769231,
+     "cohen_kappa": 0.17647058823529416
+    },
+    {
+     "fold": 1,
+     "inner_area": 2,
+     "threshold": 0.2669677734375,
+     "f1": 0.4,
+     "precision": 0.26136363636363635,
+     "recall": 0.8518518518518519,
+     "specificity_against_background": 0.19753086419753085,
+     "cohen_kappa": 0.028169014084507005
+    },
+    {
+     "fold": 2,
+     "inner_area": 3,
+     "threshold": 0.33250874280929565,
+     "f1": 0.45901639344262296,
+     "precision": 0.3333333333333333,
+     "recall": 0.7368421052631579,
+     "specificity_against_background": 0.5087719298245614,
+     "cohen_kappa": 0.17500000000000004
+    },
+    {
+     "fold": 3,
+     "inner_area": 4,
+     "threshold": 0.6113286018371582,
+     "f1": 0.18181818181818182,
+     "precision": 1.0,
+     "recall": 0.1,
+     "specificity_against_background": 1.0,
+     "cohen_kappa": 0.1428571428571429
+    },
+    {
+     "fold": 4,
+     "inner_area": 5,
+     "threshold": 0.7579236626625061,
+     "f1": 0.35555555555555557,
+     "precision": 0.38095238095238093,
+     "recall": 0.3333333333333333,
+     "specificity_against_background": 0.8194444444444444,
+     "cohen_kappa": 0.1594202898550725
+    },
+    {
+     "fold": 5,
+     "inner_area": 0,
+     "threshold": 0.7257340550422668,
+     "f1": 0.21052631578947367,
+     "precision": 0.3076923076923077,
+     "recall": 0.16,
+     "specificity_against_background": 0.88,
+     "cohen_kappa": 0.04761904761904767
+    }
+   ]
+  },
+  "baseline_built_up": {
+   "mean_average_precision": 0.2741,
+   "mean_roc_auc": 0.5162,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.3667856246030753,
+     "roc_auc": 0.5665680473372782
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.24151379584517957,
+     "roc_auc": 0.4876543209876543
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.23138845042768344,
+     "roc_auc": 0.4724145891043398
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.26167035168513186,
+     "roc_auc": 0.5053703703703704
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.2838921087664237,
+     "roc_auc": 0.5462962962962963
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.2591631939926626,
+     "roc_auc": 0.5189333333333334
+    }
+   },
+   "average_precision_95ci": [
+    0.2295,
+    0.347
+   ],
+   "roc_auc_95ci": [
+    0.4602,
+    0.5632
+   ]
+  },
+  "baseline_low_ground": {
+   "mean_average_precision": 0.353,
+   "mean_roc_auc": 0.5903,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.3461534810341375,
+     "roc_auc": 0.6375739644970414
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.5227378451937517,
+     "roc_auc": 0.7059899405578418
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.24149181262669092,
+     "roc_auc": 0.46098799630655585
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.32096767506113344,
+     "roc_auc": 0.5544444444444445
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.3474358898339675,
+     "roc_auc": 0.5671296296296297
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.33921012191177713,
+     "roc_auc": 0.6154666666666667
+    }
+   },
+   "average_precision_95ci": [
+    0.2966,
+    0.4366
+   ],
+   "roc_auc_95ci": [
+    0.5366,
+    0.6391
+   ]
+  },
+  "baseline_near_lake": {
+   "mean_average_precision": 0.3107,
+   "mean_roc_auc": 0.5095,
+   "mean_positive_rate": 0.25,
+   "folds": {
+    "0": {
+     "positives": 26,
+     "backgrounds": 78,
+     "positive_rate": 0.25,
+     "average_precision": 0.2957119367503681,
+     "roc_auc": 0.6005917159763313
+    },
+    "1": {
+     "positives": 27,
+     "backgrounds": 81,
+     "positive_rate": 0.25,
+     "average_precision": 0.3756602227513958,
+     "roc_auc": 0.5459533607681756
+    },
+    "2": {
+     "positives": 38,
+     "backgrounds": 114,
+     "positive_rate": 0.25,
+     "average_precision": 0.2261888509023616,
+     "roc_auc": 0.3457987072945522
+    },
+    "3": {
+     "positives": 30,
+     "backgrounds": 90,
+     "positive_rate": 0.25,
+     "average_precision": 0.35187935838133066,
+     "roc_auc": 0.5611111111111111
+    },
+    "4": {
+     "positives": 24,
+     "backgrounds": 72,
+     "positive_rate": 0.25,
+     "average_precision": 0.2057419136075653,
+     "roc_auc": 0.40451388888888884
+    },
+    "5": {
+     "positives": 25,
+     "backgrounds": 75,
+     "positive_rate": 0.25,
+     "average_precision": 0.4089261455655801,
+     "roc_auc": 0.5992
+    }
+   },
+   "average_precision_95ci": [
+    0.2711,
+    0.3873
+   ],
+   "roc_auc_95ci": [
+    0.4582,
+    0.5679
+   ]
+  }
+ },
+ "ranking_by_mean_ap": [
+  "hydro_unet",
+  "xgboost",
+  "random_forest",
+  "logistic_regression",
+  "ft_transformer"
+ ],
+ "best_tree_model": "xgboost",
+ "paired_differences": {
+  "logistic_regression_minus_xgboost": {
+   "ap_difference": -0.0679,
+   "ap_difference_95ci": [
+    -0.1491,
+    0.0038
+   ],
+   "auc_difference": -0.0832,
+   "auc_difference_95ci": [
+    -0.1475,
+    -0.0241
+   ]
+  },
+  "random_forest_minus_xgboost": {
+   "ap_difference": -0.0142,
+   "ap_difference_95ci": [
+    -0.0453,
+    0.0289
+   ],
+   "auc_difference": 0.0045,
+   "auc_difference_95ci": [
+    -0.0267,
+    0.0295
+   ]
+  },
+  "ft_transformer_minus_xgboost": {
+   "ap_difference": -0.0809,
+   "ap_difference_95ci": [
+    -0.147,
+    -0.0234
+   ],
+   "auc_difference": -0.0484,
+   "auc_difference_95ci": [
+    -0.1056,
+    -0.0018
+   ]
+  },
+  "hydro_unet_minus_xgboost": {
+   "ap_difference": 0.0716,
+   "ap_difference_95ci": [
+    -0.0164,
+    0.1417
+   ],
+   "auc_difference": 0.0323,
+   "auc_difference_95ci": [
+    -0.031,
+    0.0876
+   ]
+  },
+  "logistic_regression_minus_baseline_low_ground": {
+   "ap_difference": -0.0087,
+   "ap_difference_95ci": [
+    -0.0275,
+    0.0098
+   ],
+   "auc_difference": -0.0156,
+   "auc_difference_95ci": [
+    -0.0332,
+    0.0023
+   ]
+  },
+  "random_forest_minus_baseline_low_ground": {
+   "ap_difference": 0.045,
+   "ap_difference_95ci": [
+    -0.0197,
+    0.1311
+   ],
+   "auc_difference": 0.0721,
+   "auc_difference_95ci": [
+    0.0121,
+    0.1333
+   ]
+  },
+  "xgboost_minus_baseline_low_ground": {
+   "ap_difference": 0.0592,
+   "ap_difference_95ci": [
+    -0.0125,
+    0.1399
+   ],
+   "auc_difference": 0.0676,
+   "auc_difference_95ci": [
+    0.0097,
+    0.1329
+   ]
+  },
+  "ft_transformer_minus_baseline_low_ground": {
+   "ap_difference": -0.0217,
+   "ap_difference_95ci": [
+    -0.0921,
+    0.0513
+   ],
+   "auc_difference": 0.0192,
+   "auc_difference_95ci": [
+    -0.043,
+    0.0842
+   ]
+  },
+  "hydro_unet_minus_baseline_low_ground": {
+   "ap_difference": 0.1308,
+   "ap_difference_95ci": [
+    0.056,
+    0.1905
+   ],
+   "auc_difference": 0.0999,
+   "auc_difference_95ci": [
+    0.0386,
+    0.1597
+   ]
+  },
+  "logistic_regression_minus_baseline_built_up": {
+   "ap_difference": 0.0702,
+   "ap_difference_95ci": [
+    0.0057,
+    0.1336
+   ],
+   "auc_difference": 0.0585,
+   "auc_difference_95ci": [
+    -0.0112,
+    0.1316
+   ]
+  },
+  "random_forest_minus_baseline_built_up": {
+   "ap_difference": 0.1239,
+   "ap_difference_95ci": [
+    0.0555,
+    0.2203
+   ],
+   "auc_difference": 0.1462,
+   "auc_difference_95ci": [
+    0.0758,
+    0.2282
+   ]
+  },
+  "xgboost_minus_baseline_built_up": {
+   "ap_difference": 0.1381,
+   "ap_difference_95ci": [
+    0.063,
+    0.2242
+   ],
+   "auc_difference": 0.1417,
+   "auc_difference_95ci": [
+    0.0696,
+    0.2271
+   ]
+  },
+  "ft_transformer_minus_baseline_built_up": {
+   "ap_difference": 0.0572,
+   "ap_difference_95ci": [
+    0.007,
+    0.119
+   ],
+   "auc_difference": 0.0933,
+   "auc_difference_95ci": [
+    0.0312,
+    0.1597
+   ]
+  },
+  "hydro_unet_minus_baseline_built_up": {
+   "ap_difference": 0.2097,
+   "ap_difference_95ci": [
+    0.1201,
+    0.2797
+   ],
+   "auc_difference": 0.174,
+   "auc_difference_95ci": [
+    0.0951,
+    0.2484
+   ]
+  }
+ },
+ "verified_site_check": {
+  "note": "Secondary check. These sites were used in earlier demo tests and are mostly underpasses. mean_rank_share is the average share of matched backgrounds in the same area that score lower than the site (0.5 = chance). It was not used to select the model. Its interval resamples sites and treats them as independent.",
+  "results": {
+   "logistic_regression": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.6332,
+    "mean_rank_share_95ci": [
+     0.5101,
+     0.7603
+    ],
+    "sites_in_top_quarter": 7
+   },
+   "random_forest": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.5826,
+    "mean_rank_share_95ci": [
+     0.4422,
+     0.7173
+    ],
+    "sites_in_top_quarter": 6
+   },
+   "xgboost": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.6632,
+    "mean_rank_share_95ci": [
+     0.518,
+     0.7777
+    ],
+    "sites_in_top_quarter": 6
+   },
+   "ft_transformer": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.6787,
+    "mean_rank_share_95ci": [
+     0.4835,
+     0.8407
+    ],
+    "sites_in_top_quarter": 8
+   },
+   "hydro_unet": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.5012,
+    "mean_rank_share_95ci": [
+     0.3713,
+     0.6398
+    ],
+    "sites_in_top_quarter": 3
+   },
+   "baseline_built_up": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.5649,
+    "mean_rank_share_95ci": [
+     0.4473,
+     0.6833
+    ],
+    "sites_in_top_quarter": 3
+   },
+   "baseline_low_ground": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.6579,
+    "mean_rank_share_95ci": [
+     0.5202,
+     0.7912
+    ],
+    "sites_in_top_quarter": 8
+   },
+   "baseline_near_lake": {
+    "sites": 14,
+    "sites_without_backgrounds": [],
+    "mean_rank_share": 0.4173,
+    "mean_rank_share_95ci": [
+     0.2715,
+     0.5737
+    ],
+    "sites_in_top_quarter": 3
+   }
+  },
+  "site_rank_share": {
+   "logistic_regression": {
+    "devinagar-railway-underpass": 0.9625,
+    "geddalahalli-railway-underbridge": 0.79,
+    "kadubeesanahalli-underpass": 0.5333,
+    "kalyan-nagar-underbridge": 0.79,
+    "khoday-ksr-railway-subway": 0.875,
+    "kr-circle-underpass": 0.6,
+    "lingarajapuram-dr-rajkumar-underpass": 0.82,
+    "lowry-railway-underpass": 0.37,
+    "marathahalli-orr-underpass": 0.4833,
+    "panathur-railway-underpass": 0.2333,
+    "ramamurthy-nagar-underpass": 0.87,
+    "rr-nagar-arch-mysuru-road": 0.4,
+    "shivananda-circle-railway-underpass": 0.95,
+    "thindlu-kodigehalli-railway-underpass": 0.1875
+   },
+   "random_forest": {
+    "devinagar-railway-underpass": 0.925,
+    "geddalahalli-railway-underbridge": 0.84,
+    "kadubeesanahalli-underpass": 0.5167,
+    "kalyan-nagar-underbridge": 0.82,
+    "khoday-ksr-railway-subway": 0.8,
+    "kr-circle-underpass": 0.35,
+    "lingarajapuram-dr-rajkumar-underpass": 0.04,
+    "lowry-railway-underpass": 0.83,
+    "marathahalli-orr-underpass": 0.5667,
+    "panathur-railway-underpass": 0.6,
+    "ramamurthy-nagar-underpass": 0.13,
+    "rr-nagar-arch-mysuru-road": 0.6,
+    "shivananda-circle-railway-underpass": 0.7625,
+    "thindlu-kodigehalli-railway-underpass": 0.375
+   },
+   "xgboost": {
+    "devinagar-railway-underpass": 0.925,
+    "geddalahalli-railway-underbridge": 0.89,
+    "kadubeesanahalli-underpass": 0.55,
+    "kalyan-nagar-underbridge": 0.54,
+    "khoday-ksr-railway-subway": 0.6,
+    "kr-circle-underpass": 0.85,
+    "lingarajapuram-dr-rajkumar-underpass": 0.12,
+    "lowry-railway-underpass": 0.9,
+    "marathahalli-orr-underpass": 0.5,
+    "panathur-railway-underpass": 0.9167,
+    "ramamurthy-nagar-underpass": 0.23,
+    "rr-nagar-arch-mysuru-road": 0.6,
+    "shivananda-circle-railway-underpass": 0.925,
+    "thindlu-kodigehalli-railway-underpass": 0.7375
+   },
+   "ft_transformer": {
+    "devinagar-railway-underpass": 0.9125,
+    "geddalahalli-railway-underbridge": 0.82,
+    "kadubeesanahalli-underpass": 0.95,
+    "kalyan-nagar-underbridge": 0.63,
+    "khoday-ksr-railway-subway": 0.65,
+    "kr-circle-underpass": 0.1,
+    "lingarajapuram-dr-rajkumar-underpass": 0.08,
+    "lowry-railway-underpass": 0.92,
+    "marathahalli-orr-underpass": 0.95,
+    "panathur-railway-underpass": 1.0,
+    "ramamurthy-nagar-underpass": 0.54,
+    "rr-nagar-arch-mysuru-road": 0.85,
+    "shivananda-circle-railway-underpass": 1.0,
+    "thindlu-kodigehalli-railway-underpass": 0.1
+   },
+   "hydro_unet": {
+    "devinagar-railway-underpass": 0.9375,
+    "geddalahalli-railway-underbridge": 0.72,
+    "kadubeesanahalli-underpass": 0.4333,
+    "kalyan-nagar-underbridge": 0.42,
+    "khoday-ksr-railway-subway": 0.5,
+    "kr-circle-underpass": 0.3,
+    "lingarajapuram-dr-rajkumar-underpass": 0.27,
+    "lowry-railway-underpass": 0.37,
+    "marathahalli-orr-underpass": 0.2167,
+    "panathur-railway-underpass": 0.7667,
+    "ramamurthy-nagar-underpass": 0.12,
+    "rr-nagar-arch-mysuru-road": 0.9,
+    "shivananda-circle-railway-underpass": 0.6125,
+    "thindlu-kodigehalli-railway-underpass": 0.45
+   },
+   "baseline_built_up": {
+    "devinagar-railway-underpass": 0.5062,
+    "geddalahalli-railway-underbridge": 0.38,
+    "kadubeesanahalli-underpass": 0.8167,
+    "kalyan-nagar-underbridge": 0.705,
+    "khoday-ksr-railway-subway": 0.7,
+    "kr-circle-underpass": 0.45,
+    "lingarajapuram-dr-rajkumar-underpass": 0.575,
+    "lowry-railway-underpass": 0.195,
+    "marathahalli-orr-underpass": 0.8917,
+    "panathur-railway-underpass": 0.275,
+    "ramamurthy-nagar-underpass": 0.57,
+    "rr-nagar-arch-mysuru-road": 1.0,
+    "shivananda-circle-railway-underpass": 0.2,
+    "thindlu-kodigehalli-railway-underpass": 0.6437
+   },
+   "baseline_low_ground": {
+    "devinagar-railway-underpass": 0.9375,
+    "geddalahalli-railway-underbridge": 0.82,
+    "kadubeesanahalli-underpass": 0.4333,
+    "kalyan-nagar-underbridge": 0.83,
+    "khoday-ksr-railway-subway": 0.9375,
+    "kr-circle-underpass": 0.95,
+    "lingarajapuram-dr-rajkumar-underpass": 0.76,
+    "lowry-railway-underpass": 0.65,
+    "marathahalli-orr-underpass": 0.3,
+    "panathur-railway-underpass": 0.3667,
+    "ramamurthy-nagar-underpass": 0.75,
+    "rr-nagar-arch-mysuru-road": 0.4,
+    "shivananda-circle-railway-underpass": 0.975,
+    "thindlu-kodigehalli-railway-underpass": 0.1
+   },
+   "baseline_near_lake": {
+    "devinagar-railway-underpass": 0.4875,
+    "geddalahalli-railway-underbridge": 0.13,
+    "kadubeesanahalli-underpass": 0.4,
+    "kalyan-nagar-underbridge": 0.86,
+    "khoday-ksr-railway-subway": 0.075,
+    "kr-circle-underpass": 0.0,
+    "lingarajapuram-dr-rajkumar-underpass": 0.24,
+    "lowry-railway-underpass": 0.635,
+    "marathahalli-orr-underpass": 0.2833,
+    "panathur-railway-underpass": 0.8167,
+    "ramamurthy-nagar-underpass": 0.19,
+    "rr-nagar-arch-mysuru-road": 0.85,
+    "shivananda-circle-railway-underpass": 0.25,
+    "thindlu-kodigehalli-railway-underpass": 0.625
+   }
+  }
+ },
+ "sensitivity_tabular_models_only": {
+  "support_50m": {
+   "listed_places": 170,
+   "fewest_listed_places_in_an_area": 24,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.374,
+     "mean_roc_auc": 0.5759
+    },
+    "random_forest": {
+     "mean_average_precision": 0.3999,
+     "mean_roc_auc": 0.6547
+    },
+    "xgboost": {
+     "mean_average_precision": 0.3803,
+     "mean_roc_auc": 0.6387
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2488,
+     "mean_roc_auc": 0.4915
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3828,
+     "mean_roc_auc": 0.591
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.3392,
+     "mean_roc_auc": 0.5318
+    }
+   }
+  },
+  "support_200m": {
+   "listed_places": 170,
+   "fewest_listed_places_in_an_area": 24,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3429,
+     "mean_roc_auc": 0.6149
+    },
+    "random_forest": {
+     "mean_average_precision": 0.4595,
+     "mean_roc_auc": 0.7021
+    },
+    "xgboost": {
+     "mean_average_precision": 0.4383,
+     "mean_roc_auc": 0.6855
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2956,
+     "mean_roc_auc": 0.5114
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3678,
+     "mean_roc_auc": 0.6417
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.3185,
+     "mean_roc_auc": 0.5121
+    }
+   }
+  },
+  "severe_points_only": {
+   "listed_places": 51,
+   "fewest_listed_places_in_an_area": 5,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3854,
+     "mean_roc_auc": 0.5682
+    },
+    "random_forest": {
+     "mean_average_precision": 0.4415,
+     "mean_roc_auc": 0.6568
+    },
+    "xgboost": {
+     "mean_average_precision": 0.4047,
+     "mean_roc_auc": 0.6202
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2818,
+     "mean_roc_auc": 0.4851
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.4117,
+     "mean_roc_auc": 0.5973
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.3482,
+     "mean_roc_auc": 0.5256
+    }
+   }
+  },
+  "no_low_lying_remarks": {
+   "listed_places": 161,
+   "fewest_listed_places_in_an_area": 19,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3297,
+     "mean_roc_auc": 0.5524
+    },
+    "random_forest": {
+     "mean_average_precision": 0.4238,
+     "mean_roc_auc": 0.6834
+    },
+    "xgboost": {
+     "mean_average_precision": 0.4257,
+     "mean_roc_auc": 0.6749
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2729,
+     "mean_roc_auc": 0.5144
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3458,
+     "mean_roc_auc": 0.5759
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.2908,
+     "mean_roc_auc": 0.5011
+    }
+   }
+  },
+  "no_tackled_remarks": {
+   "listed_places": 156,
+   "fewest_listed_places_in_an_area": 21,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3393,
+     "mean_roc_auc": 0.5835
+    },
+    "random_forest": {
+     "mean_average_precision": 0.4251,
+     "mean_roc_auc": 0.6746
+    },
+    "xgboost": {
+     "mean_average_precision": 0.399,
+     "mean_roc_auc": 0.6303
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2743,
+     "mean_roc_auc": 0.5101
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3568,
+     "mean_roc_auc": 0.6066
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.3148,
+     "mean_roc_auc": 0.5102
+    }
+   }
+  },
+  "no_water_names": {
+   "listed_places": 158,
+   "fewest_listed_places_in_an_area": 23,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3535,
+     "mean_roc_auc": 0.5887
+    },
+    "random_forest": {
+     "mean_average_precision": 0.38,
+     "mean_roc_auc": 0.663
+    },
+    "xgboost": {
+     "mean_average_precision": 0.355,
+     "mean_roc_auc": 0.6385
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2794,
+     "mean_roc_auc": 0.512
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3792,
+     "mean_roc_auc": 0.6109
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.2949,
+     "mean_roc_auc": 0.4918
+    }
+   }
+  },
+  "listed_radius_up_to_200m": {
+   "listed_places": 121,
+   "fewest_listed_places_in_an_area": 12,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.368,
+     "mean_roc_auc": 0.6096
+    },
+    "random_forest": {
+     "mean_average_precision": 0.4108,
+     "mean_roc_auc": 0.6863
+    },
+    "xgboost": {
+     "mean_average_precision": 0.4329,
+     "mean_roc_auc": 0.6608
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2772,
+     "mean_roc_auc": 0.5204
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3982,
+     "mean_roc_auc": 0.6263
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.284,
+     "mean_roc_auc": 0.4537
+    }
+   }
+  },
+  "near_an_opencity_point": {
+   "listed_places": 147,
+   "fewest_listed_places_in_an_area": 15,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3744,
+     "mean_roc_auc": 0.6061
+    },
+    "random_forest": {
+     "mean_average_precision": 0.4526,
+     "mean_roc_auc": 0.7108
+    },
+    "xgboost": {
+     "mean_average_precision": 0.3904,
+     "mean_roc_auc": 0.661
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2662,
+     "mean_roc_auc": 0.5131
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3934,
+     "mean_roc_auc": 0.6217
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.3212,
+     "mean_roc_auc": 0.5174
+    }
+   }
+  },
+  "purge_2400m": {
+   "listed_places": 170,
+   "fewest_listed_places_in_an_area": 24,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.3577,
+     "mean_roc_auc": 0.5817
+    },
+    "random_forest": {
+     "mean_average_precision": 0.398,
+     "mean_roc_auc": 0.6499
+    },
+    "xgboost": {
+     "mean_average_precision": 0.4302,
+     "mean_roc_auc": 0.6544
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.2741,
+     "mean_roc_auc": 0.5162
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.353,
+     "mean_roc_auc": 0.5903
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.3107,
+     "mean_roc_auc": 0.5095
+    }
+   }
+  },
+  "unmatched_citywide_backgrounds_easier_test": {
+   "listed_places": 170,
+   "fewest_listed_places_in_an_area": 24,
+   "background_shortfalls": {},
+   "results": {
+    "logistic_regression": {
+     "mean_average_precision": 0.5537,
+     "mean_roc_auc": 0.7914
+    },
+    "random_forest": {
+     "mean_average_precision": 0.6166,
+     "mean_roc_auc": 0.8491
+    },
+    "xgboost": {
+     "mean_average_precision": 0.6237,
+     "mean_roc_auc": 0.8482
+    },
+    "baseline_built_up": {
+     "mean_average_precision": 0.4776,
+     "mean_roc_auc": 0.7788
+    },
+    "baseline_low_ground": {
+     "mean_average_precision": 0.3633,
+     "mean_roc_auc": 0.5815
+    },
+    "baseline_near_lake": {
+     "mean_average_precision": 0.303,
+     "mean_roc_auc": 0.5703
+    }
+   }
+  }
+ },
+ "selection": {
+  "model": "xgboost",
+  "rule": {
+   "metric": "mean fold average precision",
+   "equivalence_margin": 0.01,
+   "simplicity_order": [
+    [
+     "logistic_regression"
+    ],
+    [
+     "random_forest",
+     "xgboost"
+    ],
+    [
+     "ft_transformer"
+    ]
+   ],
+   "map_eligible": [
+    "logistic_regression",
+    "random_forest",
+    "xgboost",
+    "ft_transformer"
+   ],
+   "note": "hydro_unet is compared, but cannot supply the v2.0 map because the map runner does not use its patch scoring"
+  }
+ },
+ "map": {
+  "model": "xgboost",
+  "training_listed_places": 148,
+  "training_backgrounds": 467,
+  "classes": "High: top 10% of scored ward cells. Medium: next 20%. Low: the rest. Ties can change the exact shares.",
+  "cutoffs": {
+   "high": 0.6954026818275452,
+   "medium": 0.3620093762874603
+  },
+  "actual_shares": {
+   "high": 0.1,
+   "medium": 0.2,
+   "low": 0.7
+  },
+  "files": {
+   "susceptibility_score.tif": "afa33fabd789ec1c998656b5e1f8c9374c01c91c758993378ad2fe36ae26a55f",
+   "susceptibility_class.tif": "26bebb85e2ea41b33d9c1981b2b184c03c06f3a3f1f6e15318298914978ef2a7"
+  }
+ },
+ "threshold_note": "Thresholds were chosen in an inner area, then used with a model refitted on more data. Treat these metrics as approximate.",
+ "interval_note": "Intervals resample 2 km blocks within each area. They do not cover new labels, retraining or seed changes.",
+ "holdout": {
+  "name": "May 2025",
+  "status": "locked",
+  "independence": "The training list was published in June 2020, so it cannot include the May 2025 event. Repeat places and places near training points must still be reported separately",
+  "rule": "Do not search for, collect or open it. A separate human steward holds it until the model, map and cutoffs are frozen"
+ },
+ "input_sha256": {
+  "config": "401fc039b0a0ff86a4accdcaa6eb9fdf18937951dbf3709c211be373f78181cf",
+  "points_csv_private": "ff584b28813229f4cdfec6239780a0bf94abc5ff506cd6260a2906cf89a7d910",
+  "dataset_csv_private": "8e6fcb4efcc86d1a1a033701a04989bc833eaacbf551f938ca82fb4601d37d1b",
+  "folds": "1c4e2bb97195b92cda938952b70d66ee5c58d41764cd928a0d7a20b4a805f8c4",
+  "verified_inventory": "ab7b90f8a8a262e142d70cc2469d900f77f2d7263253e5be886bf36242decec0",
+  "predictors": "ec0d8c0401655ca028c090df256e885be6a0fa9369769d5c8194df30f84d58d7",
+  "code": {
+   "protocol_v2.py": "8711689b17efa9447bbb6c50b99970439a6bd1c5640d744e25f9a992a8c74817",
+   "bbmp_points.py": "260046e6bcaf887218fb72b5b03cada5da965255e6319b3e47e5e13674cbe378",
+   "hotspot_inventory.py": "71c9b5d7ec6cee1026509a34ee92db9a2c3685b0755be32d8ec8147f7f6adc4e",
+   "hotspot_benchmark.py": "f12c139737f06aa97190b268e95cc9dfdad8ea2f7e22eed85650da37a4519577",
+   "neural_models.py": "66271ec18c96514658c340de71530c5b14fc119706731d953e538a4fe34f867f"
+  }
+ },
+ "runtime_s": 760
+}

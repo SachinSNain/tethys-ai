@@ -2,6 +2,8 @@
 
 **1 December 2026 · For the TETHYS-AI team and course instructor · Proposed, awaiting team approval**
 
+**New here? Start with the [team plan](START_HERE_v3.md).** The first run is complete, but its results are provisional and kept in a separate file. **Location reviewers must not open them.**
+
 ## Summary
 
 We train and compare five models using **BBMP's 2020-21 list of vulnerable points**. The models learn how those places differ from similar background places. We test them in parts of the city they did not train on.
@@ -35,7 +37,9 @@ Version 2.0 used the OpenCity flood-vulnerable and flood-prone lists. **It was r
 | **Usable points** (55 severe, 134 moderate) | **189** |
 | Places after grouping points within 100 m | **175** |
 | Within 300 m of a verified site, so kept out of training and the main test | -4 |
-| **Places used for training and testing** | **171** |
+| Places before checking map data | 171 |
+| No usable map data | -1 |
+| **Places used for training and testing** | **170** |
 
 - The article reports 211 entries, two more than the PDF. Both missing entries are in its RR Nagara count. Its severe total and other four area counts match the PDF.
 - **We never correct or guess coordinates.** Every excluded row keeps its printed values and has a reason.
@@ -78,7 +82,7 @@ All settings are in [`configs/protocol_v2.json`](../configs/protocol_v2.json). *
 
 1. **Choose background places:** aim for three per BBMP place. Match them by test area, built-up level and whether a major road is within 100 m. They must be inside a ward, outside mapped water, within 30 m of a mapped 2021 road, and at least 200 m from each other. **They must also be outside each usable BBMP point's listed radius, at least 300 m from each usable BBMP point, and at least 300 m from each verified site.** Report any shortages. BBMP places do not have to be near a road, so some differences may remain.
 2. **Use the same 100 m support for every row.** The listed radius varies from 10 m to 1 km. Using it only for BBMP places could reveal the label. U-Net labels only the support cells and ignores unknown pixels. HAND is never used to make labels.
-3. **Test in six areas**, with 24-38 BBMP places each. Train each model on the other areas, after removing training places within 1.2 km of any test place, measured as the larger east-west or north-south distance. U-Net's training and test patches cannot overlap.
+3. **Test in six areas**, with at least 24 BBMP places each. Train each model on the other areas, after removing training places within 1.2 km of any test place, measured as the larger east-west or north-south distance. U-Net's training and test patches cannot overlap.
 4. **Use fixed model settings.** There is no tuning. Training data alone sets the missing values and scaling. BBMP severity is not used as a weight because it does not measure label reliability.
 5. **Compare the models:** average precision (AP) is the main score, followed by ROC-AUC. Both are averaged across the six areas. Confidence intervals and paired differences resample 2 km blocks within each area. They do not include changes from new labels, retraining or different random seeds. F1, precision, recall, specificity against background and kappa use a cutoff chosen in an inner area, then a model refitted on more data. Treat these as approximate.
 6. **Compare simple scores:** built-up share, low ground and nearness to mapped lakes.
@@ -180,4 +184,4 @@ The first command downloads the PDF if needed and checks that it is the same ver
 | Naman Jindal | | | |
 | Course instructor, if needed | | | |
 
-If any rule changes after model results have been seen, create a new protocol version, explain why and rerun everything. Keep the old results. Save completed audit sheets separately before making a new sample. Record important choices in the [decisions log](decisions_log.md).
+If any rule changes after model results have been seen, create a new protocol version, explain why and rerun everything. Keep the old results. Save completed audit sheets separately before making a new sample. Record important choices in the [decisions log](decisions_log.md). **Location reviewers should not open that log until they finish.**

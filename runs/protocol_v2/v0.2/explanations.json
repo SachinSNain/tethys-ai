@@ -1,0 +1,4315 @@
+{
+ "meaning": "Associations with the BBMP vulnerable list, not causes of flooding. Related features share importance. AP-drop sizes are comparable within a model.",
+ "group_note": "Added after the input-only VIF check and before any Protocol v2 model run on real data. The satellite features strongly overlap, so use group importance as the main RQ1 result",
+ "group_importance_mean_ap_drop": {
+  "logistic_regression": {
+   "terrain": 0.08001,
+   "land_cover": -0.00537,
+   "distance_to_water": -0.01222
+  },
+  "random_forest": {
+   "terrain": 0.11444,
+   "land_cover": 0.00752,
+   "distance_to_water": 0.00059
+  },
+  "xgboost": {
+   "terrain": 0.13295,
+   "distance_to_water": 0.01206,
+   "land_cover": 0.01165
+  },
+  "ft_transformer": {
+   "terrain": 0.05234,
+   "land_cover": 0.01772,
+   "distance_to_water": -0.02373
+  },
+  "hydro_unet": {
+   "terrain": 0.20891,
+   "distance_to_water": -0.01267,
+   "land_cover": -0.01939
+  }
+ },
+ "feature_importance_mean_ap_drop": {
+  "logistic_regression": {
+   "tpi_90m": 0.09058,
+   "slope": 0.00288,
+   "elevation": 0.0,
+   "mndwi": 0.0,
+   "ndbi": 0.0,
+   "ndvi": 0.0,
+   "tpi_300m": 0.0,
+   "built_up": -5e-05,
+   "water_distance": -0.01167
+  },
+  "random_forest": {
+   "tpi_300m": 0.05857,
+   "elevation": 0.05499,
+   "slope": 0.01376,
+   "mndwi": 0.01083,
+   "ndbi": 0.01073,
+   "water_distance": 0.00495,
+   "tpi_90m": -0.00299,
+   "built_up": -0.01544,
+   "ndvi": -0.01968
+  },
+  "xgboost": {
+   "elevation": 0.05356,
+   "tpi_300m": 0.04902,
+   "water_distance": 0.0212,
+   "mndwi": 0.01752,
+   "ndbi": 0.01514,
+   "slope": 0.00854,
+   "tpi_90m": -0.00879,
+   "built_up": -0.01295,
+   "ndvi": -0.02285
+  },
+  "ft_transformer": {
+   "tpi_300m": 0.05632,
+   "mndwi": 0.02893,
+   "elevation": 0.02264,
+   "ndbi": 0.00076,
+   "ndvi": -0.00117,
+   "slope": -0.00297,
+   "built_up": -0.0183,
+   "tpi_90m": -0.02314,
+   "water_distance": -0.02339
+  },
+  "hydro_unet": {
+   "elevation": 0.21946,
+   "ndvi": 0.03255,
+   "tpi_300m": 0.02821,
+   "slope": 0.00579,
+   "mndwi": 0.00509,
+   "built_up": 0.00289,
+   "water_distance": 0.00145,
+   "tpi_90m": -0.00661,
+   "ndbi": -0.0201
+  }
+ },
+ "permutation_importance_by_fold": {
+  "logistic_regression": [
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.006275192890208736
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.11696413305055853
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.0017121221187031855
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.023802289542297423
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.0864268966713692
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.005012160513014502
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.02017962684568052
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.005580613863472106
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.258912149029708
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.004131863660051494
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.020354815465981207
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.2414266527612884
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.016657025589459494
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.014969575680246672
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.0001547707744471577
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.024352275191477774
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.002823637743473495
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.03123388420443466
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": -0.014428138830311998
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.004650078300701699
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.03658424582404457
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.0013822380002924573
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.0748034519644504
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.0035897523439244404
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.019696547207971128
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.06891413804528097
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.004602524293323851
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.018884823278052548
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.0017106026829553922
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.06252576410891873
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.0025845023329476025
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.0006851593960876979
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.04212186274164059
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.022528640477240642
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.0009342851905901339
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.005599962456613611
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.054625574084669205
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.007350605246643322
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.013636334771128739
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.05562747973071032
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.0019718221078097397
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.019556317230496
+   }
+  ],
+  "random_forest": [
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": -0.00716275919701802
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.04422745219926179
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.01639437930732828
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.11995454306744084
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.01970693584289084
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.03700421904432377
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.07473719007259472
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.034946803959939335
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.011171090094807146
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.10059283306429108
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.08189395151552759
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.009332900979438253
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.06742507429297326
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.03578626573158713
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.00558148232537603
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.127674495140414
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.004012963317788182
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.047469431533588055
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.015925776193313583
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.02769054731226584
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.027254354047100617
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.18755817231233873
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.055989157413822654
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.022127961670588163
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0669277153222733
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.012987455238925277
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.022421455562315267
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": -0.02359843730527625
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.035896736503417306
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.0038912936543641476
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.012434953733861465
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.03127161043230024
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.011705000114723368
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.11324495984255814
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.006912857215272872
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.003855511024887054
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.1788342651892935
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.022935562153379767
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.014730003832806815
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.06666234014309802
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.01123389910368775
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.013190836823642648
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.006214624610086855
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.0038340713633739252
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.004351949999532578
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.23172199638052526
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.044146394249356034
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.012079709477555439
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.014187745039674826
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.009880916374759708
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.00028244422511060075
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.020603028476543
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.023879674182675652
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.0003366274501549971
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.01106967653824592
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.0006017476273568245
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.02572049531393033
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": -0.006133243488316481
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.024916405852763245
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.011970080168254843
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.009754262911225631
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.0025966823126872206
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.021322821259852243
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.04014784870177751
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.0313497448984673
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.0026853003910727534
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.00837923397443241
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.0057008610133012
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.01837802632782315
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.059684949815062005
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.03062804404967573
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.0239781027945625
+   }
+  ],
+  "xgboost": [
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": -0.03418757558838992
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.005734239913451766
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.013150598023102283
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.08137545962136228
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.012403926395222892
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.03896363573373039
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.05636731070458088
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.03090267516160842
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.0025149529007833906
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.07452997883683542
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.0743826024299242
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.006801861114752306
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.05645596537637031
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.07015643295253224
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.013975579525717569
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.08653272646822392
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.042791155922429026
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.02344201896346495
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.024575037962524488
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.030446284450982908
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.013384499881203687
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.19228997270132242
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.01365490511796979
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.0009803346477619934
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.06141836279470083
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.01059786275784339
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.028230725384938243
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.024436394819381545
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.01718478449991438
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.03314743121789053
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.025005548898030982
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.013554507618464112
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.024445857315212215
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.1351510800698856
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.04552271067303659
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.00019199294841895087
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.22239355445084658
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.008144926911017225
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.012639825851699149
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.052592850986503833
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.01507114942280482
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.02149771980662789
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.038522051682843485
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.01489741044108851
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.07888321627618253
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.27118711696896286
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.006397654840353262
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.05815383987037566
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": -0.006372456554673311
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.03769981043899287
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.025510603595420837
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": -0.027523231380080542
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.03747393418593874
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.02560555309218147
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.043981694095917664
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.0136515313374732
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.005257073763857503
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": -0.009107169449600041
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.07492696264335146
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.005876641590614765
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.021652326693333796
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.022039176171695395
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.04097869926433427
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.07668194136691604
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.012155883419276797
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.0005972396255001566
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.004606664388031062
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.004054705734730352
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.002686130891947064
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.13367601731077014
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.017672371287141043
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.01594518100099639
+   }
+  ],
+  "ft_transformer": [
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": -0.005292322665941529
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.0037372572946481274
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.028237189702031935
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.08730541941845861
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.02661229084680366
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.009745904612502871
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.07546699298969509
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.09070166125970314
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.0792305104985915
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.03142029859807377
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.05303439688357805
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.07530230177147954
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.023521100228076058
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.00565208524155344
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.05806848834679462
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.07271624440085284
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.003670503321569757
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.0062076038287679994
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.017312653218509277
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.03020941998651059
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.06841421977410263
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.0835520113544028
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.0024945218844127093
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.06441103878890417
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0354464719870277
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.010866993498203258
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.0038230135707844337
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.03488225220984134
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.004109167209239683
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.02019250154775796
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.0015013478936261094
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.008396737083502715
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.009478187525772602
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.07834906041905357
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.011837041306788903
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.0011579957089656201
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.024271782803604834
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.02582473790854652
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.05008290300436182
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.01518312070894837
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.019829141516046905
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.006663522887568357
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.01730881359798808
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.004726263405577818
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.04038366293011665
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.014701840167653404
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.020725315512589215
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.02421552871650819
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.0009312843891764677
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.006122817489309651
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.00766586137293675
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.04926136492286952
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.008685956439541741
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.01747574521357708
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.053361351380679586
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.01017679427737193
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.017113581152749007
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.04950467868843044
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.04368286246426684
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.0015561129947267382
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.05696709838948869
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.007071259762225735
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.04743108775464671
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.07859294512141024
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.012918540375316655
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.002021530076833289
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.008650802661843999
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.03439762133792097
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.02106701450199715
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.05653027884485351
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.01600335149202914
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.01882205319082515
+   }
+  ],
+  "hydro_unet": [
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.38889657662946053
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.004685447265503351
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.0006044719899587955
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.10416425530393614
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.03757785210427326
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.024221114024273478
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.012473145299996916
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.013378592803311181
+   },
+   {
+    "fold": 0,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.004264445612384815
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.3502187483706938
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.05754586934452299
+   },
+   {
+    "fold": 0,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.008449985606955276
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.22714962835771044
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.025174606599476457
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.033556828341709456
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0065288491407862565
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.0005833323476235885
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.023015190023293348
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.0355937606004903
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.033212811117743456
+   },
+   {
+    "fold": 1,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.005477812718642079
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.1531527040640434
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.050918887616819564
+   },
+   {
+    "fold": 1,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.01824233204350421
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.09805811465070757
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.022005737912175676
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.014296490920225113
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": -0.004347920802513043
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.018641002231983617
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.12274594726667747
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.0025008417891137134
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.004730224304398067
+   },
+   {
+    "fold": 2,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.02354277517717666
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.12114998631771506
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.05166585226474013
+   },
+   {
+    "fold": 2,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.06132097888078084
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.38556518623440095
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": 0.08472779716973096
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": 0.0436206089777638
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.0959108608924399
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.07403746940783389
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.015799718865146528
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": 0.07181873833841272
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.060433880979404865
+   },
+   {
+    "fold": 3,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.09169751695301098
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.4095137364526698
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": 0.07109404608252357
+   },
+   {
+    "fold": 3,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": 0.08136080774736561
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.13242057433038182
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.06718631933590634
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.04766714432840637
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": 0.014897684008027453
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": 0.08257810207337567
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": 0.006437175954214243
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.013404316887755063
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": 0.004879587911410262
+   },
+   {
+    "fold": 4,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": 0.009525020908706014
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.14365952639528076
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.0870351929012933
+   },
+   {
+    "fold": 4,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.03731338787766009
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "elevation",
+    "ap_drop": 0.08468995664526506
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "slope",
+    "ap_drop": -0.034646196171570165
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_90m",
+    "ap_drop": -0.01576533210008907
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "tpi_300m",
+    "ap_drop": -0.04790796725849156
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndvi",
+    "ap_drop": -0.018143936127987963
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "ndbi",
+    "ap_drop": -0.021285512414527308
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "mndwi",
+    "ap_drop": -0.002232479385402312
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "built_up",
+    "ap_drop": -0.023415527839958077
+   },
+   {
+    "fold": 5,
+    "kind": "feature",
+    "feature": "water_distance",
+    "ap_drop": -0.05920911482909469
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "terrain",
+    "ap_drop": 0.07575629861411697
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "land_cover",
+    "ap_drop": -0.05533645925847195
+   },
+   {
+    "fold": 5,
+    "kind": "group",
+    "feature": "distance_to_water",
+    "ap_drop": -0.048960812834638934
+   }
+  ]
+ },
+ "exact_shapley_note": "Exact for the selected held-out rows and training reference rows, using model scores. Mixed rows can be unrealistic because features are related. Compare rankings, not causes.",
+ "exact_shapley_mean_abs_score_change": {
+  "ft_transformer": {
+   "tpi_300m": 0.14011,
+   "elevation": 0.13766,
+   "mndwi": 0.1203,
+   "tpi_90m": 0.05005,
+   "slope": 0.04745,
+   "ndvi": 0.04154,
+   "water_distance": 0.03966,
+   "built_up": 0.03882,
+   "ndbi": 0.0282
+  },
+  "logistic_regression": {
+   "tpi_90m": 0.06509,
+   "water_distance": 0.01401,
+   "built_up": 0.01001,
+   "slope": 0.00437,
+   "elevation": 0.0,
+   "mndwi": 0.0,
+   "ndbi": 0.0,
+   "ndvi": 0.0,
+   "tpi_300m": 0.0
+  },
+  "random_forest": {
+   "elevation": 0.10541,
+   "tpi_300m": 0.0846,
+   "tpi_90m": 0.02288,
+   "mndwi": 0.02256,
+   "water_distance": 0.019,
+   "ndvi": 0.01548,
+   "slope": 0.01379,
+   "ndbi": 0.01262,
+   "built_up": 0.011
+  },
+  "xgboost": {
+   "elevation": 0.10991,
+   "tpi_300m": 0.10828,
+   "water_distance": 0.05219,
+   "slope": 0.04815,
+   "tpi_90m": 0.04479,
+   "mndwi": 0.04378,
+   "ndbi": 0.03782,
+   "built_up": 0.03467,
+   "ndvi": 0.02918
+  }
+ },
+ "exact_shapley_by_fold": [
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "slope",
+   "mean_abs_score_change": 0.006794676231220366
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.08864894394762815
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.008224852255855992
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 0,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.011449001819516216
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.09996323439206234
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "slope",
+   "mean_abs_score_change": 0.012224681840924996
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.02655641951755753
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.06430680240204348
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.011907122269680933
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.007094073759627053
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.025298142242813133
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.009401116272338975
+  },
+  {
+   "model": "random_forest",
+   "fold": 0,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.026258639917620917
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.039588104620450995
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "slope",
+   "mean_abs_score_change": 0.034043077586592516
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.06040686682365748
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.10110375996968965
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.021113944766933332
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.02403971520447238
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.05262719704818934
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.027420905813217746
+  },
+  {
+   "model": "xgboost",
+   "fold": 0,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.0836768204419661
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.20914663121187949
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "slope",
+   "mean_abs_score_change": 0.04075815863258553
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.06273659650649735
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.09692709928454965
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.06571629589445525
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.028101846078115084
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.11503894867111249
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.02503642243324476
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 0,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.044315012651294214
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "slope",
+   "mean_abs_score_change": 0.005778165453424052
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.052045201864093574
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.011967445816844703
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 1,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.01060779019569357
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0968085678091231
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "slope",
+   "mean_abs_score_change": 0.015292650501633287
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.017883337652199894
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.07816420373839142
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.012083718175289658
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.012635742112167048
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.03546617307905649
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.013776930909345337
+  },
+  {
+   "model": "random_forest",
+   "fold": 1,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.015707599324479855
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.09698746895504609
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "slope",
+   "mean_abs_score_change": 0.04578861416802725
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.039315357500939015
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.08783458187541236
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.02218105987085443
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.027147668718627206
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.06624628173333379
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.055291291847204396
+  },
+  {
+   "model": "xgboost",
+   "fold": 1,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.04199216345996291
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.17280559306617246
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "slope",
+   "mean_abs_score_change": 0.04764141714283162
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.08006668849469029
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.143926690842912
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.031123929638227094
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0341771637391602
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.13530366198264715
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.04997438554258811
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 1,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.041840207536471996
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "slope",
+   "mean_abs_score_change": 0.0004617841603855307
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.07810241506124538
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.005807047784328461
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 2,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.042027608187248315
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.11946477360510561
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "slope",
+   "mean_abs_score_change": 0.015579853230773438
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.02439142149590636
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.07472221571893728
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.011891088832098228
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.025425086960661848
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.02195463686196061
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.006875291619566575
+  },
+  {
+   "model": "random_forest",
+   "fold": 2,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.012003794709418883
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.12213473093018556
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "slope",
+   "mean_abs_score_change": 0.05245480964993743
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.02917624505040075
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.10127244972976016
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.024189267403455374
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0558140725883187
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.04805839326210277
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.028345489786026024
+  },
+  {
+   "model": "xgboost",
+   "fold": 2,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.031253752886400823
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0859248206990324
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "slope",
+   "mean_abs_score_change": 0.06348070869170913
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.029377567589277443
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.12130970117717518
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.03045039347944307
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.03099875472664153
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.14797231230839702
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.08445749027645107
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 2,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.057886631578547024
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "slope",
+   "mean_abs_score_change": 0.005705114783098293
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.0778012142144144
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.012729386283705632
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 3,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.006958041669179997
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.11830651982418416
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "slope",
+   "mean_abs_score_change": 0.016937111192376706
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.01971178154285113
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.10027636952747462
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.020290855569511886
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.006652869002354804
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.014839855934630062
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.01014170838299456
+  },
+  {
+   "model": "random_forest",
+   "fold": 3,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.009894472184163252
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.15649361993575367
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "slope",
+   "mean_abs_score_change": 0.03956102382028574
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.027123975060191274
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.09324988956167071
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.02727150817453447
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.03243429845244734
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.030438744632169203
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.024152735049779866
+  },
+  {
+   "model": "xgboost",
+   "fold": 3,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.03525951697684858
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.08891547657405617
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "slope",
+   "mean_abs_score_change": 0.034977143115230966
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.030892450957093382
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.18215113949150746
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.04198419188873635
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.015862993756955907
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.09689134020177972
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.011344791201967006
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 3,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.02589354473913444
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "slope",
+   "mean_abs_score_change": 0.0034201828079918986
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.046942722915361314
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.013057336354007326
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 4,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.0003408800872663644
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.09373482304798066
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "slope",
+   "mean_abs_score_change": 0.011999172405280492
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.025523984715565252
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.10649407237649897
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.015616507950374442
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.013122146597454146
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.023581498048554618
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.014491979104124716
+  },
+  {
+   "model": "random_forest",
+   "fold": 4,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.018388479471255003
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.13532328940817423
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "slope",
+   "mean_abs_score_change": 0.05937080433164775
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.06678156552637773
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.15195973034632346
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.031557190941566685
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.04932286071776997
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.041879185718935584
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.04688970045858441
+  },
+  {
+   "model": "xgboost",
+   "fold": 4,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.040014265572646354
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.11340210728068825
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "slope",
+   "mean_abs_score_change": 0.04739492473481702
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.04600459624217483
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.16544556973148355
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0381595928692721
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.027951233995934233
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.14435922565056372
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.0330668093162175
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 4,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.03582813519724674
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "slope",
+   "mean_abs_score_change": 0.0040457907629509685
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.04697149320816003
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.0
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.00830046475554506
+  },
+  {
+   "model": "logistic_regression",
+   "fold": 5,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.012653726432472465
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.10418208719118091
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "slope",
+   "mean_abs_score_change": 0.010685085426886372
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.02319304438713326
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.08362519182246506
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.021078917759213712
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.010784674663392793
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.014242283986836768
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.011293592550260493
+  },
+  {
+   "model": "random_forest",
+   "fold": 5,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.03176847033416186
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.10894796113614273
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "slope",
+   "mean_abs_score_change": 0.057654707188946455
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.04591139539759122
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.11427466680542617
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.04874172353207086
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.03817302490428946
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.023439697429249274
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.025893872568387856
+  },
+  {
+   "model": "xgboost",
+   "fold": 5,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.08091873034076284
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "elevation",
+   "mean_abs_score_change": 0.1557473161119879
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "slope",
+   "mean_abs_score_change": 0.0504631511847348
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "tpi_90m",
+   "mean_abs_score_change": 0.05123828746053383
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "tpi_300m",
+   "mean_abs_score_change": 0.13088218861034817
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "ndvi",
+   "mean_abs_score_change": 0.04179501394838066
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "ndbi",
+   "mean_abs_score_change": 0.032123641142712184
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "mndwi",
+   "mean_abs_score_change": 0.08223438036547868
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "built_up",
+   "mean_abs_score_change": 0.029063196877760454
+  },
+  {
+   "model": "ft_transformer",
+   "fold": 5,
+   "feature": "water_distance",
+   "mean_abs_score_change": 0.032187899309879406
+  }
+ ],
+ "xgboost_treeshap_mean_abs_log_odds": {
+  "elevation": 0.77572,
+  "tpi_300m": 0.61786,
+  "slope": 0.40266,
+  "water_distance": 0.37052,
+  "mndwi": 0.35053,
+  "tpi_90m": 0.31154,
+  "ndbi": 0.29516,
+  "ndvi": 0.26663,
+  "built_up": 0.25629
+ },
+ "xgboost_treeshap_by_fold": [
+  {
+   "fold": 0,
+   "feature": "elevation",
+   "mean_abs_log_odds": 0.25182390213012695
+  },
+  {
+   "fold": 0,
+   "feature": "slope",
+   "mean_abs_log_odds": 0.400426983833313
+  },
+  {
+   "fold": 0,
+   "feature": "tpi_90m",
+   "mean_abs_log_odds": 0.35191890597343445
+  },
+  {
+   "fold": 0,
+   "feature": "tpi_300m",
+   "mean_abs_log_odds": 0.5584164261817932
+  },
+  {
+   "fold": 0,
+   "feature": "ndvi",
+   "mean_abs_log_odds": 0.27506324648857117
+  },
+  {
+   "fold": 0,
+   "feature": "ndbi",
+   "mean_abs_log_odds": 0.22015100717544556
+  },
+  {
+   "fold": 0,
+   "feature": "mndwi",
+   "mean_abs_log_odds": 0.43485623598098755
+  },
+  {
+   "fold": 0,
+   "feature": "built_up",
+   "mean_abs_log_odds": 0.23265811800956726
+  },
+  {
+   "fold": 0,
+   "feature": "water_distance",
+   "mean_abs_log_odds": 0.39741209149360657
+  },
+  {
+   "fold": 1,
+   "feature": "elevation",
+   "mean_abs_log_odds": 0.7460005283355713
+  },
+  {
+   "fold": 1,
+   "feature": "slope",
+   "mean_abs_log_odds": 0.4069650173187256
+  },
+  {
+   "fold": 1,
+   "feature": "tpi_90m",
+   "mean_abs_log_odds": 0.3891715407371521
+  },
+  {
+   "fold": 1,
+   "feature": "tpi_300m",
+   "mean_abs_log_odds": 0.5458703637123108
+  },
+  {
+   "fold": 1,
+   "feature": "ndvi",
+   "mean_abs_log_odds": 0.24972933530807495
+  },
+  {
+   "fold": 1,
+   "feature": "ndbi",
+   "mean_abs_log_odds": 0.3092881441116333
+  },
+  {
+   "fold": 1,
+   "feature": "mndwi",
+   "mean_abs_log_odds": 0.669170081615448
+  },
+  {
+   "fold": 1,
+   "feature": "built_up",
+   "mean_abs_log_odds": 0.3995136022567749
+  },
+  {
+   "fold": 1,
+   "feature": "water_distance",
+   "mean_abs_log_odds": 0.28193214535713196
+  },
+  {
+   "fold": 2,
+   "feature": "elevation",
+   "mean_abs_log_odds": 0.8027845621109009
+  },
+  {
+   "fold": 2,
+   "feature": "slope",
+   "mean_abs_log_odds": 0.4659349024295807
+  },
+  {
+   "fold": 2,
+   "feature": "tpi_90m",
+   "mean_abs_log_odds": 0.2661145031452179
+  },
+  {
+   "fold": 2,
+   "feature": "tpi_300m",
+   "mean_abs_log_odds": 0.5478911399841309
+  },
+  {
+   "fold": 2,
+   "feature": "ndvi",
+   "mean_abs_log_odds": 0.23435485363006592
+  },
+  {
+   "fold": 2,
+   "feature": "ndbi",
+   "mean_abs_log_odds": 0.436941534280777
+  },
+  {
+   "fold": 2,
+   "feature": "mndwi",
+   "mean_abs_log_odds": 0.2337169349193573
+  },
+  {
+   "fold": 2,
+   "feature": "built_up",
+   "mean_abs_log_odds": 0.26966261863708496
+  },
+  {
+   "fold": 2,
+   "feature": "water_distance",
+   "mean_abs_log_odds": 0.3280119001865387
+  },
+  {
+   "fold": 3,
+   "feature": "elevation",
+   "mean_abs_log_odds": 1.3310694694519043
+  },
+  {
+   "fold": 3,
+   "feature": "slope",
+   "mean_abs_log_odds": 0.3902430534362793
+  },
+  {
+   "fold": 3,
+   "feature": "tpi_90m",
+   "mean_abs_log_odds": 0.24726390838623047
+  },
+  {
+   "fold": 3,
+   "feature": "tpi_300m",
+   "mean_abs_log_odds": 0.6958296895027161
+  },
+  {
+   "fold": 3,
+   "feature": "ndvi",
+   "mean_abs_log_odds": 0.2564975917339325
+  },
+  {
+   "fold": 3,
+   "feature": "ndbi",
+   "mean_abs_log_odds": 0.2631867825984955
+  },
+  {
+   "fold": 3,
+   "feature": "mndwi",
+   "mean_abs_log_odds": 0.39612311124801636
+  },
+  {
+   "fold": 3,
+   "feature": "built_up",
+   "mean_abs_log_odds": 0.24567769467830658
+  },
+  {
+   "fold": 3,
+   "feature": "water_distance",
+   "mean_abs_log_odds": 0.4283369779586792
+  },
+  {
+   "fold": 4,
+   "feature": "elevation",
+   "mean_abs_log_odds": 0.8337576389312744
+  },
+  {
+   "fold": 4,
+   "feature": "slope",
+   "mean_abs_log_odds": 0.3840985596179962
+  },
+  {
+   "fold": 4,
+   "feature": "tpi_90m",
+   "mean_abs_log_odds": 0.30601367354393005
+  },
+  {
+   "fold": 4,
+   "feature": "tpi_300m",
+   "mean_abs_log_odds": 0.7352470755577087
+  },
+  {
+   "fold": 4,
+   "feature": "ndvi",
+   "mean_abs_log_odds": 0.28832972049713135
+  },
+  {
+   "fold": 4,
+   "feature": "ndbi",
+   "mean_abs_log_odds": 0.24547432363033295
+  },
+  {
+   "fold": 4,
+   "feature": "mndwi",
+   "mean_abs_log_odds": 0.2318069189786911
+  },
+  {
+   "fold": 4,
+   "feature": "built_up",
+   "mean_abs_log_odds": 0.23114179074764252
+  },
+  {
+   "fold": 4,
+   "feature": "water_distance",
+   "mean_abs_log_odds": 0.2963438332080841
+  },
+  {
+   "fold": 5,
+   "feature": "elevation",
+   "mean_abs_log_odds": 0.688881516456604
+  },
+  {
+   "fold": 5,
+   "feature": "slope",
+   "mean_abs_log_odds": 0.3682757616043091
+  },
+  {
+   "fold": 5,
+   "feature": "tpi_90m",
+   "mean_abs_log_odds": 0.30873847007751465
+  },
+  {
+   "fold": 5,
+   "feature": "tpi_300m",
+   "mean_abs_log_odds": 0.6238818168640137
+  },
+  {
+   "fold": 5,
+   "feature": "ndvi",
+   "mean_abs_log_odds": 0.2957802712917328
+  },
+  {
+   "fold": 5,
+   "feature": "ndbi",
+   "mean_abs_log_odds": 0.2959219217300415
+  },
+  {
+   "fold": 5,
+   "feature": "mndwi",
+   "mean_abs_log_odds": 0.13751846551895142
+  },
+  {
+   "fold": 5,
+   "feature": "built_up",
+   "mean_abs_log_odds": 0.1590593308210373
+  },
+  {
+   "fold": 5,
+   "feature": "water_distance",
+   "mean_abs_log_odds": 0.4911125600337982
+  }
+ ],
+ "unet_grad_cam": {
+  "target": "mean logit over the support",
+  "layer": "fine_decoder",
+  "meaning": "Share of Grad-CAM inside the support. Compare with the support's share of the patch area",
+  "examples": [
+   {
+    "fold": 0,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-13d68be4fe",
+    "grad_cam_share_in_support": 0.000486871664179489,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-815e1002b7",
+    "grad_cam_share_in_support": 0.0032391862478107214,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-751b1e2ebe",
+    "grad_cam_share_in_support": 0.0017025305423885584,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-338e72125c",
+    "grad_cam_share_in_support": 0.01133655197918415,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-ccc8aad0a9",
+    "grad_cam_share_in_support": 0.025579577311873436,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-1d25defd9a",
+    "grad_cam_share_in_support": 0.12490648776292801,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-9978c39b79",
+    "grad_cam_share_in_support": 0.12589994072914124,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-8a1614549e",
+    "grad_cam_share_in_support": 0.12108995020389557,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-cc435ccf46",
+    "grad_cam_share_in_support": 0.14116789400577545,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 0,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-a58bd4d6f3",
+    "grad_cam_share_in_support": 0.1510903686285019,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-70b756fdc0",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-32c69d9744",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-386e516847",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-858a501b6d",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-084719c506",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-1b1ef74dcb",
+    "grad_cam_share_in_support": 0.12359748780727386,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-d5fc262ac5",
+    "grad_cam_share_in_support": 0.14022499322891235,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-b9d8bb65ce",
+    "grad_cam_share_in_support": 0.17904028296470642,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-79b7e63d70",
+    "grad_cam_share_in_support": 0.19490598142147064,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 1,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-ced3bb3a76",
+    "grad_cam_share_in_support": 0.2114437371492386,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-6fad7b7872",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-56ca1e6043",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-0a67c17b66",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-5df3105279",
+    "grad_cam_share_in_support": 0.0010084088426083326,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-1d040656ec",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-2e0e3d5bde",
+    "grad_cam_share_in_support": 0.09708040207624435,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-efbac4d8d3",
+    "grad_cam_share_in_support": 0.09376631677150726,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-b7fe5e7a89",
+    "grad_cam_share_in_support": 0.12491269409656525,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-de1585ca15",
+    "grad_cam_share_in_support": 0.1151571273803711,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 2,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-fdd8178328",
+    "grad_cam_share_in_support": 0.13064005970954895,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-06cf0f56cb",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-46fa2a20f3",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-6b15a3e1e5",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-1667b1860f",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-8e8aaaa2e1",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-051a2ea1cd",
+    "grad_cam_share_in_support": 0.02537442371249199,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-39327472cc",
+    "grad_cam_share_in_support": 0.04596547782421112,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-c0a6d38a40",
+    "grad_cam_share_in_support": 0.061135388910770416,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-3bdcb3a466",
+    "grad_cam_share_in_support": 0.06759028881788254,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 3,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-b9d31bb8e7",
+    "grad_cam_share_in_support": 0.061590977013111115,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-29a555b712",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-ab67ed8d7a",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-df005b3f89",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-c20cab7aba",
+    "grad_cam_share_in_support": 0.000891058356501162,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-e11eb0c6da",
+    "grad_cam_share_in_support": 0.007163509260863066,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-dfd18b36ff",
+    "grad_cam_share_in_support": 0.08873381465673447,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-10b39e617c",
+    "grad_cam_share_in_support": 0.11674676090478897,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-980d4640e0",
+    "grad_cam_share_in_support": 0.12071690708398819,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-243377e34c",
+    "grad_cam_share_in_support": 0.12423663586378098,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 4,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-a5e0b1a734",
+    "grad_cam_share_in_support": 0.149947389960289,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-8c5ada125a",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-2cfd06d443",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-3431e4d3b4",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-ad9aba213b",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "lowest_scoring_listed_places",
+    "row_id": "PL-9232ec5c89",
+    "grad_cam_share_in_support": 0.0,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-2649792577",
+    "grad_cam_share_in_support": 0.056928232312202454,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-38e026e94c",
+    "grad_cam_share_in_support": 0.09479284286499023,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-aa55d0f561",
+    "grad_cam_share_in_support": 0.07295890152454376,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-19007764d2",
+    "grad_cam_share_in_support": 0.10006960481405258,
+    "support_area_share": 0.0361328125
+   },
+   {
+    "fold": 5,
+    "group": "highest_scoring_listed_places",
+    "row_id": "PL-d016b72f20",
+    "grad_cam_share_in_support": 0.11525358259677887,
+    "support_area_share": 0.0361328125
+   }
+  ]
+ }
+}

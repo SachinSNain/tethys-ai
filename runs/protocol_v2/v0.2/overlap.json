@@ -1,0 +1,244 @@
+{
+  "protocol": "protocol-v2.1",
+  "result_status": "provisional",
+  "unit": "BBMP places. Points within 100 m are grouped, and a place counts if any of its points does",
+  "former_water_period": "Mapped open water in 1988-1992 that was no longer mapped in 2023-2025",
+  "limits": [
+    "The Landsat map still needs independent human accuracy review",
+    "Mapped drains are incomplete, so drain rates may be too low",
+    "Check audit_result.json for the location audit. The 100 m result shows sensitivity, not confirmed overlap",
+    "BBMP places are not confirmed floods. Backgrounds have unknown flood status and are limited to places near roads and outside mapped water, so the rates are descriptive only",
+    "BBMP's drain department made the list, so places near drains may be more likely to be included. Drain overlap does not test whether drains cause flooding",
+    "The permutation test matches area, built-up level and major-road group. It does not account for all spatial clustering, so p-values may be too small. Five overlap measures are tested without adjustment",
+    "Intervals treat places as independent, so they may be too narrow",
+    "Overlap does not prove the cause"
+  ],
+  "results": {
+    "all_bbmp_places": {
+      "former_water_at_point": {
+        "count": 2,
+        "of": 175,
+        "share": 0.0114,
+        "share_95ci_wilson": [
+          0.0031,
+          0.0407
+        ]
+      },
+      "former_water_within_100m": {
+        "count": 12,
+        "of": 175,
+        "share": 0.0686,
+        "share_95ci_wilson": [
+          0.0397,
+          0.116
+        ]
+      },
+      "drain_within_25m_of_point": {
+        "count": 35,
+        "of": 175,
+        "share": 0.2,
+        "share_95ci_wilson": [
+          0.1475,
+          0.2654
+        ]
+      },
+      "drain_within_50m_of_point": {
+        "count": 53,
+        "of": 175,
+        "share": 0.3029,
+        "share_95ci_wilson": [
+          0.2396,
+          0.3746
+        ]
+      },
+      "drain_within_100m_of_point": {
+        "count": 67,
+        "of": 175,
+        "share": 0.3829,
+        "share_95ci_wilson": [
+          0.3141,
+          0.4567
+        ]
+      }
+    },
+    "severe_points": {
+      "former_water_at_point": {
+        "count": 0,
+        "of": 53,
+        "share": 0.0,
+        "share_95ci_wilson": [
+          0.0,
+          0.0676
+        ]
+      },
+      "former_water_within_100m": {
+        "count": 6,
+        "of": 53,
+        "share": 0.1132,
+        "share_95ci_wilson": [
+          0.0529,
+          0.2258
+        ]
+      },
+      "drain_within_25m_of_point": {
+        "count": 8,
+        "of": 53,
+        "share": 0.1509,
+        "share_95ci_wilson": [
+          0.0785,
+          0.2705
+        ]
+      },
+      "drain_within_50m_of_point": {
+        "count": 14,
+        "of": 53,
+        "share": 0.2642,
+        "share_95ci_wilson": [
+          0.1644,
+          0.3958
+        ]
+      },
+      "drain_within_100m_of_point": {
+        "count": 20,
+        "of": 53,
+        "share": 0.3774,
+        "share_95ci_wilson": [
+          0.2594,
+          0.5119
+        ]
+      }
+    },
+    "listed_radius_up_to_200m": {
+      "former_water_at_point": {
+        "count": 0,
+        "of": 125,
+        "share": 0.0,
+        "share_95ci_wilson": [
+          0.0,
+          0.0298
+        ]
+      },
+      "former_water_within_100m": {
+        "count": 5,
+        "of": 125,
+        "share": 0.04,
+        "share_95ci_wilson": [
+          0.0172,
+          0.0902
+        ]
+      },
+      "drain_within_25m_of_point": {
+        "count": 26,
+        "of": 125,
+        "share": 0.208,
+        "share_95ci_wilson": [
+          0.1461,
+          0.2873
+        ]
+      },
+      "drain_within_50m_of_point": {
+        "count": 38,
+        "of": 125,
+        "share": 0.304,
+        "share_95ci_wilson": [
+          0.2302,
+          0.3895
+        ]
+      },
+      "drain_within_100m_of_point": {
+        "count": 51,
+        "of": 125,
+        "share": 0.408,
+        "share_95ci_wilson": [
+          0.3258,
+          0.4956
+        ]
+      }
+    },
+    "matched_backgrounds": {
+      "former_water_at_point": {
+        "count": 0,
+        "of": 510,
+        "share": 0.0,
+        "share_95ci_wilson": [
+          0.0,
+          0.0075
+        ]
+      },
+      "former_water_within_100m": {
+        "count": 21,
+        "of": 510,
+        "share": 0.0412,
+        "share_95ci_wilson": [
+          0.0271,
+          0.0621
+        ]
+      },
+      "drain_within_25m_of_point": {
+        "count": 10,
+        "of": 510,
+        "share": 0.0196,
+        "share_95ci_wilson": [
+          0.0107,
+          0.0357
+        ]
+      },
+      "drain_within_50m_of_point": {
+        "count": 20,
+        "of": 510,
+        "share": 0.0392,
+        "share_95ci_wilson": [
+          0.0255,
+          0.0598
+        ]
+      },
+      "drain_within_100m_of_point": {
+        "count": 44,
+        "of": 510,
+        "share": 0.0863,
+        "share_95ci_wilson": [
+          0.0649,
+          0.1138
+        ]
+      }
+    }
+  },
+  "matched_permutation_tests": {
+    "former_water_at_point": {
+      "matched_difference": 0.0118,
+      "p_value_two_sided": 0.0636,
+      "listed_places_used": 170,
+      "listed_places_without_a_match": 0
+    },
+    "former_water_within_100m": {
+      "matched_difference": 0.0294,
+      "p_value_two_sided": 0.1482,
+      "listed_places_used": 170,
+      "listed_places_without_a_match": 0
+    },
+    "drain_within_25m_of_point": {
+      "matched_difference": 0.1745,
+      "p_value_two_sided": 0.0002,
+      "listed_places_used": 170,
+      "listed_places_without_a_match": 0
+    },
+    "drain_within_50m_of_point": {
+      "matched_difference": 0.2549,
+      "p_value_two_sided": 0.0002,
+      "listed_places_used": 170,
+      "listed_places_without_a_match": 0
+    },
+    "drain_within_100m_of_point": {
+      "matched_difference": 0.2902,
+      "p_value_two_sided": 0.0002,
+      "listed_places_used": 170,
+      "listed_places_without_a_match": 0
+    }
+  },
+  "input_sha256": {
+    "former_water": "594d2d1854ddb92573f98fed97d29137e4eab293465705e68a499005f0c80972",
+    "drains": "9449c4309f555845341f0fd2da3b13563fd1ea7c43b0531e20fa98704d9b3d2a",
+    "points_csv_private": "ff584b28813229f4cdfec6239780a0bf94abc5ff506cd6260a2906cf89a7d910",
+    "dataset_csv_private": "8e6fcb4efcc86d1a1a033701a04989bc833eaacbf551f938ca82fb4601d37d1b"
+  }
+}

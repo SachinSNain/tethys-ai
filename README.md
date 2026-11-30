@@ -1,5 +1,7 @@
 # TETHYS-AI
 
+**Working on `v3`? Start with the [team plan and run guide](docs/START_HERE_v3.md).** Location reviewers must not open model results before they finish.
+
 TETHYS-AI is a GIS project for mapping relative urban flood susceptibility and supporting ward-level intervention planning in Bengaluru. The planned benchmark compares logistic regression, Random Forest, XGBoost, FT-Transformer and hydrology-aware U-Net on spatially separated development sites.
 
 The project has a provisional nine-band predictor stack, a reviewed flood inventory, Landsat change maps and a local ward explorer. Model runs so far use fixtures. May 2025 is reserved for final evaluation.

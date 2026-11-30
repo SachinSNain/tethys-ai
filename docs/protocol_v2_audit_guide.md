@@ -8,7 +8,7 @@ You are checking **whether each map point matches its listed name**. You are **n
 
 ## Before you start
 
-- Use two different people. **Neither should have seen Protocol v2 model scores, maps or results.** Do not open `results.json`, `held_out_predictions.csv`, `explanations.json` or a susceptibility map.
+- Use two different people. **Neither should have seen Protocol v2 model scores, maps or results.** Do not open `results.json`, `held_out_predictions.csv`, `explanations.json`, `protocol_v2_results.md`, the decisions log, ward scores or a susceptibility map. Do not run the `models` or `all` stage.
 - Do not discuss your answers until both sheets are finished.
 - Reviewer A uses `data/raw/protocol_v2/audit/reviewer_a.csv`. Reviewer B uses `reviewer_b.csv`.
 - Do not search for or use May 2025 flood information. You do not need flood reports for this check.

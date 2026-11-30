@@ -18,6 +18,8 @@ Record important choices, when they were made and whether model results had been
 | 1 Dec 2026 | Use fixed settings, with no tuning | The dataset is small. If tuning is added later, it must use only inner training areas and have its rules set first | No |
 | 1 Dec 2026 | Keep full BBMP point data out of Git | No reuse licence was found | No |
 | 1 Dec 2026 | Keep May 2025 with a human steward until everything is frozen | Looking at it earlier could affect the final test | No |
+| 1 Dec 2026 | Keep the first v2.1 results unchanged, with XGBoost as the provisional map model | This follows the model-selection rule set before the run. The 0.85 target was not met | **Yes.** No settings were changed |
+| 1 Dec 2026 | Correct the number of modelled BBMP places from 171 to 170 | One cleaned place had no usable map data, and the saved code had already left it out | **Yes.** This corrected the documentation, not the rules or results |
 
 ## Assumptions to check
 
