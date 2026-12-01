@@ -24,3 +24,32 @@ May 2025 items opened: 0. Some search results listed later articles. Their pages
 | OpenCity drain maps | Page refused automated reading. Search results label the maps 2022 | **Hold:** they need proof that they show pre-2022 conditions. Keep them out of the pre-2022 benchmark unless that is found |
 | KSNDMC rain gauges | [MDPI Water, 30 November 2022](https://www.mdpi.com/2073-4441/14/23/3900) used hourly data from 51 stations for 2010-2019. Its data statement, read in summary only, says data is available on request | **Request:** may support a pre-2022 rainfall input if coverage, coordinates and quality checks pass |
 | OpenCity rainfall and gauge pages | Pages refused automated reading. Search results suggest area totals and gauge locations, not rain records for each station | **Not checked** |
+
+## AI research reports, 1 December 2026
+A team member ran Prompts 1 and 2 from the [AI research prompts](ai_research_prompts.md) and shared both reports. **These are AI findings. We did not reopen their sources or see the four saved files**, unless stated below. No new source was accepted. The report files are not in Git.
+
+### Prompt 1: search for lists
+The report found no CANDIDATE, 1 HOLD and 8 REJECT. It reported 16 results discarded under the May 2025 rule, and about 11 more by its helper. These may overlap.
+
+| Lead | Reported | Our decision |
+| --- | --- | --- |
+| [The News Minute, 30 August 2018](https://www.thenewsminute.com/karnataka/bengaluru-will-see-moderate-rainfall-year-flooding-still-possibility-87527): a KSNDMC list | Place names printed under "low-lying areas". About 168 lines by a manual count, with at least 4 repeats. No coordinates. Overlap, version date and reuse terms not checked | **Hold.** Ask KSNDMC for the original, its date and method. It must show these are flood places, not just low ground. A list made only from elevation is rejected |
+| World Bank document dated 19 August 2024, citing WRI India: 372 flood hotspots and 1,167 flood events, 2013-2020 | Totals only. The report says the person who wrote it did not open the documents. No places or coordinates seen | **Not checked.** Ask WRI India for the data, its sources and method |
+
+Where the report differs from our own checks:
+- It did not find the 128-spot police figure. We had opened the 7 June 2019 Asianet article above, which gives it.
+- It lists the Current Science paper as REJECT after seeing only a search snippet. We had searched the PDF's text. **Our decision stays Hold.**
+
+### Prompt 2: pages saved by a person
+This updates the "Not checked" row above for the three Deccan Herald articles.
+
+| File | Reported | Our decision |
+| --- | --- | --- |
+| Deccan Herald, 10 August 2019 | BBMP: 182 flood-vulnerable spots. No full list or coordinates | **Hold:** request the list |
+| Deccan Herald, 12 May 2023 | Traffic police: 65 waterlogging-prone places. No full list or coordinates | **Hold:** request the list |
+| Deccan Herald, 10 May 2024 | Traffic police: 113 waterlogging spots. No full list or coordinates | **Hold:** request the list |
+| OpenCity drain map catalogue page | 13 map files. Page created 4 September 2023 and updated 25 November 2025. No survey date, method or proof of pre-2022 conditions | **Hold** |
+
+The second OpenCity page, for rain gauges, was not among the four files reviewed.
+
+**Do not add these totals together.** The lists may overlap.

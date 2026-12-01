@@ -232,7 +232,8 @@ First, explain the task, list the files you need and suggest a short plan. Wait 
 | Ward app, CSV and PDF | **Done for provisional data.** Location reviewers must not open the app before they finish |
 | AI assistant | **Built; offline tests pass.** [Guide](ward_assistant_v0.1.md). Someone with API access still needs to test it live |
 | Other app views in the plan, such as detailed maps and historical change | **Not finished** |
-| Search for more listed places | **First search done; no new source accepted.** [Rules](data_expansion_rules.md), [log](data_source_search_log.md) and [unsent requests](data_request_templates.md) |
+| Search for more listed places | **Optional and partly done; no new source accepted.** [Rules](data_expansion_rules.md), [log](data_source_search_log.md), [AI prompts](ai_research_prompts.md) and [unsent requests](data_request_templates.md) |
+| What is left | [Remaining work plan](remaining_work_plan.md) |
 | Drain layer as a model input | **Failed its preset limits.** Use it for reports only ([limits](drain_input_gate.md)) |
 | Known weaknesses | [Weakness register](weakness_register.md) |
 | Final report | **Not finished** |
