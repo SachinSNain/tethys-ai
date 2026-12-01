@@ -1,0 +1,16 @@
+{
+  "version": "ward-screening-v0.1",
+  "status": "Provisional. Rules committed before high-susceptibility population or ward screening results were calculated. The v2.1 ward susceptibility table had already been made",
+  "susceptibility_run": "runs/protocol_v2/v0.2",
+  "ward_run": "runs/ward_analysis/v0.3",
+  "output": "runs/ward_screening/v0.1",
+  "population_sha256": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
+  "high_class_value": 3,
+  "min_ward_coverage": 0.7,
+  "min_scored_share": 0.7,
+  "upper_quartile": 0.75,
+  "weights": {"high_class_share": 0.5, "exposed_population": 0.5},
+  "sensitivity_weights_on_high_class_share": [0.25, 0.375, 0.5, 0.625, 0.75],
+  "regional_stress_categories": ["Over-exploited", "Critical"],
+  "population_tolerance": 0.001
+}
