@@ -1,0 +1,40 @@
+{
+ "version": "ward-screening-v0.1",
+ "status": "Provisional. Rules committed before high-susceptibility population or ward screening results were calculated. The v2.1 ward susceptibility table had already been made",
+ "wards": 369,
+ "eligible_wards": 369,
+ "population_2025": 6048447,
+ "residents_in_high_class_areas": 589122,
+ "high_class_share_cutoff": 0.16179,
+ "top_quarter_rank_cutoff": 93,
+ "wards_always_in_top_quarter": 68,
+ "rank_range": {
+  "median": 24.0,
+  "max": 132
+ },
+ "rq4": {
+  "dual_stress_wards_using_regional_groundwater": 93,
+  "eligible_wards_with_groundwater_category": 369,
+  "eligible_wards_with_direct_groundwater_observations": 0,
+  "eligible_wards_with_unknown_groundwater": 0,
+  "groundwater_units": 1,
+  "note": "All wards use one city-wide groundwater result, so the dual-stress count depends only on susceptibility. It does not show local groundwater stress."
+ },
+ "checks": {
+  "largest_ward_population_difference": 4.674802767112851e-09,
+  "high_class_residents_summed": 589121.778539754,
+  "high_class_residents_combined": 589121.7785396326
+ },
+ "input_sha256": {
+  "rules": "47f81934087a2940415faf963861aa5e11036c1f6400a896540543c52af3b359",
+  "population": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
+  "class_map": "26bebb85e2ea41b33d9c1981b2b184c03c06f3a3f1f6e15318298914978ef2a7",
+  "ward_susceptibility": "32f4cd237e68c74718dc28d7b0c444b2bb7a78ce5cf67e2ae377e62e6bc275cb",
+  "ward_inputs": "f9575a940cce23870a5320721222e8f3b676460c33f211237d495e5860abf4c9",
+  "groundwater": "f7e802b2a896199b72265fb2a5e7fce9fedec3f9acd24743ab10dd98b96ccfe5",
+  "code": "5653250edf2b9baa7c583406b028e3f83b984e9a18586989283dfd662a46dc1a"
+ },
+ "output_sha256": {
+  "ward_screening.csv": "d0fe671261f0bd73478bec06c0fd4bab8c4c073245ab32ea37bd1aeeaa12b405"
+ }
+}
