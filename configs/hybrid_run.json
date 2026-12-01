@@ -1,0 +1,20 @@
+{
+  "version": "hybrid-run-v0.1",
+  "meaning": "Development run that trains on real and SYNTHETIC data. It is not a project result and does not replace v2.1",
+  "output": "runs/hybrid_run/v0.1",
+  "real_data_folder": "data/raw/hybrid",
+  "v3_rules_commit": null,
+  "training_rules": {
+    "max_synthetic_rows_per_real_row": 1.0,
+    "min_distance_from_real_places_m": 300,
+    "note": "Set before any hybrid scores were seen. v2.1 scores had already been seen, and the synthetic pattern was written after them"
+  },
+  "datasets": {
+    "inspections": {"id": "H3+H4", "source": "synthetic"},
+    "listed_places": {"id": "M8", "source": "synthetic"},
+    "drains": {"id": "H5", "source": "synthetic"},
+    "rain_gauges": {"id": "M1", "source": "synthetic"},
+    "rain_daily": {"id": "M1", "source": "synthetic"},
+    "low_points": {"id": "M3", "source": "synthetic"}
+  }
+}

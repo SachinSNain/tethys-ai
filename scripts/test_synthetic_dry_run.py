@@ -64,7 +64,7 @@ def test_final_test_stops_after_a_change_and_runs_once():
 
 
 def test_real_pipeline_never_reads_this_data():
-    own = {"synthetic_dry_run.py", "test_synthetic_dry_run.py"}
+    own = {"synthetic_dry_run.py", "test_synthetic_dry_run.py", "hybrid_run.py", "test_hybrid_run.py"}  # separate development runs
     for path in [*(s.ROOT / "scripts").glob("*.py"), *(s.ROOT / "app").glob("*.py"), s.ROOT / "configs/protocol_v2.json"]:
         if path.name not in own:
             text = path.read_text(encoding="utf-8")
