@@ -1,0 +1,76 @@
+{
+ "data_status": "SYNTHETIC",
+ "version": "synthetic-dry-run-v0.1",
+ "warning": "Code test only. Labels and requested datasets are made up. Scores say nothing about flooding in Bengaluru and must not be reported as project results",
+ "rows_kept": {
+  "inspections": 3600,
+  "listed_places": 275,
+  "rain_gauges": 40,
+  "rain_daily": 20000,
+  "low_points": 150,
+  "wells": 6722,
+  "recharge_sites": 300,
+  "drain_condition": 488,
+  "ward_register": 367
+ },
+ "rows_rejected": {
+  "inspections": {
+   "missing_location": 1,
+   "outside_wards_or_map": 2,
+   "exact_repeat": 1
+  },
+  "listed_places": {
+   "missing_location": 1,
+   "outside_wards_or_map": 2,
+   "exact_repeat": 1
+  },
+  "rain_gauges": {
+   "missing_location": 1,
+   "outside_wards_or_map": 2,
+   "exact_repeat": 1
+  },
+  "rain_daily": {
+   "exact_repeat": 0
+  },
+  "low_points": {
+   "missing_location": 1,
+   "outside_wards_or_map": 2,
+   "exact_repeat": 1
+  },
+  "wells": {
+   "missing_location": 1,
+   "outside_wards_or_map": 2,
+   "exact_repeat": 1
+  },
+  "recharge_sites": {
+   "missing_location": 1,
+   "outside_wards_or_map": 2,
+   "exact_repeat": 1
+  },
+  "drain_condition": {
+   "exact_repeat": 0
+  },
+  "ward_register": {
+   "exact_repeat": 0
+  }
+ },
+ "all_planted_errors_found": true,
+ "wards_held": {
+  "missing_from_register": 2,
+  "different_area": 5
+ },
+ "drains": {
+  "lines_kept": 396,
+  "proposed_or_after_cutoff_removed": 92,
+  "length_share_of_made_up_total": 0.9500045777032547,
+  "passed": true
+ },
+ "sites": {
+  "flooded_at_least_once": 519,
+  "never_flooded_when_checked": 681
+ },
+ "listed_places": {
+  "added_for_training_only": 232,
+  "removed_as_repeats": 43
+ }
+}

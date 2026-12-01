@@ -1,0 +1,52 @@
+{
+  "version": "synthetic-dry-run-v0.1",
+  "data_status": "SYNTHETIC",
+  "meaning": "Code test only. Labels and requested datasets are made up. Scores say nothing about flooding in Bengaluru and must not be reported as project results",
+  "seed": 20261202,
+  "data": "data/synthetic/v0.1",
+  "output": "runs/synthetic_dry_run/v0.1",
+  "inspected_sites": 1200,
+  "holdout_sites": 300,
+  "min_spacing_m": 250,
+  "events": 5,
+  "inspections_per_site": 3,
+  "listed_places": 250,
+  "drain_km": 800,
+  "gauges": 40,
+  "rain_years": 5,
+  "rain_days": 100,
+  "low_points": 150,
+  "wells": 900,
+  "well_years": 4,
+  "recharge_sites": 300,
+  "hidden_pattern": {
+    "note": "Set once, before any model run. Not tuned to reach a score",
+    "intercept": -1.6,
+    "tpi_300m": -0.7,
+    "built_up": 0.4,
+    "syn_drain_distance": -0.7,
+    "syn_rain_total": 0.5,
+    "syn_low_point_depth": 0.6,
+    "unseen_smooth_field": 0.5,
+    "site_noise_sd": 0.5
+  },
+  "gates": {
+    "drain_length_share": 0.8,
+    "min_wells_per_ward": 2,
+    "min_well_years": 3,
+    "stress_deepening_m": 1.0,
+    "ward_area_tolerance": 0.02,
+    "shuffled_auc_limits": [0.4, 0.6]
+  },
+  "models": ["logistic_regression", "random_forest", "xgboost", "ft_transformer", "hydro_unet"],
+  "unet_priors": ["tpi_300m", "water_distance", "syn_drain_distance"],
+  "ranking": {
+    "drain_weights": {"susceptibility": 0.40, "recurrence": 0.25, "exposure": 0.20, "condition": 0.15},
+    "drain_segment_m": 200,
+    "recurrence_radius_m": 500,
+    "min_recurrence_events": 2,
+    "drain_cutoff": 0.6,
+    "min_scored_length_share": 0.5,
+    "recharge_weights": {"groundwater": 0.35, "suitability": 0.25, "runoff": 0.25, "flood_benefit": 0.15}
+  }
+}

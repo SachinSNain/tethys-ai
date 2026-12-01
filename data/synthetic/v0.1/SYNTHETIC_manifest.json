@@ -1,0 +1,42 @@
+{
+ "data_status": "SYNTHETIC",
+ "version": "synthetic-dry-run-v0.1",
+ "warning": "Code test only. Labels and requested datasets are made up. Scores say nothing about flooding in Bengaluru and must not be reported as project results",
+ "datasets_made": [
+  "H3",
+  "H4",
+  "H5",
+  "H7",
+  "H8",
+  "M1",
+  "M3",
+  "M6",
+  "M7",
+  "M8"
+ ],
+ "not_made": "H1 and H6 reviewer answers, approvals and real May 2025 records. The locked holdout is a generic stand-in for testing code",
+ "injected_bad_rows": {
+  "rain_gauges": 4,
+  "low_points": 4,
+  "wells": 4,
+  "recharge_sites": 4,
+  "inspections": 4,
+  "listed_places": 4
+ },
+ "injected_ward_errors": 7,
+ "sha256": {
+  "SYNTHETIC_drain_condition.csv": "1cc47d8bff03f44b56521abd635f799af762004d90d6c9358e3560dbcf13cbbd",
+  "SYNTHETIC_drains.geojson": "cb80a6386c24aa0bda0f212cd3b265c975e5bd791f70f2beb30e4d47208cdf68",
+  "SYNTHETIC_inspections.csv": "e65c3923d0274b62c62f557ca531a2aa3cbf944d111840e666e1f524b225d62f",
+  "SYNTHETIC_listed_places.csv": "f29d29f00e84c25434f08a797062f3817755226833beb8f3d71052b16b8f5158",
+  "SYNTHETIC_low_points.csv": "220205f3f116d1f15cedbfb4d93354283d0aa779c55c38b06069f61c2cf0e5fd",
+  "SYNTHETIC_rain_daily.csv": "f941a9adf192a7c3438f4bb00978ed91552e1462e5af576f7b40b1a740e4ba8c",
+  "SYNTHETIC_rain_gauges.csv": "97b4611e9abef47f1f56c1499a851b74424c53bea34abc6faece9f45caaad67b",
+  "SYNTHETIC_recharge_sites.csv": "0983e838afd317d3b96575954839bb60336328c2430134d4e25befbc22a75d8a",
+  "SYNTHETIC_ward_register.csv": "79f4fe9b1f87eba9ef8c1d4ee9584f265508c58ba132af74a4b0ef4d3855a45c",
+  "SYNTHETIC_wells.csv": "366ef3d752eb021de60dfeebeb31c6982a5ffa4c7e8f1144f9739b7d1335ac07",
+  "holdout_locked/SYNTHETIC_holdout_inspections.csv": "0f65275b2d93a9a4591e6a9b60dd1f0812c8f2c90cc0340cadf0ae19a92b4bfe"
+ },
+ "rules_sha256": "16d3895983d482fd6d6c70e72fe53f739101fe84405dfb897885031867a9d949",
+ "code_sha256": "13b21a750691e4cbec82a8a965d2dc118755e9a70c79c87dd0d715446e20ed98"
+}
