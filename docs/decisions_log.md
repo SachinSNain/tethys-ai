@@ -27,6 +27,9 @@ Record important choices, when they were made and whether model results had been
 | 1 Dec 2026 | Keep AI answers optional and off by default, and check each claim in code | It protects privacy, controls cost and limits unsupported answers. The live service has not been tested | Does not affect results |
 | 1 Dec 2026 | Set the rules for new sources before searching (`b883b9f`). The first search accepted none | No list met the date, location and new-information rules. A 2023 paper is on hold because its PDF was created in October 2026 | **Yes, v2.1 and v2.2.** Scores were not used to judge sources |
 | 1 Dec 2026 | Do not use the 2021 OSM drains as a model input | The limits were set first (`21792df`). The layer maps 398 of 842 km (47%), below the 80% limit. It passed the other two checks, but all three were required | **Yes, v2.1, v2.2 and the earlier drain-overlap result.** This check used no labels or scores |
+| 2 Dec 2026 | Leave out the seven low-urgency datasets | The current pipeline does not need them. Do not claim results that need them | **Yes, v2.1 and v2.2** |
+| 2 Dec 2026 | Use clearly marked SYNTHETIC data to test the full pipeline, with no real labels | It tests the code while data requests are pending. Reviewer answers, approvals and May 2025 records are never made up. Committed before training (`2cd0a4a`) | **Yes, v2.1 and v2.2.** No synthetic-run scores had been seen |
+| 2 Dec 2026 | At the team's request, train a separate HYBRID development run on real and synthetic data | Test only on real v2.1 rows. Synthetic rows cannot outnumber real training rows. Reviewed sites are not trained on or scored. Committed before training (`7df8928`). It is not a project result, because the made-up pattern was written after v2.1 and favours low, built-up land | **Yes, v2.1 and v2.2.** No HYBRID scores had been seen |
 
 ## Assumptions to check
 

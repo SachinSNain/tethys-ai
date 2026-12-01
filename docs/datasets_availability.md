@@ -123,6 +123,25 @@ Urgency shows **how soon we need the data**, not how easy it is to get. Only rem
 | **L6** | Saved source rasters for JRC, WSF, GHSL and Impact Observatory | Repeating the change cross-checks | **Rebuild.** The comparison tables are saved, but the rasters were not found | Download them again only if these checks need to be repeated |
 | **L7** | Event rainfall, water depth, drain flow and live sensor data | Forecasts or flood simulation | **Missing** | These are outside the main map's scope. Other dates may be requested, but the May 2025 lock still applies. Flood locations and dates are covered by H3 |
 
+### K-GIS check, 2 December 2026
+
+An AI web reader read the [sectors](https://kgis.ksrsac.in/kgis/sectors.aspx) and [downloads](https://kgis.ksrsac.in/kgis/downloads.aspx) pages of K-GIS, run by KSRSAC. **No data was downloaded, accepted or added.** No flood-location layers were opened.
+
+| Item | What is listed | Status |
+| --- | --- | --- |
+| **M6** | Ward and town boundaries, chosen by district | **Hold.** Bengaluru coverage, date and match with the current GBA wards are not confirmed |
+| **M1** | Rain-gauge and weather stations | **Hold.** Rainfall records for 2010-2021 were not found |
+| **H7** | Observation wells and a link to the Antarjala Dashboard | **Not checked.** Well type and depth records are not confirmed |
+| **H6** | Wetland layer | **Hold.** No date, so it cannot show change since 1990 |
+| **H8** | Water-harvesting structures. No download link was visible | **Hold.** Existing structures do not show which new sites are suitable |
+| **H5, M3, M7** | No stormwater drain, detailed terrain or drain-condition layer was found on these two pages | **Not found there.** Sewer lines are not stormwater drains |
+
+**Terms:** commercial use is not allowed. The site warns of legal action for data leaks or misuse, and no permission to share the data was found. Ask KSRSAC before using or publishing it, and **keep its files out of Git**. The layer, metadata and Web API pages were not checked.
+
+### Synthetic data for code tests
+
+**None of the items above is available because of synthetic data.** The [practice run](synthetic_dry_run.md) and [combined run](hybrid_run.md) use made-up data to test the code. Their scores, maps and rankings are not project results. A dataset that never arrives must be left out of the real version, not replaced with synthetic data.
+
 ## 4. Permissions and backups
 
 These are not new datasets, but they affect what we can use or share:

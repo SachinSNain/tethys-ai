@@ -235,6 +235,9 @@ First, explain the task, list the files you need and suggest a short plan. Wait 
 | Search for more listed places | **Optional and partly done; no new source accepted.** [Rules](data_expansion_rules.md), [log](data_source_search_log.md), [AI prompts](ai_research_prompts.md) and [unsent requests](data_request_templates.md) |
 | What is left | [Remaining work plan](remaining_work_plan.md) |
 | Drain layer as a model input | **Failed its preset limits.** Use it for reports only ([limits](drain_input_gate.md)) |
+| Data still needed | [Dataset availability and plan](datasets_availability.md). Low-urgency items are left out |
+| Practice run with made-up data | **Code and data ready. The first training run had not finished when this was updated.** [Guide](synthetic_dry_run.md). **Not real results** |
+| Combined real and synthetic run (HYBRID) | **Code ready; first run waiting to start.** [Guide and steps for adding real data](hybrid_run.md). **Not project results** |
 | Known weaknesses | [Weakness register](weakness_register.md) |
 | Final report | **Not finished** |
 | May 2025 test | **Locked** |
