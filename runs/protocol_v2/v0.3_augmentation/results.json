@@ -1,0 +1,191 @@
+{
+ "protocol": "protocol-v2.2-augmentation",
+ "status": "Exploratory. Rules committed before any augmentation run on real data. v2.1 results had already been seen",
+ "results": {
+  "random_forest": {
+   "control": {
+    "mean_ap": 0.4033,
+    "mean_auc": 0.6694,
+    "repeat_ap_min_max": [
+     0.4015,
+     0.4049
+    ],
+    "repeat_auc_min_max": [
+     0.6682,
+     0.6703
+    ]
+   },
+   "location_jitter": {
+    "mean_ap": 0.4125,
+    "mean_auc": 0.6903,
+    "repeat_ap_min_max": [
+     0.3988,
+     0.4258
+    ],
+    "repeat_auc_min_max": [
+     0.6807,
+     0.692
+    ],
+    "ap_gain": 0.0092,
+    "ap_gain_adjusted_interval": [
+     -0.0508,
+     0.0565
+    ],
+    "auc_change": 0.0209,
+    "auc_change_adjusted_interval": [
+     -0.0173,
+     0.0605
+    ],
+    "passes_rule": false
+   },
+   "more_backgrounds": {
+    "mean_ap": 0.3967,
+    "mean_auc": 0.6655,
+    "repeat_ap_min_max": [
+     0.3784,
+     0.407
+    ],
+    "repeat_auc_min_max": [
+     0.6527,
+     0.6763
+    ],
+    "ap_gain": -0.0066,
+    "ap_gain_adjusted_interval": [
+     -0.0434,
+     0.0179
+    ],
+    "auc_change": -0.0039,
+    "auc_change_adjusted_interval": [
+     -0.0284,
+     0.019
+    ],
+    "passes_rule": false
+   },
+   "balanced_background_bagging": {
+    "mean_ap": 0.4061,
+    "mean_auc": 0.6871,
+    "repeat_ap_min_max": [
+     0.4017,
+     0.4124
+    ],
+    "repeat_auc_min_max": [
+     0.683,
+     0.6892
+    ],
+    "ap_gain": 0.0029,
+    "ap_gain_adjusted_interval": [
+     -0.038,
+     0.0397
+    ],
+    "auc_change": 0.0177,
+    "auc_change_adjusted_interval": [
+     -0.0078,
+     0.0446
+    ],
+    "passes_rule": false
+   }
+  },
+  "xgboost": {
+   "control": {
+    "mean_ap": 0.4099,
+    "mean_auc": 0.6637,
+    "repeat_ap_min_max": [
+     0.4056,
+     0.4126
+    ],
+    "repeat_auc_min_max": [
+     0.6634,
+     0.6646
+    ]
+   },
+   "location_jitter": {
+    "mean_ap": 0.4157,
+    "mean_auc": 0.6707,
+    "repeat_ap_min_max": [
+     0.4043,
+     0.4257
+    ],
+    "repeat_auc_min_max": [
+     0.661,
+     0.6707
+    ],
+    "ap_gain": 0.0059,
+    "ap_gain_adjusted_interval": [
+     -0.0539,
+     0.0689
+    ],
+    "auc_change": 0.0071,
+    "auc_change_adjusted_interval": [
+     -0.0371,
+     0.0498
+    ],
+    "passes_rule": false
+   },
+   "more_backgrounds": {
+    "mean_ap": 0.4045,
+    "mean_auc": 0.6632,
+    "repeat_ap_min_max": [
+     0.3892,
+     0.4063
+    ],
+    "repeat_auc_min_max": [
+     0.6482,
+     0.6725
+    ],
+    "ap_gain": -0.0054,
+    "ap_gain_adjusted_interval": [
+     -0.0376,
+     0.025
+    ],
+    "auc_change": -0.0004,
+    "auc_change_adjusted_interval": [
+     -0.0294,
+     0.0262
+    ],
+    "passes_rule": false
+   },
+   "balanced_background_bagging": {
+    "mean_ap": 0.3998,
+    "mean_auc": 0.6782,
+    "repeat_ap_min_max": [
+     0.393,
+     0.418
+    ],
+    "repeat_auc_min_max": [
+     0.6711,
+     0.6899
+    ],
+    "ap_gain": -0.0101,
+    "ap_gain_adjusted_interval": [
+     -0.0459,
+     0.0215
+    ],
+    "auc_change": 0.0145,
+    "auc_change_adjusted_interval": [
+     -0.0129,
+     0.0341
+    ],
+    "passes_rule": false
+   }
+  }
+ },
+ "passing": [],
+ "training_checks": {
+  "jitter_rows": 160650,
+  "jitter_unmoved": 0,
+  "extra_backgrounds": {
+   "min": 348,
+   "max": 420
+  },
+  "extra_shortfall": 0
+ },
+ "note": "Exploratory: these areas had already been seen. Verified sites were not scored. v2.1 is unchanged.",
+ "sha256": {
+  "rules": "1cf15d68181c26a1e5c04c56758c0a55a4bf05405c89e96e69c2c0d1424252cd",
+  "v2_1_config": "401fc039b0a0ff86a4accdcaa6eb9fdf18937951dbf3709c211be373f78181cf",
+  "dataset": "8e6fcb4efcc86d1a1a033701a04989bc833eaacbf551f938ca82fb4601d37d1b",
+  "v2_1_results": "65e2a2a14963bafd27902c1f74dafc6f45a103da4ed2cdd3286a577efdedad6e",
+  "code": "5b33181bb7ca25eb2c3c857c4b74410bebbafd43f1e45952b960b34e5f8fdd4a",
+  "benchmark_code": "f12c139737f06aa97190b268e95cc9dfdad8ea2f7e22eed85650da37a4519577"
+ }
+}
