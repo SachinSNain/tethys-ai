@@ -1,0 +1,70 @@
+{
+ "status": "Label-free check. Limits set before measuring",
+ "official_km": 842,
+ "official_source": "CAG Karnataka Report 2 of 2021, Chapter 1 (cites BBMP's Chief Engineer, Storm Water Drains)",
+ "features_in_snapshot": 628,
+ "waterway_types_in_snapshot": {
+  "drain": 509,
+  "stream": 94,
+  "river": 21,
+  "canal": 4
+ },
+ "mapped_km_in_wards": 398.01,
+ "city_km_per_km2": 0.5549,
+ "areas": {
+  "0": {
+   "drain_km": 48.72,
+   "land_km2": 81.71,
+   "km_per_km2": 0.5963
+  },
+  "1": {
+   "drain_km": 61.82,
+   "land_km2": 94.99,
+   "km_per_km2": 0.6509
+  },
+  "2": {
+   "drain_km": 42.16,
+   "land_km2": 118.35,
+   "km_per_km2": 0.3562
+  },
+  "3": {
+   "drain_km": 73.2,
+   "land_km2": 132.41,
+   "km_per_km2": 0.5529
+  },
+  "4": {
+   "drain_km": 67.07,
+   "land_km2": 118.72,
+   "km_per_km2": 0.5649
+  },
+  "5": {
+   "drain_km": 105.04,
+   "land_km2": 171.03,
+   "km_per_km2": 0.6141
+  }
+ },
+ "values": {
+  "length_share": 0.4727,
+  "lowest_area_density_ratio": 0.6419,
+  "wards_without_drain_share": 0.0244
+ },
+ "limits": {
+  "length_share": 0.8,
+  "lowest_area_density_ratio": 0.5,
+  "wards_without_drain_share": 0.05
+ },
+ "checks_passed": {
+  "length_share": false,
+  "lowest_area_density_ratio": true,
+  "wards_without_drain_share": true
+ },
+ "passed": false,
+ "note": "Wards are the 2025 boundaries. The official total covers the BBMP area, so the areas may differ slightly. Length and density do not show that the same drains were mapped.",
+ "sha256": {
+  "drains": "9449c4309f555845341f0fd2da3b13563fd1ea7c43b0531e20fa98704d9b3d2a",
+  "wards": "f9575a940cce23870a5320721222e8f3b676460c33f211237d495e5860abf4c9",
+  "folds": "1c4e2bb97195b92cda938952b70d66ee5c58d41764cd928a0d7a20b4a805f8c4",
+  "rules": "1eeaa08a5a2773acb0fbd9bbcf160cddeef4926fa1350ac4949ac348b6864af1",
+  "code": "7ec711e1cd347cfe0c2f8248478ca80058e7cfe9761549759fad671518700ca5"
+ }
+}

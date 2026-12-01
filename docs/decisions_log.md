@@ -25,6 +25,8 @@ Record important choices, when they were made and whether model results had been
 | 1 Dec 2026 | Do not rank drain cleaning or recharge | The required drain and site evidence is missing | **Yes, v2.1** |
 | 1 Dec 2026 | Let app hash checks accept LF or CRLF in text files only | Git changed line endings, so the app could not open on macOS. Parquet files must still match exactly | Does not affect results |
 | 1 Dec 2026 | Keep AI answers optional and off by default, and check each claim in code | It protects privacy, controls cost and limits unsupported answers. The live service has not been tested | Does not affect results |
+| 1 Dec 2026 | Set the rules for new sources before searching (`b883b9f`). The first search accepted none | No list met the date, location and new-information rules. A 2023 paper is on hold because its PDF was created in October 2026 | **Yes, v2.1 and v2.2.** Scores were not used to judge sources |
+| 1 Dec 2026 | Do not use the 2021 OSM drains as a model input | The limits were set first (`21792df`). The layer maps 398 of 842 km (47%), below the 80% limit. It passed the other two checks, but all three were required | **Yes, v2.1, v2.2 and the earlier drain-overlap result.** This check used no labels or scores |
 
 ## Assumptions to check
 
