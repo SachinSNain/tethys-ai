@@ -26,6 +26,14 @@ def main():
     page.radio[0].set_value(dash.LAYERS[1]).run()
     assert not page.exception and not page.error
     print("passed app loads both map layers")
+    assert page.checkbox[0].value is False, "AI must be off by default"
+    for question, expected in (("Compare susceptibility", "Template mode"), ("Will it flood tomorrow?", "cannot give flood forecasts")):
+        page.text_input[0].set_value(question)
+        next(b for b in page.button if b.label == "Answer question").click()
+        page.run()
+        assert not page.exception and not page.error
+        assert any(expected in item.value for item in (*page.caption, *page.info)), expected
+    print("passed question form works with AI off and refuses forecasts")
 
     manifest, wards, shapes = dash.load_ward_run(dash.WARD_RUN, ())
     summary, screening = dash.load_screening(dash.SCREENING_RUN, tuple(wards), ())

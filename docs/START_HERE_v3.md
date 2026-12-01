@@ -227,7 +227,12 @@ First, explain the task, list the files you need and suggest a short plan. Wait 
 | Five models, explanations and provisional map | First run done; needs review |
 | Lake and drain overlap | First run done; source maps need checking |
 | Location audit and team approval | **Not done** |
-| RQ4 priorities, app integration, RAG and report | **Not finished** |
+| Dataset check and training-data augmentation test | **Done.** [Rules](protocol_v2_2_augmentation.md), without scores. v2.1 stays unchanged. Location reviewers must not open the result files |
+| RQ4 ward screening | **Provisional.** [Rules](ward_screening_v0.1.md). Groundwater is one city-wide result. Drain-cleaning and recharge rankings still need evidence |
+| Ward app, CSV and PDF | **Done for provisional data.** Location reviewers must not open the app before they finish |
+| AI assistant | **Built; offline tests pass.** [Guide](ward_assistant_v0.1.md). Someone with API access still needs to test it live |
+| Other app views in the plan, such as detailed maps and historical change | **Not finished** |
+| Final report | **Not finished** |
 | May 2025 test | **Locked** |
 
 **Start with tasks 1-4.** Choose the two location reviewers first, so they do not see the results.

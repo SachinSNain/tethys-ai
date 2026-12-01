@@ -15,7 +15,7 @@ from shapely import orient_polygons
 from shapely.geometry import mapping, shape
 import streamlit as st
 
-from app.ward_answers import answer_question
+from app.ward_assistant import ask
 from app.ward_report import BOUNDARY_SOURCE, build_ward_pdf
 
 
@@ -227,29 +227,60 @@ def evidence_source_links(manifest, inventory_path, sources_path):
     return links
 
 
-def show_ward_answers(rows, evidence, links, manifest):
-    with st.expander("Ask the ward data"):
-        st.caption("Template mode · Answers use only the selected wards and the current data snapshot.")
+def show_template(answer):
+    if answer.status in {"unsupported", "needs_ward"}:
+        st.info(answer.message)
+    else:
+        st.markdown(f"**{answer.message}**")
+        st.dataframe(answer.rows, hide_index=True, width="stretch")
+    if answer.evidence:
+        st.dataframe(answer.evidence, hide_index=True, width="stretch")
+    for note in answer.notes:
+        st.caption(note)
+    if answer.sources:
+        citations = [f"[{source.label}](<{source.url}>)" if source.url else source.label
+                     for source in answer.sources]
+        st.markdown("**Sources**  \n" + " · ".join(citations))
+
+
+def show_ward_answers(rows, evidence_by_ward, evidence, links, manifest, names):
+    with st.expander("Ask about the selected wards"):
         with st.form("ward_question"):
-            question = st.text_input("Question", max_chars=240, placeholder="Compare predictor coverage")
+            question = st.text_input("Question", max_chars=240, placeholder="Compare susceptibility")
+            use_llm = st.checkbox("Use AI to write the answer (optional)", value=False)
+            st.caption("If this is on, your question, the selected wards' summary data and approved project text are sent to "
+                       "Anthropic's Claude API, which may charge the account used. Do not enter personal information. "
+                       "If it is off, nothing is sent to Anthropic.")
             submitted = st.form_submit_button("Answer question")
         st.caption("Try “Compare susceptibility”, “Screening rank”, “Compare population”, “Show reviewed flood evidence” or “Groundwater status”.")
         if not submitted:
             return
-        answer = answer_question(question, rows, evidence, links, manifest)
-        if answer.status in {"unsupported", "needs_ward"}:
-            st.info(answer.message)
-        else:
-            st.markdown(f"**{answer.message}**")
-            st.dataframe(answer.rows, hide_index=True, width="stretch")
-        if answer.evidence:
-            st.dataframe(answer.evidence, hide_index=True, width="stretch")
-        for note in answer.notes:
-            st.caption(note)
+        with st.spinner("Checking the project data"):
+            answer = ask(question, rows, evidence_by_ward, evidence, links, manifest, names, use_llm=use_llm)
+        if answer.mode in {"refused", "needs_ward"}:
+            st.info(answer.note)
+            return
+        if answer.mode == "llm":
+            st.caption("AI mode · Claims passed the code checks")
+            for text, ids in answer.claims:
+                st.text(f"{text} [{', '.join(str(list(answer.sources).index(i) + 1) for i in ids)}]")
+            st.caption(answer.note)
+            st.markdown("**Sources for the AI answer**")
+            for number, (source_id, text) in enumerate(answer.sources.items(), 1):
+                st.text(f"[{number}] {source_id}\n{text}")
+            if answer.template.status not in {"unsupported", "needs_ward"}:
+                st.markdown("**Project data**")
+                show_template(answer.template)
+            return
+        st.caption("Template mode · Fixed rules, no AI")
+        if answer.note:
+            st.warning(answer.note)
+        show_template(answer.template)
         if answer.sources:
-            citations = [f"[{source.label}](<{source.url}>)" if source.url else source.label
-                         for source in answer.sources]
-            st.markdown("**Sources**  \n" + " · ".join(citations))
+            st.markdown("**Related project text**")
+            for source_id, text in answer.sources.items():
+                st.caption(source_id)
+                st.markdown(text)
 
 
 def main():
@@ -303,11 +334,12 @@ def main():
         st.caption(f"Citywide. Wards with direct groundwater evidence: "
                    f"{dual['eligible_wards_with_direct_groundwater_observations']}. {dual['note']}")
 
-    rows, evidence, links = [], [], {}
+    rows, evidence, links, evidence_by_ward = [], [], {}, {}
     if selected:
         st.subheader("Ward comparison")
         rows = comparison_rows(wards, selected, screening, summary["eligible_wards"])
         evidence = evidence_rows(manifest, wards, selected)
+        evidence_by_ward = {key: evidence_rows(manifest, wards, [key]) for key in selected}
         st.dataframe(rows, hide_index=True, width="stretch")
         st.caption("The screening rank combines high-class share and residents in high-class areas equally. The range shows "
                    "how it changes with other weights. It suggests where to look first, and is not a risk score. "
@@ -322,13 +354,13 @@ def main():
         except (OSError, KeyError, ValueError) as error:
             pdf_col.caption(f"PDF unavailable. {error}")
         else:
-            evidence_by_ward = {key: evidence_rows(manifest, wards, [key]) for key in selected}
             pdf = build_ward_pdf(rows, evidence_by_ward, shapes, manifest, links)
             pdf_col.download_button("Download cited ward brief", pdf, "tethys_provisional_wards.pdf",
                                     "application/pdf", on_click="ignore")
         show_evidence(evidence)
 
-    show_ward_answers(rows, evidence, links, manifest)
+    show_ward_answers(rows, evidence_by_ward, evidence, links, manifest,
+                      {key: row["ward_name_source"] for key, row in wards.items()})
 
     with st.expander("Sources and coverage"):
         st.markdown(

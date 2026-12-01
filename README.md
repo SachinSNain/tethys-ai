@@ -18,7 +18,7 @@ The project has a provisional nine-band predictor stack, a reviewed flood invent
 
 | Path | Contents |
 | --- | --- |
-| `app/` | Streamlit ward explorer, pilot preview, PDF and local template assistant |
+| `app/` | Streamlit ward explorer, pilot preview, PDF, fixed-rule answers and optional AI assistant ([details](docs/ward_assistant_v0.1.md)) |
 | `configs/` | Source register and shared configuration |
 | `data/evidence/` | Draft evidence and original review submissions |
 | `data/interim/` | Working flood inventory |
@@ -101,6 +101,8 @@ python -m scripts.build_ward_inputs --wards data/raw/pilot/gba_wards_2025_bharat
 ```
 
 Without Windows or QGIS, rebuild and verify the v0.3 mask first with `python -m scripts.rebuild_mask_v03`. It downloads about 4 GB of pinned Sentinel-2 clips and checks the result against the recorded hash.
+
+The explorer also reads `runs/ward_screening/v0.1` ([rules](docs/ward_screening_v0.1.md)). Location reviewers must not open the app before they finish, because it shows model results.
 
 Open the local ward explorer after building the ward outputs.
 

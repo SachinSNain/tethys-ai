@@ -20,6 +20,11 @@ Record important choices, when they were made and whether model results had been
 | 1 Dec 2026 | Keep May 2025 with a human steward until everything is frozen | Looking at it earlier could affect the final test | No |
 | 1 Dec 2026 | Keep the first v2.1 results unchanged, with XGBoost as the provisional map model | This follows the model-selection rule set before the run. The 0.85 target was not met | **Yes.** No settings were changed |
 | 1 Dec 2026 | Correct the number of modelled BBMP places from 171 to 170 | One cleaned place had no usable map data, and the saved code had already left it out | **Yes.** This corrected the documentation, not the rules or results |
+| 1 Dec 2026 | Test three training-only augmentations against a 10-model average. Keep v2.1 because none met the rule | Rules were committed first (`2076e2e`). Made-up flood places were not used | **Yes, v2.1.** The augmentation results had not been seen when the rules were set |
+| 1 Dec 2026 | Screen wards using high-class share and residents in high-class areas. Leave groundwater out of the score | All wards share one groundwater result. Rules were committed first (`fee4343`) | **Yes, v2.1 and its ward susceptibility table.** Residents in high-class areas and screening ranks had not been calculated |
+| 1 Dec 2026 | Do not rank drain cleaning or recharge | The required drain and site evidence is missing | **Yes, v2.1** |
+| 1 Dec 2026 | Let app hash checks accept LF or CRLF in text files only | Git changed line endings, so the app could not open on macOS. Parquet files must still match exactly | Does not affect results |
+| 1 Dec 2026 | Keep AI answers optional and off by default, and check each claim in code | It protects privacy, controls cost and limits unsupported answers. The live service has not been tested | Does not affect results |
 
 ## Assumptions to check
 
