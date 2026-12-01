@@ -1,0 +1,24 @@
+{
+  "version": "protocol-v2.2-augmentation",
+  "base": "protocol-v2.1",
+  "status": "Exploratory. Rules committed before any augmentation run on real data. v2.1 results had already been seen",
+  "output": "runs/protocol_v2/v0.3_augmentation",
+  "models": ["random_forest", "xgboost"],
+  "members": 10,
+  "repeats": 5,
+  "variants": {
+    "control": "Average of members that differ only in model seed. Every variant is compared with this",
+    "location_jitter": "Each member moves every training row, of both labels, by one random offset",
+    "more_backgrounds": "Adds matched backgrounds to the training rows only",
+    "balanced_background_bagging": "Each member uses all training listed places and the same number of randomly chosen training backgrounds"
+  },
+  "jitter": {"max_offset_m": 100, "attempts": 20},
+  "extra_backgrounds_per_listed_place": 3,
+  "bootstrap_repeats": 2000,
+  "decision": {
+    "min_ap_gain": 0.01,
+    "max_auc_loss": 0.01,
+    "family_confidence": 0.95,
+    "comparisons": 6
+  }
+}

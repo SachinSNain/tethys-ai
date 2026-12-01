@@ -55,6 +55,17 @@ def test_purge_separates_patches():
     assert evaluation.tolist() == [0] and train.tolist() == [1, 2], "verified rows must never be used for training"
 
 
+def test_verified_rows_take_part_in_purge():
+    """Dropping verified rows before split() changes the training data, so the full table is needed."""
+    config = {"folds": {"purge_chebyshev_m": 1200}}
+    table = pd.DataFrame({"role": ["listed", "background", "verified", "listed"], "fold": [0, 0, 1, 1],
+                          "x": [0.0, 9000.0, 1000.0, 20000.0], "y_m": [0.0] * 4})
+    train, evaluation = split(table, 1, config)
+    assert list(train) == [1] and list(evaluation) == [2, 3]
+    early = table[table.role != "verified"].reset_index(drop=True)
+    assert list(split(early, 1, config)[0]) == [0, 1]
+
+
 def source_row(i, section, lat, lon, name="Place", remark="", radius=100):
     return {"source_row": f"T-{i}", "section": section, "subsection": "", "severity": "moderate", "number": i, "name": name,
             "latitude": lat, "longitude": lon, "listed_radius_m": radius, "remark": remark}
