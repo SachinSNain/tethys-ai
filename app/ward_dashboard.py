@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import altair as alt
+import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 from shapely import orient_polygons
@@ -20,12 +21,23 @@ from app.ward_report import BOUNDARY_SOURCE, build_ward_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
 WARD_RUN = ROOT / "runs/ward_analysis/v0.3"
+SCREENING_RUN = ROOT / "runs/ward_screening/v0.1"
 POPULATION = "population_estimate_2025_on_valid_support"
 COVERED_POPULATION = "population_estimate_2025_inside_valid_predictor_area"
 VALID_SHARE = "predictor_valid_fraction_of_ward"
 EXTENT_SHARE = "predictor_extent_fraction_of_ward"
 COVERAGE = ("Fully inside grid", "Partly inside grid", "Outside grid")
+LAYERS = ("Relative susceptibility", "Predictor coverage")
 COLORS = ("#14766F", "#DD9B42", "#B9C4CC")
+
+
+def matches_hash(name, payload, recorded):
+    """Check a file hash. Text files may use LF or CRLF, because Git changes line endings between systems."""
+    versions = [payload]
+    if Path(name).suffix in {".json", ".geojson", ".csv"}:
+        lf = payload.replace(b"\r\n", b"\n")
+        versions += [lf, lf.replace(b"\n", b"\r\n")]
+    return recorded in {sha256(version).hexdigest() for version in versions}
 
 
 @st.cache_data(show_spinner=False)
@@ -36,7 +48,7 @@ def load_ward_run(directory, expected_files):
     payloads = {}
     for name in ("ward_inputs.parquet", "ward_inputs.geojson"):
         payload = (directory / name).read_bytes()
-        if sha256(payload).hexdigest() != manifest["output_sha256"][name]:
+        if not matches_hash(name, payload, manifest["output_sha256"][name]):
             raise ValueError(f"Checksum mismatch for {name}. Rebuild the ward outputs.")
         payloads[name] = payload
 
@@ -64,6 +76,35 @@ def load_ward_run(directory, expected_files):
     return manifest, wards, simplified
 
 
+@st.cache_data(show_spinner=False)
+def load_screening(directory, expected_keys, expected_files):
+    """Load the ward screening table. Stop if it is missing, changed, or covers different wards."""
+    summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    payload = (directory / "ward_screening.csv").read_bytes()
+    if not matches_hash("ward_screening.csv", payload, summary["output_sha256"]["ward_screening.csv"]):
+        raise ValueError("Checksum mismatch for ward_screening.csv. Rebuild the ward screening.")
+    table = pd.read_csv(directory / "ward_screening.csv", dtype={"ward_id": str})
+    if len(table) != len(expected_keys) or set(table.ward_key) != set(expected_keys):
+        raise ValueError("The screening table and ward table have different wards.")
+    return summary, table.astype(object).where(table.notna(), None).set_index("ward_key").to_dict("index")
+
+
+def screening_fields(row, eligible):
+    """Text for the dashboard, Q&A and PDF, so they always show the same values."""
+    ranked = row["screening_rank"] is not None
+    return {
+        "High-class share of scored area": percent(row["high_class_share"]),
+        "Est. residents in high-class areas": people(row["exposed_population"]),
+        "Screening rank": f"{int(row['screening_rank'])} of {eligible}" if ranked else "Not ranked",
+        "Rank range across weights": f"{int(row['best_rank'])}–{int(row['worst_rank'])}" if ranked else "Not ranked",
+        "Drain-cleaning ranking": "Needs drain evidence",
+        "Recharge ranking": "Needs site evidence",
+        "Groundwater evidence": (f"{row['unit_category']} (city-wide result, not ward-level)"
+                                 if row["groundwater_status"] == "regional_evidence" else
+                                 str(row["groundwater_status"]).replace("_", " ").capitalize()),
+    }
+
+
 def ward_label(row):
     return f"{row['ward_name_source']} · {row['corporation']} ward {row['ward_id']}"
 
@@ -82,17 +123,22 @@ def people(value):
     return f"{value:,.0f}" if value is not None else "Unknown"
 
 
-def ward_map(shapes, selected, visible):
+def ward_map(shapes, selected, visible, screening, layer):
     selected = set(selected)
-    values = [{**shapes[key], "selected": key in selected} for key in visible]
+    values = [{**shapes[key], "selected": key in selected, "high_share": screening[key]["high_class_share"],
+               "residents": screening[key]["exposed_population"]} for key in visible]
+    color = (alt.Color("high_share:Q", title="High-class share", scale=alt.Scale(scheme="yelloworangered"),
+                       legend=alt.Legend(format=".0%")) if layer == LAYERS[0] else
+             alt.Color("properties.coverage:N", title="Predictor extent", scale=alt.Scale(domain=COVERAGE, range=COLORS)))
     marked = "datum.selected === true"
     chart = alt.Chart(alt.Data(values=values)).mark_geoshape().encode(
-        color=alt.Color("properties.coverage:N", title="Predictor extent",
-                        scale=alt.Scale(domain=COVERAGE, range=COLORS)),
+        color=color,
         stroke=alt.condition(marked, alt.value("#212B39"), alt.value("#FFFFFF")),
         strokeWidth=alt.condition(marked, alt.value(2), alt.value(0.45)),
         tooltip=[
             alt.Tooltip("properties.ward:N", title="Ward"),
+            alt.Tooltip("high_share:Q", title="High-class share", format=".1%"),
+            alt.Tooltip("residents:Q", title="Est. residents in high-class areas", format=",.0f"),
             alt.Tooltip("properties.coverage:N", title="Grid extent"),
             alt.Tooltip("properties.valid_share:Q", title="Ward with valid predictors", format=".1%"),
         ],
@@ -100,7 +146,7 @@ def ward_map(shapes, selected, visible):
     st.altair_chart(chart.project(type="mercator").properties(height=460), width="stretch")
 
 
-def comparison_rows(wards, selected):
+def comparison_rows(wards, selected, screening, eligible):
     return [{
         "Ward": ward_label(wards[key]),
         "Ward key": key,
@@ -112,7 +158,7 @@ def comparison_rows(wards, selected):
         "Ward with population data": percent(wards[key]["population_valid_fraction_of_ward"]),
         "Assigned reviewed sites": wards[key]["known_reviewed_flood_sites"],
         "Assigned reviewed site-events": wards[key]["known_reviewed_site_events"],
-        "Groundwater evidence": wards[key]["groundwater_status"].capitalize(),
+        **screening_fields(screening[key], eligible),
     } for key in selected]
 
 
@@ -142,17 +188,25 @@ def show_evidence(evidence):
     st.caption("Counts include sites assigned to one ward. A zero means there is no assigned record in this inventory.")
 
 
-def export_csv(wards, selected):
+SCREENING_EXPORT = ("mean_relative_score", "high_class_share", "exposed_population", "exposed_population_share",
+                    "eligible", "screening_score", "screening_rank", "best_rank", "worst_rank", "always_top_quarter",
+                    "dual_stress_regional", "unit_category", "drain_cleaning_status", "recharge_status")
+
+
+def export_csv(wards, selected, screening, version):
+    merged = [{**wards[key], "groundwater_status": screening[key]["groundwater_status"],
+               **{name: screening[key][name] for name in SCREENING_EXPORT}, "screening_version": version}
+              for key in selected]
     stream = StringIO()
-    writer = csv.DictWriter(stream, fieldnames=wards[selected[0]].keys())
+    writer = csv.DictWriter(stream, fieldnames=merged[0].keys())
     writer.writeheader()
-    writer.writerows(wards[key] for key in selected)
+    writer.writerows(merged)
     return stream.getvalue()
 
 
 def evidence_source_links(manifest, inventory_path, sources_path):
     raw = inventory_path.read_bytes()
-    if sha256(raw).hexdigest() != manifest["input_sha256"]["inventory"]:
+    if not matches_hash(inventory_path, raw, manifest["input_sha256"]["inventory"]):
         raise ValueError("The inventory has changed. Rebuild the ward outputs before exporting a report.")
     with sources_path.open(encoding="utf-8-sig", newline="") as handle:
         sources = {row["source_id"]: row["url_or_asset"] for row in csv.DictReader(handle)}
@@ -179,7 +233,7 @@ def show_ward_answers(rows, evidence, links, manifest):
         with st.form("ward_question"):
             question = st.text_input("Question", max_chars=240, placeholder="Compare predictor coverage")
             submitted = st.form_submit_button("Answer question")
-        st.caption("Try “Compare population”, “Show reviewed flood evidence” or “Groundwater status”.")
+        st.caption("Try “Compare susceptibility”, “Screening rank”, “Compare population”, “Show reviewed flood evidence” or “Groundwater status”.")
         if not submitted:
             return
         answer = answer_question(question, rows, evidence, links, manifest)
@@ -206,6 +260,9 @@ def main():
         paths = [WARD_RUN / name for name in ("manifest.json", "ward_inputs.parquet", "ward_inputs.geojson")]
         fingerprints = tuple((info.st_size, info.st_mtime_ns) for info in (path.stat() for path in paths))
         manifest, wards, shapes = load_ward_run(WARD_RUN, fingerprints)
+        stamps = tuple((i.st_size, i.st_mtime_ns) for i in ((SCREENING_RUN / n).stat() for n in ("summary.json", "ward_screening.csv")))
+        summary, screening = load_screening(SCREENING_RUN, tuple(wards), stamps)
+        manifest = {**manifest, "screening_version": summary["version"]}
     except (FileNotFoundError, KeyError, ValueError, pa.ArrowException) as error:
         st.error(f"Ward results could not be loaded. {error}")
         st.markdown("Build the ward outputs using the command in the project README.")
@@ -229,25 +286,34 @@ def main():
     )
     map_col, stats = st.columns([3, 2], gap="large")
     with map_col:
-        st.subheader("Predictor coverage")
-        ward_map(shapes, selected, visible)
-        st.caption("Colours show how much of the ward lies inside the predictor grid. The table reports valid pixels separately.")
+        layer = st.radio("Map layer", LAYERS, horizontal=True)
+        ward_map(shapes, selected, visible, screening, layer)
+        st.caption("Share of scored cells in the city's top 10%. This is relative: it is not a flood probability or forecast."
+                   if layer == LAYERS[0] else
+                   "Colours show how much of the ward lies inside the predictor grid. The table reports valid pixels separately.")
     with stats:
         st.subheader("Wards shown")
         fully = sum(extent_label(wards[key][EXTENT_SHARE]) == COVERAGE[0] for key in visible)
         partly = sum(extent_label(wards[key][EXTENT_SHARE]) == COVERAGE[1] for key in visible)
         for label, count in zip(COVERAGE, (fully, partly, len(visible) - fully - partly), strict=True):
             st.metric(label, count)
-        st.info("Flood susceptibility, population exposure to flooding, and intervention ranks are pending.")
+        st.warning("The susceptibility model is provisional. Its location audit and final test are not complete.")
+        dual = summary["rq4"]
+        st.metric("High susceptibility + regional groundwater stress", f"{dual['dual_stress_wards_using_regional_groundwater']} wards")
+        st.caption(f"Citywide. Wards with direct groundwater evidence: "
+                   f"{dual['eligible_wards_with_direct_groundwater_observations']}. {dual['note']}")
 
     rows, evidence, links = [], [], {}
     if selected:
         st.subheader("Ward comparison")
-        rows = comparison_rows(wards, selected)
+        rows = comparison_rows(wards, selected, screening, summary["eligible_wards"])
         evidence = evidence_rows(manifest, wards, selected)
         st.dataframe(rows, hide_index=True, width="stretch")
+        st.caption("The screening rank combines high-class share and residents in high-class areas equally. The range shows "
+                   "how it changes with other weights. It suggests where to look first, and is not a risk score. "
+                   "Residents are people living in high-class areas, not people expected to be flooded.")
         csv_col, pdf_col = st.columns(2)
-        csv_col.download_button("Download selected ward data", export_csv(wards, selected),
+        csv_col.download_button("Download selected ward data", export_csv(wards, selected, screening, summary["version"]),
                                 "tethys_provisional_wards.csv", "text/csv")
         try:
             links = evidence_source_links(
@@ -273,7 +339,8 @@ def main():
             f"[WorldPop dataset](https://doi.org/{manifest['population_source']['doi']})\n"
             "- Predictor data use the citywide v0.3 30 m validity mask. Reviewed flood evidence covers 2022–2024."
         )
-        st.caption(f"Ward data version {manifest['version']}")
+        st.caption(f"Ward data version {manifest['version']} · Screening version {summary['version']} · "
+                   "Model training places: BBMP's 2020-21 vulnerable list, not confirmed floods")
 
 
 if __name__ == "__main__":

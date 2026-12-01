@@ -98,7 +98,7 @@ class WardMap(Flowable):
 
     def __init__(self, key, geometry, width):
         super().__init__()
-        self.width, self.height = width, 247
+        self.width, self.height = width, 196
         self.geometry = geometry
         self.ward = geometry.by_key[key]
 
@@ -172,22 +172,22 @@ class WardMap(Flowable):
 class CoveragePanel(Flowable):
     def __init__(self, row, width):
         super().__init__()
-        self.width, self.height = width, 247
+        self.width, self.height = width, 196
         self.row = row
 
     def draw(self):
         c = self.canv
         c.setFillColor(PANEL)
         c.roundRect(0, 0, self.width, self.height, 9, stroke=0, fill=1)
-        text(c, 13, 222, "DATA COVERAGE", 9, TEAL, True)
-        text(c, 12, 179, self.row["Ward with valid predictors"], 31, INK, True)
-        text(c, 13, 162, "of the ward has valid predictors", 8.2, MUTED)
+        text(c, 13, 177, "DATA COVERAGE", 9, TEAL, True)
+        text(c, 12, 141, self.row["Ward with valid predictors"], 31, INK, True)
+        text(c, 13, 127, "of the ward has valid predictors", 8.2, MUTED)
         measures = (
             ("Within grid extent", "Within predictor extent"),
             ("Valid predictor cells", "Ward with valid predictors"),
             ("Population data", "Ward with population data"),
         )
-        for y, (label, field) in zip((129, 96, 63), measures, strict=True):
+        for y, (label, field) in zip((104, 78, 52), measures, strict=True):
             value = self.row[field]
             text(c, 13, y, label, 8.8, MUTED)
             c.setFont("Helvetica-Bold", 8.8)
@@ -201,7 +201,7 @@ class CoveragePanel(Flowable):
                 if filled > 0:
                     c.setFillColor(TEAL)
                     c.roundRect(13, y - 13, filled, 4, min(2, filled / 2), stroke=0, fill=1)
-        text(c, 13, 22, "Shares use the total ward area.", 8.2, MUTED)
+        text(c, 13, 16, "Shares use the total ward area.", 8.2, MUTED)
 
 
 def columns(items, widths, middle=10):
@@ -234,6 +234,23 @@ def population_panel(row):
     return table
 
 
+def screening_panel(row):
+    """Susceptibility, residents and screening values, using the same text as the dashboard."""
+    number = ParagraphStyle("screening_number", parent=SECTION, fontSize=15, leading=19)
+    fields = (("HIGH-CLASS SHARE", "High-class share of scored area"),
+              ("RESIDENTS IN HIGH-CLASS AREAS", "Est. residents in high-class areas"),
+              ("SCREENING RANK", "Screening rank"), ("RANK RANGE", "Rank range across weights"))
+    small = ParagraphStyle("screening_label", parent=LABEL, fontSize=7, leading=9)
+    table = Table([[paragraph(label, small) for label, _ in fields], [paragraph(row[f], number) for _, f in fields]],
+                  colWidths=[WIDTH / 4] * 4)
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), PANEL), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("TOPPADDING", (0, 0), (-1, 0), 6), ("BOTTOMPADDING", (0, 1), (-1, 1), 6),
+    ]))
+    return table
+
+
 def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links):
     """Render one ward brief per selected ward using the explorer's display values."""
     if not rows:
@@ -256,24 +273,33 @@ def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links):
         map_width, rail_width = WIDTH - 186, 176
         story.extend([
             Masthead(row["Ward"], key, row["Area (km²)"]),
-            Spacer(1, 17),
+            Spacer(1, 9),
             paragraph("Ward map and data coverage", SECTION),
             Spacer(1, 7),
             columns((WardMap(key, geometry, map_width), CoveragePanel(row, rail_width)), (map_width, rail_width)),
             Spacer(1, 4),
             paragraph("Teal shows the selected ward. Light outlines show neighbours. "
                       "The inset locates the ward within Bengaluru.", META),
-            Spacer(1, 14),
+            Spacer(1, 7),
             population_panel(row),
             Spacer(1, 4),
             paragraph("WorldPop estimates on available cells, using fractional area overlap. "
-                      "Flood exposure and intervention rankings are pending.", META),
-            Spacer(1, 13),
+                      "", META),
+            Spacer(1, 8),
+            paragraph("Provisional susceptibility and screening", SECTION),
+            Spacer(1, 4),
+            screening_panel(row),
+            Spacer(1, 3),
+            paragraph("High class is the top 10% of scored ward cells in the city. It is not a flood probability or forecast. "
+                      "Residents are people living in those areas, not people expected to be flooded. The rank suggests where "
+                      "to look first. Its range shows the effect of other weights. "
+                      f'Drain cleaning: {row["Drain-cleaning ranking"].lower()}. Recharge: {row["Recharge ranking"].lower()}.', META),
+            Spacer(1, 9),
             paragraph("Reviewed flood evidence", SECTION),
             Spacer(1, 5),
             paragraph(f'{sites} assigned {site_label}  ·  '
                       f'{events} assigned {event_label}  ·  '
-                      f'Groundwater evidence {row["Groundwater evidence"].lower()}', LABEL),
+                      f'Groundwater: {row["Groundwater evidence"]}', LABEL),
             Spacer(1, 5),
         ])
         entries = evidence_by_ward[key]
@@ -292,11 +318,11 @@ def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links):
             story.append(Paragraph(citations, META))
         story.extend([
             paragraph("A site is counted only when it can be assigned to one ward.", META),
-            Spacer(1, 12),
+            Spacer(1, 6),
             paragraph("Sources and versions", LABEL),
             Paragraph(f'{link("GBA 2025 ward boundaries", BOUNDARY_SOURCE)} · '
                       f'{link("WorldPop R2025A v1", "https://doi.org/" + manifest["population_source"]["doi"])}'
-                      f' · Predictor stack v0.3 (30 m) · {escape(manifest["version"])} · Flood records 2022–2024', META),
+                      f' · Predictor stack v0.3 (30 m) · {escape(manifest["version"])} · {escape(manifest["screening_version"])} · Map protocol-v2.1 · CGWB GWRA 2024 (PDF pp. 11, 14, 130) · Flood records 2022–2024', META),
         ])
 
     def footer(canvas, doc):
