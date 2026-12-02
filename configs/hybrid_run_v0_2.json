@@ -1,0 +1,41 @@
+{
+  "version": "hybrid-run-v0.2",
+  "meaning": "Development run that trains on real and SYNTHETIC data with careful mixing and tuning inside training areas only. It is not a project result and does not replace v2.1",
+  "output": "runs/hybrid_run/v0.2",
+  "real_data_folder": "data/raw/hybrid",
+  "v3_rules_commit": null,
+  "training_rules": {
+    "max_synthetic_rows_per_real_row": 1.0,
+    "min_distance_from_real_places_m": 300,
+    "note": "Same as v0.1. Set before any v0.2 scores were seen. v2.1 and HYBRID v0.1 scores had already been seen"
+  },
+  "datasets": {
+    "inspections": {"id": "H3+H4", "source": "synthetic"},
+    "listed_places": {"id": "M8", "source": "synthetic"},
+    "drains": {"id": "H5", "source": "synthetic"},
+    "rain_gauges": {"id": "M1", "source": "synthetic"},
+    "rain_daily": {"id": "M1", "source": "synthetic"},
+    "low_points": {"id": "M3", "source": "synthetic"}
+  },
+  "why_v0_2": "In v0.1, synthetic rows were about 54% positive but real training rows about 25%, every synthetic row counted as much as a real row, and nothing was tuned. v0.2 balances classes within each data source, lets tuning choose how much synthetic rows count (including not at all), and adds pretraining on synthetic data for the neural models",
+  "tuning": {
+    "how": "Nested spatial cross-validation. For each held-out real test area, choices are made by leave-one-area-out validation on the other five areas, using only their real listed and background rows, with the same 1,200 m purge. Synthetic rows are never validation rows. The held-out real test area is never seen while choosing",
+    "score": "mean average precision over the inner areas",
+    "tie_break": "If two settings are within 0.002 inner AP, choose the lower synthetic weight, then the earlier setting in the list",
+    "class_balance": "Inside each data source (real, synthetic), classes are weighted to count equally. Then the synthetic source's total weight is synthetic_weight times the real source's total weight",
+    "synthetic_weight": [0, 0.1, 0.25, 0.5, 1.0],
+    "grids": {
+      "logistic_regression": {"inputs": ["v2_1_four", "base_nine", "all_thirteen"], "C": [0.1, 1.0, 10.0]},
+      "random_forest": {"inputs": ["base_nine", "all_thirteen"], "n_estimators": [400], "min_samples_leaf": [3, 5, 10], "max_features": ["sqrt", 0.5]},
+      "xgboost": {"inputs": ["base_nine", "all_thirteen"], "n_estimators": [150, 300], "max_depth": [2, 3, 4], "learning_rate": [0.05], "subsample": [0.8], "colsample_bytree": [0.8]},
+      "ft_transformer": {"inputs": ["all_thirteen"], "strategy": ["weighted", "pretrain_then_finetune"], "pretrain_epochs": 30, "note": "Other settings as v2.1. pretrain_then_finetune trains on synthetic rows only, then on real rows only, and ignores synthetic_weight other than 0"},
+      "hydro_unet": {"inputs": ["all_thirteen"], "strategy": ["weighted", "pretrain_then_finetune"], "synthetic_weight": [0, 0.25, 1.0], "pretrain_epochs": 10, "note": "Smaller weight list because each fit is slow. Other settings as v2.1"}
+    }
+  },
+  "comparisons": {
+    "tuned_real_only": "Same tuning, but synthetic_weight fixed at 0. Shows the effect of tuning alone",
+    "tuned_hybrid": "Same tuning, synthetic_weight chosen from the list. Its difference from tuned_real_only is the effect of the synthetic data",
+    "v2_1": "Saved v2.1 predictions, untuned"
+  },
+  "reporting": "Report every model and both comparisons with 95% block-bootstrap intervals, whatever the result. Save each held-out prediction so scores can be recalculated. Do not change this file after scores are seen; use a new version instead"
+}
