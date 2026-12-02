@@ -1,0 +1,375 @@
+{
+ "data_status": "HYBRID",
+ "version": "hybrid-run-v0.1",
+ "warning": "Development run that trains on real and SYNTHETIC data. It is not a project result and does not replace v2.1",
+ "sources": {
+  "inspections": "synthetic",
+  "listed_places": "synthetic",
+  "drains": "synthetic",
+  "rain_gauges": "synthetic",
+  "rain_daily": "synthetic",
+  "low_points": "synthetic"
+ },
+ "added_rows_available": {
+  "added_synthetic": 1029
+ },
+ "near_real_places_removed": 403,
+ "repeats_removed": 43,
+ "rows_rejected_by_checks": {
+  "inspections": 4,
+  "listed_places": 4,
+  "rain_gauges": 4,
+  "rain_daily": 0,
+  "low_points": 4
+ },
+ "training_and_test_rows_by_area": {
+  "0": {
+   "train": {
+    "added_synthetic_label_0": 251,
+    "added_synthetic_label_1": 302,
+    "real_label_0": 414,
+    "real_label_1": 139
+   },
+   "real_test_rows": 104
+  },
+  "1": {
+   "train": {
+    "added_synthetic_label_0": 253,
+    "added_synthetic_label_1": 294,
+    "real_label_0": 411,
+    "real_label_1": 136
+   },
+   "real_test_rows": 108
+  },
+  "2": {
+   "train": {
+    "added_synthetic_label_0": 218,
+    "added_synthetic_label_1": 265,
+    "real_label_0": 367,
+    "real_label_1": 116
+   },
+   "real_test_rows": 152
+  },
+  "3": {
+   "train": {
+    "added_synthetic_label_0": 264,
+    "added_synthetic_label_1": 256,
+    "real_label_0": 392,
+    "real_label_1": 128
+   },
+   "real_test_rows": 120
+  },
+  "4": {
+   "train": {
+    "added_synthetic_label_0": 262,
+    "added_synthetic_label_1": 296,
+    "real_label_0": 418,
+    "real_label_1": 140
+   },
+   "real_test_rows": 96
+  },
+  "5": {
+   "train": {
+    "added_synthetic_label_0": 290,
+    "added_synthetic_label_1": 262,
+    "real_label_0": 416,
+    "real_label_1": 136
+   },
+   "real_test_rows": 100
+  }
+ },
+ "test_rows": "Only real v2.1 listed and background rows. Background flood status is unknown. Reviewed sites were not scored",
+ "setups": {
+  "real_only": "Saved v2.1 predictions: real rows and nine real inputs",
+  "real_rows_with_added_inputs": "Real rows and 13 inputs. Four inputs come from the added datasets. Simpler models only",
+  "combined": "Real and added rows, with 13 inputs. Logistic regression still uses its four v2.1 inputs"
+ },
+ "results": {
+  "real_only": {
+   "logistic_regression": {
+    "mean_average_precision": 0.3443,
+    "average_precision_95ci": [
+     0.2895,
+     0.4342
+    ],
+    "mean_roc_auc": 0.5747,
+    "roc_auc_95ci": [
+     0.5211,
+     0.6294
+    ]
+   },
+   "random_forest": {
+    "mean_average_precision": 0.398,
+    "average_precision_95ci": [
+     0.3451,
+     0.4991
+    ],
+    "mean_roc_auc": 0.6624,
+    "roc_auc_95ci": [
+     0.6071,
+     0.7104
+    ]
+   },
+   "xgboost": {
+    "mean_average_precision": 0.4122,
+    "average_precision_95ci": [
+     0.3586,
+     0.4987
+    ],
+    "mean_roc_auc": 0.6579,
+    "roc_auc_95ci": [
+     0.608,
+     0.7074
+    ]
+   },
+   "ft_transformer": {
+    "mean_average_precision": 0.3313,
+    "average_precision_95ci": [
+     0.284,
+     0.4161
+    ],
+    "mean_roc_auc": 0.6095,
+    "roc_auc_95ci": [
+     0.5593,
+     0.6567
+    ]
+   },
+   "hydro_unet": {
+    "mean_average_precision": 0.4838,
+    "average_precision_95ci": [
+     0.4133,
+     0.5688
+    ],
+    "mean_roc_auc": 0.6902,
+    "roc_auc_95ci": [
+     0.6287,
+     0.7379
+    ]
+   }
+  },
+  "combined": {
+   "logistic_regression": {
+    "mean_average_precision": 0.3544,
+    "average_precision_95ci": [
+     0.3042,
+     0.4382
+    ],
+    "mean_roc_auc": 0.5835,
+    "roc_auc_95ci": [
+     0.5291,
+     0.6368
+    ]
+   },
+   "random_forest": {
+    "mean_average_precision": 0.3994,
+    "average_precision_95ci": [
+     0.3471,
+     0.4789
+    ],
+    "mean_roc_auc": 0.6563,
+    "roc_auc_95ci": [
+     0.606,
+     0.7033
+    ]
+   },
+   "xgboost": {
+    "mean_average_precision": 0.376,
+    "average_precision_95ci": [
+     0.3231,
+     0.4596
+    ],
+    "mean_roc_auc": 0.6525,
+    "roc_auc_95ci": [
+     0.6023,
+     0.6974
+    ]
+   },
+   "ft_transformer": {
+    "mean_average_precision": 0.3526,
+    "average_precision_95ci": [
+     0.3023,
+     0.433
+    ],
+    "mean_roc_auc": 0.6102,
+    "roc_auc_95ci": [
+     0.5545,
+     0.6573
+    ]
+   },
+   "hydro_unet": {
+    "mean_average_precision": 0.4305,
+    "average_precision_95ci": [
+     0.366,
+     0.5161
+    ],
+    "mean_roc_auc": 0.6478,
+    "roc_auc_95ci": [
+     0.5955,
+     0.702
+    ]
+   }
+  },
+  "real_rows_with_added_inputs": {
+   "logistic_regression": {
+    "mean_average_precision": 0.3443,
+    "average_precision_95ci": [
+     0.2895,
+     0.4342
+    ],
+    "mean_roc_auc": 0.5747,
+    "roc_auc_95ci": [
+     0.5211,
+     0.6294
+    ]
+   },
+   "random_forest": {
+    "mean_average_precision": 0.4136,
+    "average_precision_95ci": [
+     0.3615,
+     0.5053
+    ],
+    "mean_roc_auc": 0.6774,
+    "roc_auc_95ci": [
+     0.6264,
+     0.7179
+    ]
+   },
+   "xgboost": {
+    "mean_average_precision": 0.4268,
+    "average_precision_95ci": [
+     0.3741,
+     0.5121
+    ],
+    "mean_roc_auc": 0.6678,
+    "roc_auc_95ci": [
+     0.6128,
+     0.7137
+    ]
+   }
+  }
+ },
+ "change_from_real_only": {
+  "combined": {
+   "logistic_regression": {
+    "ap_change": 0.0101,
+    "ap_change_95ci": [
+     -0.0124,
+     0.0415
+    ],
+    "auc_change": 0.0088,
+    "auc_change_95ci": [
+     -0.0105,
+     0.0308
+    ]
+   },
+   "random_forest": {
+    "ap_change": 0.0014,
+    "ap_change_95ci": [
+     -0.0788,
+     0.0663
+    ],
+    "auc_change": -0.0061,
+    "auc_change_95ci": [
+     -0.0642,
+     0.0552
+    ]
+   },
+   "xgboost": {
+    "ap_change": -0.0362,
+    "ap_change_95ci": [
+     -0.1054,
+     0.0358
+    ],
+    "auc_change": -0.0054,
+    "auc_change_95ci": [
+     -0.0603,
+     0.0483
+    ]
+   },
+   "ft_transformer": {
+    "ap_change": 0.0213,
+    "ap_change_95ci": [
+     -0.0446,
+     0.076
+    ],
+    "auc_change": 0.0007,
+    "auc_change_95ci": [
+     -0.0658,
+     0.0623
+    ]
+   },
+   "hydro_unet": {
+    "ap_change": -0.0533,
+    "ap_change_95ci": [
+     -0.1244,
+     0.038
+    ],
+    "auc_change": -0.0424,
+    "auc_change_95ci": [
+     -0.1056,
+     0.032
+    ]
+   }
+  },
+  "real_rows_with_added_inputs": {
+   "logistic_regression": {
+    "ap_change": 0.0,
+    "ap_change_95ci": [
+     0.0,
+     0.0
+    ],
+    "auc_change": 0.0,
+    "auc_change_95ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "random_forest": {
+    "ap_change": 0.0156,
+    "ap_change_95ci": [
+     -0.0376,
+     0.0581
+    ],
+    "auc_change": 0.015,
+    "auc_change_95ci": [
+     -0.0194,
+     0.0477
+    ]
+   },
+   "xgboost": {
+    "ap_change": 0.0146,
+    "ap_change_95ci": [
+     -0.0383,
+     0.0612
+    ],
+    "auc_change": 0.0099,
+    "auc_change_95ci": [
+     -0.0225,
+     0.0385
+    ]
+   }
+  }
+ },
+ "selected_for_development_map": "random_forest",
+ "final_fit_rows": {
+  "real": 615,
+  "added_synthetic": 615
+ },
+ "limits": [
+  "The synthetic pattern was written after v2.1 results were seen. It favours low and built-up land, so any gain may come from that assumption, not from new evidence.",
+  "Four inputs have synthetic values at real places unless their source says real.",
+  "These test areas had already been seen. Any gain is exploratory.",
+  "Do not use these scores or this map as project results. Do not choose a real model, input or dataset from them."
+ ],
+ "runtime_s": 630,
+ "sha256": {
+  "rules": "a43160725d74b8aeebbb462e8f6327463c7f2a8b1ebd2a7a5c057b8f8c50e081",
+  "code": "c752f8968b257d49d868209a4b431785dac80b21b1f688bb24c49def19a14d19",
+  "synthetic_code": "13b21a750691e4cbec82a8a965d2dc118755e9a70c79c87dd0d715446e20ed98",
+  "benchmark_code": "f12c139737f06aa97190b268e95cc9dfdad8ea2f7e22eed85650da37a4519577",
+  "v2_1_predictions": "be69da7f9433ea176de9bddd7c3a38dc21e6e8d6f2d5a53bc54c3291bb0db15c",
+  "real_dataset_private": "8e6fcb4efcc86d1a1a033701a04989bc833eaacbf551f938ca82fb4601d37d1b",
+  "synthetic_manifest": "05482246f2a61d169813074829b02e7dd370a5c666e3d10b67fc7eb5a9788ce8",
+  "map": "5988230abc40c76f6106010bd333df5552e55ca50b2a728189d13daf25fe3a27"
+ }
+}

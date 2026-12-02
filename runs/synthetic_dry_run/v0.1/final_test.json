@@ -1,0 +1,36 @@
+{
+ "data_status": "SYNTHETIC",
+ "version": "synthetic-dry-run-v0.1",
+ "warning": "Code test only. Labels and requested datasets are made up. Scores say nothing about flooding in Bengaluru and must not be reported as project results",
+ "all_sites": {
+  "sites": 300,
+  "flooded": 85,
+  "average_precision": 0.449,
+  "roc_auc": 0.6616
+ },
+ "rejected_rows": {
+  "missing_location": 0,
+  "outside_wards_or_map": 0,
+  "exact_repeat": 0
+ },
+ "by_distance_from_training_site": {
+  "under_300m": {
+   "sites": 58,
+   "flooded": 18,
+   "average_precision": 0.5865,
+   "roc_auc": 0.6403
+  },
+  "300m_to_1200m": {
+   "sites": 242,
+   "flooded": 67,
+   "average_precision": 0.4146,
+   "roc_auc": 0.6685
+  },
+  "1200m_or_more": {
+   "sites": 0,
+   "flooded": 0,
+   "note": "Not scored: needs both flooded and not-flooded sites"
+  }
+ },
+ "note": "Generic SYNTHETIC stand-in. It is not the May 2025 test and does not replace it"
+}

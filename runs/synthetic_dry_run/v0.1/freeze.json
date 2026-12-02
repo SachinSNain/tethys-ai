@@ -1,0 +1,15 @@
+{
+ "data_status": "SYNTHETIC",
+ "version": "synthetic-dry-run-v0.1",
+ "warning": "Code test only. Labels and requested datasets are made up. Scores say nothing about flooding in Bengaluru and must not be reported as project results",
+ "sha256": {
+  "rules": "16d3895983d482fd6d6c70e72fe53f739101fe84405dfb897885031867a9d949",
+  "map": "cae419f8e4e1ea2a45c2cbc02f9c2906e74023d24ca75c09c11bdb6d934db9a5",
+  "training": "821e6f2ff99cc2ac80fe63b9ab624f0c0ebaaa9997461fe6c705ab494dd74210",
+  "products": "9ef8de6e5b9f23285a6761de42d5974b02817afbd629b9c2b0b5e22906c46555",
+  "data_manifest": "05482246f2a61d169813074829b02e7dd370a5c666e3d10b67fc7eb5a9788ce8",
+  "code": "13b21a750691e4cbec82a8a965d2dc118755e9a70c79c87dd0d715446e20ed98",
+  "benchmark_code": "f12c139737f06aa97190b268e95cc9dfdad8ea2f7e22eed85650da37a4519577"
+ },
+ "note": "Saved before opening the holdout"
+}

@@ -1,0 +1,32 @@
+{
+ "data_status": "SYNTHETIC",
+ "version": "synthetic-dry-run-v0.1",
+ "warning": "Code test only. Labels and requested datasets are made up. Scores say nothing about flooding in Bengaluru and must not be reported as project results",
+ "wards": 369,
+ "wards_held_by_register_check": 7,
+ "groundwater": {
+  "wards_with_enough_records": 174,
+  "wards_unknown": 195
+ },
+ "dual_stress": {
+  "wards": 10,
+  "out_of_wards_with_both_results": 171
+ },
+ "drain_pieces": {
+  "scored": 2306,
+  "needs_data": 1069
+ },
+ "wards_with_drain_rank": 245,
+ "recharge_sites": {
+  "eligible": 111,
+  "needs_field_review": 110,
+  "excluded": 79
+ },
+ "wards_with_recharge_rank": 75,
+ "encroachment_records": {
+  "not_recorded": 264,
+  "unknown": 139,
+  "recorded": 85
+ },
+ "note": "All rankings are SYNTHETIC. Never use them to choose real wards, drains or recharge sites"
+}

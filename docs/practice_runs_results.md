@@ -1,0 +1,49 @@
+# Practice run results: SYNTHETIC and HYBRID
+
+**These are not project results.** They only show that the code works from start to finish. Do not report these scores as flood findings, and do not use them to choose real models, inputs, settings or data. The real, provisional result is still **protocol v2.1**.
+
+**Location reviewers must not open this file or `runs/synthetic_dry_run/` or `runs/hybrid_run/`.**
+
+## 1. Synthetic-only run (`runs/synthetic_dry_run/v0.1/`)
+
+All labels and requested datasets were made up. The nine base inputs, grid, wards, roads and ward populations are real. This run does not read BBMP places, the 14 reviewed sites or any May 2025 records.
+
+| Model | AP | AUC |
+| --- | ---: | ---: |
+| XGBoost (practice map) | .664 | .707 |
+| Random forest | .652 | .709 |
+| U-Net | .616 | .663 |
+| FT-Transformer | .563 | .626 |
+| Logistic regression | .540 | .588 |
+
+- About 44% of evaluation rows are positive. I recalculated the scores from the saved predictions, and they matched to within 0.0001.
+- With shuffled labels, AUC was .504–.536 for LR, RF and XGBoost. The neural models were not tested this way.
+- Synthetic holdout: AUC .662, AP .449, 300 sites. **Design problems:** holdout sites had 1 inspection, but training sites had 3, and their positive rates differed (28% vs 43%). No holdout site was at least 1.2 km from a training site.
+- v0.1 has been used and is frozen (`freeze.json`). Any change needs a new version and folder.
+
+## 2. Combined real and synthetic run (`runs/hybrid_run/v0.1/results.json`)
+
+Training used the real v2.1 rows plus synthetic rows, capped at 1:1. **Testing used only the 680 real v2.1 rows (170 listed, 510 background).** Values are AP / AUC. Ranges are 95% intervals.
+
+| Model | Real only (v2.1) | Combined | AP change | AUC change |
+| --- | --- | --- | --- | --- |
+| Logistic regression | .344 / .575 | .354 / .584 | +.010 [-.012, +.042] | +.009 [-.011, +.031] |
+| Random forest | .398 / .662 | .399 / .656 | +.001 [-.079, +.066] | -.006 [-.064, +.055] |
+| XGBoost | .412 / .658 | .376 / .652 | -.036 [-.105, +.036] | -.005 [-.060, +.048] |
+| FT-Transformer | .331 / .610 | .353 / .610 | +.021 [-.045, +.076] | +.001 [-.066, +.062] |
+| U-Net | .484 / .690 | .430 / .648 | -.053 [-.124, +.038] | -.042 [-.106, +.032] |
+
+- **Every change interval includes zero**, so adding synthetic data did not clearly help or hurt any model.
+- When RF and XGBoost were trained on real rows only, with the four synthetic inputs added, AP rose by +.016 and +.015. Both intervals include zero. The added inputs contain no real measurements, so **a small score increase alone does not show that an input is useful.**
+- This run's development map uses random forest. **The project map is still the v2.1 XGBoost map.**
+- **Checked:** all recorded hashes match. The `real_only` scores exactly match the saved v2.1 results, and the v2.1 files have not changed. **Not checked:** the combined scores were not recalculated independently, because per-row predictions were not saved. The next version should save them using private-safe IDs.
+
+## Limits for both runs
+
+- The planted synthetic pattern was written **after** the v2.1 results were seen, and it favours low, built-up land.
+- Synthetic values do not show real conditions at real places.
+- The test areas had already been seen.
+
+## Not in Git
+
+`SYNTHETIC_score.tif` and `HYBRID_score.tif` stay local, because `.tif` files are gitignored.
