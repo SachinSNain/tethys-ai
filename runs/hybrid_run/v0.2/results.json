@@ -1,0 +1,445 @@
+{
+ "data_status": "HYBRID",
+ "version": "hybrid-run-v0.2",
+ "warning": "Development run that trains on real and SYNTHETIC data with careful mixing and tuning inside training areas only. It is not a project result and does not replace v2.1",
+ "test_rows": "Only the 680 real v2.1 listed and background rows. Background flood status is unknown",
+ "results": {
+  "v2_1": {
+   "logistic_regression": {
+    "mean_average_precision": 0.3443,
+    "average_precision_95ci": [
+     0.2895,
+     0.4342
+    ],
+    "mean_roc_auc": 0.5747,
+    "roc_auc_95ci": [
+     0.5211,
+     0.6294
+    ]
+   },
+   "random_forest": {
+    "mean_average_precision": 0.398,
+    "average_precision_95ci": [
+     0.3451,
+     0.4991
+    ],
+    "mean_roc_auc": 0.6624,
+    "roc_auc_95ci": [
+     0.6071,
+     0.7104
+    ]
+   },
+   "xgboost": {
+    "mean_average_precision": 0.4122,
+    "average_precision_95ci": [
+     0.3586,
+     0.4987
+    ],
+    "mean_roc_auc": 0.6579,
+    "roc_auc_95ci": [
+     0.608,
+     0.7074
+    ]
+   },
+   "ft_transformer": {
+    "mean_average_precision": 0.3313,
+    "average_precision_95ci": [
+     0.284,
+     0.4161
+    ],
+    "mean_roc_auc": 0.6095,
+    "roc_auc_95ci": [
+     0.5593,
+     0.6567
+    ]
+   },
+   "hydro_unet": {
+    "mean_average_precision": 0.4838,
+    "average_precision_95ci": [
+     0.4133,
+     0.5688
+    ],
+    "mean_roc_auc": 0.6902,
+    "roc_auc_95ci": [
+     0.6287,
+     0.7379
+    ]
+   }
+  },
+  "tuned_real_only": {
+   "logistic_regression": {
+    "mean_average_precision": 0.4802,
+    "average_precision_95ci": [
+     0.4181,
+     0.5733
+    ],
+    "mean_roc_auc": 0.7165,
+    "roc_auc_95ci": [
+     0.6618,
+     0.7604
+    ]
+   },
+   "random_forest": {
+    "mean_average_precision": 0.4101,
+    "average_precision_95ci": [
+     0.3551,
+     0.4994
+    ],
+    "mean_roc_auc": 0.6824,
+    "roc_auc_95ci": [
+     0.6315,
+     0.7204
+    ]
+   },
+   "xgboost": {
+    "mean_average_precision": 0.3861,
+    "average_precision_95ci": [
+     0.3411,
+     0.4672
+    ],
+    "mean_roc_auc": 0.6556,
+    "roc_auc_95ci": [
+     0.603,
+     0.699
+    ]
+   },
+   "ft_transformer": {
+    "mean_average_precision": 0.3103,
+    "average_precision_95ci": [
+     0.2668,
+     0.3849
+    ],
+    "mean_roc_auc": 0.5842,
+    "roc_auc_95ci": [
+     0.5276,
+     0.6325
+    ]
+   },
+   "hydro_unet": {
+    "mean_average_precision": 0.4932,
+    "average_precision_95ci": [
+     0.421,
+     0.5804
+    ],
+    "mean_roc_auc": 0.7248,
+    "roc_auc_95ci": [
+     0.6692,
+     0.7667
+    ]
+   }
+  },
+  "tuned_hybrid": {
+   "logistic_regression": {
+    "mean_average_precision": 0.4841,
+    "average_precision_95ci": [
+     0.4191,
+     0.5754
+    ],
+    "mean_roc_auc": 0.7146,
+    "roc_auc_95ci": [
+     0.6608,
+     0.762
+    ]
+   },
+   "random_forest": {
+    "mean_average_precision": 0.3959,
+    "average_precision_95ci": [
+     0.3417,
+     0.4843
+    ],
+    "mean_roc_auc": 0.668,
+    "roc_auc_95ci": [
+     0.6193,
+     0.7058
+    ]
+   },
+   "xgboost": {
+    "mean_average_precision": 0.3778,
+    "average_precision_95ci": [
+     0.3341,
+     0.4595
+    ],
+    "mean_roc_auc": 0.6597,
+    "roc_auc_95ci": [
+     0.6084,
+     0.7049
+    ]
+   },
+   "ft_transformer": {
+    "mean_average_precision": 0.3526,
+    "average_precision_95ci": [
+     0.3041,
+     0.4362
+    ],
+    "mean_roc_auc": 0.6245,
+    "roc_auc_95ci": [
+     0.5702,
+     0.6718
+    ]
+   },
+   "hydro_unet": {
+    "mean_average_precision": 0.4955,
+    "average_precision_95ci": [
+     0.4236,
+     0.5819
+    ],
+    "mean_roc_auc": 0.7168,
+    "roc_auc_95ci": [
+     0.663,
+     0.7656
+    ]
+   }
+  }
+ },
+ "changes": {
+  "tuned_hybrid_minus_tuned_real_only": {
+   "logistic_regression": {
+    "ap_change": 0.0039,
+    "ap_change_95ci": [
+     -0.0204,
+     0.0266
+    ],
+    "auc_change": -0.0019,
+    "auc_change_95ci": [
+     -0.0134,
+     0.0114
+    ]
+   },
+   "random_forest": {
+    "ap_change": -0.0142,
+    "ap_change_95ci": [
+     -0.0296,
+     0.001
+    ],
+    "auc_change": -0.0144,
+    "auc_change_95ci": [
+     -0.0286,
+     0.0021
+    ]
+   },
+   "xgboost": {
+    "ap_change": -0.0083,
+    "ap_change_95ci": [
+     -0.0367,
+     0.018
+    ],
+    "auc_change": 0.0041,
+    "auc_change_95ci": [
+     -0.0204,
+     0.0285
+    ]
+   },
+   "ft_transformer": {
+    "ap_change": 0.0423,
+    "ap_change_95ci": [
+     0.008,
+     0.0785
+    ],
+    "auc_change": 0.0403,
+    "auc_change_95ci": [
+     -0.0027,
+     0.0789
+    ]
+   },
+   "hydro_unet": {
+    "ap_change": 0.0023,
+    "ap_change_95ci": [
+     -0.0492,
+     0.0429
+    ],
+    "auc_change": -0.008,
+    "auc_change_95ci": [
+     -0.0374,
+     0.0229
+    ]
+   }
+  },
+  "tuned_real_only_minus_v2_1": {
+   "logistic_regression": {
+    "ap_change": 0.1359,
+    "ap_change_95ci": [
+     0.0739,
+     0.2086
+    ],
+    "auc_change": 0.1418,
+    "auc_change_95ci": [
+     0.0902,
+     0.1955
+    ]
+   },
+   "random_forest": {
+    "ap_change": 0.0121,
+    "ap_change_95ci": [
+     -0.0494,
+     0.0606
+    ],
+    "auc_change": 0.02,
+    "auc_change_95ci": [
+     -0.0207,
+     0.0596
+    ]
+   },
+   "xgboost": {
+    "ap_change": -0.0261,
+    "ap_change_95ci": [
+     -0.0735,
+     0.024
+    ],
+    "auc_change": -0.0023,
+    "auc_change_95ci": [
+     -0.0373,
+     0.0274
+    ]
+   },
+   "ft_transformer": {
+    "ap_change": -0.021,
+    "ap_change_95ci": [
+     -0.0736,
+     0.0316
+    ],
+    "auc_change": -0.0253,
+    "auc_change_95ci": [
+     -0.0789,
+     0.022
+    ]
+   },
+   "hydro_unet": {
+    "ap_change": 0.0094,
+    "ap_change_95ci": [
+     -0.0461,
+     0.0732
+    ],
+    "auc_change": 0.0346,
+    "auc_change_95ci": [
+     -0.0166,
+     0.0895
+    ]
+   }
+  },
+  "tuned_hybrid_minus_v2_1": {
+   "logistic_regression": {
+    "ap_change": 0.1398,
+    "ap_change_95ci": [
+     0.0756,
+     0.2124
+    ],
+    "auc_change": 0.1399,
+    "auc_change_95ci": [
+     0.0911,
+     0.1937
+    ]
+   },
+   "random_forest": {
+    "ap_change": -0.0021,
+    "ap_change_95ci": [
+     -0.0666,
+     0.0477
+    ],
+    "auc_change": 0.0056,
+    "auc_change_95ci": [
+     -0.0379,
+     0.0474
+    ]
+   },
+   "xgboost": {
+    "ap_change": -0.0344,
+    "ap_change_95ci": [
+     -0.0822,
+     0.0201
+    ],
+    "auc_change": 0.0018,
+    "auc_change_95ci": [
+     -0.0379,
+     0.0363
+    ]
+   },
+   "ft_transformer": {
+    "ap_change": 0.0213,
+    "ap_change_95ci": [
+     -0.0374,
+     0.0775
+    ],
+    "auc_change": 0.015,
+    "auc_change_95ci": [
+     -0.041,
+     0.0656
+    ]
+   },
+   "hydro_unet": {
+    "ap_change": 0.0117,
+    "ap_change_95ci": [
+     -0.0525,
+     0.0761
+    ],
+    "auc_change": 0.0266,
+    "auc_change_95ci": [
+     -0.0275,
+     0.0824
+    ]
+   }
+  }
+ },
+ "synthetic_weight_chosen": {
+  "logistic_regression": {
+   "0": "weighted:0.25",
+   "1": "weighted:0.1",
+   "2": "weighted:0.1",
+   "3": "weighted:0.5",
+   "4": "weighted:0.5",
+   "5": "weighted:0"
+  },
+  "random_forest": {
+   "0": "weighted:0",
+   "1": "weighted:0",
+   "2": "weighted:0.5",
+   "3": "weighted:0",
+   "4": "weighted:0.5",
+   "5": "weighted:0"
+  },
+  "xgboost": {
+   "0": "weighted:0",
+   "1": "weighted:0",
+   "2": "weighted:0",
+   "3": "weighted:0.25",
+   "4": "weighted:0.1",
+   "5": "weighted:0.5"
+  },
+  "ft_transformer": {
+   "0": "pretrain_then_finetune:1.0",
+   "1": "pretrain_then_finetune:1.0",
+   "2": "weighted:0",
+   "3": "weighted:1.0",
+   "4": "weighted:0.5",
+   "5": "weighted:0.25"
+  },
+  "hydro_unet": {
+   "0": "pretrain_then_finetune:1.0",
+   "1": "pretrain_then_finetune:1.0",
+   "2": "weighted:0",
+   "3": "weighted:0",
+   "4": "weighted:0",
+   "5": "weighted:0.25"
+  }
+ },
+ "limits": [
+  "The synthetic pattern was written after v2.1 results were seen, so any gain may come from that assumption.",
+  "Four inputs have synthetic values at real places.",
+  "The real test areas had already been seen in v2.1 and HYBRID v0.1. Results are exploratory.",
+  "No map was made in v0.2. Do not use these scores to choose a real model, input or dataset."
+ ],
+ "sha256": {
+  "rules": "eae1ce2ecbd7bab239d658ec376cb12baf4626a1afa0464daa5f08022e631c9d",
+  "code": "4c54884bdc25dc88549abc7f753987adea338c5763bffb9b843cdde835b12a37",
+  "hybrid_v0_1_code": "c752f8968b257d49d868209a4b431785dac80b21b1f688bb24c49def19a14d19",
+  "synthetic_code": "13b21a750691e4cbec82a8a965d2dc118755e9a70c79c87dd0d715446e20ed98",
+  "benchmark_code": "f12c139737f06aa97190b268e95cc9dfdad8ea2f7e22eed85650da37a4519577",
+  "v2_1_predictions": "be69da7f9433ea176de9bddd7c3a38dc21e6e8d6f2d5a53bc54c3291bb0db15c",
+  "real_dataset_private": "8e6fcb4efcc86d1a1a033701a04989bc833eaacbf551f938ca82fb4601d37d1b",
+  "synthetic_manifest": "05482246f2a61d169813074829b02e7dd370a5c666e3d10b67fc7eb5a9788ce8",
+  "predictions_logistic_regression": "fea17cdb50e7426ca45b7b68d697993f9cd3a2b861786a65c0427ffac16fec50",
+  "predictions_random_forest": "390b6817e35cc7f46212c0d0b178c33b945aef8dfd989d6d493c5ae2f2dd5a45",
+  "predictions_xgboost": "44c586ec3878e1d7a7e1bba4ff768631e1479917028ce16eed499e45ad762104",
+  "predictions_ft_transformer": "57be6ed08190512df95ee08170266ce4be947c2f014ac65afca2c225f1f90151",
+  "predictions_hydro_unet": "6821b21bce2693eac76f63fd4ad3dba4c85774d06e7c4055ea9906ea9221a80e"
+ }
+}

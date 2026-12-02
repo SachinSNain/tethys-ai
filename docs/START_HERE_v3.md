@@ -237,7 +237,7 @@ First, explain the task, list the files you need and suggest a short plan. Wait 
 | Drain layer as a model input | **Failed its preset limits.** Use it for reports only ([limits](drain_input_gate.md)) |
 | Data still needed | [Dataset availability and plan](datasets_availability.md). Low-urgency items are left out |
 | Practice run with made-up data | **Finished (v0.1, frozen).** [Guide](synthetic_dry_run.md) · [Results](practice_runs_results.md). **Not real results** |
-| Combined real and synthetic run (HYBRID) | **Finished (v0.1). No clear gain or loss from synthetic data.** [Guide and steps for adding real data](hybrid_run.md) · [Results](practice_runs_results.md). **Not project results** |
+| Combined real and synthetic run (HYBRID) | **v0.1 and v0.2 finished. Careful mixing and tuning (v0.2) still gave no reliable real gain.** [Guide and steps for adding real data](hybrid_run.md) · [Results](practice_runs_results.md). **Not project results** |
 | Known weaknesses | [Weakness register](weakness_register.md) |
 | Final report | **Not finished** |
 | May 2025 test | **Locked** |

@@ -47,3 +47,44 @@ Training used the real v2.1 rows plus synthetic rows, capped at 1:1. **Testing u
 ## Not in Git
 
 `SYNTHETIC_score.tif` and `HYBRID_score.tif` stay local, because `.tif` files are gitignored.
+
+## 3. HYBRID v0.2: balanced mixing and nested tuning (`runs/hybrid_run/v0.2/`)
+
+Rules: `configs/hybrid_run_v0_2.json`, committed before any v0.2 scores were seen. Changes from v0.1:
+- Classes are balanced inside each source.
+- Tuning chooses the synthetic weight (0, 0.1, 0.25, 0.5 or 1) and small model-setting grids.
+- The neural models can also pretrain on synthetic data, then fine-tune on real data.
+
+All choices were made by leave-one-area-out validation on real training rows only. A **tuned real-only** control uses the same tuning with the synthetic weight fixed at 0. Every held-out prediction is saved, and **all scores were recalculated from those files and matched exactly**.
+
+**Disclosure:** a smoke test before the run printed test-area-0 scores for settings cut down to 1–2 epochs. The rules were already fixed, and nothing was changed afterwards.
+
+Values are AP / AUC on the same 680 real test rows. Ranges are 95% intervals.
+
+| Model | v2.1 | Tuned real-only | Tuned hybrid | Hybrid − real-only, AP |
+| --- | --- | --- | --- | --- |
+| Logistic regression | .344 / .575 | .480 / .717 | .484 / .715 | +.004 [-.020, +.027] |
+| Random forest | .398 / .662 | .410 / .682 | .396 / .668 | -.014 [-.030, +.001] |
+| XGBoost | .412 / .658 | .386 / .656 | .378 / .660 | -.008 [-.037, +.018] |
+| FT-Transformer | .331 / .610 | .310 / .584 | .353 / .625 | **+.042 [+.008, +.079]** |
+| U-Net | .484 / .690 | .493 / .725 | .496 / .717 | +.002 [-.049, +.043] |
+
+**What the synthetic rows did:**
+- They clearly helped only FT-Transformer, which was the weakest model. It mainly brought FT back to about its v2.1 level.
+- For the other four models, the change was close to zero.
+- In 12 of the 30 area-and-model choices, tuning chose a synthetic weight of 0.
+
+**Why logistic regression jumped. This is a diagnostic on already-seen test areas, not a selection.** I refitted it with each input set:
+
+| Inputs | AP / AUC |
+| --- | --- |
+| Four v2.1 inputs | .343 / .575 |
+| Nine real inputs | .404 / .650 |
+| Nine real + four synthetic layers | .480 / .717 |
+
+- The first part of the gain comes from **real inputs** that v2.1 logistic regression did not use, such as elevation and 300 m TPI. This idea should be tested in a v3.0 run whose rules are fixed first.
+- The second part comes from the **synthetic map layers**. Those layers contain no real drain, rain or low-point information. On their own, none separates the real labels well: each single-layer AUC is at most .56. The made-up rain fields and low points are smooth across the city, so they most likely act as **location proxies**. They let the model pick up where BBMP-listed places cluster, rather than real flood causes.
+- The same caution applies to the tuned real-only U-Net (.725), because it also uses the four synthetic layers.
+- **These gains must not be reported as real improvements.**
+
+**Conclusion:** mixing synthetic data more carefully did not make it a reliable source of real improvement. v2.1 remains the real, provisional result.

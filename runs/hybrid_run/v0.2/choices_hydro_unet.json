@@ -1,0 +1,136 @@
+{
+ "0": {
+  "tuned_real_only": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4519
+  },
+  "tuned_hybrid": {
+   "inputs": "all_thirteen",
+   "strategy": "pretrain_then_finetune",
+   "synthetic_weight": 1.0,
+   "pretrain_epochs": 10,
+   "inner_ap": 0.4723
+  },
+  "inner_areas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "candidates": 4
+ },
+ "1": {
+  "tuned_real_only": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4088
+  },
+  "tuned_hybrid": {
+   "inputs": "all_thirteen",
+   "strategy": "pretrain_then_finetune",
+   "synthetic_weight": 1.0,
+   "pretrain_epochs": 10,
+   "inner_ap": 0.4794
+  },
+  "inner_areas": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ],
+  "candidates": 4
+ },
+ "2": {
+  "tuned_real_only": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4711
+  },
+  "tuned_hybrid": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4711
+  },
+  "inner_areas": [
+   0,
+   1,
+   3,
+   4,
+   5
+  ],
+  "candidates": 4
+ },
+ "3": {
+  "tuned_real_only": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4148
+  },
+  "tuned_hybrid": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4148
+  },
+  "inner_areas": [
+   0,
+   1,
+   2,
+   4,
+   5
+  ],
+  "candidates": 4
+ },
+ "4": {
+  "tuned_real_only": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.5202
+  },
+  "tuned_hybrid": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.5202
+  },
+  "inner_areas": [
+   0,
+   1,
+   2,
+   3,
+   5
+  ],
+  "candidates": 4
+ },
+ "5": {
+  "tuned_real_only": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0,
+   "inner_ap": 0.4866
+  },
+  "tuned_hybrid": {
+   "inputs": "all_thirteen",
+   "strategy": "weighted",
+   "synthetic_weight": 0.25,
+   "inner_ap": 0.5039
+  },
+  "inner_areas": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "candidates": 4
+ }
+}
