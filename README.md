@@ -35,6 +35,8 @@ The project has a provisional nine-band predictor stack, a reviewed flood invent
 
 The review submissions retain their original filenames and text for provenance. Use the working inventory above for current decisions.
 
+For the 2015–2021 estimated rainfall and drainage input set, see the [scenario build guide](docs/scenario_2015_2021.md).
+
 ## Run the local preview
 
 Use Python 3.12 from the project root.

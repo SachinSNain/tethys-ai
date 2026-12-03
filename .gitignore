@@ -42,3 +42,11 @@ __pycache__/
 /runs/evidence_geocoding/*/osm2021_gazetteer.parquet
 /runs/**/*.log
 /runs/**/*_logs/
+
+
+# Local source downloads for the Bengaluru benchmark
+/Rainfall/
+/StormWater_Drainage/
+/Ward Delimitation/
+/data-kabir/
+/SWD-Vul-lat-long-details-18.5.2020-1.pdf

@@ -1,0 +1,462 @@
+{
+  "version": "benchmark-2015-2021-kabir-v0.2",
+  "period": [
+    "2015-01-01",
+    "2021-12-31"
+  ],
+  "status": "Exploratory retrospective benchmark using observed and estimated predictors.",
+  "features": [
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "built_up",
+    "worldcover_water_distance",
+    "mean_estimated_drain_distance_m",
+    "mean_taluk_annual_rain_mm",
+    "mean_taluk_swm_rain_mm",
+    "mean_estimated_major_drain_distance_m"
+  ],
+  "counts": {
+    "background": 525,
+    "listed": 175
+  },
+  "label_meaning": "Listed vulnerability versus matched locations with unknown flooding status",
+  "sampling": {
+    "matching": "Built-up bins within each held-out area",
+    "background_shortfalls": {},
+    "support_m": 100,
+    "purge_m": 1200,
+    "fold_geometry": {
+      "block_m": 2000,
+      "x_cuts": [
+        776000.0,
+        784000.0
+      ],
+      "y_cuts": [
+        [
+          1434000.0
+        ],
+        [
+          1436000.0
+        ],
+        [
+          1434000.0
+        ]
+      ]
+    },
+    "rows_by_area": {
+      "0": {
+        "train_after_purge": 580,
+        "test": 104
+      },
+      "1": {
+        "train_after_purge": 557,
+        "test": 112
+      },
+      "2": {
+        "train_after_purge": 513,
+        "test": 152
+      },
+      "3": {
+        "train_after_purge": 539,
+        "test": 128
+      },
+      "4": {
+        "train_after_purge": 582,
+        "test": 100
+      },
+      "5": {
+        "train_after_purge": 586,
+        "test": 104
+      }
+    }
+  },
+  "bootstrap_repeats": 500,
+  "limits": [
+    "The 2022 drainage archive is projected to earlier years using simulated availability.",
+    "Missing rainfall totals are estimated using local and regional climate normals.",
+    "The scores assess ranking of BBMP-listed places against backgrounds with unknown flood status."
+  ],
+  "scores": {
+    "logistic_regression": {
+      "ap": 0.40328052575093704,
+      "auc": 0.6543604464386126,
+      "ap_95ci": [
+        0.3461,
+        0.4922
+      ],
+      "auc_95ci": [
+        0.5976,
+        0.7095
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.5034927888138713,
+          "roc_auc": 0.6913214990138068
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.3477894685289954,
+          "roc_auc": 0.5714285714285715
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.3877135731254268,
+          "roc_auc": 0.662280701754386
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.3699150186694824,
+          "roc_auc": 0.6539713541666667
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.35539761843251777,
+          "roc_auc": 0.6538666666666666
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.4553746869353285,
+          "roc_auc": 0.693293885601578
+        }
+      ]
+    },
+    "random_forest": {
+      "ap": 0.42963275466019035,
+      "auc": 0.6566363874614922,
+      "ap_95ci": [
+        0.3702,
+        0.5282
+      ],
+      "auc_95ci": [
+        0.6028,
+        0.7086
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.6118860225594218,
+          "roc_auc": 0.7455621301775148
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.3530202988919407,
+          "roc_auc": 0.6313775510204082
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.36296924817072074,
+          "roc_auc": 0.6336565096952909
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.3397578824213122,
+          "roc_auc": 0.603515625
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.46617318221920223,
+          "roc_auc": 0.6309333333333333
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.44398989369854414,
+          "roc_auc": 0.6947731755424064
+        }
+      ]
+    },
+    "xgboost": {
+      "ap": 0.3858024807746893,
+      "auc": 0.6200450358502434,
+      "ap_95ci": [
+        0.3321,
+        0.4783
+      ],
+      "auc_95ci": [
+        0.568,
+        0.6784
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.49979833435154264,
+          "roc_auc": 0.6701183431952663
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.28458037352985616,
+          "roc_auc": 0.5416666666666667
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.3656956217815067,
+          "roc_auc": 0.639196675900277
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.2900317220565729,
+          "roc_auc": 0.5540364583333333
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.38453378088862233,
+          "roc_auc": 0.5904000000000001
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.4901750520400352,
+          "roc_auc": 0.7248520710059172
+        }
+      ]
+    },
+    "ft_transformer": {
+      "ap": 0.41960645970650085,
+      "auc": 0.667336437091904,
+      "ap_95ci": [
+        0.3607,
+        0.5056
+      ],
+      "auc_95ci": [
+        0.615,
+        0.7168
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.5934629211846956,
+          "roc_auc": 0.7943786982248521
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.37135262048978857,
+          "roc_auc": 0.6194727891156463
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.37421178344275335,
+          "roc_auc": 0.6521237303785781
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.3802274560725498,
+          "roc_auc": 0.63671875
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.39023272676097975,
+          "roc_auc": 0.5888
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.40815125028823773,
+          "roc_auc": 0.7125246548323472
+        }
+      ]
+    },
+    "hydro_unet": {
+      "ap": 0.4120016896547211,
+      "auc": 0.6494123543242782,
+      "ap_95ci": [
+        0.355,
+        0.5014
+      ],
+      "auc_95ci": [
+        0.5947,
+        0.701
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.5476931137890497,
+          "roc_auc": 0.7652859960552268
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.3329337445535576,
+          "roc_auc": 0.6356292517006803
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.41032114204587916,
+          "roc_auc": 0.63134810710988
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.3233675321611358,
+          "roc_auc": 0.5621744791666666
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.5040061137101117,
+          "roc_auc": 0.6832
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.35368849166859273,
+          "roc_auc": 0.6188362919132151
+        }
+      ]
+    }
+  },
+  "paired_differences_from_v0.1": {
+    "logistic_regression": {
+      "ap": 0.06341548992099089,
+      "auc": 0.0640015469853531,
+      "ap_95ci": [
+        0.0168,
+        0.1082
+      ],
+      "auc_95ci": [
+        0.0212,
+        0.0996
+      ]
+    },
+    "random_forest": {
+      "ap": 0.05257186963373334,
+      "auc": 0.04600091044366528,
+      "ap_95ci": [
+        0.0045,
+        0.1029
+      ],
+      "auc_95ci": [
+        0.0053,
+        0.0853
+      ]
+    },
+    "xgboost": {
+      "ap": 0.03807237921250772,
+      "auc": 0.051380030561338885,
+      "ap_95ci": [
+        -0.0069,
+        0.0851
+      ],
+      "auc_95ci": [
+        0.0102,
+        0.088
+      ]
+    },
+    "ft_transformer": {
+      "ap": 0.062111867212574334,
+      "auc": 0.05377030605195787,
+      "ap_95ci": [
+        -0.0163,
+        0.1153
+      ],
+      "auc_95ci": [
+        0.0026,
+        0.1036
+      ]
+    },
+    "hydro_unet": {
+      "ap": 0.062123371643772074,
+      "auc": 0.0629280562724539,
+      "ap_95ci": [
+        0.0034,
+        0.1075
+      ],
+      "auc_95ci": [
+        0.0055,
+        0.1125
+      ]
+    }
+  },
+  "reproduction": {
+    "dataset_sha256": "381270ba8500a1ef329f85a94a0d3b2a5e25045fb7db2b3d47789177dcc861cf",
+    "predictions_sha256": "d88923f819b307d6cf2cd2ed74825480e1bf2bc430f2baaf7de25e144abf3606",
+    "predictor_manifest_sha256": "a126954c970683d4818bc27693cb96aef3282009d0d14eb3df20d90c5620dc0c",
+    "baseline_predictions_sha256": "9891e5d0dc558634e321ac1289f97f9977406bf4eb3913cb27a24d61904b9bbf",
+    "settings_sha256": "401fc039b0a0ff86a4accdcaa6eb9fdf18937951dbf3709c211be373f78181cf",
+    "torch_version": "2.15.0+cpu"
+  }
+}
