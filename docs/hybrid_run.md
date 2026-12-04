@@ -75,4 +75,4 @@ For drains, add `"full_drain_gate_passed": true` only after that check really pa
 
 A dataset that never arrives must be **left out** of the real version. Its synthetic replacement must not stay in.
 
-Well, recharge-site, drain-condition and ward-register data (H7, H8, M7 and M6) do not train the flood model. They are used only for ward results, so they need a separate replacement step that is not built yet. The replacement settings here do not make real ward rankings.
+Well, recharge-site, drain-condition and ward-register data (H7, H8, M7 and M6) are handled by the separate [real ward evidence intake](ward_evidence_intake.md). It stages private evidence for ward reporting. Rankings remain pending the full evidence and review required by the project plan.

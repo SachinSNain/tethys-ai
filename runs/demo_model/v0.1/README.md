@@ -2,6 +2,13 @@
 
 **Not the project benchmark.** Models were trained on the [demonstration labels](../../demo_labels/v0.1/README.md): BBMP/KSRSAC official-list points, which are real but undated, and in one setup synthetic derived points as well. They were then **tested on the 14 verified, dated flood sites**. The city-wide maps in `maps/` are demonstration maps, not validated flood-risk maps; each GeoTIFF carries a `STATUS` tag saying so.
 
+> **Old experiment: do not use in the final submission.** The results below have not been changed. Known problems:
+>
+> - **Synthetic labels:** one setup uses them, and the final project does not.
+> - **Possible holdout information:** project notes date two of the OpenCity lists used for training to July 2025. Do not use these models for the May 2025 test.
+> - **Shared backgrounds:** the official-plus-synthetic setup used five background cells for both training and testing. The official-only setup shared none.
+> - **Test sites:** "verified" is the saved name. Not every site is confirmed as independently reviewed, and Marathahalli's location is unclear. See [known limits](../../../docs/course_submission_scope.md).
+
 ## Setup
 
 - **Inputs:** 9 predictors from the v0.3 stack (elevation, slope, TPI at 90 m and 300 m, NDVI, NDBI, MNDWI, built-up, distance to mapped lake and tank basins), on a 30 m grid.
@@ -27,7 +34,7 @@
 | *Baseline: sunken ground (−TPI 90 m)* | *0.72 (0.61–0.83)* | |
 | *Baseline: near a lake or tank basin* | *0.51 (0.36–0.64)* | |
 
-**These scores look high, but built-up fraction alone already gets 0.82.** All 14 verified sites are in dense urban areas, while random city cells include farms, parks and the outskirts. Most of this score just says "this is the built-up city".
+**These scores look high, but built-up fraction alone already gets 0.82.** Most of the 14 sites are in built-up areas, but not all: one has a built-up value of only 0.22. Random cells can also be outside built-up areas, so this test can reward a model for finding the built-up city.
 
 ### Test 2, the fairer test: verified sites against random built-up cells only (built-up ≥ 0.5)
 
@@ -45,9 +52,9 @@ Saved in `urban_matched_check.json`.
 
 ## What this shows
 
-1. **Within the city, the simple "sunken ground" rule (0.71) is about as good as most trained models.** Underpasses are, by construction, the lowest points on the road. The U-Net trained on the official list scored highest (0.77), but its interval overlaps the baseline, so with 14 test sites the difference is not established.
+1. **Within the city, the simple "sunken ground" rule (0.71) is about as good as most trained models.** We have not tested why. The U-Net trained on the official list scored highest (0.77), but its interval overlaps the baseline, so with 14 test sites the difference is not established.
 2. **Adding synthetic points shifts the models towards TPI.** XGBoost's TPI importance rises from 0.06 to 0.34, because the synthetic points were chosen by TPI. The models are relearning the rule we planted, as expected.
-3. **Distance to lake and tank basins does not separate the verified sites (0.51).** That fits the earlier finding that the verified sites, mostly underpasses, are a different flood type from the official lists, which are mostly residential layouts near tanks.
+3. **Distance to lake and tank basins does not separate the verified sites (0.51).** We have not tested why, or whether the sites and official lists show different types of flooding.
 4. **The intervals are wide, because there are only 14 test sites.** This is the data-limited case: the pipeline works end to end, but a reliable comparison between models needs more verified sites.
 
 ## Files

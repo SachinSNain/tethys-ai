@@ -21,9 +21,9 @@ Suggested owners come from the [team plan](START_HERE_v3.md#5-who-does-what). **
 | 7 | Review results, explanations and limits (RQ1 and RQ2) | Aryan and Sachin, if not location reviewers | The writing does not claim too much | |
 | 8 | Check the historical lake maps by hand (RQ3) | Kabir | Accuracy and limits are recorded | |
 | 9 | Review ward screening and agree its weights (RQ4) | Naman and Kabir | Missing drain, recharge and local groundwater evidence is stated | |
-| 10 | Add the missing app views, such as detailed maps and historical change | Naman | The app matches the saved data | |
-| 11 | Test the AI assistant live ([guide](ward_assistant_v0.1.md)). It may cost money | Someone with API access | Answers are checked against sources. If not tested, report it as incomplete | |
-| 12 | Write the report, using the [weakness register](weakness_register.md) | Everyone | All objectives, research questions and limits are covered | |
+| 10 | Add detailed susceptibility and historical change views | Naman | The app matches the saved data | Implemented with saved historical rasters and ward summaries. Original 30 m susceptibility raster outstanding |
+| 11 | Test the AI assistant live ([guide](ward_assistant_v0.1.md)). It may cost money | Someone with approved API access | Answers are checked against sources | Eight offline checks passed. Live integration incomplete |
+| 12 | Write the report, using the [weakness register](weakness_register.md) | Everyone | All objectives, research questions and limits are covered | [Draft ready for team review](course_report_draft.md) |
 | 13 | Freeze the model, map, cutoffs and test rules | Everyone | The commit and file hashes are recorded | |
 | 14 | Run the May 2025 test once, only after task 13 | Steward | The result is reported, even if poor | |
 
@@ -40,6 +40,8 @@ Do this only if there is time. See the [prompts](ai_research_prompts.md) and [se
 | Prompt 4, drain and rainfall data | Not run |
 | Prompt 5, check reports | Not run. Needed before relying on any report finding |
 | [Data requests](data_request_templates.md) | **Not sent.** Also ask for the lists below |
+| [Public-data check](datasets_availability.md#public-data-check-2-december-2026) | M2 and M4 held. Original M5 rasters checked locally for provisional reporting |
+| [Ward evidence intake](ward_evidence_intake.md) | Code and tests in place. Waiting for accepted real replacement files |
 
 **Add to the requests before sending:**
 - KSNDMC: the original of the list printed on 30 August 2018, its date and method, and the 2017 and 2019 lists mentioned in reports.

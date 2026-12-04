@@ -26,6 +26,8 @@ python -m streamlit run app/ward_dashboard.py
 
 The tests use fake AI replies and make no API calls. They cover correct answers, made-up numbers and sources, mixed-up wards, unsafe wording, hidden instructions, duplicate ward names, refusals, cut-off replies and service errors.
 
+On 2 December 2026, all eight assistant checks passed offline. In the local browser, “Compare susceptibility” returned the fixed-rule answer with its source labels. Live questions, source checking and fallback logging remain pending approval for API access, cost and data sharing.
+
 **Before calling this complete,** a team member with API access should:
 1. Run a fixed set of questions with AI turned on.
 2. Compare every answer with its sources.

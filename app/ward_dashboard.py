@@ -16,12 +16,16 @@ from shapely.geometry import mapping, shape
 import streamlit as st
 
 from app.ward_assistant import ask
-from app.ward_report import BOUNDARY_SOURCE, build_ward_pdf
+from app.ward_maps import show_ward_image
+from app.ward_report import BOUNDARY_SOURCE, LANDSAT_SOURCE, build_ward_pdf, historical_metrics
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WARD_RUN = ROOT / "runs/ward_analysis/v0.3"
 SCREENING_RUN = ROOT / "runs/ward_screening/v0.1"
+PROTOCOL_RUN = ROOT / "runs/protocol_v2/v0.2"
+HISTORY_RUN = ROOT / "runs/historical_change/v0.1"
+CHANGE_RUN = ROOT / "runs/ward_change/v0.1"
 POPULATION = "population_estimate_2025_on_valid_support"
 COVERED_POPULATION = "population_estimate_2025_inside_valid_predictor_area"
 VALID_SHARE = "predictor_valid_fraction_of_ward"
@@ -87,6 +91,21 @@ def load_screening(directory, expected_keys, expected_files):
     if len(table) != len(expected_keys) or set(table.ward_key) != set(expected_keys):
         raise ValueError("The screening table and ward table have different wards.")
     return summary, table.astype(object).where(table.notna(), None).set_index("ward_key").to_dict("index")
+
+
+@st.cache_data(show_spinner=False)
+def load_change(directory, expected_keys, expected_files):
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    if (manifest["version"], manifest["data_status"], manifest["release_status"]) != (
+            "ward-change-v0.1", "real", "provisional"):
+        raise ValueError("Expected the saved provisional ward change table.")
+    payload = (directory / "ward_change.csv").read_bytes()
+    if not matches_hash("ward_change.csv", payload, manifest["outputs"]["ward_change.csv"]):
+        raise ValueError("The ward change table differs from the saved run.")
+    table = pd.read_csv(StringIO(payload.decode("utf-8")), index_col="ward_key")
+    if len(table) != len(expected_keys) or set(table.index) != set(expected_keys):
+        raise ValueError("The change table and explorer have different wards.")
+    return table.to_dict("index")
 
 
 def screening_fields(row, eligible):
@@ -244,7 +263,8 @@ def show_template(answer):
 
 
 def show_ward_answers(rows, evidence_by_ward, evidence, links, manifest, names):
-    with st.expander("Ask about the selected wards"):
+    st.subheader("Ask about the selected wards")
+    with st.container():
         with st.form("ward_question"):
             question = st.text_input("Question", max_chars=240, placeholder="Compare susceptibility")
             use_llm = st.checkbox("Use AI to write the answer (optional)", value=False)
@@ -283,6 +303,26 @@ def show_ward_answers(rows, evidence_by_ward, evidence, links, manifest, names):
                 st.markdown(text)
 
 
+def show_change(wards, shapes, visible, preferred, historical):
+    st.subheader("Historical land-cover change")
+    st.caption("Provisional · January–March, 1988–1992 and 2023–2025 · Landsat Collection 2 Level-2")
+    st.warning("Independent accuracy review is pending. Visible open-water loss can include vegetation cover. "
+               "The maps do not establish lake loss, wetland loss or encroachment.")
+    key = st.selectbox("Historical map ward", visible, index=visible.index(preferred),
+                       format_func=lambda item: ward_label(wards[item]))
+    layer = st.radio("Historical layer", ("Open-water change", "Built-up change"), horizontal=True)
+    if historical is None:
+        st.warning("The saved ward change table is unavailable or failed its integrity checks.")
+    else:
+        fields = historical_metrics(historical[key])
+        for column, (label, value) in zip(st.columns(len(fields)), fields, strict=True):
+            column.metric(label, value)
+    show_ward_image(HISTORY_RUN, layer, shapes[key]["geometry"])
+    st.caption("Ward area statistics use the saved fractional-area calculation. "
+               "The layer colours describe mapped land cover on the common valid footprint.")
+    st.markdown(f"[USGS Landsat Collection 2 Level-2 source]({LANDSAT_SOURCE})")
+
+
 def main():
     st.set_page_config(page_title="TETHYS-AI · Bengaluru wards", layout="wide")
     st.title("Bengaluru ward explorer")
@@ -315,20 +355,57 @@ def main():
     selected = st.multiselect(
         "Compare wards", visible, default=defaults, max_selections=4, format_func=lambda key: ward_label(wards[key]),
     )
-    map_col, stats = st.columns([3, 2], gap="large")
+    susceptibility_tab, wards_tab, history_tab, assistant_tab = st.tabs(
+        ("Susceptibility", "Ward analysis", "Historical change", "Assistant")
+    )
+    preferred = selected[0] if selected else visible[0]
+    try:
+        stamps = tuple((i.st_size, i.st_mtime_ns) for i in (
+            (CHANGE_RUN / name).stat() for name in ("manifest.json", "ward_change.csv")
+        ))
+        historical = load_change(CHANGE_RUN, tuple(wards), stamps)
+    except (OSError, KeyError, ValueError):
+        historical = None
+    with susceptibility_tab:
+        show_susceptibility(wards, shapes, visible, selected, preferred, screening)
+    with wards_tab:
+        rows, evidence_by_ward, evidence, links = show_ward_comparison(
+            wards, shapes, visible, selected, manifest, summary, screening, historical,
+        )
+    with history_tab:
+        show_change(wards, shapes, visible, preferred, historical)
+    with assistant_tab:
+        show_ward_answers(rows, evidence_by_ward, evidence, links, manifest,
+                          {key: row["ward_name_source"] for key, row in wards.items()})
+
+
+def show_susceptibility(wards, shapes, visible, selected, preferred, screening):
+    map_col, detail = st.columns([3, 2], gap="large")
     with map_col:
         layer = st.radio("Map layer", LAYERS, horizontal=True)
         ward_map(shapes, selected, visible, screening, layer)
         st.caption("Share of scored cells in the city's top 10%. This is relative: it is not a flood probability or forecast."
                    if layer == LAYERS[0] else
                    "Colours show how much of the ward lies inside the predictor grid. The table reports valid pixels separately.")
-    with stats:
+    with detail:
+        st.subheader("30 m susceptibility by ward")
+        st.caption("Provisional Protocol v2.1 · XGBoost · BBMP 2020–2021 listed vulnerable places")
+        st.warning("The location audit and final test are incomplete. Classes show relative susceptibility.")
+        key = st.selectbox("Susceptibility map ward", visible, index=visible.index(preferred),
+                           format_func=lambda item: ward_label(wards[item]))
+        show_ward_image(PROTOCOL_RUN, "Relative susceptibility", shapes[key]["geometry"])
+        st.metric("High-class share of scored area", percent(screening[key]["high_class_share"]))
+        st.caption(f"Ward with valid predictors: {percent(wards[key][VALID_SHARE])}")
+
+
+def show_ward_comparison(wards, shapes, visible, selected, manifest, summary, screening, historical):
+    with st.container():
         st.subheader("Wards shown")
         fully = sum(extent_label(wards[key][EXTENT_SHARE]) == COVERAGE[0] for key in visible)
         partly = sum(extent_label(wards[key][EXTENT_SHARE]) == COVERAGE[1] for key in visible)
-        for label, count in zip(COVERAGE, (fully, partly, len(visible) - fully - partly), strict=True):
-            st.metric(label, count)
-        st.warning("The susceptibility model is provisional. Its location audit and final test are not complete.")
+        for column, label, count in zip(st.columns(3), COVERAGE,
+                                        (fully, partly, len(visible) - fully - partly), strict=True):
+            column.metric(label, count)
         dual = summary["rq4"]
         st.metric("High susceptibility + regional groundwater stress", f"{dual['dual_stress_wards_using_regional_groundwater']} wards")
         st.caption(f"Citywide. Wards with direct groundwater evidence: "
@@ -354,13 +431,10 @@ def main():
         except (OSError, KeyError, ValueError) as error:
             pdf_col.caption(f"PDF unavailable. {error}")
         else:
-            pdf = build_ward_pdf(rows, evidence_by_ward, shapes, manifest, links)
+            pdf = build_ward_pdf(rows, evidence_by_ward, shapes, manifest, links, historical)
             pdf_col.download_button("Download cited ward brief", pdf, "tethys_provisional_wards.pdf",
                                     "application/pdf", on_click="ignore")
         show_evidence(evidence)
-
-    show_ward_answers(rows, evidence_by_ward, evidence, links, manifest,
-                      {key: row["ward_name_source"] for key, row in wards.items()})
 
     with st.expander("Sources and coverage"):
         st.markdown(
@@ -373,6 +447,7 @@ def main():
         )
         st.caption(f"Ward data version {manifest['version']} · Screening version {summary['version']} · "
                    "Model training places: BBMP's 2020-21 vulnerable list, not confirmed floods")
+    return rows, evidence_by_ward, evidence, links
 
 
 if __name__ == "__main__":

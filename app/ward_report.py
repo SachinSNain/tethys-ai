@@ -21,8 +21,10 @@ PANEL = colors.HexColor("#EAF4EF")
 RULE = colors.HexColor("#D5E2DF")
 WHITE = colors.white
 WIDTH = A4[0] - 88
+MAP_HEIGHT = 156
 PROJECTION = Transformer.from_crs(4326, 32643, always_xy=True)
 BOUNDARY_SOURCE = "https://bharatlas.com/view/wards_bengaluru_gba"
+LANDSAT_SOURCE = "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products"
 
 BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=10, leading=14, textColor=INK)
 META = ParagraphStyle("meta", parent=BODY, fontSize=8.5, leading=12, textColor=MUTED)
@@ -98,7 +100,7 @@ class WardMap(Flowable):
 
     def __init__(self, key, geometry, width):
         super().__init__()
-        self.width, self.height = width, 196
+        self.width, self.height = width, MAP_HEIGHT
         self.geometry = geometry
         self.ward = geometry.by_key[key]
 
@@ -172,22 +174,22 @@ class WardMap(Flowable):
 class CoveragePanel(Flowable):
     def __init__(self, row, width):
         super().__init__()
-        self.width, self.height = width, 196
+        self.width, self.height = width, MAP_HEIGHT
         self.row = row
 
     def draw(self):
         c = self.canv
         c.setFillColor(PANEL)
         c.roundRect(0, 0, self.width, self.height, 9, stroke=0, fill=1)
-        text(c, 13, 177, "DATA COVERAGE", 9, TEAL, True)
-        text(c, 12, 141, self.row["Ward with valid predictors"], 31, INK, True)
-        text(c, 13, 127, "of the ward has valid predictors", 8.2, MUTED)
+        text(c, 13, self.height - 16, "DATA COVERAGE", 9, TEAL, True)
+        text(c, 12, self.height - 49, self.row["Ward with valid predictors"], 29, INK, True)
+        text(c, 13, self.height - 61, "of the ward has valid predictors", 8.2, MUTED)
         measures = (
             ("Within grid extent", "Within predictor extent"),
             ("Valid predictor cells", "Ward with valid predictors"),
             ("Population data", "Ward with population data"),
         )
-        for y, (label, field) in zip((104, 78, 52), measures, strict=True):
+        for y, (label, field) in zip((75, 54, 33), measures, strict=True):
             value = self.row[field]
             text(c, 13, y, label, 8.8, MUTED)
             c.setFont("Helvetica-Bold", 8.8)
@@ -201,7 +203,7 @@ class CoveragePanel(Flowable):
                 if filled > 0:
                     c.setFillColor(TEAL)
                     c.roundRect(13, y - 13, filled, 4, min(2, filled / 2), stroke=0, fill=1)
-        text(c, 13, 16, "Shares use the total ward area.", 8.2, MUTED)
+        text(c, 13, 8, "Shares use the total ward area.", 8.2, MUTED)
 
 
 def columns(items, widths, middle=10):
@@ -251,7 +253,15 @@ def screening_panel(row):
     return table
 
 
-def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links):
+def historical_metrics(change):
+    return (
+        ("Comparable area", f"{change['common_valid_fraction_of_ward']:.1%}"),
+        ("Mapped former open water", f"{change['mapped_former_open_water_km2']:.3f} km²"),
+        ("New mapped built-up", f"{change['new_built_km2']:.3f} km²"),
+    )
+
+
+def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links, historical=None):
     """Render one ward brief per selected ward using the explorer's display values."""
     if not rows:
         raise ValueError("Select a ward to create a report.")
@@ -319,6 +329,18 @@ def build_ward_pdf(rows, evidence_by_ward, features, manifest, evidence_links):
         story.extend([
             paragraph("A site is counted only when it can be assigned to one ward.", META),
             Spacer(1, 6),
+        ])
+        if historical is not None and key in historical:
+            fields = " · ".join(
+                f"{escape(label)} {escape(value).replace('km²', 'km<super>2</super>')}"
+                for label, value in historical_metrics(historical[key])
+            )
+            story.extend([
+                Paragraph(f'{link("Landsat change", LANDSAT_SOURCE)} · January–March, 1988–1992 and 2023–2025'
+                          f' · accuracy review pending<br/>{fields}', META),
+                Spacer(1, 6),
+            ])
+        story.extend([
             paragraph("Sources and versions", LABEL),
             Paragraph(f'{link("GBA 2025 ward boundaries", BOUNDARY_SOURCE)} · '
                       f'{link("WorldPop R2025A v1", "https://doi.org/" + manifest["population_source"]["doi"])}'

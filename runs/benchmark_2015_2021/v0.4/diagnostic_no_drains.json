@@ -1,0 +1,12 @@
+{
+ "diagnostic": "Random Forest, same splits and settings, without the two 2022 drain-map features",
+ "auc_all_36": 0.7299079831512431,
+ "auc_no_drains_34": 0.7226933302275756,
+ "difference": 0.007214652923667408,
+ "difference_95ci": [
+  -0.008773066217485056,
+  0.022948712663747234
+ ],
+ "bootstrap_repeats": 500,
+ "frozen_model_unchanged": true
+}

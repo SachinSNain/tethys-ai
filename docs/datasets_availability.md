@@ -39,7 +39,7 @@ Urgency shows **how soon we need the data**, not how easy it is to get. Only rem
 | **4. Final test (O2)** | May 2025 flood records, locked until everything is frozen | **No confirmed dataset.** Locked | H2 |
 | **5. Lake and built-up change (O3, RQ3)** | Old and recent Landsat maps, plus independent lake, wetland and built-up references | **Partial.** Accuracy has not been checked | H6, M5 |
 | **6. Ward results and priorities (O4, RQ4)** | Wards, population, groundwater, drains, drain condition and recharge sites | **Partial.** Ward screening works. Drain-cleaning and recharge rankings cannot be made | H5, H7, H8, M6, M7 |
-| **7. Dashboard, PDF and assistant (O4)** | Checked outputs from steps 1-6 and approved project text | **Partial.** They work with provisional data. Some map views are missing | M5, plus earlier steps |
+| **7. Dashboard, PDF and assistant (O4)** | Checked outputs from steps 1-6 and approved project text | **Partial.** Historical maps and ward summaries are available locally. The original 30 m susceptibility raster and live assistant testing are outstanding | Earlier steps and the original v2.1 raster |
 
 ## 2. Datasets we have
 
@@ -72,7 +72,7 @@ Urgency shows **how soon we need the data**, not how easy it is to get. Only rem
 
 | Dataset | What we have | Where | Status and limits |
 | --- | --- | --- | --- |
-| Landsat change, 1988-1992 and 2023-2025 | Vector maps, ward tables and summaries | Git and project folder | **Partial.** The raster maps need rebuilding (M5), and accuracy is not checked (H6). These maps are not model inputs |
+| Landsat change, 1988-1992 and 2023-2025 | Vector maps, ward tables, summaries and the original rasters in this workspace | Git and project folder | **Partial.** Raster integrity checked (M5). Independent accuracy review remains open (H6). Reporting use only |
 | Change cross-checks: JRC water, WSF, GHSL and Impact Observatory | Saved comparison tables. The source rasters were not found | Git and project folder | **Available as results only.** They do not replace a human accuracy check |
 | GBA 2025 wards | 369 wards | Git and project folder | **Partial.** They come from a mirror and need an official check (M6) |
 | WorldPop 2025 | Population raster, plus ward totals | Raster: temporary copy. Ward totals: Git and project folder | **Available.** These are modelled estimates of where people live |
@@ -101,13 +101,21 @@ Urgency shows **how soon we need the data**, not how easy it is to get. Only rem
 | ID | Dataset | Needed for | Current status | Where to get it or next step | If we cannot get it |
 | --- | --- | --- | --- | --- | --- |
 | **M1** | **Rain-gauge records for 2010-2021**, with station locations, times and quality notes | Rainfall input for RQ1 | **Missing.** A 2022 paper used 51 KSNDMC stations for 2010-2019, but we do not have the records | Ask KSNDMC or IMD. Check coverage, gaps and differences between areas | Leave rainfall out. RQ1 cannot rank it |
-| **M2** | **MERIT Hydro HAND and upstream area**, about 90 m | Regional water-flow inputs for RQ1 | **Missing.** Only the catalogue entry is recorded | Download the Bengaluru area, check its terms and test its quality before any model run | Leave out HAND. Our own TWI, HAND and flow layers failed their checks |
+| **M2** | **MERIT Hydro HAND and upstream area**, about 90 m | Regional water-flow inputs for RQ1 | **Hold.** Bands, access route and terms confirmed. Local data and QA are pending | See the public-data check below | Leave out HAND. Our own TWI, HAND and flow layers failed their checks |
 | **M3** | **More detailed terrain, with underpasses and culverts** | Water flow and low points that 30 m elevation data may miss | **Missing** | Ask BBMP/GBA or Survey of India. Check whether any Cartosat terrain data is suitable. It may still miss underpasses | Keep GLO-30 and state this limit. Do not draw underpasses from flood labels |
-| **M4** | **Former-water map using only pre-2022 images**, such as 1988-1992 compared with 2019-2021 | Testing former lakes as a model input (RQ1) | **Missing.** The current map uses 2023-2025 images, so it cannot be a pre-2022 input | Process Landsat images and check the result independently (see H6) | Leave it out of RQ1. Keep the separate RQ3 overlap analysis |
-| **M5** | **Landsat water and built-up change rasters** | Missing map views, rechecking O3 and the final GIS files | **Rebuild.** The raster files were not found. The vector maps and tables are saved | Find the original files or rebuild them with the historical-change scripts. Check the results against the saved tables | Use the saved vector maps and tables. Say that the raster views are unavailable |
+| **M4** | **Former-water map using only pre-2022 images**, such as 1988-1992 compared with 2019-2021 | Testing former lakes as a model input (RQ1) | **Hold.** The archive has candidate scenes for both periods. The separate map and its accuracy checks are pending | See the public-data check below | Leave it out of RQ1. Keep the separate RQ3 overlap analysis |
+| **M5** | **Landsat water and built-up change rasters** | Historical views, rechecking O3 and the final GIS files | **Available locally for provisional reporting.** All 11 raster hashes match the saved run. Independent accuracy review is pending | Keep the original rasters with their manifest. Use the historical tab in the app | Use saved ward tables and vector maps on checkouts without the rasters |
 | **M6** | **Official GBA ward boundaries and IDs** | Checking ward totals and reports (O4) | **Partial.** 369 wards from a mirror; 8 shapes needed repair | Compare names, IDs and shapes with the official GBA notice and files | Keep the mirror, name its source and mark it provisional |
 | **M7** | **Drain condition, cleaning, blockage, capacity and encroachment records** | Drain-cleaning priorities and encroachment evidence (O4, RQ4) | **Missing.** Reported city totals do not show the condition of each drain section | Ask the BBMP/GBA Storm Water Drain department for dated records linked to each drain section | If H5 and repeat-flood data are available, use the plan's separate three-factor ranking. Otherwise, keep `needs_drain_evidence`. Closeness alone does not prove encroachment |
 | **M8** | **More official lists of vulnerable or waterlogging-prone places** | A larger set of listed places (O1) | **Missing.** Reports mention other lists, but we have no complete list that passes our rules | Ask BBMP/GBA, Traffic Police and KSNDMC. Use `data_expansion_rules.md` and remove repeats. **Do not add the reported totals together** | Keep the 170 listed places. Call the study small and exploratory |
+
+### Public-data check, 2 December 2026
+
+The project drive had about 220 GB free. The review queried public documentation and Landsat catalogue metadata. No new raster was downloaded, accepted or added to v2.1.
+
+- **M2.** MERIT Hydro v1.0.1 supplies `hnd` (metres above drainage) and `upa` (upstream area in km²) at 3 arc seconds. The provider's standalone download requires registration, a licence choice and a password. Options are CC BY-NC 4.0 and ODbL 1.0. The Bengaluru study area falls within the 10–15°N, 75–80°E tile. Two 6,000 × 6,000 float32 tiles would be 288 MB uncompressed, but the provider bundles tiles into much larger packages. The Google Earth Engine catalogue exposes both bands for a study-area export with an authorised project. Package size and export access were not verified. Before acceptance, pin the licence and source version, inspect CRS, NoData, units and study-area coverage, and compare channels and elevation patterns against dated evidence. At this resolution, use it only for regional drainage context. Record native resolution when aligning to 30 m. [MERIT Hydro documentation and data policy](https://global-hydrodynamics.github.io/MERIT_Hydro/) · [Earth Engine catalogue](https://developers.google.com/earth-engine/datasets/catalog/MERIT_Hydro_v1_0_1)
+- **M4.** USGS Landsat Collection 2 Level-2 is public-domain imagery. A metadata-only query for Landsat 8 Tier 1, path/row 144/051, January–March and up to 60% scene cloud cover found 6 candidate scenes in 2019, 6 in 2020 and 5 in 2021. The saved Landsat run lists 10 Landsat 5 scenes from 1988–1992. The 17 later-period scenes would take about 439 MB for eight uncompressed 16-bit clipped bands on the saved grid, before intermediate outputs or source-read overhead. Actual transfer size and per-pixel clear observations remain untested. Use the existing pre-2022 and historical scenes only for a separate build. Freeze screening, cloud and saturation masks, sensor harmonisation, minimum clear years/observations and water thresholds before looking at model scores. Check mapped water with dated independent references and retain uncertainty classes. The 2023–2025 endpoint is reserved for the reporting workflow. [USGS product and access details](https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products) · [Planetary Computer Landsat catalogue](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2) · [Saved historical scene list](../runs/historical_change/v0.1/scenes.csv)
+- **M5.** The original files were recovered locally after the earlier missing-file entry. All 11 GeoTIFFs matched the manifest SHA-256 and grid (EPSG:32643, 30 m, 1,286 × 1,254). The two change maps contain their six classes, declare NoData as 255 and match the common valid footprint across 1,612,644 cells. The rasters total about 88 MB and are Git-ignored. These checks establish file integrity and coverage. Independent accuracy review remains pending. [Saved manifest](../runs/historical_change/v0.1/manifest.json) · [Historical-change methods and limits](historical_change_v0.1.md)
 
 ### 🟢 Low urgency: left out of the project
 
@@ -138,6 +146,8 @@ An AI web reader read the [sectors](https://kgis.ksrsac.in/kgis/sectors.aspx) an
 
 **Terms:** commercial use is not allowed. The site warns of legal action for data leaks or misuse, and no permission to share the data was found. Ask KSRSAC before using or publishing it, and **keep its files out of Git**. The layer, metadata and Web API pages were not checked.
 
+**Follow-up, 2 December 2026.** The [K-GIS data access review](kgis_data_access_review.md) also covers the official Layers, Metadata, Master Tables, Web API documentation and the public Antarjala login page. It found a ward code schema, a groundwater observation-well entry and a generic Drainage entry. Bengaluru coverage, dates and reuse permission remain open. The [draft KSRSAC request](kgis_data_access_review.md#draft-request-to-ksrsac) asks for those details without requesting flood-location records.
+
 ### Synthetic data for code tests
 
 **None of the items above is available because of synthetic data.** The [practice run](synthetic_dry_run.md) and [combined run](hybrid_run.md) use made-up data to test the code. Their scores, maps and rankings are not project results. A dataset that never arrives must be left out of the real version, not replaced with synthetic data.
@@ -150,7 +160,7 @@ These are not new datasets, but they affect what we can use or share:
 2. **The cleaned BBMP list still needs a human comparison with the PDF.** This is separate from H1.
 3. **Back up the files found only in the temporary copy:** GLO-30, Sentinel-2, WorldCover, the full OSM download and the WorldPop raster. They total about 6 GB, so check free space first.
 4. **Record credits, dates and reuse terms for every source.** A download link is not permission to share the data.
-5. **The requests in `data_request_templates.md` have not been recorded as sent.** Add drain maps, groundwater, recharge sites and drain condition before sending them.
+5. The [draft data requests](data_request_templates.md) now cover drain maps and condition, groundwater, recharge sites, and the other records held by outside organisations. They are unsent.
 
 ## 5. Plan for the high and medium items
 

@@ -1,0 +1,370 @@
+ward_key,corporation,ward_id,ward_name,scored_cells,mean_relative_score,high_class_share
+1:1,Central,1,Ramaswamy Palya,775,0.32109,0.0
+1:2,Central,2,Jayamahal,1583,0.28652,0.03853
+1:3,Central,3,Vasanth Nagar,2156,0.3594,0.10065
+1:4,Central,4,Sampangirama Nagar,5200,0.35482,0.09423
+1:5,Central,5,Shivajinagar,1299,0.43752,0.30331
+1:6,Central,6,Bharathi Nagar,373,0.41339,0.21984
+1:7,Central,7,K Kamaraj Ward,1834,0.43923,0.24809
+1:8,Central,8,Halasuru,571,0.56024,0.49562
+1:9,Central,9,Hoysala Nagara Central,2188,0.43822,0.26508
+1:10,Central,10,Cox Town,1370,0.48371,0.29124
+1:11,Central,11,Old Baiyappanahalli,613,0.44787,0.20718
+1:12,Central,12,Kasturi Nagar,3895,0.29795,0.03184
+1:13,Central,13,Krishnaiahnapalya,1329,0.3817,0.06847
+1:14,Central,14,Nagavarapalya,2175,0.33909,0.05839
+1:15,Central,15,Indiranagar,3300,0.40632,0.10697
+1:16,Central,16,New Thippasandra,2168,0.43351,0.18404
+1:17,Central,17,Kaggadasapura,1284,0.43442,0.13396
+1:18,Central,18,G.M Palya,932,0.3957,0.08476
+1:19,Central,19,Jeevan Bhimanagar,1557,0.30241,0.00899
+1:20,Central,20,Kodihalli,1445,0.51919,0.38893
+1:21,Central,21,Konena Agrahara,1633,0.46349,0.23882
+1:22,Central,22,Domluru,1280,0.53108,0.45625
+1:23,Central,23,Jogpalya,1209,0.43617,0.16377
+1:24,Central,24,Agaram,12264,0.30027,0.05553
+1:25,Central,25,Ashokanagar,4359,0.39134,0.14797
+1:26,Central,26,Vannarpet,577,0.47968,0.2409
+1:27,Central,27,Ambedkarnagar,426,0.66383,0.75117
+1:28,Central,28,Neelasandra,297,0.55356,0.40067
+1:29,Central,29,Austin Town,470,0.41276,0.22979
+1:30,Central,30,Vinayakanagar,1421,0.33598,0.1696
+1:31,Central,31,Shanthinagar,1710,0.46605,0.27836
+1:32,Central,32,SilverJubilee Park Ward,695,0.67139,0.79712
+1:33,Central,33,Dharmaraya Swamy Temple Ward,845,0.49286,0.23669
+1:34,Central,34,D.V Gundappa Ward,794,0.5904,0.59194
+1:35,Central,35,Hombegowda Nagara,1070,0.57972,0.60093
+1:36,Central,36,Someshwara Nagara,684,0.28256,0.01754
+1:37,Central,37,BHEL Ward,1180,0.39312,0.08983
+1:38,Central,38,Kanakanapalya,1081,0.34711,0.0555
+1:39,Central,39,Venkat Reddy Nagara,229,0.4764,0.03057
+1:40,Central,40,Ashoka Pillar,1590,0.43137,0.06981
+1:41,Central,41,V.V Puram,1191,0.48614,0.32242
+1:42,Central,42,Sunkenahalli,1744,0.3924,0.18922
+1:43,Central,43,Devaraj Urs Ward,596,0.55236,0.51174
+1:44,Central,44,Chamarajpet,980,0.50648,0.32347
+1:45,Central,45,K.R Market,820,0.44552,0.1122
+1:46,Central,46,Cheluvadi Palya,239,0.48407,0.21339
+1:47,Central,47,IPD Salappa Ward,551,0.39135,0.11797
+1:48,Central,48,Azad Nagar,456,0.54623,0.39912
+1:49,Central,49,Kasturbha Nagar,411,0.5804,0.6764
+1:50,Central,50,JJR Nagara,590,0.42133,0.14407
+1:51,Central,51,Old Guddadahalli,240,0.56467,0.35417
+1:52,Central,52,Padarayanapura,256,0.55455,0.42969
+1:53,Central,53,Rayapuram,234,0.48101,0.22222
+1:54,Central,54,Binnypete,526,0.52197,0.41825
+1:55,Central,55,Bhuvaneshwari Nagar,261,0.62193,0.8046
+1:56,Central,56,Gopalpura,1411,0.61625,0.65485
+1:57,Central,57,Cottonpete,1057,0.56127,0.41249
+1:58,Central,58,Chickpete,685,0.42199,0.0
+1:59,Central,59,Nehru Nagar,2001,0.54569,0.56822
+1:60,Central,60,Seshadripuram,431,0.70384,0.9536
+1:61,Central,61,Dattatreya Ward,555,0.57146,0.4973
+1:62,Central,62,Swatantra Palya Ward,398,0.69449,0.8593
+1:63,Central,63,Okalipuram,473,0.69246,0.82664
+2:1,North,1,Raja Kempegowda ward,1994,0.31626,0.07472
+2:2,North,2,Aerocity,10422,0.25098,0.0356
+2:3,North,3,Chowdeshwari ward,7138,0.26357,0.04189
+2:4,North,4,Nyayanga Badavane,2712,0.39109,0.09919
+2:5,North,5,Yelahanka Satellite Town,3226,0.23361,0.0
+2:6,North,6,Doddabettahalli,5621,0.31466,0.03451
+2:7,North,7,Attur,2802,0.20284,0.0
+2:8,North,8,Singapura,2673,0.26674,0.01908
+2:9,North,9,Kuvempunagara,6098,0.24176,0.00968
+2:10,North,10,Vidyaranyapura,1946,0.34573,0.0555
+2:11,North,11,Doddabommasandra,4672,0.30062,0.06015
+2:12,North,12,Thindlu,8226,0.20691,0.00754
+2:13,North,13,Kodigehalli,1493,0.48893,0.30543
+2:14,North,14,Rajiv Gandhi Nagar,2812,0.34143,0.06899
+2:15,North,15,Byatarayanapura,5657,0.22508,0.01909
+2:16,North,16,Amruthahalli,1455,0.31921,0.01649
+2:17,North,17,Jakkur,7889,0.31819,0.06439
+2:18,North,18,Kempapura,5686,0.46665,0.27172
+2:19,North,19,Thanisandra,3030,0.32305,0.08185
+2:20,North,20,Sampigehalli,9719,0.22582,0.01883
+2:21,North,21,Kogilu,12592,0.22995,0.00739
+2:22,North,22,Nagavara,1069,0.33335,0.08606
+2:23,North,23,Hennur,2142,0.51564,0.33427
+2:24,North,24,HBR Layout,1981,0.43781,0.20394
+2:25,North,25,Govindapura,626,0.37987,0.16454
+2:26,North,26,Samadhana Nagar,636,0.4244,0.18239
+2:27,North,27,K.G.Halli,445,0.28252,0.0
+2:28,North,28,Venkateshpuram,402,0.31471,0.05224
+2:29,North,29,Lingarajpura,1035,0.46005,0.21159
+2:30,North,30,Kacharakanahalli,1572,0.32954,0.04962
+2:31,North,31,Kalyan Nagar,1621,0.46016,0.2918
+2:32,North,32,Banaswadi,2241,0.32445,0.05399
+2:33,North,33,HRBR Layout,824,0.25221,0.00243
+2:34,North,34,Subbayanapalya,529,0.30801,0.01512
+2:35,North,35,Kammanahalli,574,0.35572,0.09233
+2:36,North,36,Maruthi Seva Nagara,1334,0.30705,0.03673
+2:37,North,37,Jeevanahalli,1691,0.33291,0.04672
+2:38,North,38,Shampura,965,0.22513,0.01969
+2:39,North,39,Kaval Byrasandra,807,0.32091,0.17968
+2:40,North,40,Shakthi Nagar,376,0.35372,0.01596
+2:41,North,41,Periyar Nagar,274,0.4237,0.0146
+2:42,North,42,Aruna Asif Ali Ward,394,0.50708,0.26396
+2:43,North,43,Varalakshmi Nagar,1862,0.29143,0.00591
+2:44,North,44,Doddanna Nagar,509,0.39992,0.12377
+2:45,North,45,Kushal Nagar,307,0.30949,0.0
+2:46,North,46,Sagayapuram,730,0.27406,0.01644
+2:47,North,47,Pulakeshi Nagar,1442,0.47313,0.29542
+2:48,North,48,S.K Garden,1094,0.38483,0.12797
+2:49,North,49,Jaya Chamarajendra Nagara,742,0.38609,0.09164
+2:50,North,50,Dinnur,567,0.41297,0.19224
+2:51,North,51,Manorayanapalya,591,0.2981,0.04061
+2:52,North,52,Vishwanatha Nagenahalli,1073,0.40125,0.16775
+2:53,North,53,R.T Nagar,692,0.36772,0.15751
+2:54,North,54,Gangenahalli,1199,0.24421,0.0
+2:55,North,55,Ganganagar,828,0.40514,0.1413
+2:56,North,56,Hebbal,1222,0.38345,0.08101
+2:57,North,57,Bhoopasandra,2937,0.34326,0.02315
+2:58,North,58,Nagashettyhalli,1061,0.36708,0.10933
+2:59,North,59,Geddalahalli,1618,0.52736,0.411
+2:60,North,60,Jalahalli,2197,0.27754,0.01639
+2:61,North,61,HMT Ward,4640,0.30954,0.04784
+2:62,North,62,Brundavana Nagara,746,0.52174,0.29625
+2:63,North,63,J.P PARK,906,0.43677,0.13024
+2:64,North,64,Yeshwanthpura,389,0.45551,0.14653
+2:65,North,65,Abbigere,5096,0.35429,0.04867
+2:66,North,66,Kammagondanahalli,1541,0.39514,0.13303
+2:67,North,67,Shettihalli,4114,0.33112,0.06879
+2:68,North,68,Mallasandra,1321,0.2653,0.00454
+2:69,North,69,Bagalagunte,2797,0.31554,0.07508
+2:70,North,70,Manjunatha Nagar,1654,0.26115,0.026
+2:71,North,71,Nele Maheshwaramma Temple Ward,659,0.35205,0.0349
+2:72,North,72,Dasarahalli,825,0.37564,0.05576
+3:1,East,1,K Narayanapura,5300,0.31906,0.09321
+3:2,East,2,Horamavu,8210,0.3501,0.10219
+3:3,East,3,Chellakere,1856,0.45117,0.26832
+3:4,East,4,Babusab Palya,2039,0.26253,0.00343
+3:5,East,5,Hoysala Nagara East,1795,0.36157,0.07521
+3:6,East,6,Kalkere,4269,0.35245,0.07566
+3:7,East,7,K Chennasandra,2354,0.31871,0.00382
+3:8,East,8,Anandapura,2465,0.34716,0.06045
+3:9,East,9,Bhattarahalli,2821,0.26995,0.00177
+3:10,East,10,Basavanapura,4172,0.39937,0.07886
+3:11,East,11,Krishnanagar,1376,0.30416,0.00581
+3:12,East,12,Devasandra,1410,0.39587,0.07305
+3:13,East,13,Rajarajeshwari Temple ward,1507,0.31398,0.02522
+3:14,East,14,K.R Pura,987,0.49009,0.31814
+3:15,East,15,Ramamurthy Nagara,850,0.45184,0.21059
+3:16,East,16,Kotthur,1353,0.34258,0.1663
+3:17,East,17,Vijinapura,370,0.39913,0.2027
+3:18,East,18,Dooravaninagar,1382,0.33791,0.1165
+3:19,East,19,K.S. Nissar Ahmed Ward,882,0.48029,0.33787
+3:20,East,20,A Narayanapura,1452,0.38328,0.17355
+3:21,East,21,Uday Nagar,859,0.44488,0.22584
+3:22,East,22,Mahadevapura,2938,0.35037,0.13615
+3:23,East,23,Sangama Ward,2211,0.42067,0.2171
+3:24,East,24,Vignananagara,1470,0.35038,0.0898
+3:25,East,25,L.B Shastri Nagar,468,0.38406,0.05983
+3:26,East,26,Jagadish Nagar,1576,0.27052,0.01079
+3:27,East,27,Vibhootipura,5235,0.27761,0.02674
+3:28,East,28,Byrathi,6367,0.28222,0.02764
+3:29,East,29,Hoodi,4654,0.32671,0.04706
+3:30,East,30,Belathur,8375,0.35093,0.06042
+3:31,East,31,Kadugodi,4995,0.3858,0.07508
+3:32,East,32,Channasandra,2518,0.38202,0.08419
+3:33,East,33,S.M Krishna Ward,5365,0.31552,0.03318
+3:34,East,34,Kaveri Nagara,3119,0.35915,0.04168
+3:35,East,35,Garudachar Palya,1454,0.36654,0.02063
+3:36,East,36,Bharath Aikya Ward,4354,0.28123,0.0
+3:37,East,37,Kundalahalli,6145,0.35488,0.03157
+3:38,East,38,Whitefield,4914,0.38693,0.07875
+3:39,East,39,Hagaduru,6430,0.4132,0.09658
+3:40,East,40,Varthur,10162,0.3694,0.07843
+3:41,East,41,Munnenkolalu,2759,0.42966,0.09134
+3:42,East,42,Priyadarshini Ward,1729,0.34341,0.01909
+3:43,East,43,Dodda Nekkundi,4043,0.39201,0.14791
+3:44,East,44,Ashwath Nagar,1407,0.38495,0.1592
+3:45,East,45,Marathahalli,1106,0.42036,0.14557
+3:46,East,46,Yamalur,7816,0.38391,0.08124
+3:47,East,47,Bellanduru,2117,0.38506,0.09306
+3:48,East,48,Panathur,9609,0.3541,0.0767
+3:49,East,49,Shivanasamudra Ward,5042,0.3733,0.11642
+3:50,East,50,Gunjur,14100,0.28026,0.0234
+4:1,South,1,Padmanabhanagara,994,0.30045,0.03722
+4:2,South,2,Kadirenahalli,731,0.30812,0.1409
+4:3,South,3,Yarab nagar,315,0.29126,0.03175
+4:4,South,4,Banashankari Temple Ward,435,0.24316,0.0
+4:5,South,5,Kane Muneshwara Ward,1255,0.35352,0.05498
+4:6,South,6,Gowdanapalya,1019,0.33667,0.03533
+4:7,South,7,Byrasandra,1263,0.29573,0.00396
+4:8,South,8,Tilak Nagara,1117,0.27112,0.0009
+4:9,South,9,N.A.L Layout,393,0.52891,0.54198
+4:10,South,10,Abdul Kalam Nagar,454,0.53221,0.40088
+4:11,South,11,Jayanagar East,508,0.34032,0.03346
+4:12,South,12,Pattabhirama Nagara,1656,0.27076,0.03623
+4:13,South,13,Marenahalli South,831,0.37128,0.15042
+4:14,South,14,J.P Nagar,1409,0.31744,0.08446
+4:15,South,15,Shakambarinagara,1933,0.26902,0.05846
+4:16,South,16,Sarakki,753,0.21168,0.0
+4:17,South,17,N.S Palya,805,0.35718,0.06335
+4:18,South,18,Viswamanava Kuvempu Ward,1539,0.32219,0.1514
+4:19,South,19,New Tavarekere,608,0.39519,0.17928
+4:20,South,20,Madiwala,766,0.53627,0.39295
+4:21,South,21,Chikka Adugodi,793,0.43367,0.18789
+4:22,South,22,S.G Palya,1380,0.37439,0.15797
+4:23,South,23,Lakkasandra,763,0.36183,0.10092
+4:24,South,24,A Adugodi,1932,0.43919,0.21687
+4:25,South,25,National Games Village,573,0.59968,0.62827
+4:26,South,26,Ejipura,567,0.562,0.3739
+4:27,South,27,Sri Lakshmi Devi Ward,799,0.54265,0.37046
+4:28,South,28,Kormangala East,2542,0.42836,0.22699
+4:29,South,29,Kormangala West,2714,0.28436,0.02727
+4:30,South,30,Jakkasandra,883,0.47647,0.29558
+4:31,South,31,Kasavanahalli,8162,0.32039,0.06677
+4:32,South,32,Kudlu,3650,0.29808,0.06822
+4:33,South,33,Naganathapura,3652,0.22621,0.00739
+4:34,South,34,Chikkathoguru,6364,0.28669,0.01776
+4:35,South,35,Vishwapriya Nagara,2593,0.44267,0.13305
+4:36,South,36,Beguru,3041,0.29893,0.02664
+4:37,South,37,Yelenahalli,5565,0.28531,0.02659
+4:38,South,38,Doddakammanahalli,5386,0.26126,0.0156
+4:39,South,39,Gottigere,2288,0.21251,0.00219
+4:40,South,40,Anjanapura,13432,0.23599,0.00968
+4:41,South,41,Kothanur,3796,0.18831,0.00158
+4:42,South,42,RBI Layout,2240,0.20815,0.00491
+4:43,South,43,Bheereshwara Nagar,913,0.33398,0.04272
+4:44,South,44,Harinagar,1933,0.16993,0.0
+4:45,South,45,Konanakunte,1830,0.20701,0.0
+4:46,South,46,Yelachenahalli,1016,0.29039,0.03051
+4:47,South,47,Chandranagara,682,0.36768,0.04839
+4:48,South,48,Vasanthapura,1756,0.22017,0.0
+4:49,South,49,Uttarahalli,2309,0.40623,0.14638
+4:50,South,50,Sarvabhouma Nagar,1128,0.30401,0.01596
+4:51,South,51,Subramanyapura,8548,0.29893,0.05545
+4:52,South,52,Talagattapura,19913,0.24283,0.0109
+4:53,South,53,Jaraganahalli,854,0.33941,0.08899
+4:54,South,54,Kengal Hanumanthaiah South,924,0.37619,0.01407
+4:55,South,55,Puttenahalli,1155,0.27474,0.00433
+4:56,South,56,Doresanipalya,2796,0.27867,0.02432
+4:57,South,57,Hulimavu,1481,0.35842,0.07562
+4:58,South,58,Arakere,1402,0.37676,0.10342
+4:59,South,59,Vijaya Bank Layout,4450,0.39237,0.1627
+4:60,South,60,Bilekahalli,2047,0.48278,0.33317
+4:61,South,61,Kodi Chikkanahalli,1246,0.45119,0.17095
+4:62,South,62,Devarachikkanahalli,1321,0.30718,0.0598
+4:63,South,63,Bommanahalli,983,0.38302,0.00509
+4:64,South,64,Hongasandra,556,0.43847,0.16007
+4:65,South,65,Garvebavi Palya,1411,0.48426,0.25868
+4:66,South,66,Singasandra,2066,0.3299,0.08083
+4:67,South,67,Bandepalya,1957,0.42053,0.19877
+4:68,South,68,Mangammana Palya,638,0.411,0.05799
+4:69,South,69,Hosapalya,1447,0.23285,0.0
+4:70,South,70,Iblur,3093,0.2669,0.01487
+4:71,South,71,Agara,2067,0.35464,0.03435
+4:72,South,72,HSR Layout,2765,0.57812,0.43797
+5:1,West,1,Nagasandra,2124,0.33274,0.08192
+5:2,West,2,Chokkasandra,1181,0.55224,0.52752
+5:3,West,3,Nelagadaranahalli,2404,0.33775,0.06156
+5:4,West,4,Parvathi Nagar,1632,0.3387,0.00306
+5:5,West,5,Rajeshwarinagar,519,0.32503,0.06358
+5:6,West,6,Shivapura,2934,0.37835,0.11554
+5:7,West,7,Rajagopala Nagara,1116,0.24572,0.02688
+5:8,West,8,Hegganahalli,976,0.29436,0.01127
+5:9,West,9,Srigandhanagar,836,0.21939,0.0
+5:10,West,10,Sunkadakatte,858,0.20565,0.00117
+5:11,West,11,Dodda Bidarakallu,4698,0.36153,0.06769
+5:12,West,12,Andrahalli,6196,0.34586,0.07941
+5:13,West,13,Nada prabhu Kempegowda Nagara,4683,0.30158,0.03652
+5:14,West,14,Herohalli,1597,0.36772,0.06825
+5:15,West,15,Byadarahalli,4616,0.25856,0.02968
+5:16,West,16,Ullal,6111,0.30408,0.0648
+5:17,West,17,Nagadevanahalli,2763,0.25133,0.04235
+5:18,West,18,Kengal Hanumanthaiah West,2585,0.32253,0.13153
+5:19,West,19,Shivanapalya,1867,0.36046,0.09213
+5:20,West,20,Kengeri Kote ward,16755,0.2782,0.06076
+5:21,West,21,Kengeri,6761,0.44224,0.25499
+5:22,West,22,Bangarappa Nagara,7491,0.38959,0.18903
+5:23,West,23,Rajarajeshwari Nagara,4584,0.47465,0.31806
+5:24,West,24,Jnana Bharathi Ward,7344,0.28174,0.06822
+5:25,West,25,Vinayaka Layout,2856,0.32558,0.13831
+5:26,West,26,Mallathahalli,2907,0.26863,0.03818
+5:27,West,27,Srigandada Kaval,2494,0.2227,0.00922
+5:28,West,28,Kottegepalya,2657,0.41983,0.22657
+5:29,West,29,Chowdeshwari Nagar,1298,0.31757,0.04931
+5:30,West,30,Kempegowda Layout,703,0.3971,0.13656
+5:31,West,31,Freedom Fighter Ward,558,0.40486,0.1828
+5:32,West,32,Laggere,565,0.28718,0.06549
+5:33,West,33,Lakshmi Devi Nagar,583,0.47747,0.31218
+5:34,West,34,Peenya,4441,0.39453,0.17631
+5:35,West,35,Goraguntepalya,2347,0.36907,0.06221
+5:36,West,36,Nalwadi Krishnaraja Wadiyar Ward,1985,0.45047,0.25693
+5:37,West,37,Dr. Puneeth Rajkumar Ward,624,0.36903,0.14103
+5:38,West,38,Nandini Layout,412,0.26345,0.06796
+5:39,West,39,Jai Maruthi Nagar,1008,0.47183,0.31845
+5:40,West,40,Mahalakshmipuram,581,0.40021,0.20482
+5:41,West,41,Nagapura,1078,0.33219,0.07143
+5:42,West,42,Raja Mayura Varma Ward,530,0.48269,0.3434
+5:43,West,43,Kethamaranahalli,1600,0.29444,0.01
+5:44,West,44,Shankar Mutt,559,0.33274,0.13775
+5:45,West,45,Shakthi Ganapathi Nagara,433,0.20308,0.0
+5:46,West,46,Kamalanagara,507,0.44132,0.19527
+5:47,West,47,Vrishabhavathi Nagar,659,0.39371,0.07284
+5:48,West,48,Mathikere,746,0.45793,0.2882
+5:49,West,49,Aramane Nagara,971,0.32198,0.01133
+5:50,West,50,Sadashiva Nagara,5387,0.33879,0.04344
+5:51,West,51,Rajamahal,2675,0.27816,0.05009
+5:52,West,52,Kodandarampura,558,0.61996,0.68638
+5:53,West,53,Malleshwaram,2373,0.38105,0.06658
+5:54,West,54,Subedarpalya,584,0.41,0.03767
+5:55,West,55,Subramanyanagara,912,0.43781,0.13706
+5:56,West,56,Gayathri Nagara,488,0.52698,0.38525
+5:57,West,57,Kuvempu Ward,519,0.45814,0.10597
+5:58,West,58,Dayanand Nagara,301,0.45508,0.15947
+5:59,West,59,Bandi Reddy Circle Ward,286,0.59521,0.61189
+5:60,West,60,Prakash Nagara,441,0.62246,0.68254
+5:61,West,61,Da.Ra. Bendre Ward,586,0.64739,0.83788
+5:62,West,62,Rama Mandira,735,0.48038,0.25578
+5:63,West,63,Rajajinagara,981,0.41712,0.06014
+5:64,West,64,Shivanagara,328,0.28535,0.00305
+5:65,West,65,Manjunath Nagara,310,0.20299,0.0
+5:66,West,66,Sane Guruvana Halli,395,0.35881,0.10633
+5:67,West,67,Basaveshwara Nagara,958,0.26184,0.03132
+5:68,West,68,Kamakshipalya,741,0.23957,0.0
+5:69,West,69,Agrahara Dasarahalli,586,0.34236,0.05631
+5:70,West,70,Dr Rajkumar Ward,1092,0.62444,0.70238
+5:71,West,71,Thimmenahalli,769,0.45423,0.3238
+5:72,West,72,Kaveripura,1128,0.35876,0.09397
+5:73,West,73,Dr. Vishnuvardhan Ward,994,0.28177,0.0
+5:74,West,74,Pattegar Palya,472,0.51661,0.41314
+5:75,West,75,Marenahalli West,540,0.20014,0.00185
+5:76,West,76,Moodalapalya,443,0.32725,0.17607
+5:77,West,77,Maruthi Mandira Ward,614,0.27011,0.01954
+5:78,West,78,Anubhava Nagara,692,0.27233,0.06647
+5:79,West,79,Nagarbhavi,2420,0.42769,0.18719
+5:80,West,80,Chandra Layout,750,0.39128,0.20267
+5:81,West,81,Nayanda Halli,979,0.5517,0.51788
+5:82,West,82,Attigupe,940,0.30004,0.08723
+5:83,West,83,Hampi Nagar,1001,0.34426,0.03297
+5:84,West,84,Hosahalli,699,0.41214,0.19599
+5:85,West,85,Adi Chunchanagiri Ward,778,0.5535,0.42545
+5:86,West,86,Vidyaranyanagara,341,0.70111,0.84164
+5:87,West,87,K.P Agrahara,374,0.68647,0.87701
+5:88,West,88,Sangolli Rayanna Ward,218,0.6634,0.88073
+5:89,West,89,Bapuji Nagara,385,0.68064,0.73506
+5:90,West,90,Krishnadevaraya ward,532,0.4859,0.30263
+5:91,West,91,Gali Anjaneya Temple Ward,854,0.58569,0.49883
+5:92,West,92,Muneshwara Block,709,0.56296,0.42172
+5:93,West,93,Avalahalli,503,0.43301,0.17296
+5:94,West,94,Deepanjali Nagara,1967,0.4675,0.29283
+5:95,West,95,Swamy Vivekananda Ward,1689,0.34514,0.07756
+5:96,West,96,Kathriguppe,1122,0.27669,0.0713
+5:97,West,97,Srinivasa Nagara,481,0.264,0.0
+5:98,West,98,Ashoka Nagara,810,0.21815,0.00123
+5:99,West,99,T.R Shamanna Nagar,396,0.28581,0.03788
+5:100,West,100,Srinagar,323,0.50507,0.35604
+5:101,West,101,Kempambudhi Ward,604,0.45143,0.23179
+5:102,West,102,Hanumanthanagar,755,0.28476,0.0
+5:103,West,103,N.R Colony,1173,0.25793,0.0
+5:104,West,104,Thyagarajnagar,471,0.305,0.09766
+5:105,West,105,Yediyuru,1107,0.3216,0.01716
+5:106,West,106,Devagiri Temple Ward,950,0.31656,0.03579
+5:107,West,107,Dharmagiri Ward,703,0.26711,0.01422
+5:108,West,108,Ganesh Mandira Ward,1593,0.28607,0.04896
+5:109,West,109,Kamakya Layout,1047,0.37948,0.1404
+5:110,West,110,Chikkalasandra,431,0.49743,0.33179
+5:111,West,111,Ittamadu,506,0.50907,0.32411
+5:112,West,112,Hosakerehalli,721,0.54126,0.38835

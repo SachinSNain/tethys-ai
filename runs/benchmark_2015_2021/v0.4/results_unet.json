@@ -1,0 +1,153 @@
+{
+  "version": "benchmark-2015-2021-gee-v0.4-unet",
+  "status": "Exploratory follow-up to v0.4, run after the friend's raster stack arrived",
+  "check_against_saved_v0.3": {
+    "rerun_auc": 0.6323,
+    "saved_auc": 0.6349,
+    "rerun_ap": 0.4054,
+    "saved_ap": 0.4139
+  },
+  "scores": {
+    "v0.3_maps__hydro_unet": {
+      "ap": 0.4054023026028774,
+      "auc": 0.6322804367449919,
+      "ap_95ci": [
+        0.3403,
+        0.4908
+      ],
+      "auc_95ci": [
+        0.5817,
+        0.6837
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.48800629251158667,
+          "roc_auc": 0.6829388560157792
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.32904934104449884,
+          "roc_auc": 0.5918367346938775
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.37902433670848745,
+          "roc_auc": 0.6177285318559558
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.31024028690918076,
+          "roc_auc": 0.5908203125
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.5770198729268659,
+          "roc_auc": 0.6954666666666667
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.349073685516645,
+          "roc_auc": 0.6148915187376727
+        }
+      ]
+    },
+    "plus_all_gee__hydro_unet": {
+      "ap": 0.4141425787486475,
+      "auc": 0.6512475691370256,
+      "ap_95ci": [
+        0.3453,
+        0.504
+      ],
+      "auc_95ci": [
+        0.5851,
+        0.7016
+      ],
+      "by_fold": [
+        {
+          "fold": 0,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.4894613507513426,
+          "roc_auc": 0.6572978303747534
+        },
+        {
+          "fold": 1,
+          "positives": 28,
+          "backgrounds": 84,
+          "positive_rate": 0.25,
+          "average_precision": 0.39970764045863294,
+          "roc_auc": 0.6415816326530612
+        },
+        {
+          "fold": 2,
+          "positives": 38,
+          "backgrounds": 114,
+          "positive_rate": 0.25,
+          "average_precision": 0.429630481429194,
+          "roc_auc": 0.6874422899353648
+        },
+        {
+          "fold": 3,
+          "positives": 32,
+          "backgrounds": 96,
+          "positive_rate": 0.25,
+          "average_precision": 0.3622396849696311,
+          "roc_auc": 0.6748046875
+        },
+        {
+          "fold": 4,
+          "positives": 25,
+          "backgrounds": 75,
+          "positive_rate": 0.25,
+          "average_precision": 0.41252182935966214,
+          "roc_auc": 0.6053333333333333
+        },
+        {
+          "fold": 5,
+          "positives": 26,
+          "backgrounds": 78,
+          "positive_rate": 0.25,
+          "average_precision": 0.3912944855234223,
+          "roc_auc": 0.641025641025641
+        }
+      ]
+    }
+  },
+  "difference_36_minus_9_maps": {
+    "auc": 0.018967132392033736,
+    "ap": 0.00874027614577011,
+    "auc_95ci": [
+      -0.0422,
+      0.0725
+    ],
+    "ap_95ci": [
+      -0.0535,
+      0.0741
+    ]
+  },
+  "reproduction": {
+    "stack_sha256": "38d2731fcd3258718c70447a74193c15948b38eaed58a4f60daac00a9961208e",
+    "gee_manifest_sha256": "f8b1e9fabf2ade9a4ddaed9d735be5b5105ad1a3f5f4065827999f27e4324b83",
+    "torch_version": "2.9.1+cu128"
+  }
+}
